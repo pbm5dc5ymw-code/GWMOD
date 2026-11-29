@@ -169,8 +169,11 @@ def to_24h(t: str) -> str:
 
 
 def duration_units(start: str, end: str) -> int:
-    mins = (int(end[:2]) * 60 + int(end[2:])) - (int(start[:2]) * 60 + int(start[2:]))
-    return max(1, math.ceil(mins / 30))
+    """Half-hour grid rows covered: from the row holding the start to the row
+    holding the end, so 11:10-12:25 fills 11:00-12:30 (3 rows)."""
+    s = (int(start[:2]) * 60 + int(start[2:])) // 30
+    e = math.ceil((int(end[:2]) * 60 + int(end[2:])) / 30)
+    return max(1, e - s)
 
 
 def cell_lines(td) -> list[str]:

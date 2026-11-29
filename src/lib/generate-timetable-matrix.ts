@@ -3,11 +3,20 @@ import { getUniqueLectures } from "./get-unique-lectures"
 import { STARS_TIMESLOTS } from "./module-constants"
 import { parseTimeNumber } from "./parse-time"
 
+/**
+ * The half-hour row a time falls in. GW classes start at times like 11:10, so
+ * a class is placed in the row that contains its start (11:00-11:30) rather
+ * than needing an exact match. Times before the first row clamp to it; -1 if
+ * the time is past the last row.
+ */
+export const getTsIndexForTime = (time: number) => {
+  if (time < STARS_TIMESLOTS[0].start) return 0
+  return STARS_TIMESLOTS.findIndex((ts) => ts.start <= time && time < ts.end)
+}
+
 /** Helper function to get the first timeslot idx of the index */
 export const getFirstTsIndex = (index: Index) => {
-  return STARS_TIMESLOTS.findIndex(
-    (ts) => ts.start === parseTimeNumber(index).startTime
-  )
+  return getTsIndexForTime(parseTimeNumber(index).startTime)
 }
 
 /**
@@ -102,10 +111,10 @@ export const generateTimetableMatrix = (
   // Populate the matrix
   Object.values(moduleIndexesFlat).forEach((index) => {
     const { startTime } = parseTimeNumber(index)
-    const tsIndex = STARS_TIMESLOTS.findIndex((ts) => ts.start === startTime)
+    const tsIndex = getTsIndexForTime(startTime)
 
     // @TODO For modules with day null
-    if (!index.day) {
+    if (!index.day || tsIndex < 0) {
       return
     }
 
@@ -115,6 +124,7 @@ export const generateTimetableMatrix = (
     // If the index has a duration of more than 1, append to the rest of the rows
     // This is used to do offsets of the table cell
     for (let i = 1; i < index.duration; i++) {
+      if (!TABLE_MATRIX[tsIndex + i]) break
       TABLE_MATRIX[tsIndex + i][index.day - 1].push(index)
     }
   })
@@ -171,9 +181,7 @@ export const generateTimetableMatrix = (
     if (endTime > latestTime) latestTime = endTime
   })
 
-  const earliestTsIndex = Object.values(STARS_TIMESLOTS).findIndex(
-    (x) => x.start === earliestTime
-  )
+  const earliestTsIndex = getTsIndexForTime(earliestTime)
   const latestTsIndex = Object.values(STARS_TIMESLOTS).findIndex(
     (x) => x.end >= latestTime
   )
