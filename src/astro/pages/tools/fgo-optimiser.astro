@@ -1,0 +1,193 @@
+---
+import { siteConfig } from "@/config/site"
+import { breadcrumbListJsonLd, webApplicationJsonLd } from "@/lib/json-ld"
+import { cardVariants } from "@/components/ui/card"
+import { CardCta, TextLink } from "@/components/ui/text-link"
+import Breadcrumbs from "@/components/breadcrumbs"
+import FgoOptimiser from "@/components/fgo/fgo-optimiser"
+import Header, { SectionHeading } from "@/components/header"
+import JsonLd from "@/astro/components/JsonLd.astro"
+import ToolGuideCallout from "@/astro/components/ToolGuideCallout.astro"
+import BaseLayout from "@/astro/layouts/BaseLayout.astro"
+
+export const prerender = true
+
+const { title, desc } = siteConfig.metatags.fgo
+
+const MAIN_GUIDE = {
+  href: "/articles/ntu-fgo-su-option-guide",
+  title: "NTU FGO: What It Is and How It Works",
+  description:
+    "The full rules in one place: quotas and the 12 AU Core, ICC and MPE cap, which modules are excluded, how Pass and No Record work, when the declaration window opens and why declarations are final."
+}
+
+// Three cards to fill the row. The how-to guide covers where to get the
+// transcript, so it takes the place of the student portals card.
+const RELATED_GUIDES = [
+  {
+    href: "/articles/ntu-fgo-optimiser-guide",
+    title: "How to Use the FGO Optimiser",
+    description:
+      "A step-by-step walkthrough with screenshots, from uploading your transcript to declaring."
+  },
+  {
+    href: "/articles/ntu-degree-audit-guide",
+    title: "NTU Degree Audit",
+    description:
+      "Check your graduation requirements, including letter-graded minimums."
+  },
+  {
+    href: "/articles/ntu-academic-calendar-ay2026",
+    title: "NTU Academic Calendar",
+    description: "When results are released and FGO declaration windows open."
+  }
+]
+
+const FAQ = [
+  {
+    question: "Is my transcript uploaded anywhere?",
+    answer:
+      "No. The PDF is read inside your browser and the module list never leaves your device. NTUMods has no server that receives your transcript. Anonymous usage counts, such as how many modules were picked, are recorded to improve the tool, never module codes, names or grades."
+  },
+  {
+    question: "What if I have already used FGO before?",
+    answer:
+      "Modules graded Pass on your transcript are detected and counted against your quota. Set each one to Core or BDE, because the 12 AU cap covers only Major Core, ICC and MPE. A module you declared FGO on and failed becomes No Record and disappears from the transcript, so add those AU in the Not on your transcript fields. Your FGO portal shows the exact balance."
+  },
+  {
+    question: "How does the optimiser choose which modules to FGO?",
+    answer:
+      "It tests every combination of eligible modules that fits your remaining quota and the 12 AU cap for Major Core, ICC and MPE, then keeps the set that gives the highest CGPA. Failed modules and low grades in high AU modules help most, since they leave your CGPA while the AU still count for a Pass."
+  },
+  {
+    question: "Which modules cannot be Flexible-Graded?",
+    answer:
+      "Final Year Projects, Professional Internships and Attachments, and modules with an academic sanction. The tool locks Final Year Projects and attachments automatically. It cannot see academic sanctions, so check those yourself."
+  },
+  {
+    question: "Does it check my minimum letter-graded AU?",
+    answer:
+      "No. Programmes require a minimum number of letter-graded Major Core and MPE AU for graduation. Check that figure in your Academic Handbook before you declare."
+  },
+  {
+    question: "Is the FGO Optimiser official?",
+    answer:
+      "No. It is an unofficial NTUMods tool and is not affiliated with NTU. Confirm your final list against the official FGO portal. Declarations cannot be undone."
+  }
+]
+---
+
+<BaseLayout
+  title={title}
+  description={desc}
+  canonical="/tools/fgo-optimiser"
+  ogImage={`${siteConfig.url}/og/links.png`}
+  ogImageAlt="NTUMods FGO Optimiser: pick the modules to Flexible-Grade for the highest CGPA"
+  size="md"
+  containerClassName="space-y-8">
+  <JsonLd
+    data={[
+      webApplicationJsonLd({
+        name: "NTUMods FGO Optimiser",
+        path: "/tools/fgo-optimiser",
+        description: desc,
+        featureList: [
+          "Read an uploaded transcript in your browser",
+          "Account for Flexible Grading already used",
+          "Compare eligible module combinations within your remaining quota"
+        ]
+      }),
+      breadcrumbListJsonLd([
+        { name: "Tools", href: "/tools" },
+        { name: "FGO Optimiser", href: "/tools/fgo-optimiser" }
+      ])
+    ]}
+  />
+
+  <div class="space-y-3">
+    <Breadcrumbs
+      breadcrumbs={[
+        { href: "/tools", label: "Tools" },
+        { href: "/tools/fgo-optimiser", label: "FGO Optimiser" }
+      ]}
+    />
+    <Header
+      title="NTU FGO Optimiser"
+      subtitle="Upload your transcript and find the modules to Flexible-Grade for the highest CGPA."
+    />
+  </div>
+
+  <ToolGuideCallout
+    href="/articles/ntu-fgo-optimiser-guide"
+    title="How to use the FGO Optimiser"
+    description="Upload your transcript, set your quota and press Auto-optimise. Three steps with screenshots, about 5 minutes."
+  />
+
+  <div>
+    <FgoOptimiser client:load />
+  </div>
+
+  <section class="space-y-3 pt-4" aria-labelledby="about-fgo">
+    <SectionHeading id="about-fgo">
+      About the Flexible Grading Option
+    </SectionHeading>
+    <p class="text-sm leading-relaxed">
+      The Flexible Grading Option (FGO) lets NTU undergraduates convert eligible
+      course grades into Pass (P) or No Record (NR) so they do not affect CGPA.
+      Most programmes allow 21 or 24 AU across the degree, with at most 12 AU of
+      that on Major Core, ICC and MPE courses. This tool reads your transcript,
+      subtracts the FGO you have already used, and finds the set of modules that
+      raises CGPA the most within what is left.
+    </p>
+    <div class="space-y-3 pt-2">
+      <a
+        href={MAIN_GUIDE.href}
+        class:list={[
+          cardVariants({ interactive: true }),
+          "group block space-y-2 p-5"
+        ]}>
+        <p
+          class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+          Main guide
+        </p>
+        <p class="text-xl leading-snug font-semibold tracking-tight">
+          {MAIN_GUIDE.title}
+        </p>
+        <p class="text-muted-foreground text-sm leading-relaxed">
+          {MAIN_GUIDE.description}
+        </p>
+        <CardCta className="pt-1">Read the guide</CardCta>
+      </a>
+
+      <div class="grid gap-3 sm:grid-cols-3">
+        {
+          RELATED_GUIDES.map(({ href, title, description }) => (
+            <a
+              href={href}
+              class:list={[cardVariants({ interactive: true }), "group p-4"]}>
+              <p class="text-sm leading-snug font-medium">{title}</p>
+              <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
+                {description}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4 pt-4" aria-labelledby="fgo-faq">
+    <SectionHeading id="fgo-faq"> Frequently asked questions </SectionHeading>
+    {
+      FAQ.map(({ question, answer }) => (
+        <div class="space-y-1">
+          <SectionHeading as="h3">{question}</SectionHeading>
+          <p class="text-sm leading-relaxed">{answer}</p>
+        </div>
+      ))
+    }
+    <TextLink href="/tools" variant="action" arrow className="text-sm">
+      Browse all NTUMods tools
+    </TextLink>
+  </section>
+</BaseLayout>

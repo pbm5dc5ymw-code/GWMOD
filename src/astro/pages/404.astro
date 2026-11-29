@@ -1,0 +1,78 @@
+---
+import { ON_DEMAND_CACHE_CONTROL } from "@/lib/edge-cache"
+import { buildModuleMeta, buildRelatedArticles } from "@/lib/module-meta"
+import { getModuleUrl } from "@/lib/module-url"
+import { getLatestModuleSnapshot } from "@/lib/server/edge/get-module-snapshot"
+import { TextLink } from "@/components/ui/text-link"
+import Header from "@/components/header"
+import ModsModulePage from "@/astro/components/ModsModulePage.astro"
+import BaseLayout from "@/astro/layouts/BaseLayout.astro"
+import { SNAPSHOT_HEADER } from "@/astro/middleware"
+
+// On-demand, not prerendered. Astro only runs middleware for requests that
+// match a route, so a prerendered 404 means every unmatched URL is answered
+// straight from the asset bundle and src/astro/middleware.ts never sees it —
+// which is exactly where the /mods/:code case-normalising redirect lives.
+export const prerender = false
+
+// /mods/[module] only statically builds the active semester's codes (see its
+// getStaticPaths); every other module code misses the asset bundle and
+// worker route table entirely, and lands here — the same fall-through the
+// case-normalising redirect above relies on. If the code turns out to be
+// real, render its current-offering page on demand instead of a real 404.
+// This is deliberately narrower than middleware's MODULE_PATH: only a bare
+// /mods/CODE, not the already-SSR'd /mods/CODE/YEAR/SEM.
+const MODULE_ONLY_PATH = /^\/mods\/([A-Z0-9]+)$/
+const match = MODULE_ONLY_PATH.exec(Astro.url.pathname)
+const moduleKey = match?.[1] ?? ""
+const snapshot = match ? await getLatestModuleSnapshot(moduleKey) : null
+
+// Astro serves this file with a 404 status by filename convention alone and
+// ignores Astro.response.status here, so a real module page flags itself with
+// a header and src/astro/middleware.ts rewrites the status to 200.
+const meta = snapshot ? buildModuleMeta(moduleKey, snapshot.moduleData) : null
+if (snapshot) {
+  Astro.response.headers.set(SNAPSHOT_HEADER, "1")
+  Astro.response.headers.set("Cache-Control", ON_DEMAND_CACHE_CONTROL)
+} else {
+  // Scanner and typo URLs repeat; a short edge copy stops each one re-running
+  // a full render (and, for /mods/CODE, a D1 lookup).
+  Astro.response.headers.set(
+    "Cache-Control",
+    "public, max-age=300, s-maxage=3600"
+  )
+}
+---
+
+{
+  snapshot && meta ? (
+    <BaseLayout
+      title={meta.title}
+      description={meta.description}
+      canonical={getModuleUrl(moduleKey)}
+      noTitleSuffix>
+      <ModsModulePage
+        moduleKey={moduleKey}
+        moduleData={snapshot.moduleData}
+        year={snapshot.year}
+        semester={snapshot.semester}
+        indexes={snapshot.indexes}
+        exam={snapshot.exam}
+        isCurrentOffering={snapshot.isCurrentOffering}
+        otherSemesters={snapshot.otherSemesters}
+        prereqGraph={snapshot.prereqGraph}
+        prereqNode={snapshot.prereqNode}
+        related={snapshot.related}
+        relatedArticles={buildRelatedArticles(snapshot.moduleData)}
+        knownCodes={snapshot.knownCodes}
+      />
+    </BaseLayout>
+  ) : (
+    <BaseLayout title="Page not found" noindex>
+      <Header title="This page does not exist" />
+      <TextLink href="/" className="mt-3 inline-block">
+        Return home
+      </TextLink>
+    </BaseLayout>
+  )
+}

@@ -1,0 +1,65 @@
+---
+// GA, shared by both layouts. Rendered only in production; the layouts gate
+// on IS_PROD at the call site.
+//
+// Loads only after explicit consent and switches off on withdrawal.
+//
+// The tag ran under next/script's `lazyOnload` before the migration —
+// injected after the window load event, so it never competes with hydration
+// or LCP. Plain inline tags run during parse instead, which is a real
+// regression on mobile, so the deferral is reproduced by hand here. It waits
+// for the first interaction or 4 s after load, whichever comes first: the
+// 176 KB script costs ~100 ms of main thread even when idle-scheduled.
+// Visitors who leave within 4 s without touching the page are not counted.
+---
+
+<script>
+  import { onConsentChange, whenConsented } from "@/lib/consent"
+
+  const GA_ID = "G-70VD9Q58Y0"
+  const w = window as unknown as Record<string, unknown>
+
+  function load() {
+    w[`ga-disable-${GA_ID}`] = false
+    const s = document.createElement("script")
+    s.async = true
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID
+    document.head.appendChild(s)
+
+    const dataLayer = (w.dataLayer = (w.dataLayer as unknown[]) || [])
+    function gtag(..._args: unknown[]) {
+      // gtag.js expects the arguments object itself, not an array
+      dataLayer.push(arguments)
+    }
+    w.gtag = gtag
+    gtag("js", new Date())
+    gtag("config", GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    })
+  }
+
+  // Withdrawing stops GA's own sending; its cookies stay until cleared.
+  onConsentChange((granted) => {
+    w[`ga-disable-${GA_ID}`] = !granted
+  })
+
+  const events = ["pointerdown", "keydown", "scroll", "touchstart"]
+  let done = false
+  function once() {
+    if (done) return
+    done = true
+    events.forEach((e) => window.removeEventListener(e, once))
+    whenConsented(load)
+  }
+
+  function schedule() {
+    events.forEach((e) =>
+      window.addEventListener(e, once, { passive: true, once: true })
+    )
+    setTimeout(once, 4000)
+  }
+
+  if (document.readyState === "complete") schedule()
+  else window.addEventListener("load", schedule)
+</script>

@@ -1,0 +1,103 @@
+import fc from "fast-check"
+import { describe, expect, it } from "vitest"
+
+import { buildShareLink, decodeTextBundle } from "@/lib/timetable-share"
+
+/**
+ * Fuzzes encode/decode with random-but-valid timetables and custom blocks to
+ * catch roundtrip bugs example tests wouldn't think to try — odd unicode in
+ * names, boundary-length strings, unusual day/time combos, etc.
+ */
+
+const arbModuleCode = fc
+  .stringMatching(/^[A-Z0-9]{2,12}$/)
+  .filter((s) => s.length >= 2)
+
+const arbIndexKey = fc.string({ minLength: 1, maxLength: 20 }).filter(
+  // decodeTimetable rejects codes that don't look like a module code, but
+  // the *value* just needs to survive a 20-char slice untouched
+  (s) => s.length > 0 && !s.includes("\0")
+)
+
+const arbTimetable = fc.dictionary(arbModuleCode, arbIndexKey, {
+  maxKeys: 8
+})
+
+const arbSession = fc
+  .tuple(
+    fc
+      .string({ minLength: 1, maxLength: 20 })
+      .filter((s) => s.slice(0, 20).trim() !== ""),
+    fc.integer({ min: 1, max: 7 }),
+    fc.integer({ min: 0, max: 2300 }),
+    fc.integer({ min: 1, max: 2400 }),
+    fc.string({ maxLength: 60 })
+  )
+  .filter(([, , start, end]) => end > start)
+  .map(([type, day, startTime, endTime, venue]) => ({
+    type,
+    day,
+    startTime,
+    endTime,
+    venue
+  }))
+
+const arbCustomCourse = fc
+  .tuple(
+    fc
+      .string({ minLength: 1, maxLength: 40 })
+      .filter((s) => s.slice(0, 40).trim() !== ""),
+    fc.array(
+      fc.tuple(
+        fc.string({ minLength: 1, maxLength: 30 }),
+        fc.array(arbSession, { minLength: 1, maxLength: 3 })
+      ),
+      { minLength: 1, maxLength: 3 }
+    )
+  )
+  .map(([name, indexes]) => ({
+    id: "c",
+    name,
+    selectedIndexId: "i0",
+    indexes: indexes.map(([label, sessions], i) => ({
+      id: `i${i}`,
+      label,
+      sessions
+    }))
+  }))
+
+describe("timetable-share roundtrip (property)", () => {
+  it("share-link roundtrip preserves the timetable and custom block content", () => {
+    fc.assert(
+      fc.property(
+        arbTimetable,
+        fc.array(arbCustomCourse, { maxLength: 3 }),
+        (timetable, customCourses) => {
+          const link = buildShareLink(
+            "https://x.test",
+            timetable,
+            customCourses
+          )
+          const decoded = decodeTextBundle(link)
+
+          if (
+            Object.keys(timetable).length === 0 &&
+            customCourses.length === 0
+          ) {
+            expect(decoded).toBeUndefined()
+            return
+          }
+
+          expect(decoded).toBeDefined()
+          expect(decoded!.timetable).toEqual(timetable)
+          expect(decoded!.customCourses).toHaveLength(customCourses.length)
+          decoded!.customCourses.forEach((course, i) => {
+            expect(course.name).toBe(customCourses[i].name.slice(0, 40).trim())
+            expect(course.indexes).toHaveLength(customCourses[i].indexes.length)
+          })
+        }
+      ),
+      { numRuns: 200 }
+    )
+  })
+})

@@ -1,0 +1,240 @@
+---
+import "@/styles/globals.css"
+
+import { Font } from "astro:assets"
+import { X } from "lucide-react"
+
+import { siteConfig } from "@/config/site"
+import { BUILD_ENV, IS_PROD } from "@/lib/constants"
+import { markdownPath } from "@/lib/markdown/metadata"
+import { Toaster } from "@/components/ui/sonner"
+import AppearanceStyleProvider from "@/components/appearance-style-provider"
+import { Banner, BANNER_ID } from "@/components/banner"
+import Container from "@/components/container"
+import FeedbackSection from "@/components/feedback-section"
+import Footer from "@/components/footer"
+import MobileTracker from "@/components/mobile-tracker"
+import Navbar from "@/components/navbar"
+import WebMcpProvider from "@/components/webmcp-provider"
+import Analytics from "@/astro/components/Analytics.astro"
+import AgentSearchMetadata from "@/astro/components/AgentSearchMetadata.astro"
+import ConsentBanner from "@/astro/components/ConsentBanner.astro"
+import FontPreload from "@/astro/components/FontPreload.astro"
+import StaleChunkReload from "@/astro/components/StaleChunkReload.astro"
+import TranslationGuard from "@/astro/components/TranslationGuard.astro"
+
+interface Props {
+  title?: string
+  description?: string
+  canonical?: string
+  /** The HTML route as served, when it differs from the SEO canonical URL. */
+  markdownFor?: string
+  ogImage?: string
+  /** Describes the image for link previews; defaults to the site name. */
+  ogImageAlt?: string
+  size?: "full" | "md" | "sm"
+  containerClassName?: string
+  outerClassName?: string
+  /**
+   * Next's title template skips dynamic-segment routes (article/module detail
+   * pages using generateMetadata) — set this on their Astro equivalents to
+   * match.
+   */
+  noTitleSuffix?: boolean
+  /** Error/utility pages that should never be indexed or canonicalised. */
+  noindex?: boolean
+  /** Set for articles; emits og:type=article plus article:* times. */
+  article?: { publishedTime: string; modifiedTime?: string }
+  /**
+   * Pages that draw ArticleThumb: preload the handwriting font so it does not
+   * swap in late.
+   */
+  handFont?: boolean
+}
+
+const defaults = siteConfig.metatags.default
+const {
+  title = defaults.title,
+  description = defaults.desc,
+  canonical,
+  markdownFor = canonical,
+  ogImage = siteConfig.ogImage,
+  ogImageAlt = siteConfig.ogImageAlt,
+  size = "full",
+  containerClassName,
+  outerClassName,
+  noTitleSuffix = false,
+  noindex = false,
+  article,
+  handFont = false
+} = Astro.props
+
+// Every page ends with a way to report a problem, except the form itself and
+// error pages. Keyed on `canonical`, not the pathname: prerendered pages with
+// build.format "file" see "/feedback.html" there, so the form's own page kept
+// showing a second card.
+const showFeedback = !noindex && canonical !== "/feedback"
+
+const canonicalUrl = canonical
+  ? canonical === "/"
+    ? siteConfig.url
+    : new URL(canonical, siteConfig.url).toString()
+  : undefined
+
+// Matches Next's root-layout title template (`%s - ${siteConfig.name}`),
+// which applies to every static page but not the homepage or dynamic-segment
+// (generateMetadata) routes.
+const resolvedTitle =
+  canonical === "/" || noTitleSuffix ? title : `${title} - ${siteConfig.name}`
+
+const keywords = defaults.keywords.join(", ")
+const author = defaults.authors.map(({ name }) => name).join(", ")
+---
+
+<html lang="en" data-scroll-behavior="smooth">
+  <head>
+    <AgentSearchMetadata />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={author} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {
+      markdownFor && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={markdownPath(markdownFor)}
+        />
+      )
+    }
+
+    <meta property="og:type" content={article ? "article" : "website"} />
+    {
+      article && (
+        <>
+          <meta
+            property="article:published_time"
+            content={new Date(article.publishedTime).toISOString()}
+          />
+          <meta
+            property="article:modified_time"
+            content={new Date(
+              article.modifiedTime ?? article.publishedTime
+            ).toISOString()}
+          />
+        </>
+      )
+    }
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="white"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="black"
+    />
+    <TranslationGuard />
+    <StaleChunkReload />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+    <link rel="ard" href="/.well-known/ard.json" />
+
+    <Font cssVariable="--font-inter" />
+    <FontPreload cssVariable="--font-inter" />
+    {
+      handFont && (
+        <>
+          <Font cssVariable="--font-hand" />
+          <FontPreload cssVariable="--font-hand" />
+        </>
+      )
+    }
+
+    <script is:inline>
+      // Runs before paint to avoid a light/dark flash — theme state lives in
+      // localStorage, read by useTheme() (@/hooks/use-theme).
+      ;(function () {
+        try {
+          var t = localStorage.getItem("theme") || "dark"
+          var isDark =
+            t === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : t === "dark"
+          if (isDark) document.documentElement.classList.add("dark")
+        } catch (e) {}
+      })()
+    </script>
+
+    <script>
+      import "@/astro/lib/posthog-client-init"
+      import "@/astro/lib/hover-prefetch"
+    </script>
+  </head>
+  <body class="antialiased" data-build-env={BUILD_ENV}>
+    {/* Tints the iOS status bar; see .toolbar-edge in globals.css. */}
+    <div aria-hidden="true" class="toolbar-edge"></div>
+    <AppearanceStyleProvider client:load />
+    <div id="announcement" class="relative [&_p]:px-6">
+      <Banner />
+      <button
+        type="button"
+        aria-label="Dismiss announcement"
+        class="absolute top-1/2 right-1.5 z-10 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-black transition-colors hover:bg-yellow-500">
+        <X className="size-4" aria-hidden="true" />
+      </button>
+    </div>
+    <script is:inline define:vars={{ key: `dismissed-banner:${BANNER_ID}` }}>
+      // Inline so a dismissed banner is gone before first paint
+      var el = document.getElementById("announcement")
+      try {
+        if (localStorage.getItem(key)) el.remove()
+      } catch (e) {}
+      if (el)
+        el.querySelector("button").addEventListener("click", function () {
+          el.remove()
+          try {
+            localStorage.setItem(key, "1")
+          } catch (e) {}
+        })
+    </script>
+    <div
+      class={`bg-background flex min-h-screen flex-col ${outerClassName ?? ""}`}>
+      <Navbar client:load />
+      <main class="relative flex-1 px-3 py-4 sm:py-6 lg:px-5">
+        <Container
+          size={size}
+          className={`${containerClassName ?? ""} px-0 md:px-[initial]`}>
+          <slot />
+        </Container>
+      </main>
+      {showFeedback && <FeedbackSection client:visible />}
+      <Footer />
+    </div>
+    <ConsentBanner />
+    <MobileTracker client:idle />
+    <WebMcpProvider client:idle />
+    <Toaster client:idle position="top-center" />
+    {IS_PROD && <Analytics />}
+  </body>
+</html>

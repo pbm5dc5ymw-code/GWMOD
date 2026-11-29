@@ -1,0 +1,246 @@
+---
+import { getLastDataUpdate } from "@/lib/server/data-updates"
+import {
+  getCurrentYearExamSemesters,
+  getLatestSemester,
+  getSemesterExamsData
+} from "@/lib/server/db/repo"
+import DataUpdates from "@/components/developers/data-updates"
+import HeadingAnchor from "@/components/heading-anchor"
+import DevDocsLayout from "@/astro/layouts/DevDocsLayout.astro"
+import { getSiteFacts } from "@/astro/lib/site-facts"
+
+export const prerender = true
+
+const facts = await getSiteFacts()
+const { year, semester } = await getLatestSemester()
+const sem = `${year}_${semester}`
+const n = (value: number) => value.toLocaleString("en-US")
+const termName = (s: string) =>
+  s === "S" || s === "T" ? "Special Term" : `Semester ${s}`
+
+// Exams of the newest academic year with any, so Semester 1 stays listed
+// while it is still being sat after Semester 2 is out.
+const examSemesters = await Promise.all(
+  (await getCurrentYearExamSemesters()).map(async (s) => ({
+    ...s,
+    file: `${s.year}_${s.semester}`,
+    count: Object.keys(await getSemesterExamsData(s.year, s.semester)).length
+  }))
+)
+
+const updated = getLastDataUpdate()
+const updatedLabel = updated
+  ? new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    })
+  : null
+
+const snapshot: [string, string, string][] = [
+  [
+    "Modules",
+    `${facts.semesterLabel} (\`${sem}\`)`,
+    `${n(facts.modules)} offered, out of ${n(facts.uniqueModuleCodes)} codes on record since AY2014 Semester 1`
+  ],
+  ["Class indexes", `${facts.semesterLabel} (\`${sem}\`)`, n(facts.indexes)],
+  ...examSemesters.map((e): [string, string, string] => [
+    "Exams",
+    `AY${e.year} ${termName(e.semester)} (\`${e.file}\`)`,
+    n(e.count)
+  ])
+]
+const code = (text: string) => text.replace(/`([^`]+)`/g, "<code>$1</code>")
+
+const delivery = [
+  [
+    "Data files, `/data/api/*`",
+    "Rebuilt with the site when the data is refreshed.",
+    "Browsers and the edge keep a copy for a day, and may serve an older one for up to a week while it refreshes."
+  ],
+  [
+    "Module API, `/api/modules/{code}`",
+    "Read from the database, which is updated with the files.",
+    "Browsers keep it for an hour. The edge keeps it for up to a week, and the copy is cleared after each refresh."
+  ],
+  [
+    "MCP server",
+    "Search, exams and the latest class indexes read the files. Module records and older class indexes read the database.",
+    "The two can disagree for a few minutes after a refresh. Every answer names its semester."
+  ]
+]
+---
+
+<DevDocsLayout
+  title="NTUMods data freshness"
+  description="Where the NTUMods data comes from, how often it is refreshed, how long it is cached, and what it does not cover."
+  path="/developers/freshness"
+  eyebrow="Build with the data"
+  heading="Data freshness"
+  intro="Where the data comes from, how current it is, and what it leaves out.">
+  <div class="flex flex-col gap-4">
+    <h2 id="covered">
+      What is covered<HeadingAnchor id="covered" label="What is covered" />
+    </h2>
+    <p>
+      {
+        updatedLabel ? (
+          <>
+            The data last changed on <strong>{updatedLabel}</strong>. This is
+            what this build of the site holds:
+          </>
+        ) : (
+          "This is what this build of the site holds:"
+        )
+      }
+    </p>
+    <div class="overflow-x-auto">
+      <table class="data-table text-sm!">
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Semester</th>
+            <th>Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshot.map(([dataset, term, count]) => (
+              <tr>
+                <td>{dataset}</td>
+                <td>
+                  <Fragment set:html={code(term)} />
+                </td>
+                <td class="tabular-nums">{count}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Older semesters stay available: class indexes and exams go back to AY2014
+      Semester 1, one file per semester.
+    </p>
+
+    <h2 id="recent">
+      Recent data updates<HeadingAnchor
+        id="recent"
+        label="Recent data updates"
+      />
+    </h2>
+    <p>
+      The last refreshes, from the <a href="/changelog">changelog</a>, newest
+      first.
+    </p>
+    <DataUpdates />
+
+    <h2 id="source">
+      Where it comes from<HeadingAnchor
+        id="source"
+        label="Where it comes from"
+      />
+    </h2>
+    <p>
+      Everything is taken from NTU's public course content, class schedule and
+      exam timetable pages. NTUMods is not affiliated with NTU, and the data is
+      not official. When it disagrees with STARS, STARS is right.
+    </p>
+
+    <h2 id="updates">
+      How often it changes<HeadingAnchor
+        id="updates"
+        label="How often it changes"
+      />
+    </h2>
+    <p>
+      The data is refreshed by hand, not on a timer. It usually changes a few
+      times a semester: when NTU publishes the next semester's courses and class
+      schedule, again when the exam timetable comes out, and when NTU corrects
+      something. There is no fixed schedule and no daily update.
+    </p>
+    <p>
+      Two things follow. A new semester can have classes before it has exams, so
+      an exam file can be empty. And NTU can change a class after it is
+      published, which the data only picks up at the next refresh.
+    </p>
+
+    <h2 id="delivery">
+      How it reaches you<HeadingAnchor
+        id="delivery"
+        label="How it reaches you"
+      />
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="data-table text-sm!">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Where the data comes from</th>
+            <th>Caching</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            delivery.map(([source, from, caching]) => (
+              <tr>
+                <td>
+                  <Fragment set:html={code(source)} />
+                </td>
+                <td>{from}</td>
+                <td>{caching}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="check">
+      Check how fresh your copy is<HeadingAnchor
+        id="check"
+        label="Check how fresh your copy is"
+      />
+    </h2>
+    <ul>
+      <li>
+        Every row in <code>modules.json</code> has <code>latestYear</code>, <code
+          >latestSemester</code
+        > and <code>isCurrentSemester</code>. A module record has the same facts
+        under <code>latestOffering</code>.
+      </li>
+      <li>
+        The semester is in every file name, so you know which one you hold.
+        Store it next to your copy and show it to your users.
+      </li>
+      <li>
+        Over MCP, <code>list_semesters</code> says which semester is current.
+      </li>
+    </ul>
+
+    <h2 id="missing">
+      What is not in the data<HeadingAnchor
+        id="missing"
+        label="What is not in the data"
+      />
+    </h2>
+    <ul>
+      <li>
+        Seat vacancies, bidding results and waitlists. Those live in STARS.
+      </li>
+      <li>Exam venues and seats.</li>
+      <li>Grades, past papers and student reviews.</li>
+      <li>
+        Anything personal. The API and the MCP server never see your timetable.
+      </li>
+    </ul>
+    <p>
+      Check STARS before you register, bid or drop anything. For caching, rate
+      limits and error codes, see <a href="/developers/status"
+        >status and limits</a
+      >.
+    </p>
+  </div>
+</DevDocsLayout>

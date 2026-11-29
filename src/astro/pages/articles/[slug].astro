@@ -1,0 +1,405 @@
+---
+import { render } from "astro:content"
+
+import { siteConfig } from "@/config/site"
+import { formatLongDate } from "@/lib/format"
+import {
+  articleJsonLd,
+  breadcrumbListJsonLd,
+  collectionPageJsonLd,
+  type JsonLd as JsonLdData
+} from "@/lib/json-ld"
+import { cardVariants } from "@/components/ui/card"
+import { TextLink } from "@/components/ui/text-link"
+import { ArticleThumb } from "@/components/articles/article-thumb"
+import ArticleToc, {
+  MobileSectionDropdown
+} from "@/components/articles/article-toc"
+import ArticleViewTracker from "@/components/articles/article-view-tracker"
+import ArticlesList from "@/components/articles/articles-list"
+import Breadcrumbs from "@/components/breadcrumbs"
+import Header, { SectionHeading } from "@/components/header"
+import JsonLd from "@/astro/components/JsonLd.astro"
+import BaseLayout from "@/astro/layouts/BaseLayout.astro"
+import {
+  getAllArticles,
+  getArticleImageUrl,
+  getArticlesByCategory,
+  getCategoriesFromArticles,
+  slugifyCategory
+} from "@/astro/lib/articles"
+
+export const prerender = true
+
+const CATEGORY_META: Record<
+  string,
+  { title: string; desc: string; heading: string; subheading: string }
+> = {
+  bde: {
+    title: "NTU BDE Guides | NTUMods",
+    desc: "Guides on choosing, bidding for, and planning NTU Broadening and Deepening Electives. Find easy BDEs, compare options, and plan around your timetable.",
+    heading: "NTU BDE Guides",
+    subheading: "Guides on choosing and planning your NTU electives."
+  },
+  stars: {
+    title: "NTU STARS Guides | NTUMods",
+    desc: "Guides on NTU STARS course registration: when to bid, how to plan indexes, add/drop strategies, and preparing your backup modules.",
+    heading: "NTU STARS Guides",
+    subheading: "Guides on STARS bidding and course registration."
+  },
+  "common-core": {
+    title: "NTU Common Core Module Guides | NTUMods",
+    desc: "Guides on NTU Common Core modules: what CC0001–CC0007 are like, how to plan your CC requirements, and what to expect from each category.",
+    heading: "NTU Common Core Guides",
+    subheading: "Guides on NTU Common Core modules and requirements."
+  },
+  "module-planning": {
+    title: "NTU Module Planning Guides | NTUMods",
+    desc: "Guides on planning NTU modules: balancing AUs and workload, checking prerequisites, avoiding clashes, and preparing for STARS registration.",
+    heading: "NTU Module Planning Guides",
+    subheading: "Guides on planning your NTU modules and timetable."
+  }
+}
+
+export async function getStaticPaths() {
+  const articles = await getAllArticles()
+  const categories = getCategoriesFromArticles(articles)
+
+  const articleSlugs = new Set(articles.map((article) => article.slug))
+
+  // Articles and category landing pages share the /articles/:slug namespace, so
+  // a category whose slug matches an article slug would emit a duplicate param
+  // and fail the build. Articles win; surface the clash rather than silently
+  // dropping the category page.
+  const categorySlugs = categories.map(slugifyCategory)
+  const colliding = categorySlugs.filter((slug) => articleSlugs.has(slug))
+  if (colliding.length > 0) {
+    throw new Error(
+      `Article slug(s) collide with category slug(s): ${colliding.join(", ")}. ` +
+        `Rename the article or the category so /articles/:slug stays unambiguous.`
+    )
+  }
+
+  return [
+    ...articles.map((article) => ({
+      params: { slug: article.slug },
+      props: { kind: "article" as const, slug: article.slug }
+    })),
+    ...categorySlugs.map((slug) => ({
+      params: { slug },
+      props: { kind: "category" as const, slug }
+    }))
+  ]
+}
+
+const { kind, slug } = Astro.props
+
+// Category branch
+let categoryHeading = ""
+let categorySubheading = ""
+let categoryArticleList: Awaited<ReturnType<typeof getArticlesByCategory>> = []
+let categoryLd: JsonLdData | null = null
+
+// Article branch
+let article: Awaited<ReturnType<typeof getAllArticles>>[number] | undefined
+let moreArticles: Awaited<ReturnType<typeof getAllArticles>> = []
+let articleLd: JsonLdData | null = null
+let breadcrumbLd: JsonLdData | null = null
+// One list drives both the visible breadcrumbs and their JSON-LD.
+let articleCrumbs: { href: string; label: string; name: string }[] = []
+let ArticleContent: Awaited<ReturnType<typeof render>>["Content"] | null = null
+let articleHeadings: { id: string; depth: number; text: string }[] = []
+
+if (kind === "category") {
+  const categoryArticles = await getArticlesByCategory(slug)
+  const meta = CATEGORY_META[slug]
+  const categoryName = categoryArticles[0].category
+  categoryHeading = meta?.heading ?? `${categoryName} Articles`
+  categorySubheading = meta?.subheading ?? `NTUMods guides on ${categoryName}.`
+  categoryArticleList = categoryArticles
+
+  categoryLd = [
+    collectionPageJsonLd({
+      name: categoryHeading,
+      description: categorySubheading,
+      path: `/articles/${slug}`,
+      items: categoryArticles.map((a) => ({
+        name: a.title,
+        url: `${siteConfig.url}/articles/${a.slug}`
+      }))
+    }),
+    breadcrumbListJsonLd([
+      { name: "Articles", href: "/articles" },
+      { name: categoryHeading, href: `/articles/${slug}` }
+    ])
+  ]
+} else {
+  const articles = await getAllArticles()
+  article = articles.find((item) => item.slug === slug)
+
+  if (article) {
+    // Rank by shared category/tags first so "More articles" surfaces genuinely
+    // related guides instead of whatever happens to be newest.
+    const candidates = articles.filter((item) => item.slug !== slug)
+    const articleTags = new Set(article.tags ?? [])
+    moreArticles = candidates
+      .map((item) => {
+        const sharedTags = (item.tags ?? []).filter((tag) =>
+          articleTags.has(tag)
+        ).length
+        const sameCategory = item.category === article!.category ? 2 : 0
+        return { item, score: sameCategory + sharedTags }
+      })
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          new Date(b.item.date).getTime() - new Date(a.item.date).getTime()
+      )
+      .slice(0, 3)
+      .map(({ item }) => item)
+
+    const rendered = await render(article.entry)
+    ArticleContent = rendered.Content
+    articleHeadings = rendered.headings.map(
+      ({ slug: headingSlug, depth, text }) => ({
+        id: headingSlug,
+        depth,
+        text
+      })
+    )
+
+    articleLd = articleJsonLd({
+      headline: article.title,
+      description: article.description,
+      image: getArticleImageUrl(article.thumbnail),
+      datePublished: article.date,
+      dateModified: article.updated || article.date,
+      author: article.author,
+      url: article.url
+    })
+
+    articleCrumbs = [
+      { href: "/", label: "Home", name: "Home" },
+      { href: "/articles", label: "Articles", name: "Articles" },
+      {
+        href: `/articles/${article.slug}`,
+        label: article.title,
+        name: article.title
+      }
+    ]
+    breadcrumbLd = breadcrumbListJsonLd(articleCrumbs)
+  }
+}
+
+if (kind === "article" && !article) {
+  return Astro.redirect("/404")
+}
+
+const pageTitle =
+  kind === "category"
+    ? (CATEGORY_META[slug]?.title ?? `${categoryHeading} | NTUMods`)
+    : article?.title
+const pageDescription =
+  kind === "category"
+    ? (CATEGORY_META[slug]?.desc ??
+      `${categorySubheading} Practical NTU guides, tips and how-tos from NTUMods.`)
+    : article?.description
+---
+
+<BaseLayout
+  handFont
+  title={pageTitle}
+  description={pageDescription}
+  canonical={`/articles/${slug}`}
+  size={kind === "category" ? "sm" : "md"}
+  article={article && {
+    publishedTime: article.date,
+    modifiedTime: article.updated || article.date
+  }}
+  noTitleSuffix>
+  {
+    kind === "category" ? (
+      <>
+        <Header
+          title={categoryHeading}
+          subtitle={categorySubheading}
+          className="mb-6 sm:mb-8"
+        />
+
+        <ArticlesList
+          client:load
+          articles={categoryArticleList.map(
+            ({
+              slug: articleSlug,
+              title,
+              description,
+              date,
+              category,
+              tags,
+              thumbnail,
+              thumbnailAlt,
+              thumbnailText,
+              readingTime
+            }) => ({
+              slug: articleSlug,
+              title,
+              description,
+              date,
+              category,
+              tags,
+              thumbnail,
+              thumbnailAlt,
+              thumbnailText,
+              readingTime
+            })
+          )}
+          categories={[]}
+        />
+
+        <JsonLd data={categoryLd} />
+      </>
+    ) : (
+      article && (
+        <>
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,48rem)_16rem]">
+            <Breadcrumbs breadcrumbs={articleCrumbs} />
+          </div>
+
+          <JsonLd data={[articleLd, breadcrumbLd]} />
+
+          <div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,48rem)_16rem]">
+            <article class="prose dark:prose-invert max-w-full min-w-0">
+              <MobileSectionDropdown client:idle headings={articleHeadings} />
+
+              <div class="not-prose mb-5 overflow-hidden rounded-2xl sm:mb-6">
+                <ArticleThumb text={article.thumbnailText || article.title} />
+              </div>
+
+              <div class="text-muted-foreground not-prose mb-6 border-b pb-4 text-sm sm:mb-8 sm:pb-5">
+                {formatLongDate(article.date)} · {article.readingTime} ·{" "}
+                {article.author}
+                <ArticleViewTracker client:idle slug={slug} />
+              </div>
+
+              {ArticleContent && <ArticleContent />}
+            </article>
+
+            <ArticleToc client:idle headings={articleHeadings} />
+          </div>
+
+          {moreArticles.length > 0 && (
+            <section class="mx-auto mt-10 max-w-3xl border-t pt-6 sm:mt-12 sm:pt-8">
+              <div class="flex items-baseline justify-between gap-3">
+                <SectionHeading>More articles</SectionHeading>
+                <TextLink href="/articles" variant="action" className="text-sm">
+                  View all articles
+                </TextLink>
+              </div>
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                {moreArticles.map((item) => (
+                  <a
+                    href={`/articles/${item.slug}`}
+                    class:list={[
+                      cardVariants({ interactive: true }),
+                      "group flex flex-col overflow-hidden"
+                    ]}>
+                    <ArticleThumb text={item.thumbnailText || item.title} />
+                    <div class="flex-1 p-3">
+                      <div class="text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
+                        <span class="bg-primary-subtle text-primary rounded px-1.5 py-0.5">
+                          {item.category}
+                        </span>
+                        <span>{item.readingTime}</span>
+                      </div>
+                      <p class="mt-2 line-clamp-2 text-sm font-medium break-words transition-colors">
+                        {item.title}
+                      </p>
+                      <p class="text-foreground mt-1.5 line-clamp-2 text-xs leading-5 break-words">
+                        {item.description}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      )
+    )
+  }
+</BaseLayout>
+
+<script>
+  import { initArticleLightbox } from "@/astro/lib/article-lightbox"
+
+  // Click-to-zoom for body figures. The hero thumbnail is not-prose, so the
+  // selector inside initArticleLightbox leaves it alone.
+  initArticleLightbox()
+
+  // Edge fades on article tables: flag which sides of each scroll box still
+  // have content, so globals.css can fade that edge.
+  document.querySelectorAll<HTMLElement>(".table-wrap").forEach((wrap) => {
+    const scroller = wrap.querySelector<HTMLElement>(".table-scroll")
+    if (!scroller) return
+
+    const update = () => {
+      const max = scroller.scrollWidth - scroller.clientWidth
+      const sides = []
+      if (scroller.scrollLeft > 2) sides.push("left")
+      if (scroller.scrollLeft < max - 2) sides.push("right")
+      wrap.dataset.more = sides.join(" ")
+    }
+
+    update()
+    scroller.addEventListener("scroll", update, { passive: true })
+
+    // Watch the table too: its width can change (late fonts or images in
+    // cells) without the scroll box itself resizing.
+    const observer = new ResizeObserver(update)
+    observer.observe(scroller)
+    if (scroller.firstElementChild) observer.observe(scroller.firstElementChild)
+  })
+
+  // "#" link beside each section heading (see .heading-anchor in globals.css).
+  document
+    .querySelectorAll<HTMLHeadingElement>(
+      "article.prose h2[id], article.prose h3[id]"
+    )
+    .forEach((heading) => {
+      const link = document.createElement("a")
+      link.href = `#${heading.id}`
+      link.className = "heading-anchor"
+      link.setAttribute("aria-label", "Link to this section")
+      link.textContent = "#"
+      heading.append(link)
+    })
+
+  // Fenced code in the Markdown arrives as a plain <pre>. Swap each one for the
+  // shared CodeBlock (copy button, light and dark themes). The <pre> stays,
+  // hidden, as the fallback if this fails to load.
+  const fences = document.querySelectorAll<HTMLPreElement>(
+    "article.prose pre[data-language]"
+  )
+  if (fences.length) {
+    Promise.all([
+      import("react"),
+      import("react-dom/client"),
+      import("@/components/developers/code")
+    ])
+      .then(([React, { createRoot }, { Code }]) => {
+        fences.forEach((pre) => {
+          const host = document.createElement("div")
+          host.className = "not-prose my-6"
+          pre.before(host)
+          pre.hidden = true
+          createRoot(host).render(
+            React.createElement(Code, {
+              code: pre.textContent ?? "",
+              lang: pre.dataset.language ?? "text"
+            })
+          )
+        })
+      })
+      .catch(() => {})
+  }
+</script>

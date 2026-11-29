@@ -1,0 +1,9 @@
+allowBuilds:
+  '@posthog/cli': true
+  core-js: false
+  esbuild: true
+  unrs-resolver: false
+  workerd: true
+
+overrides:
+  postcss-selector-parser: ^6.1.6

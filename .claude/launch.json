@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Astro Dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [".claude/worktree-dev.sh", "dev"],
+      "port": 4321,
+      "autoPort": true
+    },
+    {
+      "name": "Astro Preview (production build)",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [".claude/worktree-dev.sh", "preview"],
+      "port": 4321,
+      "autoPort": true
+    }
+  ]
+}

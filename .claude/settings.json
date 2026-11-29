@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm format:write 2>/dev/null || true",
+            "timeout": 60,
+            "statusMessage": "Formatting..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,723 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+@source "../**/*.{ts,tsx,astro}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* --font-inter is emitted by Astro's <Font> component (see astro.config.mjs).
+     Overriding --font-sans makes it the default family site-wide, matching what
+     next/font's Inter did through the body className. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-sans);
+
+  /* Strong ease-out for UI entrances: fast start, long soft landing. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-subtle: hsl(var(--primary-subtle));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-subtle: hsl(var(--destructive-subtle));
+  --color-success: hsl(var(--success));
+  --color-success-subtle: hsl(var(--success-subtle));
+  --color-warning: hsl(var(--warning));
+  --color-warning-subtle: hsl(var(--warning-subtle));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-slide: slide 3.5s linear infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes slide {
+    0% {
+      transform: translateY(100%);
+      opacity: 0.1;
+    }
+    15% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    45% {
+      transform: translateY(-100%);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0.1;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  max-width: 1400px;
+}
+
+@layer base {
+  /* Colour rules (see src/README.md): every text pair below is at least
+     4.5:1. Surfaces are told apart by fill, not borders, so muted, accent
+     and primary-subtle are set dark enough to show against the page. */
+  :root {
+    --background: 240 97% 99.2%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 50%;
+    --primary-foreground: 210 40% 98%;
+    --primary-subtle: 221 83% 93%;
+    --secondary: 235 22% 91%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 235 22% 94%;
+    --muted-foreground: 215.4 16.3% 41%;
+    --accent: 235 22% 90.5%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 74% 46%;
+    --destructive-foreground: 210 40% 98%;
+    --destructive-subtle: 0 86% 96%;
+    --success: 152 69% 26%;
+    --success-subtle: 149 60% 93%;
+    --warning: 32 90% 28%;
+    --warning-subtle: 48 96% 90%;
+    --border: 214.3 31.8% 84%;
+    --input: 214.3 31.8% 84%;
+    --ring: 221.2 83.2% 50%;
+    --radius: 0.5rem;
+    --cell-padding: 0.5rem;
+    --table-padding: 0.25rem;
+    --index-bg-opacity-dark: 0.2;
+    --index-bg-opacity-dark-hover: 0.28;
+    --index-lec-bg: 174 72% 88%;
+    --index-lec-bg-hover: 174 72% 82%;
+    --index-lec-bg-dark: 174 72% 65%;
+    --index-lec-text: 174 72% 26%;
+    --index-lec-text-alt: 174 72% 40%;
+    --index-lec-text-dark: 174 72% 65%;
+    --index-lec-text-alt-dark: 174 72% 56%;
+    --index-lec-border: 174 72% 40%;
+    --index-lab-bg: 84 70% 88%;
+    --index-lab-bg-hover: 84 70% 82%;
+    --index-lab-bg-dark: 84 70% 62%;
+    --index-lab-text: 84 70% 24%;
+    --index-lab-text-alt: 84 70% 38%;
+    --index-lab-text-dark: 84 70% 62%;
+    --index-lab-text-alt-dark: 84 70% 53%;
+    --index-lab-border: 84 70% 38%;
+    --index-sem-bg: 45 93% 88%;
+    --index-sem-bg-hover: 45 93% 82%;
+    --index-sem-bg-dark: 45 93% 68%;
+    --index-sem-text: 45 93% 33%;
+    --index-sem-text-alt: 45 93% 47%;
+    --index-sem-text-dark: 45 93% 68%;
+    --index-sem-text-alt-dark: 45 93% 59%;
+    --index-sem-border: 45 93% 47%;
+    --index-tut-bg: 199 89% 88%;
+    --index-tut-bg-hover: 199 89% 82%;
+    --index-tut-bg-dark: 199 89% 67%;
+    --index-tut-text: 199 89% 34%;
+    --index-tut-text-alt: 199 89% 48%;
+    --index-tut-text-dark: 199 89% 67%;
+    --index-tut-text-alt-dark: 199 89% 58%;
+    --index-tut-border: 199 89% 48%;
+    --index-des-bg: 239 84% 88%;
+    --index-des-bg-hover: 239 84% 82%;
+    --index-des-bg-dark: 239 84% 73%;
+    --index-des-text: 239 84% 38%;
+    --index-des-text-alt: 239 84% 67%;
+    --index-des-text-dark: 239 84% 73%;
+    --index-des-text-alt-dark: 239 84% 64%;
+    --index-des-border: 239 84% 67%;
+    --index-prj-bg: 346 77% 88%;
+    --index-prj-bg-hover: 346 77% 82%;
+    --index-prj-bg-dark: 346 77% 68%;
+    --index-prj-text: 346 77% 36%;
+    --index-prj-text-alt: 346 77% 50%;
+    --index-prj-text-dark: 346 77% 68%;
+    --index-prj-text-alt-dark: 346 77% 59%;
+    --index-prj-border: 346 77% 50%;
+    --index-cus-bg: 280 72% 90%;
+    --index-cus-bg-hover: 280 72% 84%;
+    --index-cus-bg-dark: 280 72% 70%;
+    --index-cus-text: 280 72% 30%;
+    --index-cus-text-alt: 280 72% 44%;
+    --index-cus-text-dark: 280 72% 70%;
+    --index-cus-text-alt-dark: 280 72% 61%;
+    --index-cus-border: 280 72% 44%;
+    --index-lunch-bg: 25 90% 88%;
+    --index-lunch-bg-hover: 25 90% 82%;
+    --index-lunch-bg-dark: 25 90% 65%;
+    --index-lunch-text: 25 90% 30%;
+    --index-lunch-text-alt: 25 90% 44%;
+    --index-lunch-text-dark: 25 90% 65%;
+    --index-lunch-text-alt-dark: 25 90% 58%;
+    --index-lunch-border: 25 90% 44%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 47% 8.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 47% 8.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-subtle: 217 60% 13%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 12%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 222.2 47.4% 11.2%;
+    --destructive-subtle: 0 50% 13%;
+    --success: 152 60% 58%;
+    --success-subtle: 152 45% 11%;
+    --warning: 43 90% 62%;
+    --warning-subtle: 38 60% 11%;
+    --border: 217.2 32.6% 22%;
+    --input: 217.2 32.6% 22%;
+    --ring: 224.3 76.3% 48%;
+  }
+
+  /* Only smooth-scroll during intentional anchor navigation, not browser scroll restoration.
+     html:focus-within is false when the browser restores scroll on back navigation (no element focused),
+     so scroll restoration is instant and doesn't look like the page "scrolled down" instead of navigating. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Safari 26 falls back to the root background for any edge with no fixed
+     element on it (the bottom toolbar). Keep it the page colour, never white
+     or black. The top edge is handled by .toolbar-edge. */
+  html {
+    background-color: hsl(var(--background));
+  }
+
+  .dark strong,
+  .dark b {
+    color: white;
+  }
+}
+
+@layer utilities {
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
+  }
+
+  /* Other browsers */
+  *::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.4);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.65);
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  /* Tailwind v4 dropped the pointer on buttons. Anything clickable shows it;
+     nothing else should carry cursor-pointer. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Width-only on purpose. `size-full` also sets height:100%, which makes a
+   table stretch to its container's full height and divide that space evenly
+   between rows — fine for the timetable grid, but it left prose tables in
+   articles with rows over 1500px tall. Components that do want a full-height
+   table set `h-full` themselves. */
+/* Accordion sections open in the server HTML do not animate in on first
+   paint (set data-ready from the Accordion component once hydrated). */
+:root:not([data-ready]) [data-slot="accordion-content"] {
+  animation-duration: 0s !important;
+}
+
+table {
+  @apply bg-card border-border w-full border-collapse border-2;
+}
+
+/* The timetable grid's border (2px slate), for the cards around it so the
+   page has one border style: toolbar, side panel, hint, map preview. */
+.panel-border {
+  @apply border-border border-2;
+}
+
+.panel-border [data-slot="accordion-item"],
+.panel-border .border-l {
+  @apply border-border;
+}
+
+table th {
+  @apply text-muted-foreground font-normal;
+}
+
+table th,
+table td {
+  @apply border-border border;
+  padding: var(--table-padding);
+}
+
+/* Standard content table: a bordered, rounded grid with a tinted header,
+   cell dividers. Used for article prose and `.data-table`
+   (module info). The timetable grid keeps the dense global style above.
+   Article tables sit in a .table-wrap (src/lib/hast-figure.mjs), which draws
+   the rounded outline and scrolls sideways when the table is too wide. */
+.table-wrap {
+  @apply relative my-6 overflow-hidden rounded-xl border;
+  border-color: hsl(var(--border));
+}
+
+.table-scroll {
+  @apply overflow-x-auto;
+}
+
+.table-wrap table {
+  @apply m-0;
+}
+
+/* Edge fades: shown while there is more table to scroll to on that side. The
+   script in articles/[slug].astro sets data-more="left right". */
+.table-wrap::before,
+.table-wrap::after {
+  content: "";
+  @apply pointer-events-none absolute inset-y-0 z-10 w-8 opacity-0 transition-opacity;
+}
+
+.table-wrap::before {
+  @apply left-0;
+  background: linear-gradient(to right, hsl(var(--background)), transparent);
+}
+
+.table-wrap::after {
+  @apply right-0;
+  background: linear-gradient(to left, hsl(var(--background)), transparent);
+}
+
+.table-wrap[data-more~="left"]::before,
+.table-wrap[data-more~="right"]::after {
+  @apply opacity-100;
+}
+
+.prose table,
+.data-table {
+  @apply border-0 bg-transparent text-sm;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table {
+  @apply overflow-hidden rounded-xl border;
+  border-color: hsl(var(--border));
+}
+
+.prose table th,
+.prose table td,
+.data-table th,
+.data-table td {
+  @apply border-0 text-left align-top;
+  padding: 0.65rem 1rem;
+  border-right: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.prose table th:last-child,
+.prose table td:last-child,
+.data-table th:last-child,
+.data-table td:last-child {
+  border-right: 0;
+}
+
+.prose table tbody tr:last-child td,
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose table th,
+.data-table th {
+  @apply text-foreground font-semibold;
+  background: hsl(var(--muted));
+  border-bottom: 2px solid hsl(var(--border));
+}
+
+.prose table td,
+.data-table td {
+  background: hsl(var(--background));
+}
+
+/* Totals row: tinted like the header, no trailing rule. */
+.data-table tfoot td {
+  @apply border-b-0 font-medium;
+  background: hsl(var(--muted));
+  border-top: 2px solid hsl(var(--border));
+}
+
+/* Inside a scrolling article table (.table-scroll): keep number columns from
+   collapsing into one-character-wide strips, and keep the first column in view
+   while the table scrolls sideways so the row label is never lost. Cell
+   backgrounds above are opaque for this reason. Not applied to .data-table,
+   which has no scroll box. */
+.table-scroll th,
+.table-scroll td {
+  min-width: 5.5rem;
+}
+
+.table-scroll th:first-child,
+.table-scroll td:first-child {
+  @apply sticky left-0 z-[1];
+  min-width: 8rem;
+}
+
+@media (max-width: 640px) {
+  .prose table,
+  .data-table {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .prose table th,
+  .prose table td,
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .table-scroll th,
+  .table-scroll td {
+    min-width: 4.5rem;
+  }
+
+  .table-scroll th:first-child,
+  .table-scroll td:first-child {
+    min-width: 7rem;
+  }
+}
+
+.prose table td:first-child,
+.data-table td:first-child {
+  @apply font-medium;
+}
+
+/* CTA card in articles (src/lib/hast-figure.mjs): a blockquote ending in a
+   link titled "cta". */
+.article-cta {
+  @apply bg-muted my-6 flex flex-col items-start gap-3 rounded-2xl p-5;
+}
+
+.article-cta p {
+  @apply text-muted-foreground m-0 text-sm leading-relaxed;
+}
+
+.article-cta .article-cta-title {
+  @apply text-foreground text-xl font-semibold;
+}
+
+.article-cta .article-cta-button {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold no-underline transition-colors;
+}
+
+/* Quotes and "Quick summary" callouts in articles: the same rounded grey card
+   as the rest of the site, without the typography plugin's italics, quote
+   marks and side rule. (CTA cards are blockquotes too, but they are replaced
+   with .article-cta before they get here.) */
+.prose blockquote {
+  @apply bg-primary-subtle text-foreground my-8 rounded-2xl border-0 p-6 text-base leading-relaxed not-italic;
+}
+
+.prose blockquote p {
+  @apply m-0;
+}
+
+.prose blockquote p + p {
+  @apply mt-3;
+}
+
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+.prose blockquote strong {
+  @apply text-foreground font-semibold;
+}
+
+/* "#" link beside a heading (articles, FAQ, links, developers): hidden until
+   the heading is hovered or the link is focused. */
+.heading-anchor {
+  @apply text-muted-foreground hover:text-foreground ml-2 font-normal no-underline opacity-0 transition-opacity focus-visible:opacity-100;
+}
+
+:is(h1, h2, h3, h4):hover > .heading-anchor {
+  @apply opacity-100;
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    @apply opacity-60;
+  }
+}
+
+/* A bold lead-in ("Quick summary:", "Ready to try it?") becomes a primary
+   coloured title above the text. */
+.prose blockquote p > strong:first-child {
+  @apply text-primary mb-1.5 block text-base font-semibold;
+}
+
+/* Article images: centred, click-to-zoom (src/astro/lib/article-lightbox.ts),
+   with an always-present caption underneath (src/lib/hast-figure.mjs). */
+.prose figure {
+  @apply my-6 text-center;
+}
+
+.prose figure img {
+  @apply mx-auto my-0 block h-auto max-w-full cursor-zoom-in rounded-2xl border;
+}
+
+.prose figcaption {
+  @apply text-muted-foreground mx-auto mt-2 max-w-prose text-sm;
+}
+
+.prose figure img.img-dark,
+.dark .prose figure img.img-light {
+  display: none;
+}
+
+.dark .prose figure img.img-dark {
+  display: block;
+}
+
+/* Article screenshot lightbox. A native <dialog>, so Escape and focus trapping
+   come from the browser; the image fits the screen, and a click switches it to
+   actual size inside the scrolling dialog. */
+.image-lightbox {
+  @apply fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none border-0 bg-black/90 p-0;
+  /* Room for the .toolbar-edge strip the lightbox carries, so the strip tints
+     the status bar without covering the top of the image. */
+  padding-top: 5px;
+}
+
+.image-lightbox[open] {
+  @apply block overflow-auto text-center;
+}
+
+.image-lightbox__image {
+  @apply mx-auto my-0 block h-auto max-w-full cursor-zoom-in;
+}
+
+.image-lightbox__image--zoomed {
+  @apply max-w-none cursor-zoom-out;
+}
+
+.image-lightbox__close {
+  @apply fixed top-3 right-3 z-10 flex size-10 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80;
+}
+
+.image-lightbox__close svg {
+  @apply size-5;
+}
+
+/* iOS Safari's status bar and toolbar. Safari mostly ignores `theme-color` and
+   copies the colour of the topmost solid, fixed element touching the middle of
+   the top edge. A dimming layer is treated as an overlay and skipped, then
+   pixel-sampled and cached, so a scrim can never tint the toolbar on its own.
+   `.toolbar-edge`, mounted in BaseLayout, is a solid strip on that edge, above
+   everything, and takes the colour of whatever is under it. */
+:root {
+  /* The page's own colour, never the banner: the banner scrolls away and the
+     toolbar should not change colour with it. */
+  --page-top-color: hsl(var(--background));
+}
+
+/* A scrim, mixed to the colour it looks like over the top of the page. The
+   percentages match the overlays in ui/drawer.tsx, ui/dialog.tsx and
+   article-lightbox.ts. */
+:root:has([data-slot="drawer-overlay"][data-state="open"]) {
+  --toolbar-tint: color-mix(in srgb, black 50%, var(--page-top-color));
+}
+
+/* A sheet opened from inside another drawer stacks a second scrim. */
+:root:has(
+  [data-slot="drawer-overlay"][data-state="open"]
+    ~ [data-slot="drawer-overlay"][data-state="open"]
+) {
+  --toolbar-tint: color-mix(in srgb, black 75%, var(--page-top-color));
+}
+
+:root:has([data-slot="dialog-overlay"][data-state="open"]) {
+  --toolbar-tint: color-mix(in srgb, black 80%, var(--page-top-color));
+}
+
+:root:has(.image-lightbox[open]) {
+  --toolbar-tint: color-mix(in srgb, black 90%, var(--page-top-color));
+}
+
+/* Safari samples the strip once per change, so the scrim has to switch in the
+   same frame as the strip. A fade leaves the toolbar on the old colour until
+   it ends, which reads as a lag. Vaul's fade is unlayered, hence !important. */
+[data-slot="drawer-overlay"],
+[data-slot="dialog-overlay"] {
+  animation: none !important;
+}
+
+.toolbar-edge {
+  position: fixed;
+  inset-inline: 0;
+  /* 5px on screen is the least Safari samples; the rest sits off-screen so the
+     sample point lands inside the strip. */
+  top: -7px;
+  height: 12px;
+  /* Above dialogs and drawers (z-50): an element below them is not the topmost
+     one at the edge, so Safari would skip it. */
+  z-index: 60;
+  pointer-events: none;
+  background-color: var(--toolbar-tint, var(--page-top-color));
+}
+
+/* Only iOS Safari samples the strip. Everywhere else it is just an opaque 5px
+   band over the top of the page (a visible gap above the banner), so hide it.
+   -webkit-touch-callout is supported on iOS only. */
+@supports not (-webkit-touch-callout: none) {
+  .toolbar-edge {
+    display: none;
+  }
+}
+
+/* Set by applyTheme (hooks/use-theme.ts) around a theme change so every colour
+   flips in the same frame instead of fading at different speeds. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* iOS Safari zooms the page when a field under 16px is focused. Keep pinch
+   zoom available (accessibility); just never trigger the automatic one. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Developer docs typography. Every page under /developers renders inside
+   .dev-docs (DevDocsLayout), so headings, paragraphs, lists, links and inline
+   code look the same everywhere without repeating utility classes on each
+   element. They sit in the components layer, so a utility class on an element
+   still wins. */
+@layer components {
+  .dev-docs h2 {
+    @apply scroll-mt-28 text-xl font-semibold tracking-tight;
+  }
+  .dev-docs h2:not(:first-child) {
+    @apply pt-4;
+  }
+  .dev-docs h3 {
+    @apply scroll-mt-28 text-base font-semibold;
+  }
+  .dev-docs p {
+    @apply text-foreground text-sm;
+  }
+  .dev-docs ul {
+    @apply text-foreground list-disc space-y-1.5 pl-5 text-sm;
+  }
+  .dev-docs ol {
+    @apply text-foreground list-decimal space-y-1.5 pl-5 text-sm;
+  }
+  .dev-docs :is(p, li, td) a {
+    @apply text-primary underline underline-offset-2;
+  }
+  /* One inline code style for the developer docs, articles and InlineCode.
+     taste-skill-ignore: inline code is literal code */
+  .dev-docs :not(pre) > code,
+  .prose :not(pre) > code,
+  [data-slot="inline-code"] {
+    @apply bg-accent text-foreground rounded px-1 py-0.5 font-mono font-normal;
+  }
+}
+
+/* Outside any layer so it beats the typography plugin, which wraps inline
+   code in backticks. */
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}

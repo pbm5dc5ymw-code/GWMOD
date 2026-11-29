@@ -1,0 +1,129 @@
+---
+import AgentSearchMetadata from "@/astro/components/AgentSearchMetadata.astro"
+import "@/styles/globals.css"
+
+import { Font } from "astro:assets"
+
+import { siteConfig } from "@/config/site"
+import { IS_PROD } from "@/lib/constants"
+import { markdownPath } from "@/lib/markdown/metadata"
+import { Toaster } from "@/components/ui/sonner"
+import AppearanceStyleProvider from "@/components/appearance-style-provider"
+import MobileTracker from "@/components/mobile-tracker"
+import WebMcpProvider from "@/components/webmcp-provider"
+import Analytics from "@/astro/components/Analytics.astro"
+import ConsentBanner from "@/astro/components/ConsentBanner.astro"
+import FontPreload from "@/astro/components/FontPreload.astro"
+import StaleChunkReload from "@/astro/components/StaleChunkReload.astro"
+import TranslationGuard from "@/astro/components/TranslationGuard.astro"
+
+interface Props {
+  title?: string
+  description?: string
+  canonical?: string
+  ogImage?: string
+}
+
+const defaults = siteConfig.metatags.default
+const {
+  title = defaults.title,
+  description = defaults.desc,
+  canonical,
+  ogImage = siteConfig.ogImage
+} = Astro.props
+
+const canonicalUrl = canonical
+  ? new URL(canonical, siteConfig.url).toString()
+  : undefined
+
+// Matches Next's root-layout title template (`%s - ${siteConfig.name}`),
+// which applies to every page except the homepage.
+const resolvedTitle =
+  canonical === "/" ? title : `${title} - ${siteConfig.name}`
+---
+
+<html lang="en" data-scroll-behavior="smooth">
+  <head>
+    <AgentSearchMetadata />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {
+      canonical && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={markdownPath(canonical)}
+        />
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="white"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="black"
+    />
+    <TranslationGuard />
+    <StaleChunkReload />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+    <link rel="ard" href="/.well-known/ard.json" />
+
+    <Font cssVariable="--font-inter" />
+    <FontPreload cssVariable="--font-inter" />
+
+    <script is:inline>
+      // Runs before paint to avoid a light/dark flash — theme state lives in
+      // localStorage, read by useTheme() (@/hooks/use-theme).
+      ;(function () {
+        try {
+          var t = localStorage.getItem("theme") || "dark"
+          var isDark =
+            t === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              : t === "dark"
+          if (isDark) document.documentElement.classList.add("dark")
+        } catch (e) {}
+      })()
+    </script>
+
+    <script>
+      import "@/astro/lib/posthog-client-init"
+    </script>
+  </head>
+  <body class="antialiased">
+    <AppearanceStyleProvider client:load />
+    <slot />
+    <footer id="cookie-settings" class="px-3 py-2 text-center">
+      <button
+        type="button"
+        hidden
+        class="text-muted-foreground hover:text-primary text-sm">
+        Cookie settings
+      </button>
+    </footer>
+    <ConsentBanner />
+    <MobileTracker client:idle />
+    <WebMcpProvider client:idle />
+    <Toaster client:idle position="top-center" />
+    {IS_PROD && <Analytics />}
+  </body>
+</html>

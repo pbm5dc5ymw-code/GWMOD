@@ -1,0 +1,13 @@
+cache
+.cache
+package-lock.json
+public
+CHANGELOG.md
+.pnpm-store
+dist
+node_modules
+.astro
+build
+src/data/**/*.json
+scraper/data/*
+.claude
