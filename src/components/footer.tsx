@@ -66,8 +66,8 @@ const Footer = () => {
           </a>
 
           <p className="text-muted-foreground max-w-xs leading-6">
-            Plan GW timetables, browse modules, compare indexes, and keep
-            course planning links close at hand.
+            Plan GW timetables, browse modules, compare indexes, and keep course
+            planning links close at hand.
           </p>
 
           <a

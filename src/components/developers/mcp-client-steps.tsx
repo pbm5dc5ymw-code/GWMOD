@@ -104,8 +104,8 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         {
           steps: [
             <>
-              Start <code>claude</code> and run <code>/mcp</code>. gwmods
-              should be listed as connected.
+              Start <code>claude</code> and run <code>/mcp</code>. gwmods should
+              be listed as connected.
             </>,
             "Ask a question, for example “Which modules list SC1004 as a prerequisite?”."
           ]

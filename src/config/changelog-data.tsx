@@ -1035,9 +1035,9 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             New <ChangelogLink href="/links">Links</ChangelogLink> page — quick
-            access to the top GW student portals (STARS, NTULearn, Degree
-            Audit, CareerAxis, GEM, and more), split between official GW
-            portals and GWMods tools.
+            access to the top GW student portals (STARS, NTULearn, Degree Audit,
+            CareerAxis, GEM, and more), split between official GW portals and
+            GWMods tools.
           </>
         )
       },

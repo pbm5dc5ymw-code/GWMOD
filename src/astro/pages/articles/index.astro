@@ -63,10 +63,7 @@ const articlesJsonLd = collectionPageJsonLd({
   size="md"
   containerClassName="space-y-8">
   <JsonLd data={articlesJsonLd} />
-  <Header
-    title="Articles"
-    subtitle="Guides, updates, and notes from GWMods."
-  />
+  <Header title="Articles" subtitle="Guides, updates, and notes from GWMods." />
   <ArticlesList articles={articleList} categories={categories} client:load />
   <nav aria-label="Browse by topic" class="text-sm">
     <span class="text-muted-foreground">Browse by topic: </span>

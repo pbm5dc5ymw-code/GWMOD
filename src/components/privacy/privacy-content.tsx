@@ -91,9 +91,9 @@ const PrivacyContent = () => {
         <p>We do not record session replays or screen recordings.</p>
 
         <p>
-          PostHog requests are routed through our own domain (gwmods.com)
-          rather than sent straight from your browser. Data is processed by
-          PostHog, Inc. in the United States. See{" "}
+          PostHog requests are routed through our own domain (gwmods.com) rather
+          than sent straight from your browser. Data is processed by PostHog,
+          Inc. in the United States. See{" "}
           <TextLink
             href="https://posthog.com/privacy"
             rel="external nofollow noopener"
@@ -213,13 +213,13 @@ const PrivacyContent = () => {
 
         <p>
           We do not keep feedback in a database. It is sent as an email to the
-          GWMods maintainer through Resend, an email delivery service, and
-          stays in that inbox. It is used solely to read and act on your
-          feedback. We do not use it for marketing or share it with third
-          parties. We also record, via PostHog, that a submission happened,
-          along with its length, the page it was sent from and whether an email
-          address was included, but not the message itself, if you accept
-          analytics. The email to the maintainer can include your PostHog ID.
+          GWMods maintainer through Resend, an email delivery service, and stays
+          in that inbox. It is used solely to read and act on your feedback. We
+          do not use it for marketing or share it with third parties. We also
+          record, via PostHog, that a submission happened, along with its
+          length, the page it was sent from and whether an email address was
+          included, but not the message itself, if you accept analytics. The
+          email to the maintainer can include your PostHog ID.
         </p>
 
         <SectionHeading as="h3" className="mt-4">

@@ -895,9 +895,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
   load_shared_timetable: (args) => {
     const decoded = decodeTextBundle(String(args.link ?? ""))
     if (!decoded)
-      throw new ToolError(
-        "That is not a valid GWMods share link or text code."
-      )
+      throw new ToolError("That is not a valid GWMods share link or text code.")
     const planIndex = planOf(args)
     const state = store()
     const existing =
