@@ -23,7 +23,7 @@ function landing(context) {
 function timetable(context) {
   discardIslands(context, ["timetable-page-content"])
   context.append.push(
-    "## Open the planner\n\n[Build an NTU timetable](" +
+    "## Open the planner\n\n[Build a GW timetable](" +
       new URL("/timetable", context.url).href +
       ")."
   )
@@ -40,7 +40,7 @@ function campusMap(context) {
 }
 
 function sharedTimetable({ url }) {
-  return `# Shared NTU timetable
+  return `# Shared GW timetable
 
 Open the original share link in a browser to view the plan. You can copy a shared plan into your own timetable to edit it.
 
@@ -48,7 +48,7 @@ Open the original share link in a browser to view the plan. You can copy a share
 }
 
 function wallpaper({ url }) {
-  return `# NTU timetable wallpaper maker
+  return `# GW timetable wallpaper maker
 
 Add modules in the [timetable planner](${new URL("/timetable.md", url).href}), then open the [wallpaper maker](${url.href}) in the same browser. Pick a phone preset or customise the layout, then export an image.
 
@@ -187,7 +187,7 @@ const pages = new Map([
     "/tools/fgo-optimiser",
     gradeTool(
       "fgo-optimiser",
-      "Import your transcript or Degree Audit, choose the applicable Flexible Grading Option quota, and run Auto-optimise. Review the selected courses and projected CGPA before applying through NTU."
+      "Import your transcript or Degree Audit, choose the applicable Flexible Grading Option quota, and run Auto-optimise. Review the selected courses and projected CGPA before applying through GW."
     )
   ]
 ])

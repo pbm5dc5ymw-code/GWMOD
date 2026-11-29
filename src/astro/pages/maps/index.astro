@@ -10,14 +10,14 @@ import BaseLayout from "@/astro/layouts/BaseLayout.astro"
 
 export const prerender = true
 
-const name = "NTU Campus Map"
+const name = "GW Campus Map"
 const description =
-  "Find NTU lecture theatres, tutorial rooms, halls and canteens, browse floor plans, and get estimated walking times."
+  "Find GW lecture theatres, tutorial rooms, halls and canteens, browse floor plans, and get estimated walking times."
 
 const CREDITS = [
   {
     label: "Buildings and rooms",
-    text: "NTU Maps",
+    text: "GW Maps",
     href: "https://maps.ntu.edu.sg/",
     note: "powered by MazeMap"
   },
@@ -36,7 +36,7 @@ const CREDITS = [
   description={description}
   canonical="/maps"
   ogImage={`${siteConfig.url}/og/maps.png`}
-  ogImageAlt="NTUMods campus map with North Spine pinned, floor plans and walking directions">
+  ogImageAlt="GWMods campus map with North Spine pinned, floor plans and walking directions">
   <JsonLd data={campusMapJsonLd({ name, description, path: "/maps" })} />
   <MapsPageContent client:load />
 
@@ -51,7 +51,7 @@ const CREDITS = [
     <div class="bg-muted sm:w-80 sm:shrink-0">
       <img
         src="/articles/ntu-campus-map-guide/overview.webp"
-        alt="The NTUMods campus map with search, category chips and a side panel"
+        alt="The GWMods campus map with search, category chips and a side panel"
         width="2040"
         height="1038"
         loading="lazy"
@@ -60,7 +60,7 @@ const CREDITS = [
       />
       <img
         src="/articles/ntu-campus-map-guide/overview-dark.webp"
-        alt="The NTUMods campus map with search, category chips and a side panel"
+        alt="The GWMods campus map with search, category chips and a side panel"
         width="2040"
         height="1038"
         loading="lazy"
@@ -71,11 +71,11 @@ const CREDITS = [
     <div class="flex flex-col justify-center gap-2 p-5">
       <p class="text-muted-foreground text-xs font-medium">Guide</p>
       <h2 class="text-base leading-snug font-semibold">
-        NTU Campus Map: Find Any Lecture Theatre, Room and Walking Route
+        GW Campus Map: Find Any Lecture Theatre, Room and Walking Route
       </h2>
       <p class="text-muted-foreground text-sm leading-relaxed">
         Never be late to a lecture again. Learn how to find any lecture theatre
-        or tutorial room, read NTU room codes, pick the right level and time the
+        or tutorial room, read GW room codes, pick the right level and time the
         walk between back-to-back classes, with screenshots of every step.
       </p>
       <CardCta className="mt-1">Read the guide</CardCta>

@@ -1,25 +1,25 @@
 ---
-title: "Best CC Modules at NTU: Honest Student Reviews"
-description: "Looking for the best CC modules at NTU? An honest breakdown of NTU CC mods by type — which are worth taking, what to watch out for, and how to plan your ICC requirements."
+title: "Best CC Modules at GW: Honest Student Reviews"
+description: "Looking for the best CC modules at GW? An honest breakdown of GW CC mods by type — which are worth taking, what to watch out for, and how to plan your ICC requirements."
 date: "2026-05-21"
 updated: "2026-05-21"
-author: "NTUMods"
+author: "GWMods"
 category: "Common Core"
 thumbnailText: "Best CC mods"
-tags: ["best cc modules ntu", "ntu cc mods", "cc mods ntu", "easy cc ntu", "ntu common core modules", "ntu cc", "NTU", "NTUMods", "Common Core", "ntu icc modules"]
+tags: ["best cc modules ntu", "ntu cc mods", "cc mods ntu", "easy cc ntu", "ntu common core modules", "ntu cc", "GW", "GWMods", "Common Core", "ntu icc modules"]
 ---
 
-# Best CC Modules at NTU: Honest Student Reviews
+# Best CC Modules at GW: Honest Student Reviews
 
-Every NTU student has to take CC (Common Core) modules. The question is which ones are actually worth your time.
+Every GW student has to take CC (Common Core) modules. The question is which ones are actually worth your time.
 
 The honest answer is that "best CC module" varies by person. A module that is ideal for someone who enjoys writing is a nightmare for someone who hates essays. A module that feels easy in a light semester can feel heavy in a demanding one.
 
 That said, students consistently find certain types of CC modules better experiences than others, and there are patterns worth knowing before you register.
 
-For the full picture of what CC modules feel like from a student perspective, see [NTU CC Modules: What They Actually Feel Like](/articles/ntu-cc-modules-what-they-actually-feel-like). This article focuses on which types are worth taking and why.
+For the full picture of what CC modules feel like from a student perspective, see [GW CC Modules: What They Actually Feel Like](/articles/ntu-cc-modules-what-they-actually-feel-like). This article focuses on which types are worth taking and why.
 
-## What actually makes a CC module good at NTU
+## What actually makes a CC module good at GW
 
 Three things matter most — and none of them is the module code:
 
@@ -47,7 +47,7 @@ Low intellectual demand, steady small submissions. Assessment is based on consis
 
 Presentation and writing-focused modules. Assessment typically involves essays, reports, oral presentations, or class discussion contributions as major grade components.
 
-**Why they work:** The skills are genuinely useful. Writing clearly and presenting without anxiety matter in internships and jobs. CC communication modules are one of the few places in a typical NTU degree where these are explicitly practised and graded.
+**Why they work:** The skills are genuinely useful. Writing clearly and presenting without anxiety matter in internships and jobs. CC communication modules are one of the few places in a typical GW degree where these are explicitly practised and graded.
 
 **The catch:** Subjective grading. There is no clean right answer in a presentation rubric the way there is in a technical problem. Students who find writing effortful will find these modules harder than the general reputation suggests, because a significant share of the grade depends on a skill that requires real effort to improve.
 
@@ -57,7 +57,7 @@ Presentation and writing-focused modules. Assessment typically involves essays, 
 
 Group-work CC modules organised around a broad theme — sustainability, ageing, urban challenges, digital inclusion, or similar. You work with students from different schools on a shared project.
 
-**Why they work (in a good group):** Can be genuinely interesting. Working across disciplines with people from completely different academic backgrounds is one of the few cross-faculty experiences in an NTU degree and can produce work that is more creative than single-discipline projects.
+**Why they work (in a good group):** Can be genuinely interesting. Working across disciplines with people from completely different academic backgrounds is one of the few cross-faculty experiences in a GW degree and can produce work that is more creative than single-discipline projects.
 
 **The catch:** Entirely dependent on group quality. One underperforming group member in a team has a meaningful impact. There is no independent recovery option the way there is in an exam-based module — the project is the grade, and everyone's contribution (or lack of it) affects the outcome.
 
@@ -85,15 +85,15 @@ Concept-heavy and discussion-oriented. These modules deal with how systems work,
 
 ## Planning CC alongside BDEs and core modules
 
-CC and BDE are separate requirements in most NTU degree programmes. You cannot usually use a BDE to fulfil a CC requirement or vice versa, so your elective space is not shared between them.
+CC and BDE are separate requirements in most GW degree programmes. You cannot usually use a BDE to fulfil a CC requirement or vice versa, so your elective space is not shared between them.
 
-When building your semester plan, lock in your immovable core and lab modules first, then add CC and BDE to smooth out the week. See [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules) for the full semester planning workflow.
+When building your semester plan, lock in your immovable core and lab modules first, then add CC and BDE to smooth out the week. See [How to Plan Your GW Modules](/articles/how-to-plan-for-modules) for the full semester planning workflow.
 
-If you are working out how much elective space you have after CC requirements are accounted for, the relevant calculation for BDE space is in [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu).
+If you are working out how much elective space you have after CC requirements are accounted for, the relevant calculation for BDE space is in [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu).
 
 ## Frequently asked questions
 
-### What are the easiest CC modules at NTU?
+### What are the easiest CC modules at GW?
 
 Wellness and self-development modules tend to be the most predictable — steady small submissions rather than one high-stakes deliverable. See the module-type breakdown above for why they work well in heavy semesters specifically.
 
@@ -103,7 +103,7 @@ Yes, more than for most other module types. A good professor can make a mediocre
 
 ### Can I use a CC module to fulfil a BDE requirement?
 
-No. CC and BDE are separate requirements in most NTU degree programmes, and one does not substitute for the other.
+No. CC and BDE are separate requirements in most GW degree programmes, and one does not substitute for the other.
 
 ### Should I pick CC modules based on senior recommendations?
 

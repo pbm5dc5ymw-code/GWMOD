@@ -120,7 +120,7 @@ const AssistantPreview = ({ compact = false }: { compact?: boolean }) => {
                   style={{ color: CLAUDE_COLOUR }}
                 />
                 <OpenAIIcon className="size-3.5" />
-                Used NTUMods: {STEPS[n].tool}
+                Used GWMods: {STEPS[n].tool}
               </p>
             </Reveal>
             <Reveal open={answer}>
@@ -132,7 +132,7 @@ const AssistantPreview = ({ compact = false }: { compact?: boolean }) => {
       <div className="bg-muted flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <span className="flex h-5 items-center">
           {typed === null ? (
-            <span className="text-muted-foreground">Ask about NTU modules</span>
+            <span className="text-muted-foreground">Ask about GW modules</span>
           ) : (
             <>
               {typed}

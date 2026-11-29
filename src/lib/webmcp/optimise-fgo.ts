@@ -70,6 +70,6 @@ export const optimiseFgo: ToolHandler = ({
     projectedCgpa: cgpa(grades, selected),
     selectedModulePositions: [...selected].map(Number).sort((a, b) => a - b),
     quotaUsedAfter: quotaUsage(grades, selected, bde, extra),
-    note: "Positions start at 1. Confirm FGO eligibility and quota with NTU."
+    note: "Positions start at 1. Confirm FGO eligibility and quota with GW."
   }
 }

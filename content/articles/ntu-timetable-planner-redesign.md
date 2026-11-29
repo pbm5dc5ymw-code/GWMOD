@@ -1,9 +1,9 @@
 ---
-title: "NTU Timetable Planner Redesign: Walking Times, Named Plans and a Cleaner Layout"
-description: "The NTUMods timetable planner has been redesigned. See the walk between your classes on the campus map, name your plans, move the panel below the grid, and change how the timetable looks."
+title: "GW Timetable Planner Redesign: Walking Times, Named Plans and a Cleaner Layout"
+description: "The GWMods timetable planner has been redesigned. See the walk between your classes on the campus map, name your plans, move the panel below the grid, and change how the timetable looks."
 date: "2026-10-21"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "Planner redesign"
 tags:
@@ -11,7 +11,7 @@ tags:
     "ntu timetable planner",
     "ntu timetable",
     "ntu walking time between classes",
-    "ntumods timetable",
+    "gwmods timetable",
     "ntu class schedule",
     "ntu timetable clash",
     "ntu timetable planner update",
@@ -19,18 +19,18 @@ tags:
     "ntu plan timetable"
   ]
 thumbnail: "/og/timetable.png"
-thumbnailAlt: "The redesigned NTUMods timetable planner with a toolbar, a weekly grid and a side panel"
+thumbnailAlt: "The redesigned GWMods timetable planner with a toolbar, a weekly grid and a side panel"
 ---
 
-# NTU Timetable Planner Redesign: Walking Times, Named Plans and a Cleaner Layout
+# GW Timetable Planner Redesign: Walking Times, Named Plans and a Cleaner Layout
 
-The [NTUMods timetable planner](/timetable) has been rebuilt around one idea: planning a semester should answer two questions, not one. The first is whether your classes clash. The second is whether you can actually get from one to the next in time. The old page could only help with the first.
+The [GWMods timetable planner](/timetable) has been rebuilt around one idea: planning a semester should answer two questions, not one. The first is whether your classes clash. The second is whether you can actually get from one to the next in time. The old page could only help with the first.
 
 This post covers what changed and what you can now do that you could not do before. The smaller changes are listed at the end.
 
 > **Quick summary:** The planner now shows the walk between your classes on the campus map, with a warning when a gap is too short. Plans can be named. A toolbar holds every tool in one place, the side panel can sit beside or below the grid, and the whole page can be restyled from an Appearance dialog. Everything still runs in your browser with no login.
 
-![The redesigned NTUMods timetable planner with the toolbar on top, the weekly grid on the left and the side panel with modules, custom blocks, generation settings and walking preview on the right](/articles/ntu-timetable-redesign/overview.webp "The redesigned planner: toolbar on top, grid on the left, side panel on the right.")
+![The redesigned GWMods timetable planner with the toolbar on top, the weekly grid on the left and the side panel with modules, custom blocks, generation settings and walking preview on the right](/articles/ntu-timetable-redesign/overview.webp "The redesigned planner: toolbar on top, grid on the left, side panel on the right.")
 
 ## See the walk between your classes
 
@@ -139,4 +139,4 @@ Yes. Generate Timetable is in the side panel, and its options are always visible
 
 ## Try it
 
-Open the [NTUMods timetable planner](/timetable), add your modules, and open Walking between classes to check your week. If something feels wrong or missing, tell us through the feedback form on the [FAQ page](/faq).
+Open the [GWMods timetable planner](/timetable), add your modules, and open Walking between classes to check your week. If something feels wrong or missing, tell us through the feedback form on the [FAQ page](/faq).

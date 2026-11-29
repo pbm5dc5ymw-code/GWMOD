@@ -9,11 +9,11 @@ export const GET: APIRoute = () =>
     {
       $schema:
         "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-      name: "com.ntumods/ntumods",
+      name: "com.gwmods/gwmods",
       title: siteConfig.name,
       version: "1.0.0",
       description:
-        "Read-only access to NTU module records, class indexes and exam timetables. No sign-in required.",
+        "Read-only access to GW module records, class indexes and exam timetables. No sign-in required.",
       websiteUrl: siteConfig.url,
       remotes: [
         {

@@ -7,10 +7,10 @@
  * parity-verified against every JSON file by verify-parity.mjs, so the
  * pipeline inherits that guarantee rather than reimplementing it.
  *
- * Replace, not upsert. Upsert cannot express deletion: if NTU cancels index
+ * Replace, not upsert. Upsert cannot express deletion: if GW cancels index
  * 10001, an upsert leaves the row in place and students see a phantom class
  * forever. Replace also keeps the property that a semester in the database is
- * exactly what NTU published at scrape time, rather than a sediment of every
+ * exactly what GW published at scrape time, rather than a sediment of every
  * scrape ever run.
  */
 
@@ -90,7 +90,7 @@ function prepareAll(db) {
   }
 }
 
-/** The semesters catalogue is the one table where upsert is right: NTU does not un-publish past terms. */
+/** The semesters catalogue is the one table where upsert is right: GW does not un-publish past terms. */
 export function upsertSemester(db, sem, name) {
   const s = parseSem(sem)
   db.prepare(

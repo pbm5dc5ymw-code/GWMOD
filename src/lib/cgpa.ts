@@ -1,9 +1,9 @@
-// CGPA planner: what average grade the remaining AU need to reach each NTU
+// CGPA planner: what average grade the remaining AU need to reach each GW
 // honours class. Pure functions so they run in the browser and under vitest.
 
 import type { Mod } from "@/lib/fgo"
 
-// Minimum CGPA per class for NTU honours degrees. A few programmes publish
+// Minimum CGPA per class for GW honours degrees. A few programmes publish
 // their own bands, so the page tells students to confirm with their school.
 export const HONOURS_BANDS = [
   { label: "Highest Distinction", min: 4.5 },

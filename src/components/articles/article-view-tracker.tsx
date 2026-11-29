@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { reportError, track } from "@/lib/analytics"
 import { whenConsented } from "@/lib/consent"
 
-const VISITOR_KEY = "ntumods-visitor-id"
+const VISITOR_KEY = "gwmods-visitor-id"
 const POSTHOG_STORE = `ph_${import.meta.env.PUBLIC_POSTHOG_TOKEN}_posthog`
 
 // The distinct_id PostHog already saved for this browser on an earlier visit,

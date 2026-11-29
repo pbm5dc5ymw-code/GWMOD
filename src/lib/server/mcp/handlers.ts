@@ -38,7 +38,7 @@ export interface McpDeps {
   }
 }
 
-const SITE = "https://ntumods.com"
+const SITE = "https://gwmods.com"
 const UNAVAILABLE = "The module service is unavailable. Try again shortly."
 
 export function createMcpHandlers(deps: McpDeps) {
@@ -74,7 +74,7 @@ export function createMcpHandlers(deps: McpDeps) {
   const knownOrThrow = async (code: string) => {
     const known = await deps.getKnownCodes()
     if (known && !known.has(code)) {
-      throw new ToolError(`No module ${code} exists in the NTU data.`)
+      throw new ToolError(`No module ${code} exists in the GW data.`)
     }
   }
 
@@ -125,7 +125,7 @@ export function createMcpHandlers(deps: McpDeps) {
         return snapshot ? toModuleJson(snapshot) : null
       })
       if (!record)
-        throw new ToolError(`No module ${code} exists in the NTU data.`)
+        throw new ToolError(`No module ${code} exists in the GW data.`)
       return record
     },
 

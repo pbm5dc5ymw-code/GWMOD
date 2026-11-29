@@ -129,7 +129,7 @@ describe("readTranscriptPdf", () => {
     })
   })
 
-  it("parses browser-printed NTU Degree Audit PDFs including vertically centred wrapped rows", async () => {
+  it("parses browser-printed GW Degree Audit PDFs including vertically centred wrapped rows", async () => {
     getDocument.mockReturnValue({
       promise: Promise.resolve({
         numPages: 1,

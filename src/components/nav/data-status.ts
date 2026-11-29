@@ -61,7 +61,7 @@ const termName = (code: string) => {
 }
 
 /**
- * Where `today` falls in NTU's published calendar, as one line: "Teaching week
+ * Where `today` falls in GW's published calendar, as one line: "Teaching week
  * 5", "Recess week", "S1 exams", "S2 starts 11 Jan". Null when no calendar
  * covers it. Same source as /calendar (calendarStatus).
  */

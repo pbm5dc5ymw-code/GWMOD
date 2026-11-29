@@ -1,7 +1,7 @@
 import { LinkArrow } from "@/components/ui/text-link"
 
 const BANNER_TEXT =
-  "New: the NTU academic calendar, with this week's teaching week and a feed for your calendar app"
+  "New: the GW academic calendar, with this week's teaching week and a feed for your calendar app"
 const BANNER_HREF = "/calendar"
 
 /**

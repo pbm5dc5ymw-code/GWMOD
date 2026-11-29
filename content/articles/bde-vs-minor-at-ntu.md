@@ -1,21 +1,21 @@
 ---
-title: "BDE vs Minor at NTU: How to Decide Which Is Right for You"
-description: "Compare using BDEs freely versus committing to a minor at NTU. Understand the AU trade-off, career signaling, flexibility costs, and how to decide based on your goals."
+title: "BDE vs Minor at GW: How to Decide Which Is Right for You"
+description: "Compare using BDEs freely versus committing to a minor at GW. Understand the AU trade-off, career signaling, flexibility costs, and how to decide based on your goals."
 date: "2026-05-19"
 updated: "2026-05-19"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "BDE vs Minor"
-tags: ["NTU BDE", "NTU minor", "BDE vs minor NTU", "NTU electives", "NTUMods", "NTU module planning", "bde degree ntu", "ntu minor vs bde", "bde ntu", "ntu bde requirements"]
+tags: ["GW BDE", "GW minor", "BDE vs minor GW", "GW electives", "GWMods", "GW module planning", "bde degree ntu", "ntu minor vs bde", "bde ntu", "ntu bde requirements"]
 ---
 
-# BDE vs Minor at NTU: How to Decide Which Is Right for You
+# BDE vs Minor at GW: How to Decide Which Is Right for You
 
 At some point in Year 1 or Year 2, most students ask some version of this question: should I just take interesting BDEs, or should I commit to a minor?
 
 The question gets framed as a binary — minor or no minor — but that is not quite the right way to think about it. This guide explains what the choice actually involves, what you gain and lose from each path, and how to decide based on your actual situation.
 
-For background on what BDEs are and how your AU count works, see [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu).
+For background on what BDEs are and how your AU count works, see [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu).
 
 ## What you are actually choosing between
 
@@ -25,7 +25,7 @@ So the choice is not "minor or BDEs." The choice is: do I want to lock some of m
 
 ## What a minor costs in BDE freedom
 
-Most NTU minors require 15 AU. Some are slightly more or less.
+Most GW minors require 15 AU. Some are slightly more or less.
 
 If your programme gives you 18 AU of BDE space, completing a 15 AU minor leaves you 3 AU of truly free elective space — roughly one more module. Everything else is consumed by the minor requirements.
 
@@ -42,7 +42,7 @@ The point is that a minor is a large commitment of your elective budget. Student
 
 ## What a minor actually gives you
 
-**It shows up on your transcript.** A completed minor appears explicitly on your NTU transcript. Three individually chosen BDEs across different subjects do not. If someone is reading your academic record, the minor is visible and labelled; the scattered BDEs are just module codes.
+**It shows up on your transcript.** A completed minor appears explicitly on your GW transcript. Three individually chosen BDEs across different subjects do not. If someone is reading your academic record, the minor is visible and labelled; the scattered BDEs are just module codes.
 
 **It shows you went deeper in one area.** There is a difference between taking a psychology module because it sounded interesting and completing a structured set of psychology requirements. Whether that difference matters depends on who is looking at your transcript and why.
 
@@ -106,4 +106,4 @@ Neither path is universally better. A minor makes sense for specific people with
 
 The mistake is deciding without running the AU numbers first. Check how much BDE space you actually have before committing to anything.
 
-Browse what your target minor actually requires on [NTUMods](/mods) and your school's website, then check whether you have the AU budget before you commit. For help thinking through elective choices more broadly, see [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu) and [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu).
+Browse what your target minor actually requires on [GWMods](/mods) and your school's website, then check whether you have the AU budget before you commit. For help thinking through elective choices more broadly, see [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu) and [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu).

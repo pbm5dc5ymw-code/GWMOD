@@ -11,13 +11,13 @@ const catalog = buildAiCatalog({
 describe("ai catalog", () => {
   it("declares the spec version and host", () => {
     expect(catalog.specVersion).toBe("1.0")
-    expect(catalog.host.displayName).toBe("NTUMods")
+    expect(catalog.host.displayName).toBe("GWMods")
   })
 
   it("gives every entry an ARD identifier, a type and exactly one of url or data", () => {
     for (const entry of catalog.entries) {
       expect(entry.identifier).toMatch(
-        /^urn:air:ntumods\.com:catalog:[a-z0-9-]+$/
+        /^urn:air:gwmods\.com:catalog:[a-z0-9-]+$/
       )
       expect(entry.type).toMatch(/^[a-z]+\/[a-z0-9.+-]+$/)
       expect(entry.representativeQueries.length).toBeGreaterThanOrEqual(2)
@@ -31,7 +31,7 @@ describe("ai catalog", () => {
     const ids = catalog.entries.map((e) => e.identifier)
     expect(new Set(ids).size).toBe(ids.length)
     for (const entry of catalog.entries) {
-      expect(entry.url).toMatch(/^https:\/\/ntumods\.com\//)
+      expect(entry.url).toMatch(/^https:\/\/gwmods\.com\//)
     }
   })
 
@@ -39,11 +39,11 @@ describe("ai catalog", () => {
     const byType = (type: string) =>
       catalog.entries.filter((e) => e.type === type)
     expect(byType(WEBMCP_MEDIA_TYPE)[0].url).toBe(
-      "https://ntumods.com/.well-known/webmcp.json"
+      "https://gwmods.com/.well-known/webmcp.json"
     )
     const urls = catalog.entries.map((e) => e.url)
-    expect(urls).toContain("https://ntumods.com/data/api/indexes/2026_2.json")
-    expect(urls).toContain("https://ntumods.com/data/api/exams/2026_2.json")
+    expect(urls).toContain("https://gwmods.com/data/api/indexes/2026_2.json")
+    expect(urls).toContain("https://gwmods.com/data/api/exams/2026_2.json")
   })
 
   it("leaves out the exam dataset when no exams are published", () => {

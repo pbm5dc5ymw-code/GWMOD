@@ -24,10 +24,10 @@ const LandingAssistant = () => {
         )}>
         <div className="flex flex-col gap-5 px-2 pt-2 md:p-0">
           <h2 className="max-w-xl text-3xl leading-[1.15] font-bold tracking-tight text-balance md:text-5xl md:leading-[1.1]">
-            Ask Claude or ChatGPT about NTU
+            Ask Claude or ChatGPT about GW
           </h2>
           <p className="text-foreground max-w-md text-base leading-relaxed md:text-lg">
-            Add NTUMods once and your assistant looks up modules, class indexes
+            Add GWMods once and your assistant looks up modules, class indexes
             and exam dates for you. No sign-in, and nothing about you is shared.
           </p>
           <div className="mt-1 flex flex-col gap-5">

@@ -18,7 +18,7 @@ import TimetableModifier from "@/components/timetable/timetable-modifier"
 import TimetableOverview from "@/components/timetable/timetable-overview"
 import TimetableTable from "@/components/timetable/timetable-table"
 
-const LAYOUT_HINT_KEY = "ntumods-timetable-layout-hint"
+const LAYOUT_HINT_KEY = "gwmods-timetable-layout-hint"
 
 const TimetablePageContent = () => {
   const [indexPickerEnabled, setIndexPickerEnabled] = useState(false)

@@ -92,7 +92,7 @@ export function renderDocument({
   const heading = content.querySelector("h1")
   const headingMarkdown = heading
     ? converter.turndown(heading.outerHTML)
-    : `# ${title || "NTUMods"}`
+    : `# ${title || "GWMods"}`
   heading?.remove()
   const body = converter.turndown(content)
   return [

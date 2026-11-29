@@ -22,7 +22,7 @@ const index = (overrides: Partial<Index> = {}): Index => ({
 
 /** Class events only, not the holidays and weeks that frame the semester. */
 const classEvents = (ics: string | undefined) =>
-  (ics ?? "").match(/UID:[^\r]*-w\d+@ntumods\.com/g) ?? []
+  (ics ?? "").match(/UID:[^\r]*-w\d+@gwmods\.com/g) ?? []
 
 describe("getIcs", () => {
   it("puts the venue in the event location", () => {

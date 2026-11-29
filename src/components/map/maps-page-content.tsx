@@ -69,7 +69,7 @@ import PlacePicker, {
   type PickerPlace
 } from "@/components/map/place-picker"
 
-const PREFS_KEY = "ntumods-map-prefs"
+const PREFS_KEY = "gwmods-map-prefs"
 
 // Start fetching the map data as soon as this script runs, in parallel with
 // React hydrating, instead of waiting for the first effect.
@@ -197,7 +197,7 @@ const sortPlaces = (rows: PickerPlace[]) =>
 // --- bottom sheet geometry (phones) ---
 /** The desktop map never drags shorter than this (30rem). */
 const MIN_DESK_H = 480
-const DRAWER_TIP_KEY = "ntumods-map-drawer-tip"
+const DRAWER_TIP_KEY = "gwmods-map-drawer-tip"
 const PEEK = 148
 const SHEET_FRACTION = 0.88
 /** Apple's momentum projection: where a flick would come to rest. */
@@ -1569,7 +1569,7 @@ const ExplorePanel = ({
     <div className="space-y-5">
       <div>
         <h2 className="text-lg leading-tight font-semibold">
-          Find your way around NTU
+          Find your way around GW
         </h2>
         <p className="text-muted-foreground mt-1 text-sm">
           Search for a room, or tap a building on the map.
@@ -1969,7 +1969,7 @@ const DirectionsPanel = ({
     <div className="flex items-center justify-between">
       <h2 className="text-lg leading-tight font-semibold">Directions</h2>
       <div className="-mr-1 flex items-center">
-        <HeaderShare title="NTU walking directions" view="directions" />
+        <HeaderShare title="GW walking directions" view="directions" />
         <button
           type="button"
           aria-label="Close directions"

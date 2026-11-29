@@ -49,7 +49,7 @@ describe("toModuleJson", () => {
       },
       otherSemesters: [{ year: "2025", semester: "1" }],
       exam: null,
-      url: "https://ntumods.com/mods/SC1003"
+      url: "https://gwmods.com/mods/SC1003"
     })
   })
 

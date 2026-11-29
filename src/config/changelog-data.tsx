@@ -94,7 +94,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             page: this week&apos;s teaching week, the dates of every week,
             recess, the revision and exam weeks, public holidays and what each
             one means for classes. Subscribe to it in Google Calendar, Apple
-            Calendar or Outlook, and your calendar app updates it when NTU
+            Calendar or Outlook, and your calendar app updates it when GW
             changes a date.
           </>
         )
@@ -105,7 +105,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             Calendar export now reads its dates from the official{" "}
             <ChangelogLink href="https://www.ntu.edu.sg/admissions/matriculation/academic-calendars">
-              NTU academic calendar
+              GW academic calendar
             </ChangelogLink>
             . Classes on public holidays and replacement holidays are left out,
             and so are classes after 2.30pm on the eves of New Year&apos;s Day,
@@ -133,7 +133,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             <ChangelogLink href="/developers/data">
               open data catalogue
             </ChangelogLink>{" "}
-            lists downloadable NTUMods datasets.
+            lists downloadable GWMods datasets.
           </>
         )
       },
@@ -142,7 +142,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             Refreshed student guides with AY2026/27 Semester 2 dates, more
-            registration guidance, sports BDEs and updated NTU sign-in links.
+            registration guidance, sports BDEs and updated GW sign-in links.
             Added a{" "}
             <ChangelogLink href="/articles/ntu-academic-calendar-ay2027">
               provisional AY2027/28 academic calendar guide
@@ -169,7 +169,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             <ChangelogLink href="/tools/cgpa-planner">
               CGPA Planner
             </ChangelogLink>{" "}
-            now accept NTU Degree Audit PDFs printed from a browser, in addition
+            now accept GW Degree Audit PDFs printed from a browser, in addition
             to official transcripts from the Self-Help Transcript System. In the
             FGO Optimiser, BDE modules, programme FGO quota and earlier FGO
             usage are filled in automatically from the Degree Audit.
@@ -253,7 +253,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             the map, walk times and clash counts, but stays registered with its
             chosen index. Hidden modules are saved per plan. Docs:{" "}
             <ChangelogLink href="/articles/ntu-timetable-planner-guide">
-              NTU Timetable Planner Guide
+              GW Timetable Planner Guide
             </ChangelogLink>
             .
           </>
@@ -341,7 +341,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             <ChangelogLink href="/links">Student links</ChangelogLink> adds the
             official campus map, One Stop @ SAC, a Student life section with
-            clubs, the Students&apos; Union and health care, and every NTUMods
+            clubs, the Students&apos; Union and health care, and every GWMods
             page.
           </>
         )
@@ -401,7 +401,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             shared timetable page uses the same layout with a clearer copy
             dialog. Everything that changed:{" "}
             <ChangelogLink href="/articles/ntu-timetable-planner-redesign">
-              NTU Timetable Planner Redesign
+              GW Timetable Planner Redesign
             </ChangelogLink>
             .
           </>
@@ -444,7 +444,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             at a time. The Calendar, Generate and AI tabs are gone: generate
             options now show by default. Docs:{" "}
             <ChangelogLink href="/articles/ntu-timetable-planner-guide">
-              NTU Timetable Planner Guide
+              GW Timetable Planner Guide
             </ChangelogLink>
             .
           </>
@@ -468,7 +468,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             car parks and toilets, and share a link that opens the exact view.
             Docs:{" "}
             <ChangelogLink href="/articles/ntu-campus-map-guide">
-              NTU Campus Map: Find Any Lecture Theatre, Room and Walking Route
+              GW Campus Map: Find Any Lecture Theatre, Room and Walking Route
             </ChangelogLink>
             .
           </>
@@ -520,7 +520,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         category: "New Feature",
         content: (
           <>
-            [Dev preview] NTUMods now offers its tools to AI agents through
+            [Dev preview] GWMods now offers its tools to AI agents through
             WebMCP, a new browser standard that is still in early testing and
             depends mostly on the Chrome team. In a supporting browser, an
             assistant can search modules, check which indexes fit your plan,
@@ -631,10 +631,10 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             Updated the{" "}
             <ChangelogLink href="/articles/ntu-course-catalogue">
-              NTU course catalogue
+              GW course catalogue
             </ChangelogLink>{" "}
             with Semester 2 module counts. The exam schedule still shows
-            Semester 1 until NTU releases the Semester 2 timetable.
+            Semester 1 until GW releases the Semester 2 timetable.
           </>
         )
       }
@@ -656,7 +656,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             Distinction. Your transcript is read in your browser and never
             uploaded. Docs:{" "}
             <ChangelogLink href="/articles/ntu-honours-classification-cgpa-guide">
-              NTU honours and CGPA guide
+              GW honours and CGPA guide
             </ChangelogLink>
             .
           </>
@@ -689,7 +689,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             New <ChangelogLink href="/tools">Tools</ChangelogLink> page, with a
-            link in the navbar and footer, showing every NTUMods tool as a card.
+            link in the navbar and footer, showing every GWMods tool as a card.
             It starts with the FGO Optimiser and the existing{" "}
             <ChangelogLink href="/screenshot">Wallpaper Maker</ChangelogLink>.
           </>
@@ -707,7 +707,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
             MPE cap. Your transcript is read in your browser and never uploaded.
             Docs:{" "}
             <ChangelogLink href="/articles/ntu-fgo-su-option-guide">
-              NTU FGO guide
+              GW FGO guide
             </ChangelogLink>
             .
           </>
@@ -729,7 +729,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             The{" "}
             <ChangelogLink href="/articles/ntu-fgo-su-option-guide">
-              NTU FGO guide
+              GW FGO guide
             </ChangelogLink>{" "}
             now opens with a plain definition, adds a Pass vs No Record table
             and new FAQ entries, and links to the optimiser. The{" "}
@@ -783,9 +783,9 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             The <ChangelogLink href="/links">Links</ChangelogLink> page now
-            includes Course Content, Student Email, NTU Library, Campus Shuttle,
+            includes Course Content, Student Email, GW Library, Campus Shuttle,
             Housing, Student Wellbeing, Fee Payment, and the IT Helpdesk. All
-            links point to official NTU pages.
+            links point to official GW pages.
           </>
         )
       }
@@ -929,14 +929,14 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
     ]
   },
   {
-    title: "NTUMods runs on Astro now",
+    title: "GWMods runs on Astro now",
     date: "28 Jul 2026",
     items: [
       {
         category: "Performance",
         content: (
           <>
-            NTUMods is now rebuilt on{" "}
+            GWMods is now rebuilt on{" "}
             <TextLink
               href="https://astro.build"
               target="_blank"
@@ -958,7 +958,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
       {
         category: "Improvement",
         content:
-          "No visible changes to how you use NTUMods — same features, same layout, just a faster foundation underneath."
+          "No visible changes to how you use GWMods — same features, same layout, just a faster foundation underneath."
       }
     ]
   },
@@ -1035,9 +1035,9 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             New <ChangelogLink href="/links">Links</ChangelogLink> page — quick
-            access to the top NTU student portals (STARS, NTULearn, Degree
-            Audit, CareerAxis, GEM, and more), split between official NTU
-            portals and NTUMods tools.
+            access to the top GW student portals (STARS, NTULearn, Degree
+            Audit, CareerAxis, GEM, and more), split between official GW
+            portals and GWMods tools.
           </>
         )
       },
@@ -1064,7 +1064,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             New guide:{" "}
             <ChangelogLink href="/articles/custom-courses-timetable-ntu">
-              How to use custom courses on NTUMods
+              How to use custom courses on GWMods
             </ChangelogLink>{" "}
             — walkthrough with examples for planning personal time alongside
             registered modules.
@@ -1240,7 +1240,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             Published 4 new guides:{" "}
             <ChangelogLink href="/articles/complete-ntu-bde-list">
-              complete NTU BDE list
+              complete GW BDE list
             </ChangelogLink>
             ,{" "}
             <ChangelogLink href="/articles/best-cc-modules-ntu">
@@ -1400,7 +1400,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
         content: (
           <>
             Added an <ChangelogLink href="/articles">Articles</ChangelogLink>{" "}
-            section for NTU module planning guides.
+            section for GW module planning guides.
           </>
         )
       },

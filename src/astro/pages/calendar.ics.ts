@@ -7,7 +7,7 @@ import { createIcs } from "@/lib/ics"
 export const prerender = true
 
 /**
- * The NTU academic calendar as a feed to subscribe to by URL: teaching weeks,
+ * The GW academic calendar as a feed to subscribe to by URL: teaching weeks,
  * recess, exam weeks, holidays and key events for every published year. Apps
  * re-fetch it, so a yearly refresh of calendar.json reaches subscribers.
  */
@@ -21,8 +21,8 @@ export const GET: APIRoute = () =>
         })
       ),
       {
-        prodId: "-//NTUMods//Academic calendar//EN",
-        name: "NTU academic calendar",
+        prodId: "-//GWMods//Academic calendar//EN",
+        name: "GW academic calendar",
         refresh: "P1D"
       }
     ),

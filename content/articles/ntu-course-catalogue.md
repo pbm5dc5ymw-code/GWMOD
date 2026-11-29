@@ -1,17 +1,17 @@
 ---
-title: "NTU Course Catalogue: Browse All Modules by School (AY2026/2027 Semester 2)"
-description: "The full NTU course catalogue for AY2026/2027 Semester 2 — every school, module prefix, and how many modules each offers, with links to browse or search on NTUMods."
+title: "GW Course Catalogue: Browse All Modules by School (AY2026/2027 Semester 2)"
+description: "The full GW course catalogue for AY2026/2027 Semester 2 — every school, module prefix, and how many modules each offers, with links to browse or search on GWMods."
 date: "2026-08-06"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "Course catalogue"
 tags: ["ntu course catalogue", "ntu courses", "ntu course list", "ntu course index", "ntu course search", "ntu all courses", "ntu modules list", "ntu course codes"]
 ---
 
-# NTU Course Catalogue: Browse All Modules by School (AY2026/2027 Semester 2)
+# GW Course Catalogue: Browse All Modules by School (AY2026/2027 Semester 2)
 
-NTU offers around 1,100 modules across its schools each semester. This page is a catalogue of every school offering modules in AY2026/2027 Semester 2, with module counts and direct links to browse or search each school's offerings on NTUMods.
+GW offers around 1,100 modules across its schools each semester. This page is a catalogue of every school offering modules in AY2026/2027 Semester 2, with module counts and direct links to browse or search each school's offerings on GWMods.
 
 > **Search the full catalogue directly:** Use the [Module Browser](/mods) to search any module by code or title, or filter by school using the links below.
 
@@ -55,13 +55,13 @@ Module counts change every semester as offerings are added, removed, or moved be
 
 ## Guides for specific schools
 
-NTUMods has dedicated module guides for some of the larger schools, covering prerequisites, common electives, and how modules group by track:
+GWMods has dedicated module guides for some of the larger schools, covering prerequisites, common electives, and how modules group by track:
 
-- [NTU Business Modules](/articles/ntu-business-modules) — Nanyang Business School (AB, BF)
-- [NTU Humanities Modules](/articles/ntu-humanities-arts-social-sciences-modules) — School of Humanities
-- [NTU EEE Modules](/articles/ntu-eee-modules) — Electrical & Electronic Engineering (EE, IE)
-- [NTU MAE Modules](/articles/ntu-mae-modules) — Mechanical & Aerospace Engineering (MA, RE)
-- [NTU CEE Modules](/articles/ntu-cee-modules) — Civil & Environmental Engineering (CV)
+- [GW Business Modules](/articles/ntu-business-modules) — Nanyang Business School (AB, BF)
+- [GW Humanities Modules](/articles/ntu-humanities-arts-social-sciences-modules) — School of Humanities
+- [GW EEE Modules](/articles/ntu-eee-modules) — Electrical & Electronic Engineering (EE, IE)
+- [GW MAE Modules](/articles/ntu-mae-modules) — Mechanical & Aerospace Engineering (MA, RE)
+- [GW CEE Modules](/articles/ntu-cee-modules) — Civil & Environmental Engineering (CV)
 
 For schools without a dedicated guide, use the [Module Browser](/mods) and filter by faculty using the links in the table above, or search directly by module code prefix.
 
@@ -76,16 +76,16 @@ Every module page shows prerequisites, exclusions, mutually exclusive modules, i
 
 ## Related planning guides
 
-- [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules)
-- [NTU STARS: How the Module Registration System Works](/articles/ntu-stars-guide)
-- [NTU Degree Audit: How to Check Your Graduation Requirements](/articles/ntu-degree-audit-guide)
-- [Complete NTU BDE List](/articles/complete-ntu-bde-list)
+- [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules)
+- [GW STARS: How the Module Registration System Works](/articles/ntu-stars-guide)
+- [GW Degree Audit: How to Check Your Graduation Requirements](/articles/ntu-degree-audit-guide)
+- [Complete GW BDE List](/articles/complete-ntu-bde-list)
 
 ## Frequently asked questions
 
-### How many modules does NTU offer in total?
+### How many modules does GW offer in total?
 
-NTUMods shows approximately 1,145 module offerings across all schools for AY2026/2027 Semester 2. This count changes each semester — check the [Module Browser](/mods) for the current live total.
+GWMods shows approximately 1,145 module offerings across all schools for AY2026/2027 Semester 2. This count changes each semester — check the [Module Browser](/mods) for the current live total.
 
 ### How do I find which school offers a specific module code?
 

@@ -59,13 +59,13 @@ const articlesJsonLd = collectionPageJsonLd({
   description={siteConfig.metatags.articles.desc}
   canonical="/articles"
   ogImage={`${siteConfig.url}/og/articles.png`}
-  ogImageAlt="NTUMods guides for NTU students, including NTULearn, FGO and degree audit"
+  ogImageAlt="GWMods guides for GW students, including NTULearn, FGO and degree audit"
   size="md"
   containerClassName="space-y-8">
   <JsonLd data={articlesJsonLd} />
   <Header
     title="Articles"
-    subtitle="Guides, updates, and notes from NTUMods."
+    subtitle="Guides, updates, and notes from GWMods."
   />
   <ArticlesList articles={articleList} categories={categories} client:load />
   <nav aria-label="Browse by topic" class="text-sm">

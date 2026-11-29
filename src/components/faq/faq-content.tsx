@@ -31,7 +31,7 @@ interface FaqConfig {
 const REPO_URL = siteConfig.links.repo
 
 const FAQ_GROUPS = [
-  { id: "about", title: "About NTUMods" },
+  { id: "about", title: "About GWMods" },
   { id: "planning", title: "Planning your timetable" },
   { id: "your-data", title: "Your data and privacy" },
   { id: "open-source-and-contributing", title: "Open source and contributing" }
@@ -41,16 +41,16 @@ const FAQ_CONFIG: FaqConfig[] = [
   {
     id: "what-is-ntu-mods",
     group: "about",
-    question: "What is NTUMods?",
+    question: "What is GWMods?",
     answer:
-      "NTUMods is a timetable planner and module browser for Nanyang Technological University (NTU) students. It lets you browse modules, compare indexes, and plan your schedule, without needing to log into STARS."
+      "GWMods is a timetable planner and module browser for George Washington University (GW) students. It lets you browse modules, compare indexes, and plan your schedule, without needing to log into STARS."
   },
   {
     id: "ntu-affiliation",
     group: "about",
-    question: "Is NTUMods affiliated with NTU?",
+    question: "Is GWMods affiliated with GW?",
     answer:
-      "No. NTUMods is an independent project and is not affiliated with, endorsed by, or connected to Nanyang Technological University. Module and timetable data is sourced from NTU's publicly accessible systems."
+      "No. GWMods is an independent project and is not affiliated with, endorsed by, or connected to George Washington University. Module and timetable data is sourced from GW's publicly accessible systems."
   },
   {
     id: "current-semester",
@@ -71,7 +71,7 @@ const FAQ_CONFIG: FaqConfig[] = [
     group: "about",
     question: "Can you show live vacancies for indexes?",
     answer:
-      "No. Vacancy data is not publicly available from NTU's systems. Use NTUMods to figure out which indexes fit your schedule, then check STARS for real-time availability when registration opens."
+      "No. Vacancy data is not publicly available from GW's systems. Use GWMods to figure out which indexes fit your schedule, then check STARS for real-time availability when registration opens."
   },
   {
     id: "plan-timetable",
@@ -102,13 +102,13 @@ const FAQ_CONFIG: FaqConfig[] = [
     answer: (
       <>
         Use the <TextLink href="/mods">mods</TextLink> page to search and filter
-        all NTU modules. Click on any module to see its full details:
+        all GW modules. Click on any module to see its full details:
         description, academic units, prerequisites, exam schedule, and all
         available indexes with their timeslots and venues.
       </>
     ),
     answerText:
-      "Use the mods page at /mods to search and filter all NTU modules. Click on any module to see its full details: description, academic units, prerequisites, exam schedule, and all available indexes with their timeslots and venues."
+      "Use the mods page at /mods to search and filter all GW modules. Click on any module to see its full details: description, academic units, prerequisites, exam schedule, and all available indexes with their timeslots and venues."
   },
   {
     id: "walking-between-classes",
@@ -162,19 +162,19 @@ const FAQ_CONFIG: FaqConfig[] = [
   {
     id: "open-source",
     group: "open-source-and-contributing",
-    question: "Is NTUMods open source?",
+    question: "Is GWMods open source?",
     answer: (
       <>
         Yes. The code is released under the MIT licence and lives on{" "}
         <TextLink href={REPO_URL} target="_blank" rel="noopener noreferrer">
           GitHub
         </TextLink>
-        . Module and exam data belongs to NTU and is presented here for
+        . Module and exam data belongs to GW and is presented here for
         convenience.
       </>
     ),
     answerText:
-      "Yes. The code is released under the MIT licence and lives on GitHub at github.com/Dallas-Ng/ntu-mods. Module and exam data belongs to NTU and is presented here for convenience."
+      "Yes. The code is released under the MIT licence and lives on GitHub at github.com/Dallas-Ng/ntu-mods. Module and exam data belongs to GW and is presented here for convenience."
   },
   {
     id: "contribute",
@@ -182,7 +182,7 @@ const FAQ_CONFIG: FaqConfig[] = [
     question: "How can I contribute?",
     answer: (
       <>
-        Everyone is welcome, and you do not need to be an NTU student. For
+        Everyone is welcome, and you do not need to be a GW student. For
         anything beyond a small fix, open an issue first so we can agree on the
         approach. Then fork the repository, make your change, run the checks and
         open a pull request. The steps are in{" "}
@@ -197,7 +197,7 @@ const FAQ_CONFIG: FaqConfig[] = [
       </>
     ),
     answerText:
-      "Everyone is welcome, and you do not need to be an NTU student. For anything beyond a small fix, open an issue first so we can agree on the approach. Then fork the repository, make your change, run the checks and open a pull request. The steps are in CONTRIBUTING.md in the repository. Typo fixes, bug reports, accessibility and performance improvements and new articles are all useful."
+      "Everyone is welcome, and you do not need to be a GW student. For anything beyond a small fix, open an issue first so we can agree on the approach. Then fork the repository, make your change, run the checks and open a pull request. The steps are in CONTRIBUTING.md in the repository. Typo fixes, bug reports, accessibility and performance improvements and new articles are all useful."
   },
   {
     id: "report-bug-or-wrong-data",

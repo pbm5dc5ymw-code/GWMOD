@@ -24,12 +24,12 @@ export function getStaticPaths() {
 }
 
 const { client } = Astro.props
-const title = `Add NTUMods to ${client.label}`
+const title = `Add GWMods to ${client.label}`
 ---
 
 <DevDocsLayout
   title={title}
-  description={`How to add the NTUMods MCP server to ${client.label}, step by step.`}
+  description={`How to add the GWMods MCP server to ${client.label}, step by step.`}
   path={`/developers/mcp/${client.id}`}
   eyebrow="Adding to"
   heading={client.label}

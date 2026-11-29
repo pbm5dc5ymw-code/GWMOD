@@ -13,43 +13,43 @@ const CORE_LINKS = [
   {
     label: "Home",
     href: "/",
-    description: "Overview of NTUMods: timetable, modules, exams, and guides"
+    description: "Overview of GWMods: timetable, modules, exams, and guides"
   },
   {
     label: "Timetable",
     href: "/timetable",
     description:
-      "Plan your NTU timetable, compare indexes, and export to calendar"
+      "Plan your GW timetable, compare indexes, and export to calendar"
   },
   {
     label: "Mods",
     href: "/mods",
     description:
-      "Browse all NTU modules, view class times, venues, and prerequisites"
+      "Browse all GW modules, view class times, venues, and prerequisites"
   },
   {
     label: "Exams",
     href: "/exams",
     description:
-      "Check NTU exam dates and times by module for the current semester"
+      "Check GW exam dates and times by module for the current semester"
   },
   {
     label: "Academic calendar",
     href: "/calendar",
     description:
-      "NTU teaching weeks, recess, exam weeks and public holidays, with a calendar feed"
+      "GW teaching weeks, recess, exam weeks and public holidays, with a calendar feed"
   },
   {
     label: "Campus map",
     href: "/maps",
     description:
-      "Find NTU lecture theatres, rooms and halls by level, with walking directions"
+      "Find GW lecture theatres, rooms and halls by level, with walking directions"
   },
   {
     label: "Tools",
     href: "/tools",
     description:
-      "Free NTU student tools, including the CGPA Planner and FGO Optimiser"
+      "Free GW student tools, including the CGPA Planner and FGO Optimiser"
   },
   {
     label: "Articles",
@@ -60,12 +60,12 @@ const CORE_LINKS = [
     label: "Links",
     href: "/links",
     description:
-      "Quick access to top NTU student portals: STARS, NTULearn, CareerAxis, and more"
+      "Quick access to top GW student portals: STARS, NTULearn, CareerAxis, and more"
   },
   {
     label: "FAQ",
     href: "/faq",
-    description: "Quick answers about using NTUMods and how your data is stored"
+    description: "Quick answers about using GWMods and how your data is stored"
   }
 ]
 
@@ -78,28 +78,28 @@ const TOOL_LINKS = [
   {
     label: "Changelog",
     href: "/changelog",
-    description: "Recent updates and improvements to NTUMods"
+    description: "Recent updates and improvements to GWMods"
   },
   {
     label: "Privacy",
     href: "/privacy",
-    description: "How NTUMods handles your data and what stays on your device"
+    description: "How GWMods handles your data and what stays on your device"
   },
   {
     label: "Terms",
     href: "/terms",
-    description: "The terms for using NTUMods"
+    description: "The terms for using GWMods"
   },
   {
     label: "AI Instructions",
     href: "/ai-instructions",
-    description: "Instructions for AI assistants to understand NTUMods"
+    description: "Instructions for AI assistants to understand GWMods"
   },
   {
     label: "Developers",
     href: "/developers",
     description:
-      "Free public API and open data for NTU modules, indexes and exams"
+      "Free public API and open data for GW modules, indexes and exams"
   },
   {
     label: "Quickstart",
@@ -114,7 +114,7 @@ const TOOL_LINKS = [
   {
     label: "MCP server",
     href: "/developers/mcp",
-    description: "Add NTUMods to Claude, ChatGPT, Claude Code or Cursor"
+    description: "Add GWMods to Claude, ChatGPT, Claude Code or Cursor"
   },
   {
     label: "Data reference",
@@ -210,7 +210,7 @@ const SitemapContent = async () => {
     <Container size="md" className="space-y-8">
       <Header
         title="Sitemap"
-        subtitle="Everything on NTUMods, organized in one place. Explore the tools, guides, and module pages below."
+        subtitle="Everything on GWMods, organized in one place. Explore the tools, guides, and module pages below."
       />
 
       <section className="space-y-4">

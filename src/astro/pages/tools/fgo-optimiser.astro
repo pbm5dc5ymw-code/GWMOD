@@ -16,7 +16,7 @@ const { title, desc } = siteConfig.metatags.fgo
 
 const MAIN_GUIDE = {
   href: "/articles/ntu-fgo-su-option-guide",
-  title: "NTU FGO: What It Is and How It Works",
+  title: "GW FGO: What It Is and How It Works",
   description:
     "The full rules in one place: quotas and the 12 AU Core, ICC and MPE cap, which modules are excluded, how Pass and No Record work, when the declaration window opens and why declarations are final."
 }
@@ -32,13 +32,13 @@ const RELATED_GUIDES = [
   },
   {
     href: "/articles/ntu-degree-audit-guide",
-    title: "NTU Degree Audit",
+    title: "GW Degree Audit",
     description:
       "Check your graduation requirements, including letter-graded minimums."
   },
   {
     href: "/articles/ntu-academic-calendar-ay2026",
-    title: "NTU Academic Calendar",
+    title: "GW Academic Calendar",
     description: "When results are released and FGO declaration windows open."
   }
 ]
@@ -47,7 +47,7 @@ const FAQ = [
   {
     question: "Is my transcript uploaded anywhere?",
     answer:
-      "No. The PDF is read inside your browser and the module list never leaves your device. NTUMods has no server that receives your transcript. Anonymous usage counts, such as how many modules were picked, are recorded to improve the tool, never module codes, names or grades."
+      "No. The PDF is read inside your browser and the module list never leaves your device. GWMods has no server that receives your transcript. Anonymous usage counts, such as how many modules were picked, are recorded to improve the tool, never module codes, names or grades."
   },
   {
     question: "What if I have already used FGO before?",
@@ -72,7 +72,7 @@ const FAQ = [
   {
     question: "Is the FGO Optimiser official?",
     answer:
-      "No. It is an unofficial NTUMods tool and is not affiliated with NTU. Confirm your final list against the official FGO portal. Declarations cannot be undone."
+      "No. It is an unofficial GWMods tool and is not affiliated with GW. Confirm your final list against the official FGO portal. Declarations cannot be undone."
   }
 ]
 ---
@@ -82,13 +82,13 @@ const FAQ = [
   description={desc}
   canonical="/tools/fgo-optimiser"
   ogImage={`${siteConfig.url}/og/links.png`}
-  ogImageAlt="NTUMods FGO Optimiser: pick the modules to Flexible-Grade for the highest CGPA"
+  ogImageAlt="GWMods FGO Optimiser: pick the modules to Flexible-Grade for the highest CGPA"
   size="md"
   containerClassName="space-y-8">
   <JsonLd
     data={[
       webApplicationJsonLd({
-        name: "NTUMods FGO Optimiser",
+        name: "GWMods FGO Optimiser",
         path: "/tools/fgo-optimiser",
         description: desc,
         featureList: [
@@ -112,7 +112,7 @@ const FAQ = [
       ]}
     />
     <Header
-      title="NTU FGO Optimiser"
+      title="GW FGO Optimiser"
       subtitle="Upload your transcript and find the modules to Flexible-Grade for the highest CGPA."
     />
   </div>
@@ -132,7 +132,7 @@ const FAQ = [
       About the Flexible Grading Option
     </SectionHeading>
     <p class="text-sm leading-relaxed">
-      The Flexible Grading Option (FGO) lets NTU undergraduates convert eligible
+      The Flexible Grading Option (FGO) lets GW undergraduates convert eligible
       course grades into Pass (P) or No Record (NR) so they do not affect CGPA.
       Most programmes allow 21 or 24 AU across the degree, with at most 12 AU of
       that on Major Core, ICC and MPE courses. This tool reads your transcript,
@@ -187,7 +187,7 @@ const FAQ = [
       ))
     }
     <TextLink href="/tools" variant="action" arrow className="text-sm">
-      Browse all NTUMods tools
+      Browse all GWMods tools
     </TextLink>
   </section>
 </BaseLayout>

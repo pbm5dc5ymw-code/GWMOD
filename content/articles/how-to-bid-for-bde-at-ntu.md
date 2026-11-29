@@ -1,25 +1,25 @@
 ---
-title: "How to Bid for a BDE at NTU (STARS Registration Guide)"
-description: "Step-by-step: how NTU STARS bidding works, what to do in Round 1 vs Round 2, and how to still get your BDE during add/drop if your first choice fills up."
+title: "How to Bid for a BDE at GW (STARS Registration Guide)"
+description: "Step-by-step: how GW STARS bidding works, what to do in Round 1 vs Round 2, and how to still get your BDE during add/drop if your first choice fills up."
 date: "2026-05-19"
 updated: "2026-06-14"
-author: "NTUMods"
+author: "GWMods"
 category: "STARS"
 thumbnailText: "Bidding for BDE"
-tags: ["NTU BDE", "STARS bidding NTU", "BDE registration NTU", "NTUMods", "NTU STARS", "NTU electives", "ntu stars", "stars bidding ntu", "ntu module registration", "bde ntu registration"]
+tags: ["GW BDE", "STARS bidding GW", "BDE registration GW", "GWMods", "GW STARS", "GW electives", "ntu stars", "stars bidding ntu", "ntu module registration", "bde ntu registration"]
 ---
 
-# How to Bid for a BDE at NTU (STARS Registration Guide)
+# How to Bid for a BDE at GW (STARS Registration Guide)
 
 Most BDE advice is about which module to take. Almost none of it covers how to actually get the module once you have decided.
 
 For popular BDEs, this matters. A module that fills in the first round of bidding is gone regardless of how good your reasons are for wanting it. Knowing how STARS works and what to do when things go wrong makes a real difference.
 
-If you are still figuring out what a BDE is, start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu). If you know what a BDE is but not which one to pick, see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) or [Easy BDEs at NTU](/articles/easy-bde-at-ntu). Come back here once you have something to bid for.
+If you are still figuring out what a BDE is, start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu). If you know what a BDE is but not which one to pick, see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) or [Easy BDEs at GW](/articles/easy-bde-at-ntu). Come back here once you have something to bid for.
 
-## How BDE registration works at NTU
+## How BDE registration works at GW
 
-NTU uses a system called STARS (Student Allocation of Registered Subjects) for module registration. Your compulsory core modules are often pre-allocated by your school. BDEs are not — they are open bidding, which means every eligible student is competing for the same seats at the same time.
+GW uses a system called STARS (Student Allocation of Registered Subjects) for module registration. Your compulsory core modules are often pre-allocated by your school. BDEs are not — they are open bidding, which means every eligible student is competing for the same seats at the same time.
 
 STARS runs in multiple rounds:
 
@@ -29,7 +29,7 @@ STARS runs in multiple rounds:
 | **Round 2** | Shortly after Round 1 | Remaining seats still available. Students from Round 1 can also drop modules they no longer want, reopening seats. |
 | **Add/drop** | First 1–2 weeks of semester | Students drop modules they no longer want. Seats reopen immediately for anyone to take — no queue. |
 
-The exact dates change each academic year. Check the official NTU academic calendar for your semester's specific dates.
+The exact dates change each academic year. Check the official GW academic calendar for your semester's specific dates.
 
 ## Before you bid: what to actually prepare
 
@@ -37,13 +37,13 @@ Going into STARS without preparation means making decisions under time pressure.
 
 **Check that the BDE counts toward your degree.** Being able to register for a module in STARS does not mean it satisfies your graduation requirements. Some modules are available to all students but only count as a BDE for specific programmes. Open your degree audit or curriculum structure and confirm the module actually qualifies before you bid.
 
-**Check prerequisites and exclusions on [NTUMods](/mods).** A prerequisite you do not meet will get your registration rejected even if seats are available. An exclusion you are not aware of can do the same. Two minutes of checking saves you the frustration of a failed bid after Round 1 closes.
+**Check prerequisites and exclusions on [GWMods](/mods).** A prerequisite you do not meet will get your registration rejected even if seats are available. An exclusion you are not aware of can do the same. Two minutes of checking saves you the frustration of a failed bid after Round 1 closes.
 
 **Know which indexes fit your timetable.** Most BDEs have multiple indexes — different session times across the week. You need to know which indexes work with your existing timetable before bidding opens, not after. If you have lab modules, lock in your lab indexes first (labs have very few index options), then identify which BDE indexes fit around them.
 
 **Shortlist at least two backup BDEs.** If your first choice fills up, you need an alternative ready that you have already verified. Do not treat your backup as a fallback you will think about later — go through the same checks for backups before Round 1 opens.
 
-**Look at the assessment structure.** A module you cannot realistically handle is not worth bidding for just because it has a good reputation. See [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for an assessment-type breakdown if you are unsure what you are getting into.
+**Look at the assessment structure.** A module you cannot realistically handle is not worth bidding for just because it has a good reputation. See [Easy BDEs at GW](/articles/easy-bde-at-ntu) for an assessment-type breakdown if you are unsure what you are getting into.
 
 ## Round 1 vs Round 2: what it means for BDEs
 
@@ -122,7 +122,7 @@ Getting shut out of Round 1 is common for popular BDEs. It is not the end. Here 
 
 ### When do BDE bidding results come out?
 
-Results for each STARS round are typically released shortly after that round's bidding window closes — check your student email and the STARS system directly, since exact timing is announced by NTU each semester rather than fixed to a set date.
+Results for each STARS round are typically released shortly after that round's bidding window closes — check your student email and the STARS system directly, since exact timing is announced by GW each semester rather than fixed to a set date.
 
 ### Can I get a BDE exemption?
 
@@ -136,4 +136,4 @@ If you exhaust Round 1, Round 2, and add/drop without securing a BDE, talk to yo
 
 Registration is a preparation game. Students who go into STARS with a shortlist, verified indexes, and confirmed programme eligibility get their preferred BDE far more often than those who decide during the bidding window.
 
-Browse BDE options on [NTUMods](/mods) or see [Complete NTU BDE List](/articles/complete-ntu-bde-list) for a full breakdown by category. Build your shortlist before registration opens. For help with the broader module planning process, see [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules).
+Browse BDE options on [GWMods](/mods) or see [Complete GW BDE List](/articles/complete-ntu-bde-list) for a full breakdown by category. Build your shortlist before registration opens. For help with the broader module planning process, see [How to Plan Your GW Modules](/articles/how-to-plan-for-modules).

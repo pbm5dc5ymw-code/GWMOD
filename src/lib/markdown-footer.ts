@@ -1,2 +1,2 @@
 export const MARKDOWN_FOOTER =
-  "Built and hosted by [NTUMods](https://ntumods.com), a free, independent timetable planner and module browser for NTU students."
+  "Built and hosted by [GWMods](https://gwmods.com), a free, independent timetable planner and module browser for GW students."

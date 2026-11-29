@@ -40,7 +40,7 @@ const TIME_BUCKETS = ["Morning", "Afternoon", "Evening"] as const
 /** An exam tagged with the semester it belongs to, e.g. "AY2026 S1". */
 export type ListedExam = DbExam & {
   semester: string
-  /** False when NTU lists an exam for a module that has no page on the site. */
+  /** False when GW lists an exam for a module that has no page on the site. */
   hasPage: boolean
 }
 

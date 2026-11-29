@@ -68,23 +68,23 @@ const modsJsonLd = collectionPageJsonLd({
   description={siteConfig.metatags.mods.desc}
   canonical="/mods"
   ogImage={`${siteConfig.url}/og/mods.png`}
-  ogImageAlt="NTUMods module browser searching NTU modules, listing Digital Logic and other SC modules">
+  ogImageAlt="GWMods module browser searching GW modules, listing Digital Logic and other SC modules">
   <JsonLd data={modsJsonLd} />
   <ModsPage client:load initialModules={initialModules} />
 
   <section class="mt-12 space-y-3" aria-labelledby="mods-about">
     <SectionHeading id="mods-about">
-      About the NTU module browser
+      About the GW module browser
     </SectionHeading>
     <p class="text-sm leading-relaxed text-pretty">
-      Search every module offered at NTU by code or title, and narrow the
+      Search every module offered at GW by code or title, and narrow the
       results by module type, school, level, day and time. Each module page
       lists its academic units, prerequisites, mutually exclusive modules, exam
       date, and every class index with its timeslots and venues.
     </p>
     <p class="text-sm leading-relaxed text-pretty">
       The browser currently covers {coverage}, and earlier semesters are
-      available back to AY2014. Module data comes from NTU's public course and
+      available back to AY2014. Module data comes from GW's public course and
       exam timetables and is refreshed each semester. Add any module straight to
       a timetable plan from the results.
     </p>

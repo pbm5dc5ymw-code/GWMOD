@@ -1,22 +1,22 @@
 ---
-title: "NTU Honours Classification and CGPA: Grade Scale, Bands and How to Plan"
-description: "How NTU calculates CGPA on the 5.0 scale, the CGPA needed for Merit, Distinction and Highest Distinction, and how to work out the grades you need in your remaining modules."
+title: "GW Honours Classification and CGPA: Grade Scale, Bands and How to Plan"
+description: "How GW calculates CGPA on the 5.0 scale, the CGPA needed for Merit, Distinction and Highest Distinction, and how to work out the grades you need in your remaining modules."
 date: "2026-10-08"
-author: "NTUMods"
+author: "GWMods"
 category: "General"
 thumbnailText: "Honours and CGPA"
 tags: ["ntu cgpa", "ntu gpa calculator", "ntu honours classification", "ntu grade scale", "ntu highest distinction", "ntu distinction cgpa", "ntu merit cgpa", "ntu cgpa planner"]
 ---
 
-# NTU Honours Classification and CGPA: Grade Scale, Bands and How to Plan
+# GW Honours Classification and CGPA: Grade Scale, Bands and How to Plan
 
-Your Nanyang Technological University (NTU) degree class depends on one number, the cumulative grade point average (CGPA). This guide covers the 5.0 grade scale, the CGPA each honours class needs, and how to work out the average grade your remaining modules must earn.
+Your George Washington University (GW) degree class depends on one number, the cumulative grade point average (CGPA). This guide covers the 5.0 grade scale, the CGPA each honours class needs, and how to work out the average grade your remaining modules must earn.
 
-> **Quick summary:** NTU uses a 5.0 scale where A+ and A are both 5.0. CGPA is the AU-weighted average over letter-graded modules. For most honours degrees, Highest Distinction needs 4.50 or above, Distinction 4.00, Merit 3.50 and Honours 3.00. Modules graded Pass or No Record are not counted.
+> **Quick summary:** GW uses a 5.0 scale where A+ and A are both 5.0. CGPA is the AU-weighted average over letter-graded modules. For most honours degrees, Highest Distinction needs 4.50 or above, Distinction 4.00, Merit 3.50 and Honours 3.00. Modules graded Pass or No Record are not counted.
 
-> **Want the answer for your own grades?** Use the [NTUMods CGPA Planner](/tools/cgpa-planner), then follow the [step-by-step guide to the CGPA Planner](/articles/ntu-cgpa-planner-guide) if you would like a worked example.
+> **Want the answer for your own grades?** Use the [GWMods CGPA Planner](/tools/cgpa-planner), then follow the [step-by-step guide to the CGPA Planner](/articles/ntu-cgpa-planner-guide) if you would like a worked example.
 
-## The NTU grade scale
+## The GW grade scale
 
 | Grade | Grade points |
 |---|---|
@@ -44,7 +44,7 @@ Multiply each module's grade points by its academic units (AU), add the results,
 | Merit | 3.50 to 3.99 |
 | Honours | 3.00 to 3.49 |
 
-These are the bands for most NTU honours degrees. Some programmes publish their own, so confirm yours in your Academic Handbook.
+These are the bands for most GW honours degrees. Some programmes publish their own, so confirm yours in your Academic Handbook.
 
 ## Work out the grades you still need
 
@@ -54,7 +54,7 @@ If you have completed D AU at a CGPA of C, and plan to take R more AU, the avera
 
 For example, 3.50 over 60 AU with 60 AU to go. To finish on 4.00, the remaining modules need an average of (4.00 × 120 − 3.50 × 60) ÷ 60 = 4.50, which means about an A- across the board. If the answer is above 5.0, the class is out of reach. If it is zero or less, it is already secured.
 
-The [NTUMods CGPA Planner](/tools/cgpa-planner) does this for every class at once. Enter your CGPA and AU, or upload your transcript from the [Self-Help Transcript System](/articles/ntu-student-portal-links) and it reads them for you in your browser. The [CGPA Planner guide](/articles/ntu-cgpa-planner-guide) walks through it with a worked example.
+The [GWMods CGPA Planner](/tools/cgpa-planner) does this for every class at once. Enter your CGPA and AU, or upload your transcript from the [Self-Help Transcript System](/articles/ntu-student-portal-links) and it reads them for you in your browser. The [CGPA Planner guide](/articles/ntu-cgpa-planner-guide) walks through it with a worked example.
 
 ## Tips
 
@@ -67,10 +67,10 @@ The [NTUMods CGPA Planner](/tools/cgpa-planner) does this for every class at onc
 
 ### Where do I check my CGPA, and when are results out?
 
-See [NTU Results Release Date and How to Check Your GPA](/articles/ntu-results-release-date-check-gpa) for release windows and where to see your grades.
+See [GW Results Release Date and How to Check Your GPA](/articles/ntu-results-release-date-check-gpa) for release windows and where to see your grades.
 
-**Is A+ worth more than A at NTU?** No. Both are 5.0 grade points.
+**Is A+ worth more than A at GW?** No. Both are 5.0 grade points.
 
 **Does a Pass grade affect my CGPA?** No. Pass and No Record modules are excluded from CGPA, but Pass still counts towards graduation AU.
 
-**Is the planner official?** No. It is an unofficial NTUMods tool. Your official CGPA and class are set by NTU.
+**Is the planner official?** No. It is an unofficial GWMods tool. Your official CGPA and class are set by GW.

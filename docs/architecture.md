@@ -1,13 +1,13 @@
 # Architecture
 
-Part of [NTUMods](../README.md). This page is the big picture; each part links to its detailed doc.
+Part of [GWMods](../README.md). This page is the big picture; each part links to its detailed doc.
 
-NTUMods is a mostly static Astro site on Cloudflare Workers. Course data is scraped offline, committed as JSON, and baked into prerendered pages at build time. A small number of routes run on demand and read Cloudflare D1.
+GWMods is a mostly static Astro site on Cloudflare Workers. Course data is scraped offline, committed as JSON, and baked into prerendered pages at build time. A small number of routes run on demand and read Cloudflare D1.
 
 ```mermaid
 flowchart TB
     subgraph offline["Offline (maintainer machine)"]
-        NTU[NTU portals] --> SCR["scraper/<br/>scrape, convert, check"]
+        GW[GW portals] --> SCR["scraper/<br/>scrape, convert, check"]
     end
 
     SCR -- "--upsync" --> API["src/data/api/*.json<br/>(committed to git)"]

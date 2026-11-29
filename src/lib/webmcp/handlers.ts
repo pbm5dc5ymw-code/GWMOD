@@ -116,7 +116,7 @@ async function requireOffered(code: string) {
     loadLatestIndexes()
   ])
   const found = modules.find((m) => m.code === code)
-  if (!found) throw new ToolError(`No module ${code} exists in the NTU data.`)
+  if (!found) throw new ToolError(`No module ${code} exists in the GW data.`)
   const moduleIndexes = indexes[code]
   if (!moduleIndexes || Object.keys(moduleIndexes).length === 0) {
     throw new ToolError(
@@ -129,7 +129,7 @@ async function requireOffered(code: string) {
 async function fetchModuleRecord(code: string) {
   const res = await fetch(`/api/modules/${code}`)
   if (res.status === 404)
-    throw new ToolError(`No module ${code} exists in the NTU data.`)
+    throw new ToolError(`No module ${code} exists in the GW data.`)
   if (!res.ok)
     throw new ToolError("The module service is unavailable. Try again shortly.")
   return res.json()
@@ -439,12 +439,12 @@ const PAGES = [
   ],
   [
     "/mods",
-    "Module browser: search and filter every NTU module, with a page per module."
+    "Module browser: search and filter every GW module, with a page per module."
   ],
   ["/exams", "Exam schedule for the current semester."],
   [
     "/calendar",
-    "NTU academic calendar: teaching weeks, recess, exam weeks, public holidays and a subscribable .ics feed."
+    "GW academic calendar: teaching weeks, recess, exam weeks, public holidays and a subscribable .ics feed."
   ],
   ["/tools", "Student tools: CGPA planner, FGO optimiser, wallpaper maker."],
   [
@@ -465,15 +465,15 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
   get_site_info: async () => {
     const modules = await loadModules()
     return {
-      name: "NTUMods",
+      name: "GWMods",
       description:
-        "Free, independent timetable planner, module browser and exam schedule for NTU Singapore students. Not affiliated with NTU. No account needed; plans are stored in the browser.",
+        "Free, independent timetable planner, module browser and exam schedule for GW Singapore students. Not affiliated with GW. No account needed; plans are stored in the browser.",
       currentSemester: LATEST_SEMESTER_LABEL,
       modulesThisSemester: modules.filter((m) => m.isCurrentSemester).length,
       limits: [
         "No live index vacancies and no registration: students still register on STARS.",
         "Exam data has dates and times but no venues.",
-        "Prerequisites are as scraped from NTU and may be free text."
+        "Prerequisites are as scraped from GW and may be free text."
       ],
       pages: PAGES.map(([path, about]) => ({ path, about })),
       machineReadable: [
@@ -896,7 +896,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     const decoded = decodeTextBundle(String(args.link ?? ""))
     if (!decoded)
       throw new ToolError(
-        "That is not a valid NTUMods share link or text code."
+        "That is not a valid GWMods share link or text code."
       )
     const planIndex = planOf(args)
     const state = store()
@@ -961,7 +961,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     const wanted = Boolean(args.favourite)
     const modules = await loadModules()
     if (!modules.some((m) => m.code === code)) {
-      throw new ToolError(`No module ${code} exists in the NTU data.`)
+      throw new ToolError(`No module ${code} exists in the GW data.`)
     }
     if (store().favouriteModules.includes(code) !== wanted)
       store().toggleFavourite(code)

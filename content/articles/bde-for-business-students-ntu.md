@@ -1,22 +1,22 @@
 ---
-title: "BDE Guide for NTU Business Students"
-description: "How NTU business students should approach BDE selection — which categories suit business workloads, what to watch out for, and how to use BDE space strategically alongside a project-heavy schedule."
+title: "BDE Guide for GW Business Students"
+description: "How GW business students should approach BDE selection — which categories suit business workloads, what to watch out for, and how to use BDE space strategically alongside a project-heavy schedule."
 date: "2026-06-08"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Business BDEs"
-tags: ["NTU BDE", "business BDE NTU", "NTU business electives", "NTUMods", "NTU electives", "NTU module planning", "bde ntu business", "ntu business modules", "bde guide ntu", "nbs bde ntu", "accountancy bde ntu"]
+tags: ["GW BDE", "business BDE GW", "GW business electives", "GWMods", "GW electives", "GW module planning", "bde ntu business", "ntu business modules", "bde guide ntu", "nbs bde ntu", "accountancy bde ntu"]
 ---
 
-# BDE Guide for NTU Business Students
+# BDE Guide for GW Business Students
 
 Generic BDE advice is written for a student with a moderately flexible timetable and some room to absorb a demanding elective if they happen to choose one.
 
-Business students at NTU often do not have that situation.
+Business students at GW often do not have that situation.
 
-Business degrees at NTU — across NBS and Accountancy — carry a consistent feature: group projects. They are common across almost every business module. When you stack BDE selection on top of a semester already heavy with group project submissions, the wrong BDE choice can make the final three weeks very uncomfortable. This guide is specifically for that situation.
+Business degrees at GW — across NBS and Accountancy — carry a consistent feature: group projects. They are common across almost every business module. When you stack BDE selection on top of a semester already heavy with group project submissions, the wrong BDE choice can make the final three weeks very uncomfortable. This guide is specifically for that situation.
 
-Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu).
+Not sure what a BDE is or how many you need? Start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu).
 
 ## Why business students need a different BDE approach
 
@@ -94,11 +94,11 @@ Browse: [AAA18E Drawing](/mods/AAA18E), [AAA18H Painting with Oil & Acrylic](/mo
 
 **Using BDE space for another business module.** Some business students fill BDE slots with electives from NBS or Accountancy because the content feels relevant. This is a valid choice for career focus, but it means spending your entire degree on business content. The BDE space is one of the few opportunities to study something genuinely different — use it accordingly.
 
-**Treating the minor as free.** If you are pursuing a minor, some of your BDE AUs go toward it. This reduces the free elective space you actually have. Run the AU numbers before committing to a minor. See [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu) for the full trade-off.
+**Treating the minor as free.** If you are pursuing a minor, some of your BDE AUs go toward it. This reduces the free elective space you actually have. Run the AU numbers before committing to a minor. See [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu) for the full trade-off.
 
 ## When to take your BDE across your degree
 
-Business degrees at NTU tend to peak in group project intensity in Years 2 and 3, as core modules become more complex and internship preparation adds parallel pressure.
+Business degrees at GW tend to peak in group project intensity in Years 2 and 3, as core modules become more complex and internship preparation adds parallel pressure.
 
 | Year / Semester | Typical intensity | BDE approach |
 | --- | --- | --- |
@@ -113,4 +113,4 @@ The right BDE for a business student is usually one that does not add group coor
 
 Start by noting when your core module projects are due. Then look for BDEs where the assessment structure and deadline timing do not create a collision.
 
-Browse BDE options on [NTUMods](/mods) and see [Complete NTU BDE List](/articles/complete-ntu-bde-list) for a full breakdown by category. For BDE registration strategy, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+Browse BDE options on [GWMods](/mods) and see [Complete GW BDE List](/articles/complete-ntu-bde-list) for a full breakdown by category. For BDE registration strategy, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).

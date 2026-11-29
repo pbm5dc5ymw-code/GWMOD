@@ -1,28 +1,28 @@
 ---
-title: "How to Use the NTUMods FGO Optimiser: Pick Which Modules to Flexible-Grade"
-description: "A step-by-step guide to the NTUMods FGO Optimiser. Upload your NTU transcript, set your quota, and find the modules to Flexible-Grade for the highest CGPA."
+title: "How to Use the GWMods FGO Optimiser: Pick Which Modules to Flexible-Grade"
+description: "A step-by-step guide to the GWMods FGO Optimiser. Upload your GW transcript, set your quota, and find the modules to Flexible-Grade for the highest CGPA."
 date: "2026-10-08"
-author: "NTUMods"
+author: "GWMods"
 category: "General"
 thumbnailText: "FGO optimiser"
-tags: ["ntu fgo optimiser", "which modules to fgo ntu", "ntu fgo calculator", "ntu flexible grading option calculator", "ntu s/u calculator", "ntu su which mods", "ntumods fgo optimiser", "ntu fgo strategy"]
+tags: ["ntu fgo optimiser", "which modules to fgo ntu", "ntu fgo calculator", "ntu flexible grading option calculator", "ntu s/u calculator", "ntu su which mods", "gwmods fgo optimiser", "ntu fgo strategy"]
 ---
 
-# How to Use the NTUMods FGO Optimiser
+# How to Use the GWMods FGO Optimiser
 
-The Flexible Grading Option (FGO) lets you take eligible grades out of your CGPA, but the quota is limited and declarations are final. Choosing well by hand means juggling AU, the Core cap and every module's grade at once. The [NTUMods FGO Optimiser](/tools/fgo-optimiser) does that arithmetic for you. This guide walks through it step by step, using the built-in sample transcript.
+The Flexible Grading Option (FGO) lets you take eligible grades out of your CGPA, but the quota is limited and declarations are final. Choosing well by hand means juggling AU, the Core cap and every module's grade at once. The [GWMods FGO Optimiser](/tools/fgo-optimiser) does that arithmetic for you. This guide walks through it step by step, using the built-in sample transcript.
 
-> **Quick summary:** Upload your official NTU transcript PDF. Check the quota and mark your BDEs. Press Auto-optimise to get the set of modules that gives the highest CGPA within your quota and the 12 AU Core, ICC and MPE cap. Copy the list and declare it in the FGO portal. Your transcript never leaves your browser.
+> **Quick summary:** Upload your official GW transcript PDF. Check the quota and mark your BDEs. Press Auto-optimise to get the set of modules that gives the highest CGPA within your quota and the 12 AU Core, ICC and MPE cap. Copy the list and declare it in the FGO portal. Your transcript never leaves your browser.
 
 > **Ready to try it?** [Open the FGO Optimiser](/tools/fgo-optimiser) in another tab and follow along. The sample data button loads the transcript used in this guide.
 
-If you are new to FGO itself, read [NTU FGO: What It Is and How It Works](/articles/ntu-fgo-su-option-guide) first. It covers the rules this tool applies.
+If you are new to FGO itself, read [GW FGO: What It Is and How It Works](/articles/ntu-fgo-su-option-guide) first. It covers the rules this tool applies.
 
 ## Step 1: Upload your transcript
 
-![NTUMods FGO optimiser upload page for an NTU transcript PDF, with Choose PDF and Try with sample data buttons above three numbered steps](/articles/ntu-fgo-optimiser-guide/upload.webp "Upload your official NTU transcript PDF. It is read in your browser and never uploaded.")
+![GWMods FGO optimiser upload page for a GW transcript PDF, with Choose PDF and Try with sample data buttons above three numbered steps](/articles/ntu-fgo-optimiser-guide/upload.webp "Upload your official GW transcript PDF. It is read in your browser and never uploaded.")
 
-Download your official transcript PDF from the Self-Help Transcript System. The [NTU student portals guide](/articles/ntu-student-portal-links) links to it. NIE students can use the Academic Progress Report instead.
+Download your official transcript PDF from the Self-Help Transcript System. The [GW student portals guide](/articles/ntu-student-portal-links) links to it. NIE students can use the Academic Progress Report instead.
 
 Drop the PDF onto the page or choose **Choose PDF**. The optimiser reads it with pdf.js inside your browser. No part of your transcript is sent to a server, and the analytics events the tool records contain counts only, never module codes, names or grades.
 
@@ -30,7 +30,7 @@ To explore first, choose **Try with sample data**. The screenshots below use tha
 
 ## Step 2: Check your modules and quota
 
-![NTU FGO optimiser module table grouped by semester with grade, AU, impact and type columns, beside the projected CGPA, FGO quota meters and the Auto-optimise button](/articles/ntu-fgo-optimiser-guide/transcript.webp "Every graded module with the CGPA change that using FGO on it would make.")
+![GW FGO optimiser module table grouped by semester with grade, AU, impact and type columns, beside the projected CGPA, FGO quota meters and the Auto-optimise button](/articles/ntu-fgo-optimiser-guide/transcript.webp "Every graded module with the CGPA change that using FGO on it would make.")
 
 The optimiser lists every module from your transcript, grouped by semester. Before optimising, check three things.
 
@@ -46,7 +46,7 @@ The **Impact** column shows how much your CGPA would change if you Flexible-Grad
 
 ## Step 3: Auto-optimise
 
-![NTU FGO optimiser after Auto-optimise, with three modules ticked, projected CGPA rising from 3.21 to 3.81 and a Declare in the FGO portal list](/articles/ntu-fgo-optimiser-guide/optimised.webp "After Auto-optimise: three modules picked, projected CGPA up from 3.21 to 3.81, and a list to declare in the FGO portal.")
+![GW FGO optimiser after Auto-optimise, with three modules ticked, projected CGPA rising from 3.21 to 3.81 and a Declare in the FGO portal list](/articles/ntu-fgo-optimiser-guide/optimised.webp "After Auto-optimise: three modules picked, projected CGPA up from 3.21 to 3.81, and a list to declare in the FGO portal.")
 
 Press **Auto-optimise**. The tool tests the combinations of eligible modules that fit your remaining quota and the 12 AU cap, and ticks the set that gives the highest CGPA.
 
@@ -58,7 +58,7 @@ You can also tick and untick modules yourself. The projected CGPA and meters upd
 
 ## Step 4: Declare in the FGO portal
 
-The **Declare in the FGO portal** panel lists your picks with their codes and grades. Choose **Copy** to copy the list, then make the declarations in the official FGO portal during the declaration window that follows results release. The [NTU academic calendar](/articles/ntu-academic-calendar-ay2026) shows when that window opens.
+The **Declare in the FGO portal** panel lists your picks with their codes and grades. Choose **Copy** to copy the list, then make the declarations in the official FGO portal during the declaration window that follows results release. The [GW academic calendar](/articles/ntu-academic-calendar-ay2026) shows when that window opens.
 
 Declarations cannot be undone, so check the list against the portal, which shows your exact remaining balance, before you submit.
 
@@ -72,7 +72,7 @@ After deciding, the [CGPA Planner](/tools/cgpa-planner) shows what your remainin
 
 ## FAQ
 
-**Is the FGO Optimiser official?** No. It is an unofficial NTUMods tool and is not affiliated with NTU. Always confirm in the official FGO portal.
+**Is the FGO Optimiser official?** No. It is an unofficial GWMods tool and is not affiliated with GW. Always confirm in the official FGO portal.
 
 **Why did it not use all my quota?** Usually because the 12 AU Core, ICC and MPE cap is full, or because every remaining module is graded at or above your CGPA. Check that your BDEs are marked as BDE.
 

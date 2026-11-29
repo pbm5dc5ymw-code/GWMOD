@@ -5,9 +5,9 @@ import type {
 import { addDays, parseLocalDate, toIsoDate } from "./academic-calendar-events"
 
 /**
- * The academic calendar as month grids, the way NTU draws it but with weeks
- * starting on Monday: NTU's teaching weeks run Monday to Friday, so one row is
- * exactly one teaching week (NTU's own Sunday-first grid splits each one).
+ * The academic calendar as month grids, the way GW draws it but with weeks
+ * starting on Monday: GW's teaching weeks run Monday to Friday, so one row is
+ * exactly one teaching week (GW's own Sunday-first grid splits each one).
  */
 
 export type WeekKind = "teaching" | "recess" | "exams"

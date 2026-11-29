@@ -54,7 +54,7 @@ const allDay = (
   end: string,
   description?: string
 ): IcsEvent => ({
-  uid: `${uid}@ntumods.com`,
+  uid: `${uid}@gwmods.com`,
   summary,
   start: parseLocalDate(start),
   end: parseLocalDate(end),
@@ -151,7 +151,7 @@ export const academicCalendarEvents = (
     if (event.noClasses && inScope(event.start)) {
       const date = parseLocalDate(event.start)
       events.push({
-        uid: `no-classes-${event.start}-${event.noClasses.from}@ntumods.com`,
+        uid: `no-classes-${event.start}-${event.noClasses.from}@gwmods.com`,
         summary: `${event.name}: no classes`,
         start: atTime(date, event.noClasses.from),
         end: atTime(date, event.noClasses.to),

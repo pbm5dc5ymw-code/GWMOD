@@ -12,7 +12,7 @@ import fs from "node:fs"
 import path from "node:path"
 
 /** Canonical origin the built pages and sitemap advertise. */
-export const SITE = process.env.SITE_URL || "https://ntumods.com"
+export const SITE = process.env.SITE_URL || "https://gwmods.com"
 /** Server under test; also what playwright.config.ts points at. */
 export const BASE_URL =
   process.env.E2E_BASE_URL || `http://localhost:${process.env.E2E_PORT || 4399}`

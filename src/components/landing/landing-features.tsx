@@ -105,7 +105,7 @@ const FEATURES: Feature[] = [
     art: "/landing/links.svg",
     artSize: [190, 157],
     href: "/links",
-    desc: "STARS, NTULearn, Degree Audit, library booking and more NTU portals in one place."
+    desc: "STARS, NTULearn, Degree Audit, library booking and more GW portals in one place."
   },
   {
     name: "Planning guides",

@@ -9,10 +9,10 @@ const articles = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    description: z.string().default("Read the latest NTUMods article."),
+    description: z.string().default("Read the latest GWMods article."),
     date: z.string(),
     updated: z.string().optional(),
-    author: z.string().default("NTUMods"),
+    author: z.string().default("GWMods"),
     category: z.string().default("General"),
     tags: z
       .union([z.array(z.string()), z.string()])

@@ -1,4 +1,4 @@
-// FGO optimiser: parse an NTU transcript's text lines and pick the set of
+// FGO optimiser: parse a GW transcript's text lines and pick the set of
 // modules to Flexible-Grade that maximises CGPA. Pure functions, no DOM, so it
 // runs in the browser (transcripts never leave the device) and under vitest.
 
@@ -18,7 +18,7 @@ const GRADE_POINTS: Record<string, number> = {
   F: 0
 }
 
-// FYP and work attachments cannot be FGO'd per NTU policy.
+// FYP and work attachments cannot be FGO'd per GW policy.
 const LOCKED_NAME_RE =
   /FINAL YEAR PROJECT|HONOURS PROJECT|ATTACHMENT|INTERNSHIP/i
 
@@ -31,7 +31,7 @@ const ROW_RE =
   /^\*?\s*([A-Z]{2,5}\d{1,4}[A-Z]?)\s+(?:(.*?)\s*)?(?<!\d)(\d{1,2}\.\d)\s+([A-Z][A-Za-z+-]*)(?:\s+\d{1,2}\.\d{1,2})?$/
 const CGPA_RE = /Cumulative Grade Point Average\s*:\s*(\d\.\d+)/i
 
-// NTU Degree Audit (wish.wis.ntu.edu.sg/pls/webexe/dars_result_ro) printed to
+// GW Degree Audit (wish.wis.ntu.edu.sg/pls/webexe/dars_result_ro) printed to
 // PDF from a browser. Uses "Academic Year YYYY ,Semester N" headers, integer
 // AU, trailing Course Type / Course Group / FGO Opt-In columns, and vertically
 // centred cells when long course titles wrap onto multiple lines.
@@ -169,7 +169,7 @@ function matchDegreeAuditMetrics(text: string) {
 }
 
 /**
- * Parse lines extracted (without a midpoint split) from an NTU Degree Audit PDF
+ * Parse lines extracted (without a midpoint split) from a GW Degree Audit PDF
  * printed from a browser (`dars_result_ro`). Handles vertically centred metrics
  * when long course titles wrap across 2+ lines, and stops before `Courses
  * Registered`.
@@ -574,7 +574,7 @@ interface TranscriptDiagnostics {
   unsplit_unmatched_shapes?: string[]
 }
 
-// Loose phrases any NTU transcript, results printout or NIE progress report
+// Loose phrases any GW transcript, results printout or NIE progress report
 // tends to carry (other programmes word these differently, so match widely).
 const MARKERS: [string, RegExp][] = [
   ["ntu", /nanyang|\bNTU\b|national institute of education/i],
@@ -588,7 +588,7 @@ const MARKERS: [string, RegExp][] = [
   ["end", /end\s+of\s+(results|transcript|record)/i]
 ]
 
-// Code-like row start (NTU codes such as SC1003 or HW0288), kept loose.
+// Code-like row start (GW codes such as SC1003 or HW0288), kept loose.
 const CODE_LINE_RE = /^\*?\s*[A-Z]{2,6}\s?\d{3,4}[A-Z]?\b/
 const YEAR_RE = /(?:^|\s|AY)20[1-3]\d(?=$|[\s/-])/i
 const GRADE_ENDING_RE =

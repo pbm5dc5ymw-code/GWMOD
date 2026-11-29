@@ -209,7 +209,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
   return (
     <div className="relative space-y-3">
       <Header
-        title="NTU modules"
+        title="GW modules"
         subtitle={`AY${year}/${nextYear} Semester ${semester}`}
       />
 
@@ -348,7 +348,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1">
-            Course data from NTU, AY{year}/{nextYear}
+            Course data from GW, AY{year}/{nextYear}
             <ExternalLinkIcon />
           </TextLink>
         </p>

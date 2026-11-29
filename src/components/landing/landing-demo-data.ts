@@ -3,7 +3,7 @@ import { getModuleIndexesData } from "@/lib/server/db/repo"
 
 type Persona = { id: string; label: string; note: string; modules: string[] }
 
-// Module codes come from the NTUMods course guides (business, civil, EEE,
+// Module codes come from the GWMods course guides (business, civil, EEE,
 // humanities, MAE) and the course catalogue. Anything not offered this
 // semester, or that clashes, is left out when the timetable is built.
 const PERSONAS: Persona[] = [

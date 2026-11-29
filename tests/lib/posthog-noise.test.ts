@@ -43,7 +43,7 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Object captured as exception with keys: reason", [
-          { filename: "https://ntumods.com/_astro/index-abc123.js" }
+          { filename: "https://gwmods.com/_astro/index-abc123.js" }
         ])
       )
     ).toBe(false)
@@ -53,7 +53,7 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Cannot read properties of undefined", [
-          { filename: "https://ntumods.com/_astro/index-abc123.js" }
+          { filename: "https://gwmods.com/_astro/index-abc123.js" }
         ])
       )
     ).toBe(false)
@@ -63,7 +63,7 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Cannot redefine property: ethereum", [
-          { filename: "https://ntumods.com/_astro/index-abc123.js" }
+          { filename: "https://gwmods.com/_astro/index-abc123.js" }
         ])
       )
     ).toBe(true)
@@ -82,8 +82,8 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://ntumods.com/mods" },
-            { filename: "https://ntumods.com/mods" }
+            { filename: "https://gwmods.com/mods" },
+            { filename: "https://gwmods.com/mods" }
           ],
           { $browser: "Google Search App", $os: "iOS" }
         )
@@ -96,7 +96,7 @@ describe("PostHog before_send filter", () => {
       isNoise(
         exception(
           "Maximum call stack size exceeded.",
-          [{ filename: "https://ntumods.com/timetable" }],
+          [{ filename: "https://gwmods.com/timetable" }],
           { $browser: "Chrome iOS", $os: "Mac OS X" }
         )
       )
@@ -109,7 +109,7 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://ntumods.com/mods" },
+            { filename: "https://gwmods.com/mods" },
             { filename: "[native code]" }
           ],
           { $browser: "Mobile Safari", $os: "iOS" }
@@ -124,8 +124,8 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://ntumods.com/mods" },
-            { filename: "https://ntumods.com/_astro/mods-page.abc123.js" }
+            { filename: "https://gwmods.com/mods" },
+            { filename: "https://gwmods.com/_astro/mods-page.abc123.js" }
           ],
           { $browser: "Google Search App", $os: "iOS" }
         )
@@ -150,7 +150,7 @@ describe("PostHog before_send filter", () => {
       isNoise(
         exception(
           "Maximum call stack size exceeded.",
-          [{ filename: "https://ntumods.com/mods" }],
+          [{ filename: "https://gwmods.com/mods" }],
           { $browser: "Chrome", $os: "Mac OS X" }
         )
       )

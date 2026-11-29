@@ -1,4 +1,4 @@
-// The public API of ntumods.com as one OpenAPI 3.1 document. /developers/api renders
+// The public API of gwmods.com as one OpenAPI 3.1 document. /developers/api renders
 // from this and /developers/openapi.json serves it, so the docs cannot drift.
 // Only public, read-only routes belong here. Keep infrastructure details and
 // exact limits out: the abuse notes stay deliberately vague.
@@ -77,7 +77,7 @@ const MODULE_EXAMPLE = {
     { year: "2024", semester: "2" }
   ],
   exam: null,
-  url: "https://ntumods.com/mods/SC1003"
+  url: "https://gwmods.com/mods/SC1003"
 }
 
 const nullable = (type: string, description: string) => ({
@@ -91,11 +91,11 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "NTUMods public API",
+      title: "GWMods public API",
       version: "1.0.0",
-      summary: "Open, read-only NTU module, class index and exam data.",
+      summary: "Open, read-only GW module, class index and exam data.",
       description:
-        "Free to use, no API key. The data is NTU public course data and may be out of date or wrong, so check STARS before you rely on it. Use is at your own risk. The operator may change, limit or remove any API or dataset at any time, without notice. Please cache responses and keep to a modest request rate; excessive use returns `429` with a `Retry-After` header."
+        "Free to use, no API key. The data is GW public course data and may be out of date or wrong, so check STARS before you rely on it. Use is at your own risk. The operator may change, limit or remove any API or dataset at any time, without notice. Please cache responses and keep to a modest request rate; excessive use returns `429` with a `Retry-After` header."
     },
     servers: [{ url: siteConfig.url }],
     tags: [
@@ -281,15 +281,15 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               "x-example-text": `{
   "specVersion": "1.0",
   "host": {
-    "displayName": "NTUMods",
-    "identifier": "https://ntumods.com",
+    "displayName": "GWMods",
+    "identifier": "https://gwmods.com",
     ...
   },
   "entries": [
     {
       "displayName": "Module record API",
       "type": "application/json",
-      "url": "https://ntumods.com/api/modules/SC1003",
+      "url": "https://gwmods.com/api/modules/SC1003",
       ...
     },
     ...
@@ -306,18 +306,18 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           "x-last-updated": UPDATED,
           summary: "WebMCP tool list (early developer preview)",
           description:
-            "The names and input schemas of the tools the site registers through WebMCP. The tools only run inside a supporting browser tab on ntumods.com, on the visitor's own saved plans. This file is for discovery.",
+            "The names and input schemas of the tools the site registers through WebMCP. The tools only run inside a supporting browser tab on gwmods.com, on the visitor's own saved plans. This file is for discovery.",
           responses: ok("The tool list.", {
             "application/json": {
               schema: { type: "object" },
               "x-example-text": `{
-  "name": "NTUMods",
-  "url": "https://ntumods.com",
+  "name": "GWMods",
+  "url": "https://gwmods.com",
   "tools": [
     {
       "name": "search_modules",
       "title": "Search modules",
-      "description": "Search NTU modules by code or title. ...",
+      "description": "Search GW modules by code or title. ...",
       "inputSchema": { ... },
       ...
     },
@@ -337,14 +337,14 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           responses: ok("Plain text.", {
             "text/plain": {
               schema: { type: "string" },
-              "x-example-text": `# NTUMods
+              "x-example-text": `# GWMods
 
-> NTUMods is a free, independent timetable planner, module browser, and exam schedule for Nanyang Technological University (NTU) students in Singapore. ...
+> GWMods is a free, independent timetable planner, module browser, and exam schedule for George Washington University (GW) students in Singapore. ...
 
 ## Core Tools
 
-- [Timetable Planner](https://ntumods.com/timetable): Visual timetable builder with automatic clash detection ...
-- [Module Browser](https://ntumods.com/mods): Search NTU modules by code or title ...
+- [Timetable Planner](https://gwmods.com/timetable): Visual timetable builder with automatic clash detection ...
+- [Module Browser](https://gwmods.com/mods): Search GW modules by code or title ...
 ...`
             }
           })
@@ -360,13 +360,13 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           responses: ok("Markdown.", {
             "text/markdown": {
               schema: { type: "string" },
-              "x-example-text": `# NTUMods
+              "x-example-text": `# GWMods
 
-> NTUMods is a free, independent timetable planner, module browser, and exam schedule ...
+> GWMods is a free, independent timetable planner, module browser, and exam schedule ...
 
 ## Core Tools
 
-- [Timetable Planner](https://ntumods.com/timetable): ...
+- [Timetable Planner](https://gwmods.com/timetable): ...
 ...`
             }
           })
@@ -426,7 +426,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             restrictions: {
               type: "object",
               description:
-                "Programme restrictions as NTU publishes them. Each field is a free-text list or null.",
+                "Programme restrictions as GW publishes them. Each field is a free-text list or null.",
               properties: {
                 notAvailableToProgramme: nullable(
                   "string",

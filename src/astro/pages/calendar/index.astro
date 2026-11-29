@@ -44,12 +44,12 @@ const { title, desc } = siteConfig.metatags.calendar
 const latest = calendars[0]
 const structuredData = latest
   ? datasetJsonLd({
-      name: `NTU academic calendar ${yearLabel(latest)}`,
-      description: `Teaching weeks, recess, revision and exam weeks, public holidays and key events for ${yearLabel(latest)} at Nanyang Technological University, read from NTU's official calendar.`,
+      name: `GW academic calendar ${yearLabel(latest)}`,
+      description: `Teaching weeks, recess, revision and exam weeks, public holidays and key events for ${yearLabel(latest)} at George Washington University, read from GW's official calendar.`,
       path: "/calendar",
       source: latest.source ?? OFFICIAL_PAGE,
       downloads: [
-        { name: "NTU academic calendar (JSON)", url: "/data/api/calendar.json" }
+        { name: "GW academic calendar (JSON)", url: "/data/api/calendar.json" }
       ]
     })
   : null
@@ -63,10 +63,10 @@ const structuredData = latest
   containerClassName="space-y-8">
   <JsonLd data={structuredData} />
   <Header
-    title="NTU academic calendar"
+    title="GW academic calendar"
     subtitle={confirmed.length > 0
-      ? `Teaching weeks, recess, exams and public holidays for ${confirmed.join(" and ")}, from NTU's official calendar.`
-      : "NTU has not published a confirmed calendar yet."}
+      ? `Teaching weeks, recess, exams and public holidays for ${confirmed.join(" and ")}, from GW's official calendar.`
+      : "GW has not published a confirmed calendar yet."}
   />
 
   {
@@ -74,8 +74,8 @@ const structuredData = latest
       <Alert variant="warning" role="note">
         <AlertDescription>
           {provisional.join(" and ")} {provisional.length > 1 ? "are" : "is"}{" "}
-          provisional: NTU has only published an indicative calendar, and the
-          dates may change when NTU confirms it.
+          provisional: GW has only published an indicative calendar, and the
+          dates may change when GW confirms it.
         </AlertDescription>
       </Alert>
     )
@@ -126,10 +126,10 @@ const structuredData = latest
     <p class="text-pretty">
       Source:{" "}
       <TextLink href={latest?.source ?? OFFICIAL_PAGE} className={EXTERNAL}>
-        NTU's official academic calendar{latest?.source ? " (PDF)" : ""}
+        GW's official academic calendar{latest?.source ? " (PDF)" : ""}
         <ExternalLinkIcon className="size-4" />
       </TextLink>
-      . NTU states that all dates may change. There are no classes on public holidays,
+      . GW states that all dates may change. There are no classes on public holidays,
       and a Sunday holiday moves to the Monday after it.
     </p>
     <ul aria-label="Calendar downloads" class="flex flex-wrap gap-x-4 gap-y-2">
@@ -138,7 +138,7 @@ const structuredData = latest
       </li>
       <li>
         <TextLink href={OFFICIAL_PAGE} className={EXTERNAL}>
-          All NTU calendars
+          All GW calendars
           <ExternalLinkIcon className="size-4" />
         </TextLink>
       </li>

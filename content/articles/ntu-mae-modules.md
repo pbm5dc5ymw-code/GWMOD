@@ -1,19 +1,19 @@
 ---
-title: "NTU MAE Modules: Courses Offered by the School of Mechanical & Aerospace Engineering (AY2026/2027 Semester 2)"
-description: "A complete list of NTU MAE (Mechanical & Aerospace Engineering) modules for AY2026/2027 Semester 2: mechanics, thermodynamics, aerospace, and design tracks, with AU and how to browse them on NTUMods."
+title: "GW MAE Modules: Courses Offered by the School of Mechanical & Aerospace Engineering (AY2026/2027 Semester 2)"
+description: "A complete list of GW MAE (Mechanical & Aerospace Engineering) modules for AY2026/2027 Semester 2: mechanics, thermodynamics, aerospace, and design tracks, with AU and how to browse them on GWMods."
 date: "2026-08-06"
 updated: "2026-10-15"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "MAE modules"
 tags: ["ntu mae modules", "ntu mechanical engineering modules", "mechanical and aerospace engineering ntu", "ntu mae curriculum", "ntu me modules", "mae ntu courses"]
 ---
 
-# NTU MAE Modules: Courses Offered by the School of Mechanical & Aerospace Engineering (AY2026/2027 Semester 2)
+# GW MAE Modules: Courses Offered by the School of Mechanical & Aerospace Engineering (AY2026/2027 Semester 2)
 
-The School of Mechanical & Aerospace Engineering (MAE) uses the module code prefix **MA** (with some shared foundation modules under **EG**, **CC**, and **FE**). This page lists MAE modules available in AY2026/2027 Semester 2, grouped by track, and how to browse them on NTUMods.
+The School of Mechanical & Aerospace Engineering (MAE) uses the module code prefix **MA** (with some shared foundation modules under **EG**, **CC**, and **FE**). This page lists MAE modules available in AY2026/2027 Semester 2, grouped by track, and how to browse them on GWMods.
 
-> **Browse all MAE modules on NTUMods:** Use the [Module Browser filtered to MAE](/mods?moduleFaculty=ME), or search by prefix `MA`.
+> **Browse all MAE modules on GWMods:** Use the [Module Browser filtered to MAE](/mods?moduleFaculty=ME), or search by prefix `MA`.
 
 ## Foundation & first-year modules
 
@@ -108,23 +108,23 @@ The School of Mechanical & Aerospace Engineering (MAE) uses the module code pref
 
 The **RE**-prefix modules belong to the Renaissance Engineering Programme, a joint MAE track with a design and interdisciplinary focus, check your programme structure to confirm whether these apply to you.
 
-## How to browse NTU MAE modules on NTUMods
+## How to browse GW MAE modules on GWMods
 
 1. Go to the [Module Browser filtered to MAE](/mods?moduleFaculty=ME)
 2. Or search by prefix `MA` for the main mechanical/aerospace track, `RE` for Renaissance Engineering
 3. Each module page shows prerequisites, exclusions, index timeslots, venues, and exam dates for the current semester
 
-Add modules to your [timetable](/timetable) to check clashes before STARS opens, see [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full pre-registration workflow.
+Add modules to your [timetable](/timetable) to check clashes before STARS opens, see [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full pre-registration workflow.
 
 ## Frequently asked questions
 
 ### Why does MAE use the "ME" code instead of "MAE"?
 
-NTU's internal faculty code for the School of Mechanical & Aerospace Engineering is `ME`, while the module code prefix used on most modules is `MA`. The school itself is commonly referred to as MAE in its full name.
+GW's internal faculty code for the School of Mechanical & Aerospace Engineering is `ME`, while the module code prefix used on most modules is `MA`. The school itself is commonly referred to as MAE in its full name.
 
-### How many MAE modules does NTU offer in AY2026/2027 Semester 2?
+### How many MAE modules does GW offer in AY2026/2027 Semester 2?
 
-NTUMods shows approximately 61 MAE modules for AY2026/2027 Semester 2. Check the [Module Browser](/mods?moduleFaculty=ME) for the current live list, since offerings change each semester.
+GWMods shows approximately 61 MAE modules for AY2026/2027 Semester 2. Check the [Module Browser](/mods?moduleFaculty=ME) for the current live list, since offerings change each semester.
 
 ### What is the difference between the general MAE track and Aerospace Engineering?
 

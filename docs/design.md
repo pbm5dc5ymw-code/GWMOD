@@ -1,6 +1,6 @@
 # Design rules
 
-Part of [NTUMods](../README.md). Read this before changing anything visible. Every rule here was applied across the site; breaking one brings back an inconsistency someone already fixed. If a rule does not fit your case, change the rule here in the same change and say why, rather than working around it in one file.
+Part of [GWMods](../README.md). Read this before changing anything visible. Every rule here was applied across the site; breaking one brings back an inconsistency someone already fixed. If a rule does not fit your case, change the rule here in the same change and say why, rather than working around it in one file.
 
 Exempt everywhere unless a rule says otherwise: the timetable grid (and its miniature previews in settings and on `/tools`), the campus map (including the map guide's copies of map controls), the landing page's illustrations and display headings, and brand logos in `brand-icons.tsx`. They have fixed space or their own interaction model.
 
@@ -143,7 +143,7 @@ Focus and cursor:
 
 ## Navbar
 
-- Top-level items come from `siteConfig.navLinks`. A dropdown's contents live in `components/nav/menus.ts`: `list` menus (icon rows with one line each, for places to go) or `cards` menus (a 2-column grid for things you use: a name, what it does, a fact such as time or "NTU login", and a "Guide" link when a how-to article exists). Either can have a grey side list (`aside`). Every item needs context: no tile with a name alone.
+- Top-level items come from `siteConfig.navLinks`. A dropdown's contents live in `components/nav/menus.ts`: `list` menus (icon rows with one line each, for places to go) or `cards` menus (a 2-column grid for things you use: a name, what it does, a fact such as time or "GW login", and a "Guide" link when a how-to article exists). Either can have a grey side list (`aside`). Every item needs context: no tile with a name alone.
 - Numbers in menus (module counts per type) and the semester popover come from `public/data/api/status.json` (built by `scripts/build-static-data.mts`), fetched the first time a menu that shows them opens. Date-dependent text ("Teaching week 5", from `lib/semester-weeks.ts`; "Updated 3 days ago") is set after mount, never during render. The "updated" date (`lib/server/data-updates.ts`, also used by `/developers/freshness`) is the newer of the data files' git date and the newest changelog release with a "Data" item; CI clones are shallow, so there only the changelog counts. A data refresh needs a "Data" changelog item for the date to move.
 - Panels size to their content. Each column has a floor and a ceiling in `mega-menu.tsx` (list columns 15 to 18rem, cards 15rem, side lists 12 to 14rem), so a short menu does not look cramped and a long description truncates. The navbar measures the open panel and places it under its trigger, 16px inside the window. When switching menus, the panel position and size transition together as the contents crossfade.
 - Breakpoints: below `sm` the bar shows the logo and wordmark only, with every item in the menu drawer. From `sm` the items that fit show beside the logo; from `md` the rest move under "More" and the drawer button goes. Order `navLinks` by importance, since the last items are the first to go.
@@ -169,7 +169,7 @@ The strip is the only element above dialogs that touches the top edge (toasts ar
 - Sentence case for every heading, label, button and dialog title. Title Case only for names: article titles, tools ("CGPA Planner"), documents ("Privacy Policy", "Terms of Use").
 - No em dashes. Use a colon, a comma or two sentences.
 - Toasts: `toast.success` for a done action in "Thing done" form ("Link copied", "Duplicated to Plan 2"); `toast.error` with "Could not … ." or "Something went wrong. Try again later."; `toast.info` for hints ("Add modules to your timetable first"). One sentence has no full stop; two sentences do.
-- Links to official NTU pages are checked live before they are added; do not write a URL from memory.
+- Links to official GW pages are checked live before they are added; do not write a URL from memory.
 
 ## Before you finish a UI change
 

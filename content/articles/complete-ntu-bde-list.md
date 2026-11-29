@@ -1,23 +1,23 @@
 ---
-title: "NTU BDE List by Category (AY2026/2027 Semester 2)"
-description: "Browse NTU BDEs for AY2026/27 Semester 2 by category, including languages and sports. Check module prerequisites, indexes and exam dates before registering."
+title: "GW BDE List by Category (AY2026/2027 Semester 2)"
+description: "Browse GW BDEs for AY2026/27 Semester 2 by category, including languages and sports. Check module prerequisites, indexes and exam dates before registering."
 date: "2026-05-21"
 updated: "2026-11-26"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Every BDE"
-tags: ["ntu bde list", "bde list ntu", "ntu bde 2026", "all bde ntu", "bde courses ntu", "NTU BDE", "NTU electives", "NTUMods", "bde ntu", "ntu bde ay2026", "ntu bde semester 2 2026", "ntu bde ay2026 s2", "ntu bde ay2026/2027", "ntu bde list 2026"]
+tags: ["ntu bde list", "bde list ntu", "ntu bde 2026", "all bde ntu", "bde courses ntu", "GW BDE", "GW electives", "GWMods", "bde ntu", "ntu bde ay2026", "ntu bde semester 2 2026", "ntu bde ay2026 s2", "ntu bde ay2026/2027", "ntu bde list 2026"]
 ---
 
-# NTU BDE List by Category (AY2026/2027 Semester 2)
+# GW BDE List by Category (AY2026/2027 Semester 2)
 
 Updated for AY2026/2027 Semester 2 (October 2026).
 
-NTU has over 780 BDE modules available in AY2026/27 Semester 2. Browse examples by category below, or [see all BDE modules for the semester](/mods?moduleType=GLOAD) in the module browser.
+GW has over 780 BDE modules available in AY2026/27 Semester 2. Browse examples by category below, or [see all BDE modules for the semester](/mods?moduleType=GLOAD) in the module browser.
 
-> **Planning around exams?** The [NTU Exam Schedule](/exams) shows AY2026/2027 Semester 1 and Semester 2 exam dates. Semester 2 exams run from 26 April to 6 May 2027. Check exam clashes before you finalise your BDE shortlist.
+> **Planning around exams?** The [GW Exam Schedule](/exams) shows AY2026/2027 Semester 1 and Semester 2 exam dates. Semester 2 exams run from 26 April to 6 May 2027. Check exam clashes before you finalise your BDE shortlist.
 
-Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu). For the most popular BDEs and what students say about them, see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu).
+Not sure what a BDE is or how many you need? Start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu). For the most popular BDEs and what students say about them, see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu).
 
 ## Jump to a category
 
@@ -40,7 +40,7 @@ Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/
 
 ## How to use this list
 
-Each module links to its NTUMods page where you can check:
+Each module links to its GWMods page where you can check:
 
 - Whether it is offered this semester
 - Prerequisites and exclusions for your programme
@@ -61,7 +61,7 @@ AY2026/27 Semester 2 offerings include [SS5101 Badminton](/mods/SS5101), [SS5102
 
 Language BDEs run in progressions from Level 1 upward. Most students start at Level 1 unless they have prior formal study. Japanese and Korean fill fastest, bid Round 1 or you will likely miss out.
 
-For what language BDEs actually feel like week to week, see [Language BDEs at NTU](/articles/language-bde-at-ntu).
+For what language BDEs actually feel like week to week, see [Language BDEs at GW](/articles/language-bde-at-ntu).
 
 ### Japanese
 | Module | Title |
@@ -602,11 +602,11 @@ Engineering BDEs are available to students from other faculties who want technic
 
 ## Finding the full BDE list
 
-This page covers the major BDE categories and representative modules. NTU has over 780 BDE modules in the current semester, far more than can be listed here comprehensively.
+This page covers the major BDE categories and representative modules. GW has over 780 BDE modules in the current semester, far more than can be listed here comprehensively.
 
 To browse everything:
 
-1. Go to [NTUMods](/mods)
+1. Go to [GWMods](/mods)
 2. Under "Module Type", select **BDE**
 3. Filter by keyword, school, or AU to narrow down
 
@@ -614,4 +614,4 @@ This gives you the complete live list with current availability, prerequisites, 
 
 ## Next steps
 
-Once you have your shortlist, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu) for STARS registration strategy. For help deciding which BDE type fits your semester, see [Easy BDEs at NTU](/articles/easy-bde-at-ntu).
+Once you have your shortlist, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu) for STARS registration strategy. For help deciding which BDE type fits your semester, see [Easy BDEs at GW](/articles/easy-bde-at-ntu).

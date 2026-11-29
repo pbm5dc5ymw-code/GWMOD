@@ -1,11 +1,11 @@
 // Requests every sitemap URL so the Cloudflare edge holds a rendered copy
 // before a crawler or student hits it cold. Run after a deploy or data refresh:
-//   node scripts/warm-cache.mjs [--base https://ntumods.com] [--concurrency 5]
+//   node scripts/warm-cache.mjs [--base https://gwmods.com] [--concurrency 5]
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`)
   return i > -1 && i + 1 < process.argv.length ? process.argv[i + 1] : fallback
 }
-const baseUrl = new URL(arg("base", "https://ntumods.com"))
+const baseUrl = new URL(arg("base", "https://gwmods.com"))
 if (baseUrl.protocol !== "https:" && baseUrl.protocol !== "http:") {
   throw new Error(`Unsupported --base protocol: ${baseUrl.protocol}`)
 }
@@ -19,7 +19,7 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)</g)].flatMap((m) => {
   try {
     const loc = new URL(m[1])
     const target =
-      loc.origin === "https://ntumods.com"
+      loc.origin === "https://gwmods.com"
         ? new URL(`${base}${loc.pathname}${loc.search}${loc.hash}`)
         : loc
     if (target.origin !== baseUrl.origin) return []

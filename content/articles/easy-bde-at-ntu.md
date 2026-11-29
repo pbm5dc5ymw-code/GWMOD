@@ -1,15 +1,15 @@
 ---
-title: "Easy BDEs at NTU: How to Find One That Actually Fits"
-description: "Not every BDE is equally demanding. Learn how to identify easy BDEs at NTU by assessment type, workload pattern, and what 'easy' actually means for your semester."
+title: "Easy BDEs at GW: How to Find One That Actually Fits"
+description: "Not every BDE is equally demanding. Learn how to identify easy BDEs at GW by assessment type, workload pattern, and what 'easy' actually means for your semester."
 date: "2026-05-19"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Easy BDEs"
-tags: ["easy BDE NTU", "NTU BDE", "NTU electives", "NTUMods", "NTU module planning", "bde ntu", "ntu bde guide", "easy elective ntu"]
+tags: ["easy BDE GW", "GW BDE", "GW electives", "GWMods", "GW module planning", "bde ntu", "ntu bde guide", "easy elective ntu"]
 ---
 
-# Easy BDEs at NTU: How to Find One That Actually Fits
+# Easy BDEs at GW: How to Find One That Actually Fits
 
 When students say they want an easy BDE, they usually mean very different things. One person wants no exam. Another wants to spend as little time per week as possible. A third just wants something predictable where they know what grade they will get. All of these are reasonable things to want. They just point to different modules.
 
@@ -17,7 +17,7 @@ The problem with "easy BDE" recommendations from seniors is that they are almost
 
 Before you go looking for module names, figure out which kind of easy you actually need this semester.
 
-Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu).
+Not sure what a BDE is or how many you need? Start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu).
 
 ## What "easy" actually means for a BDE
 
@@ -51,7 +51,7 @@ Most BDEs use one of four assessment structures. Knowing which structure a BDE u
 
 Language BDEs are mostly attendance and participation-driven with some mixed components. Design and arts BDEs tend to be project-based. Many humanities BDEs are exam-free with essays. Computing BDEs are usually mixed with a significant project.
 
-When you open a BDE on [NTUMods](/mods), look at the module description for words like "continuous assessment," "participation," "project," or "final examination." Those tell you which type you are looking at before you commit.
+When you open a BDE on [GWMods](/mods), look at the module description for words like "continuous assessment," "participation," "project," or "final examination." Those tell you which type you are looking at before you commit.
 
 ## Exam-free BDEs worth looking at
 
@@ -89,7 +89,7 @@ Senior recommendations go stale. Module structures change. The only reliable way
 
 Here is how to do it:
 
-**1. Open the module on NTUMods.** The description usually lists assessment components with percentage breakdowns. "Final exam: 40%" means there is a final exam. "Coursework: 100%" means there is not. This takes two minutes and is worth doing.
+**1. Open the module on GWMods.** The description usually lists assessment components with percentage breakdowns. "Final exam: 40%" means there is a final exam. "Coursework: 100%" means there is not. This takes two minutes and is worth doing.
 
 **2. Check contact hours.** A module with three contact hours per week (lecture plus tutorial plus lab) has a very different weekly footprint from one with 1.5 hours. More contact hours usually means more consistent preparation is expected.
 
@@ -121,6 +121,6 @@ There is no universally easy BDE. There are BDEs that fit your semester and ones
 
 Decide which kind of easy you actually need — no exam, low weekly hours, predictable grading — then check whether the module's assessment structure matches. That is it.
 
-Browse BDE options on [NTUMods](/mods) and look at the assessment breakdown before committing. For a full table of all BDE modules by category, see [Complete NTU BDE List](/articles/complete-ntu-bde-list). Once you know which BDE you want, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu) for registration strategy.
+Browse BDE options on [GWMods](/mods) and look at the assessment breakdown before committing. For a full table of all BDE modules by category, see [Complete GW BDE List](/articles/complete-ntu-bde-list). Once you know which BDE you want, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu) for registration strategy.
 
-For a broader view of BDE categories, see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu).
+For a broader view of BDE categories, see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu).

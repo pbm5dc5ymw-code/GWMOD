@@ -43,6 +43,6 @@ export function toModuleJson({
     },
     otherSemesters,
     exam,
-    url: `https://ntumods.com/mods/${moduleData.code}`
+    url: `https://gwmods.com/mods/${moduleData.code}`
   }
 }

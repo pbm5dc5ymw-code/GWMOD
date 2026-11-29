@@ -79,7 +79,7 @@ test("advertises the MCP endpoint through both server card URLs", async ({
   expect(res.headers()["access-control-allow-origin"]).toBe("*")
   const card = await res.json()
   expect(card.remotes).toEqual([
-    { type: "streamable-http", url: "https://ntumods.com/mcp" }
+    { type: "streamable-http", url: "https://gwmods.com/mcp" }
   ])
 
   const alias = await request.get("/.well-known/mcp.json", { maxRedirects: 0 })
@@ -90,7 +90,7 @@ test("advertises the MCP endpoint through both server card URLs", async ({
   expect((await catalog.json()).entries).toContainEqual(
     expect.objectContaining({
       type: "application/mcp-server-card+json",
-      url: `https://ntumods.com${cardPath}`
+      url: `https://gwmods.com${cardPath}`
     })
   )
 })

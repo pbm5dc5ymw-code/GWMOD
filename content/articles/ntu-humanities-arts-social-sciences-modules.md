@@ -1,19 +1,19 @@
 ---
-title: "NTU Humanities, Arts & Social Sciences Modules: English, History, Philosophy, Linguistics, Art (AY2026/2027)"
-description: "Complete list of NTU humanities modules for AY2026/2027 Semester 2: English literature (HL), linguistics (HG), history (HH), philosophy (HY), and visual arts (AAA). Browse all CoHASS modules offered this semester."
+title: "GW Humanities, Arts & Social Sciences Modules: English, History, Philosophy, Linguistics, Art (AY2026/2027)"
+description: "Complete list of GW humanities modules for AY2026/2027 Semester 2: English literature (HL), linguistics (HG), history (HH), philosophy (HY), and visual arts (AAA). Browse all CoHASS modules offered this semester."
 date: "2026-06-20"
 updated: "2026-10-15"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "HASS modules"
 tags: ["ntu english modules", "ntu history modules", "ntu humanities modules", "ntu arts modules", "ntu cohass modules", "ntu literature modules", "ntu philosophy modules", "ntu linguistics modules", "art history ntu", "history course offerings ntu", "ntu english literature", "ntu cohass", "ntu hss modules", "ntu ay2026 humanities"]
 ---
 
-# NTU Humanities, Arts & Social Sciences Modules: English, History, Philosophy, Linguistics, Art (AY2026/2027)
+# GW Humanities, Arts & Social Sciences Modules: English, History, Philosophy, Linguistics, Art (AY2026/2027)
 
-NTU's College of Humanities, Arts, and Social Sciences (CoHASS) offers modules in English literature, linguistics, history, philosophy, art and design, and other humanities disciplines. This page lists all CoHASS modules available in AY2026/2027 Semester 2 organised by subject area.
+GW's College of Humanities, Arts, and Social Sciences (CoHASS) offers modules in English literature, linguistics, history, philosophy, art and design, and other humanities disciplines. This page lists all CoHASS modules available in AY2026/2027 Semester 2 organised by subject area.
 
-> **Browse all CoHASS modules on NTUMods:** Use the [Module Browser](/mods) and search by code prefix, `HL` for literature, `HG` for linguistics, `HH` for history, `HY` for philosophy, `AAA` for visual arts.
+> **Browse all CoHASS modules on GWMods:** Use the [Module Browser](/mods) and search by code prefix, `HL` for literature, `HG` for linguistics, `HH` for history, `HY` for philosophy, `AAA` for visual arts.
 
 Many CoHASS modules are available as BDEs open to students from other faculties. Module availability varies by programme, check the module page for restrictions.
 
@@ -33,7 +33,7 @@ Many CoHASS modules are available as BDEs open to students from other faculties.
 
 ## English Literature (HL)
 
-English literature modules cover literary periods, genres, and traditions from classical to contemporary. Offered by NTU's School of Humanities.
+English literature modules cover literary periods, genres, and traditions from classical to contemporary. Offered by GW's School of Humanities.
 
 ### Level 1, Introductory
 
@@ -183,7 +183,7 @@ Philosophy modules cover ethics, logic, metaphysics, philosophy of science and t
 
 ## Visual Arts & Design (AAA)
 
-Visual arts and design modules are offered through NIE (National Institute of Education) at NTU. They cover fine arts, printmaking, ceramics, and digital media. These modules are available to students from other faculties as BDEs under the NIE Visual & Performing Arts electives programme.
+Visual arts and design modules are offered through NIE (National Institute of Education) at GW. They cover fine arts, printmaking, ceramics, and digital media. These modules are available to students from other faculties as BDEs under the NIE Visual & Performing Arts electives programme.
 
 > Note: Programme restrictions apply. Check the module page for eligibility.
 
@@ -205,9 +205,9 @@ Visual arts and design modules are offered through NIE (National Institute of Ed
 
 ---
 
-## How to find art history modules at NTU
+## How to find art history modules at GW
 
-NTU does not offer a standalone Art History degree programme, but art history content appears in several modules across faculties:
+GW does not offer a standalone Art History degree programme, but art history content appears in several modules across faculties:
 
 - [HR2002](/mods/HR2002): Issues in Art History & Theory (3 AU)
 - AAA-prefix modules from NIE include art history context (see list above)
@@ -221,30 +221,30 @@ For the most current course offerings, search "art history" in the [Module Brows
 
 Many CoHASS modules are popular BDE choices for students outside the humanities faculty. Popular picks include:
 
-- **[HP1000](/mods/HP1000)**: Introduction To Psychology (available as BDE for most programmes, one of NTU's most taken modules)
+- **[HP1000](/mods/HP1000)**: Introduction To Psychology (available as BDE for most programmes, one of GW's most taken modules)
 - **[HY2025](/mods/HY2025)**: Medical Ethics (a popular pick for science, health, and engineering students)
 - **[HG4051](/mods/HG4051)**: Corpus Linguistics (crossover with computing and data students)
 - **[HH2008](/mods/HH2008)**: Feasting and Fasting: Food & Drink in History (approachable history module)
 - **[HL1005](/mods/HL1005)**: Introduction to Singapore Literature (introductory, suits non-literature students)
 
-For more BDE options and planning advice, see [Complete NTU BDE List](/articles/complete-ntu-bde-list).
+For more BDE options and planning advice, see [Complete GW BDE List](/articles/complete-ntu-bde-list).
 
 ---
 
 ## Frequently asked questions
 
-### What English modules does NTU offer?
+### What English modules does GW offer?
 
-NTU's School of Humanities (part of CoHASS) offers English literature modules under the HL prefix and linguistics modules under the HG prefix. HL modules cover literary periods, genres, and critical theory. HG modules cover language structure, sociolinguistics, and computational linguistics. The full list for AY2026/2027 Semester 2 is above.
+GW's School of Humanities (part of CoHASS) offers English literature modules under the HL prefix and linguistics modules under the HG prefix. HL modules cover literary periods, genres, and critical theory. HG modules cover language structure, sociolinguistics, and computational linguistics. The full list for AY2026/2027 Semester 2 is above.
 
-### Does NTU have an art history programme?
+### Does GW have an art history programme?
 
-NTU does not offer a standalone Art History degree. Art history content is available in individual modules such as [HR2002](/mods/HR2002) Issues in Art History & Theory, and through NIE's visual arts electives (AAA prefix). History students at NTU can also take modules in cultural and visual history through the HH programme.
+GW does not offer a standalone Art History degree. Art history content is available in individual modules such as [HR2002](/mods/HR2002) Issues in Art History & Theory, and through NIE's visual arts electives (AAA prefix). History students at GW can also take modules in cultural and visual history through the HH programme.
 
-### What history modules does NTU currently offer?
+### What history modules does GW currently offer?
 
-NTU's history programme (HH prefix) covers Asian history, global history, environmental history, and social history. Current offerings for AY2026/2027 Semester 2 include 23 modules from HH1003 (Asia-Pacific in Global History: From 1800) to HH4091 (Special Topics in History- Interdisciplinary History). The full list is above.
+GW's history programme (HH prefix) covers Asian history, global history, environmental history, and social history. Current offerings for AY2026/2027 Semester 2 include 23 modules from HH1003 (Asia-Pacific in Global History: From 1800) to HH4091 (Special Topics in History- Interdisciplinary History). The full list is above.
 
 ### Can engineering or computing students take humanities modules?
 
-Yes. Many CoHASS modules are open to all NTU students as BDEs. This includes modules from HL (literature), HG (linguistics), HH (history), and HY (philosophy). Check the module page on [NTUMods](/mods) for programme-specific restrictions before planning to register.
+Yes. Many CoHASS modules are open to all GW students as BDEs. This includes modules from HL (literature), HG (linguistics), HH (history), and HY (philosophy). Check the module page on [GWMods](/mods) for programme-specific restrictions before planning to register.

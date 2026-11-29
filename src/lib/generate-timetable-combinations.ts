@@ -240,7 +240,7 @@ function timeslotShape(slots: Index[]): string {
 }
 
 /**
- * Keep one index per distinct slot shape. NTU modules routinely carry dozens of
+ * Keep one index per distinct slot shape. GW modules routinely carry dozens of
  * index numbers sharing the same lecture/tutorial slots; in unique mode those
  * are interchangeable, so exploring one of each shrinks the branching factor
  * enough to reach genuinely different layouts inside the time budget.

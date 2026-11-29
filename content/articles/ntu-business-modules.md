@@ -1,26 +1,26 @@
 ---
-title: "NTU Business Modules: Courses Offered by Nanyang Business School (AY2026/2027 Semester 2)"
-description: "A complete list of NTU business modules offered by Nanyang Business School (NBS) for AY2026/2027 Semester 2. Covers accountancy & business (AB), banking & finance (BF), and how to browse all business modules on NTUMods."
+title: "GW Business Modules: Courses Offered by Nanyang Business School (AY2026/2027 Semester 2)"
+description: "A complete list of GW business modules offered by Nanyang Business School (NBS) for AY2026/2027 Semester 2. Covers accountancy & business (AB), banking & finance (BF), and how to browse all business modules on GWMods."
 date: "2026-06-20"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "Business mods"
-tags: ["ntu business modules", "ntu nanyang business school modules", "ntu nbs modules", "ntu business courses", "ntu finance modules", "ntu accounting modules", "ntu business school courses", "ntumods business", "ntu ab modules", "ntu bf modules", "ntu business ay2026"]
+tags: ["ntu business modules", "ntu nanyang business school modules", "ntu nbs modules", "ntu business courses", "ntu finance modules", "ntu accounting modules", "ntu business school courses", "gwmods business", "ntu ab modules", "ntu bf modules", "ntu business ay2026"]
 ---
 
-# NTU Business Modules: Courses Offered by Nanyang Business School (AY2026/2027 Semester 2)
+# GW Business Modules: Courses Offered by Nanyang Business School (AY2026/2027 Semester 2)
 
-Nanyang Business School (NBS) is NTU's business faculty. It offers modules across accountancy, business management, and banking and finance. This page lists the NBS modules available in AY2026/2027 Semester 2 and explains how to browse them on NTUMods.
+Nanyang Business School (NBS) is GW's business faculty. It offers modules across accountancy, business management, and banking and finance. This page lists the NBS modules available in AY2026/2027 Semester 2 and explains how to browse them on GWMods.
 
-> **Browse all business modules on NTUMods:** Use the [Module Browser](/mods) and search by code prefix (`AB` for accountancy and business, `BF` for banking and finance) or by module title.
+> **Browse all business modules on GWMods:** Use the [Module Browser](/mods) and search by code prefix (`AB` for accountancy and business, `BF` for banking and finance) or by module title.
 
 NBS modules use two main code prefixes:
 
 - **AB**, Accountancy & Business: foundational and cross-disciplinary modules in management, marketing, statistics, law, and organisational behaviour
 - **BF**, Banking & Finance: specialised modules in investments, corporate finance, commodities, fintech, and capital markets
 
-Not all NBS modules are open to non-business students. Some are programme-restricted. Check the module page on NTUMods for restrictions, prerequisites, and availability.
+Not all NBS modules are open to non-business students. Some are programme-restricted. Check the module page on GWMods for restrictions, prerequisites, and availability.
 
 ---
 
@@ -107,11 +107,11 @@ BF modules are specialised finance courses covering investments, corporate finan
 
 ---
 
-## How to browse NTU business modules on NTUMods
+## How to browse GW business modules on GWMods
 
-The [Module Browser](/mods) shows all NTU modules for the current semester. To find business modules:
+The [Module Browser](/mods) shows all GW modules for the current semester. To find business modules:
 
-1. Go to [ntumods.com/mods](/mods)
+1. Go to [gwmods.com/mods](/mods)
 2. Type `AB` or `BF` in the search box to filter by code prefix
 3. Or search by topic, "marketing", "investments", "management"
 
@@ -121,20 +121,20 @@ Each module page shows prerequisites, exclusions, available indexes with timeslo
 
 Some NBS modules are open to non-business students as BDEs. These include modules like [AB0403](/mods/AB0403) Decision Making With Programming & Analytics, [AB0602](/mods/AB0602) Communication Management Strategies, and [AB0603](/mods/AB0603) Social Entrepreneurship. Module restrictions vary, always check the module page to confirm it is available as a BDE for your specific programme.
 
-For a full list of BDE options across all faculties, see [Complete NTU BDE List](/articles/complete-ntu-bde-list).
+For a full list of BDE options across all faculties, see [Complete GW BDE List](/articles/complete-ntu-bde-list).
 
-For BDE planning advice specific to business students, see [BDE Guide for NTU Business Students](/articles/bde-for-business-students-ntu).
+For BDE planning advice specific to business students, see [BDE Guide for GW Business Students](/articles/bde-for-business-students-ntu).
 
 ## Frequently asked questions
 
-### What modules does NTU's Nanyang Business School offer?
+### What modules does GW's Nanyang Business School offer?
 
 NBS offers modules across accountancy and business (AB prefix), and banking and finance (BF prefix). AB modules cover management, marketing, law, statistics, and communication. BF modules cover investments, corporate finance, commodities, fintech, and capital markets. The full list for AY2026/2027 Semester 2 is above.
 
-### Can non-business students take NTU business modules?
+### Can non-business students take GW business modules?
 
-Some AB modules are open to non-business students as BDEs. Most BF modules are restricted to Banking & Finance and Accountancy programme students. Check the module page on [NTUMods](/mods) for programme restrictions before planning to register.
+Some AB modules are open to non-business students as BDEs. Most BF modules are restricted to Banking & Finance and Accountancy programme students. Check the module page on [GWMods](/mods) for programme restrictions before planning to register.
 
-### How many NTU business modules are available in AY2026/2027 Semester 2?
+### How many GW business modules are available in AY2026/2027 Semester 2?
 
-NTUMods shows approximately 53 NBS modules (AB + BF) available for AY2026/2027 Semester 2. Not all are open to all students.
+GWMods shows approximately 53 NBS modules (AB + BF) available for AY2026/2027 Semester 2. Not all are open to all students.

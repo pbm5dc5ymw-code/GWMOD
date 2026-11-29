@@ -71,7 +71,7 @@ describe("/calendar.ics", () => {
     const response = await GET({} as Parameters<typeof GET>[0])
     const ics = await response.text()
     expect(response.headers.get("Content-Type")).toContain("text/calendar")
-    expect(ics).toContain("X-WR-CALNAME:NTU academic calendar")
+    expect(ics).toContain("X-WR-CALNAME:GW academic calendar")
     expect(ics).toContain("REFRESH-INTERVAL;VALUE=DURATION:P1D")
     expect(ics).toContain("SUMMARY:Recess week")
   })

@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
         name,
         type: "skill-md",
         description:
-          "Look up NTU modules, class indexes and exam timetables using NTUMods public data.",
+          "Look up GW modules, class indexes and exam timetables using GWMods public data.",
         url: `${siteConfig.url}${path}`,
         digest: `sha256:${createHash("sha256").update(artifact).digest("hex")}`
       }

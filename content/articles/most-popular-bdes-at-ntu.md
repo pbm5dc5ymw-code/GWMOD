@@ -1,25 +1,25 @@
 ---
-title: "Most Popular BDEs at NTU"
-description: "Explore popular NTU BDEs, compare why students choose them, what to watch out for, and how to pick an elective that fits your workload and timetable."
+title: "Most Popular BDEs at GW"
+description: "Explore popular GW BDEs, compare why students choose them, what to watch out for, and how to pick an elective that fits your workload and timetable."
 date: "2026-04-29"
 updated: "2026-10-15"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Popular BDEs"
-tags: ["NTU BDE", "popular BDE NTU", "NTU electives", "NTUMods", "NTU electives guide", "ntu bde list", "bde list ntu", "bde courses ntu", "bde ntu"]
+tags: ["GW BDE", "popular BDE GW", "GW electives", "GWMods", "GW electives guide", "ntu bde list", "bde list ntu", "bde courses ntu", "bde ntu"]
 ---
 
-# Most Popular BDEs at NTU
+# Most Popular BDEs at GW
 
-If you are a freshman at NTU, one of the first things you will eventually hear from seniors is some variation of:
+If you are a freshman at GW, one of the first things you will eventually hear from seniors is some variation of:
 
 > Just take a popular BDE.
 
 That sounds useful until you realise nobody explains what that actually means.
 
-This is the NTU BDE list students actually use — a breakdown by category, with real module examples and honest context on what each type involves. For a full table of every BDE module organised by category, see [Complete NTU BDE List](/articles/complete-ntu-bde-list).
+This is the GW BDE list students actually use — a breakdown by category, with real module examples and honest context on what each type involves. For a full table of every BDE module organised by category, see [Complete GW BDE List](/articles/complete-ntu-bde-list).
 
-What makes a BDE "popular" at NTU usually comes down to one or more of these reasons:
+What makes a BDE "popular" at GW usually comes down to one or more of these reasons:
 
 - The workload is manageable
 - The grading is predictable
@@ -44,7 +44,7 @@ If you do not want to read the whole thing and just want to skip to the BDE type
 | Design and creative BDEs                | [Go](#7-design-and-creative-bdes)                     |
 | Which BDE should freshmen take?         | [Go](#which-type-of-popular-bde-should-freshmen-take) |
 
-## What makes a BDE popular at NTU?
+## What makes a BDE popular at GW?
 
 Students usually call a BDE popular when it has one or more of these traits:
 
@@ -58,13 +58,13 @@ Students usually call a BDE popular when it has one or more of these traits:
 
 This is why popular BDEs tend to cluster around a few predictable categories.
 
-If you are looking for BDEs specifically by assessment type — exam-free, project-based, or low weekly commitment — see [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for that angle.
+If you are looking for BDEs specifically by assessment type — exam-free, project-based, or low weekly commitment — see [Easy BDEs at GW](/articles/easy-bde-at-ntu) for that angle.
 
-The linked modules below are real modules that appear in the current NTUMods data as BDE-style offerings. Availability, prerequisites, exclusions, and programme restrictions can still change, so always open the module page and check the latest details before planning around it.
+The linked modules below are real modules that appear in the current GWMods data as BDE-style offerings. Availability, prerequisites, exclusions, and programme restrictions can still change, so always open the module page and check the latest details before planning around it.
 
 ## 1. Language BDEs
 
-Language modules are some of the most consistently popular BDEs at NTU. NTU offers Japanese, Korean, French, German, Spanish, Malay, Arabic, Chinese, Tamil, and more — most at multiple proficiency levels from beginner upward. Most language BDEs run twice a week with formal attendance tracking, so they suit students who want consistent skill-building rather than a light or exam-free elective.
+Language modules are some of the most consistently popular BDEs at GW. GW offers Japanese, Korean, French, German, Spanish, Malay, Arabic, Chinese, Tamil, and more — most at multiple proficiency levels from beginner upward. Most language BDEs run twice a week with formal attendance tracking, so they suit students who want consistent skill-building rather than a light or exam-free elective.
 
 Common examples students usually look at include:
 
@@ -78,7 +78,7 @@ Common examples students usually look at include:
 - Spanish
 - Tamil (new from AY2026 Semester 1)
 
-Other languages offered include Italian, Thai, Vietnamese, Bahasa Indonesia, Hindi, and Singapore Sign Language. See [Language BDEs at NTU](/articles/language-bde-at-ntu) for the full breakdown.
+Other languages offered include Italian, Thai, Vietnamese, Bahasa Indonesia, Hindi, and Singapore Sign Language. See [Language BDEs at GW](/articles/language-bde-at-ntu) for the full breakdown.
 
 Real modules to browse:
 
@@ -108,11 +108,11 @@ Language BDEs feel productive. Even if they are not always the easiest, students
 
 Best for students who do not mind weekly consistency and want a skill they can actually use.
 
-For a full breakdown of how NTU's language level system works, which language to choose, and what the weekly commitment actually looks like, see [Language BDEs at NTU](/articles/language-bde-at-ntu).
+For a full breakdown of how GW's language level system works, which language to choose, and what the weekly commitment actually looks like, see [Language BDEs at GW](/articles/language-bde-at-ntu).
 
 ## 2. Psychology and social science BDEs
 
-Psychology is one of the most popular BDE directions at NTU, especially among students who want a contrast to their technical or business core. Modules cover educational psychology, developmental psychology, cognition, social behaviour, and decision-making. Assessment is typically essay or short-response based — individual work, no group projects — and the content feels more relatable than most degree modules.
+Psychology is one of the most popular BDE directions at GW, especially among students who want a contrast to their technical or business core. Modules cover educational psychology, developmental psychology, cognition, social behaviour, and decision-making. Assessment is typically essay or short-response based — individual work, no group projects — and the content feels more relatable than most degree modules.
 
 Students are usually drawn to modules related to:
 
@@ -345,7 +345,7 @@ A senior who loves essays will recommend very different BDEs from someone who ha
 
 ### Popular BDEs fill fast
 
-If everyone wants it, registration gets more competitive. Always shortlist backups. For STARS bidding strategy — when to bid, what to do if your first choice fills, and how add/drop works — see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+If everyone wants it, registration gets more competitive. Always shortlist backups. For STARS bidding strategy — when to bid, what to do if your first choice fills, and how add/drop works — see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).
 
 ### The best BDE is the one that fits your semester
 
@@ -353,7 +353,7 @@ A good BDE in one semester can be a terrible BDE in another.
 
 ## Final thoughts
 
-When NTU students talk about popular BDEs, they usually do not mean a secret list of free grades. They usually mean modules that are manageable, useful, interesting, or survivable.
+When GW students talk about popular BDEs, they usually do not mean a secret list of free grades. They usually mean modules that are manageable, useful, interesting, or survivable.
 
 Do not just ask what is popular. Ask what fits your semester best.
 

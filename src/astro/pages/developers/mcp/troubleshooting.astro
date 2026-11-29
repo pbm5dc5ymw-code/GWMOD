@@ -22,16 +22,16 @@ const problems = [
     id: "tools",
     title: "It connected, but the tools do not show up",
     body: [
-      "Turn the connector on for the chat. In Claude, click + in the chat box, open Connectors and switch NTUMods on.",
-      "In Cursor, open Customize and check the toggle. In VS Code, open Configure Tools in the Chat view and tick ntumods. In Codex, type /mcp.",
+      "Turn the connector on for the chat. In Claude, click + in the chat box, open Connectors and switch GWMods on.",
+      "In Cursor, open Customize and check the toggle. In VS Code, open Configure Tools in the Chat view and tick gwmods. In Codex, type /mcp.",
       "Restart the client, or start a new chat. Many clients read the tool list only when a chat begins."
     ]
   },
   {
     id: "ignored",
-    title: "The assistant answers without using NTUMods",
+    title: "The assistant answers without using GWMods",
     body: [
-      "Name the source in your question: “Use NTUMods to find the exam date for SC1004”.",
+      "Name the source in your question: “Use GWMods to find the exam date for SC1004”.",
       "Ask about something the tools cover: modules, class indexes and exams. They do not cover your timetable, grades or STARS."
     ]
   },
@@ -40,7 +40,7 @@ const problems = [
     title: "The answer is wrong or out of date",
     body: [
       "Ask which semester the answer is for. Every answer names one, and an assistant can pick an older one if you do not say.",
-      "Class changes made by NTU after the last data refresh are missing. The freshness page explains when the data updates.",
+      "Class changes made by GW after the last data refresh are missing. The freshness page explains when the data updates.",
       "Always check STARS before you register, bid or drop a module."
     ]
   },
@@ -80,8 +80,8 @@ const testCommand = `curl -s ${mcpUrl} \\
 ---
 
 <DevDocsLayout
-  title="NTUMods MCP troubleshooting"
-  description="Fixes for common NTUMods MCP problems: cannot connect, tools missing, wrong answers, rate limits and plan restrictions."
+  title="GWMods MCP troubleshooting"
+  description="Fixes for common GWMods MCP problems: cannot connect, tools missing, wrong answers, rate limits and plan restrictions."
   path="/developers/mcp/troubleshooting"
   eyebrow="MCP"
   heading="Troubleshooting"

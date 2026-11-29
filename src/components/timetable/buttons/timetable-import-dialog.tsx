@@ -67,7 +67,7 @@ const TimetableImportDialog = ({ open, onOpenChange }: Props) => {
       nested={false}
       title="Import timetable"
       showDescription
-      description="Paste a timetable code (starts with NTUMODS1-) or a share link."
+      description="Paste a timetable code (starts with GWMODS1-) or a share link."
       className="max-h-[90vh] overflow-y-auto sm:max-w-md">
       <div className="space-y-5">
         <ModalSection title="Timetable code">
@@ -75,7 +75,7 @@ const TimetableImportDialog = ({ open, onOpenChange }: Props) => {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             rows={4}
-            placeholder="NTUMODS1-…"
+            placeholder="GWMODS1-…"
             aria-invalid={isInvalid}
             className="resize-none font-mono text-xs break-all md:text-xs"
           />

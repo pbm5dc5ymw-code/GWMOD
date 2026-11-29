@@ -25,7 +25,7 @@ URLs and code samples are preserved as authored.
 
 HTML pages advertise their Markdown companion with a `rel="alternate"`
 link. Markdown frontmatter describes the canonical HTML URL and points to
-NTUMods' site search. It uses an article's
+GWMods' site search. It uses an article's
 published or modified date or a source-backed sitemap date for
 `last_updated`. A missing source date is represented as `null`.
 
@@ -56,7 +56,7 @@ content. Static and D1-backed module pages share the same module formatter.
 ## Serve Markdown at the HTML URL
 
 Once the build is live, add two **URL Rewrite Rules** in the
-`ntumods.com` zone. Choose **Custom filter expression** and preserve the
+`gwmods.com` zone. Choose **Custom filter expression** and preserve the
 query string for both.
 
 These Free-plan filters match a single media type of `text/markdown` or
@@ -68,7 +68,7 @@ For **Markdown for agents – homepage**, use the following filter and set
 **Path → Rewrite to → Static** to `/index.md`.
 
 ```text
-http.host eq "ntumods.com"
+http.host eq "gwmods.com"
 and http.request.method in {"GET" "HEAD"}
 and lower(trim(http.request.headers["accept"][0])) in {"text/markdown" "text/plain"}
 and http.request.uri.path eq "/"
@@ -78,7 +78,7 @@ For **Markdown for agents – pages**, use the following filter and set
 **Path → Rewrite to → Dynamic** to `concat(http.request.uri.path, ".md")`.
 
 ```text
-http.host eq "ntumods.com"
+http.host eq "gwmods.com"
 and http.request.method in {"GET" "HEAD"}
 and lower(trim(http.request.headers["accept"][0])) in {"text/markdown" "text/plain"}
 and not ends_with(http.request.uri.path, "/")
@@ -100,9 +100,9 @@ After activation, check the following requests in both orders to verify that
 cached HTML and Markdown stay separate.
 
 ```sh
-curl -fsSI https://ntumods.com/
-curl -fsSI -H 'Accept: text/markdown' https://ntumods.com/
-curl -fsSI https://ntumods.com/mods
-curl -fsSI -H 'Accept: text/markdown' https://ntumods.com/mods
-curl -fsSI -H 'Accept: text/plain' https://ntumods.com/mods
+curl -fsSI https://gwmods.com/
+curl -fsSI -H 'Accept: text/markdown' https://gwmods.com/
+curl -fsSI https://gwmods.com/mods
+curl -fsSI -H 'Accept: text/markdown' https://gwmods.com/mods
+curl -fsSI -H 'Accept: text/plain' https://gwmods.com/mods
 ```

@@ -4,7 +4,7 @@
  * Two carriers, one payload shape:
  *
  * - A link, where custom blocks ride along in the reserved `cb` query param
- * - A text bundle (`NTUMODS1-…`), for when the link would get unwieldy
+ * - A text bundle (`GWMODS1-…`), for when the link would get unwieldy
  *
  * Everything is packed as positional tuples before base64url-ing so the string
  * stays short enough to survive being pasted around.
@@ -15,7 +15,7 @@ export const CUSTOM_BLOCKS_PARAM = "cb"
 /** Query params on /share that are not module codes. */
 export const RESERVED_SHARE_PARAMS = new Set([CUSTOM_BLOCKS_PARAM])
 
-export const TEXT_BUNDLE_PREFIX = "NTUMODS1-"
+export const TEXT_BUNDLE_PREFIX = "GWMODS1-"
 
 // Guard rails so a hostile or corrupt payload can't blow up the app
 const MAX_COURSES = 30

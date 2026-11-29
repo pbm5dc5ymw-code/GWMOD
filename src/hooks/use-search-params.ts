@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const SEARCH_PARAMS_CHANGE_EVENT = "ntumods:search-params-change"
+const SEARCH_PARAMS_CHANGE_EVENT = "gwmods:search-params-change"
 
 const readSearchParams = () =>
   typeof window === "undefined"

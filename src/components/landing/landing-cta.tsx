@@ -18,7 +18,7 @@ const LandingCTA = ({ semesterLabel }: Props) => {
         <ChevronRight aria-hidden="true" className="-ml-1 size-4" />
       </a>
       <h1 className="mx-auto max-w-5xl text-3xl leading-[0.98] font-bold tracking-tighter min-[380px]:text-4xl md:text-5xl xl:mx-0 xl:text-6xl">
-        Build your NTU timetable
+        Build your GW timetable
       </h1>
 
       <p className="mx-auto mt-6 max-w-xl text-base md:text-lg xl:mx-0">

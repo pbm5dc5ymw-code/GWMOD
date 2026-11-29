@@ -91,7 +91,7 @@ export function metaProblems(s: SeoSnapshot, ref: PageRef): string[] {
 
   if (!s.title.trim()) out.push("empty <title>")
   if (PLACEHOLDER.test(s.title)) out.push(`title placeholder: ${s.title}`)
-  if (/NTUMods.*NTUMods.*NTUMods|NTUMods - NTUMods/.test(s.title)) {
+  if (/GWMods.*GWMods.*GWMods|GWMods - GWMods/.test(s.title)) {
     out.push(`site name repeated in title: ${s.title}`)
   }
   if (s.lang !== "en") out.push(`html lang=${s.lang}`)

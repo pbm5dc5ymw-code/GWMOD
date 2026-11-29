@@ -46,7 +46,7 @@ const LinksContent = ({ children }: Props) => {
 
           <Header
             title="Student links"
-            subtitle="Quick links to the most-used NTU student portals, from course registration and grades to career, exchange, and campus facilities."
+            subtitle="Quick links to the most-used GW student portals, from course registration and grades to career, exchange, and campus facilities."
           />
 
           <p className="text-muted-foreground text-sm">
@@ -84,8 +84,8 @@ const LinksContent = ({ children }: Props) => {
                   </SectionHeading>
                   <p className="text-muted-foreground text-xs">
                     {type === "internal"
-                      ? "NTUMods (unofficial)"
-                      : "Official NTU portal"}
+                      ? "GWMods (unofficial)"
+                      : "Official GW portal"}
                   </p>
                 </div>
 

@@ -63,7 +63,7 @@ const StatusCard = () => {
       <div className="pb-3">
         <p className="text-sm font-semibold">{LATEST_SEMESTER_LABEL}</p>
         <p className="text-muted-foreground text-xs">
-          The latest semester on NTUMods
+          The latest semester on GWMods
         </p>
       </div>
 

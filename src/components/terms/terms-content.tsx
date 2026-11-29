@@ -16,7 +16,7 @@ const TermsContent = () => {
       </div>
 
       <p className="text-sm">
-        By using NTUMods (&quot;we&quot;, &quot;us&quot;) at ntumods.com (the
+        By using GWMods (&quot;we&quot;, &quot;us&quot;) at gwmods.com (the
         &quot;Service&quot;), you agree to these terms. If you do not agree,
         please do not use the Service.
       </p>
@@ -25,7 +25,7 @@ const TermsContent = () => {
         <SectionHeading>Using the service</SectionHeading>
 
         <p>
-          NTUMods is a free, open-source tool for planning NTU timetables and
+          GWMods is a free, open-source tool for planning GW timetables and
           browsing module, index and exam data. You may use it for personal,
           non-commercial planning. Do not misuse it: do not attempt to disrupt
           it, overload it, scrape it beyond the documented public API, open data
@@ -36,14 +36,14 @@ const TermsContent = () => {
       </section>
 
       <section className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
-        <SectionHeading>Not affiliated with NTU</SectionHeading>
+        <SectionHeading>Not affiliated with GW</SectionHeading>
 
         <p>
-          NTUMods is an independent project. It is not affiliated with, endorsed
-          by or operated by Nanyang Technological University. Course data comes
-          from public NTU sources and may be late, incomplete or wrong. Always
+          GWMods is an independent project. It is not affiliated with, endorsed
+          by or operated by George Washington University. Course data comes
+          from public GW sources and may be late, incomplete or wrong. Always
           confirm class indexes, timings, venues, exam details and graduation
-          requirements with official NTU systems before you register or rely on
+          requirements with official GW systems before you register or rely on
           them.
         </p>
       </section>
@@ -93,7 +93,7 @@ const TermsContent = () => {
             GitHub
           </TextLink>{" "}
           under the licence in its repository. Module and exam data is
-          NTU&apos;s; we present it for convenience. Articles and site design
+          GW&apos;s; we present it for convenience. Articles and site design
           remain with their authors unless stated otherwise.
         </p>
       </section>

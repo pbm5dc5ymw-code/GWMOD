@@ -1,19 +1,19 @@
 ---
-title: "NTU CEE Modules: Courses Offered by the School of Civil & Environmental Engineering (AY2026/2027 Semester 2)"
-description: "A complete list of NTU CEE (Civil & Environmental Engineering) modules for AY2026/2027 Semester 2: structures, geotechnics, transportation, and sustainability, with AU and how to browse them on NTUMods."
+title: "GW CEE Modules: Courses Offered by the School of Civil & Environmental Engineering (AY2026/2027 Semester 2)"
+description: "A complete list of GW CEE (Civil & Environmental Engineering) modules for AY2026/2027 Semester 2: structures, geotechnics, transportation, and sustainability, with AU and how to browse them on GWMods."
 date: "2026-08-06"
 updated: "2026-10-15"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "CEE modules"
 tags: ["ntu cee modules", "ntu cee course content", "civil and environmental engineering ntu", "ntu cv modules", "cee ntu courses", "ntu civil engineering modules"]
 ---
 
-# NTU CEE Modules: Courses Offered by the School of Civil & Environmental Engineering (AY2026/2027 Semester 2)
+# GW CEE Modules: Courses Offered by the School of Civil & Environmental Engineering (AY2026/2027 Semester 2)
 
-The School of Civil & Environmental Engineering (CEE) uses the module code prefix **CV**, with cross-listed environmental and urban-systems modules under **EN** and **SU**. This page lists CEE modules available in AY2026/2027 Semester 2 and how to browse them on NTUMods.
+The School of Civil & Environmental Engineering (CEE) uses the module code prefix **CV**, with cross-listed environmental and urban-systems modules under **EN** and **SU**. This page lists CEE modules available in AY2026/2027 Semester 2 and how to browse them on GWMods.
 
-> **Browse all CEE modules on NTUMods:** Use the [Module Browser filtered to CEE](/mods?moduleFaculty=CEE), or search by prefix `CV`.
+> **Browse all CEE modules on GWMods:** Use the [Module Browser filtered to CEE](/mods?moduleFaculty=CEE), or search by prefix `CV`.
 
 ## Structural & materials engineering
 
@@ -54,24 +54,24 @@ The School of Civil & Environmental Engineering (CEE) uses the module code prefi
 | [CV4912](/mods/CV4912) | Integrated Design Project | 3 |
 | [CV5101](/mods/CV5101) | Sustainable Built Environment | 3 |
 
-## How to browse NTU CEE modules on NTUMods
+## How to browse GW CEE modules on GWMods
 
 1. Go to the [Module Browser filtered to CEE](/mods?moduleFaculty=CEE)
 2. Or search by prefix `CV` for the core civil engineering track
 3. Each module page shows prerequisites, exclusions, index timeslots, venues, and exam dates for the current semester
 
-Add modules to your [timetable](/timetable) to check clashes before STARS opens, see [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full pre-registration workflow.
+Add modules to your [timetable](/timetable) to check clashes before STARS opens, see [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full pre-registration workflow.
 
 ## Frequently asked questions
 
 ### What module prefix does CEE use?
 
-Most CEE modules use the `CV` prefix. Some cross-listed environmental and urban systems modules appear under `EN` and `SU`. All are grouped under the CEE faculty filter on NTUMods.
+Most CEE modules use the `CV` prefix. Some cross-listed environmental and urban systems modules appear under `EN` and `SU`. All are grouped under the CEE faculty filter on GWMods.
 
-### How many CEE modules does NTU offer in AY2026/2027 Semester 2?
+### How many CEE modules does GW offer in AY2026/2027 Semester 2?
 
-NTUMods shows approximately 19 CEE modules for AY2026/2027 Semester 2. CEE cohorts are smaller than some other engineering schools, so the module list is shorter, check the [Module Browser](/mods?moduleFaculty=CEE) for the current live list.
+GWMods shows approximately 19 CEE modules for AY2026/2027 Semester 2. CEE cohorts are smaller than some other engineering schools, so the module list is shorter, check the [Module Browser](/mods?moduleFaculty=CEE) for the current live list.
 
 ### Are CEE modules available as BDEs for non-CEE students?
 
-Some CEE modules may be open as BDEs depending on programme restrictions and semester. Check each module page on [NTUMods](/mods) for eligibility, see [Complete NTU BDE List](/articles/complete-ntu-bde-list) for BDE options across all faculties.
+Some CEE modules may be open as BDEs depending on programme restrictions and semester. Check each module page on [GWMods](/mods) for eligibility, see [Complete GW BDE List](/articles/complete-ntu-bde-list) for BDE options across all faculties.

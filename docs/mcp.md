@@ -1,10 +1,10 @@
 # MCP server
 
-Part of [NTUMods](../README.md). System overview: [architecture.md](architecture.md). Deployment and the kill switch: [deployment.md](deployment.md#mcp-server).
+Part of [GWMods](../README.md). System overview: [architecture.md](architecture.md). Deployment and the kill switch: [deployment.md](deployment.md#mcp-server).
 
-A public, read-only [MCP](https://modelcontextprotocol.io) server at `https://ntumods.com/mcp`. Students add it as a custom connector in Claude or ChatGPT, and developers add it to Claude Code or Cursor. It serves the same public course data as the REST API and open data files. There is no sign-in and no key. User-facing docs live at `/developers/mcp` (overview), `/developers/mcp/<client>` (setup steps, one page per client), `/developers/mcp/tools` (tools), `/developers/mcp/limits` (limits and errors) and `/developers/mcp/troubleshooting`. The wider developer portal (`/developers/quickstart`, `/data`, `/freshness`, `/status`) is listed in `DEV_NAV` in `src/lib/developers/pages.ts`.
+A public, read-only [MCP](https://modelcontextprotocol.io) server at `https://gwmods.com/mcp`. Students add it as a custom connector in Claude or ChatGPT, and developers add it to Claude Code or Cursor. It serves the same public course data as the REST API and open data files. There is no sign-in and no key. User-facing docs live at `/developers/mcp` (overview), `/developers/mcp/<client>` (setup steps, one page per client), `/developers/mcp/tools` (tools), `/developers/mcp/limits` (limits and errors) and `/developers/mcp/troubleshooting`. The wider developer portal (`/developers/quickstart`, `/data`, `/freshness`, `/status`) is listed in `DEV_NAV` in `src/lib/developers/pages.ts`.
 
-**Directory listings.** The same server is submitted to the Claude connectors directory (`https://claude.ai/directory/ntumods`, still being published) and, later, OpenAI's app directory. The URLs live in `siteConfig.links` (`claudeDirectory`, `openaiDirectory`) and feed `directoryListings` in `src/lib/developers/mcp-docs.ts`. Anthropic's docs give directory listing URLs the form `claude.ai/directory/connectors/SLUG`, so check `claudeDirectory` once the listing is approved. A `null` URL renders "coming soon" on `/developers/mcp`. Set it when the listing goes live, then add the changelog entry. The MCP guide article was folded into the developer docs, and `/articles/ntu-mods-mcp-server-guide` redirects to `/developers/mcp`.
+**Directory listings.** The same server is submitted to the Claude connectors directory (`https://claude.ai/directory/gwmods`, still being published) and, later, OpenAI's app directory. The URLs live in `siteConfig.links` (`claudeDirectory`, `openaiDirectory`) and feed `directoryListings` in `src/lib/developers/mcp-docs.ts`. Anthropic's docs give directory listing URLs the form `claude.ai/directory/connectors/SLUG`, so check `claudeDirectory` once the listing is approved. A `null` URL renders "coming soon" on `/developers/mcp`. Set it when the listing goes live, then add the changelog entry. The MCP guide article was folded into the developer docs, and `/articles/ntu-mods-mcp-server-guide` redirects to `/developers/mcp`.
 
 **Setup pages.** Each client in `src/lib/developers/mcp-clients.ts` gets its own page at `/developers/mcp/<id>` (`src/astro/pages/developers/mcp/[client].astro`). The steps live in `src/components/developers/mcp-client-steps.tsx`; the commands and configs come from `src/lib/developers/mcp-docs.ts`. Menu names for the GUI clients were written from vendor docs and change often, so recheck them when a client updates.
 
@@ -53,7 +53,7 @@ The handlers are created once per isolate and memoise one promise per file. A fa
 
 ## Abuse and cost
 
-With no sign-in there is no user to count, and IP addresses are a poor stand-in: connector calls come from Anthropic and OpenAI servers, and students on NTU Wi-Fi share campus NAT addresses. So the defence is to make every call cheap and bounded.
+With no sign-in there is no user to count, and IP addresses are a poor stand-in: connector calls come from Anthropic and OpenAI servers, and students on GW Wi-Fi share campus NAT addresses. So the defence is to make every call cheap and bounded.
 
 **There is no per-session limit.** The 2026-07-28 MCP spec removed `Mcp-Session-Id` and the `initialize` handshake, stateless mode issues no session id, and a caller could mint a new one anyway.
 
@@ -74,7 +74,7 @@ Checks run cheapest first, and each rejects before any later work:
 - **D1 work is bounded per real module.** Unknown codes stop at `getKnownCodes` with no query. Known codes hit D1 at most once per module (and semester, for indexes) per cache period per location. This is the same bound the public REST route and `/mods/:code/:year/:semester` have.
 - **Semester input is checked against `semesters.json`** before it becomes part of an asset path or a query.
 - **A flood costs requests and log events, not D1 work.** Watch Workers usage.
-- **Prompt injection:** module text comes from NTU. The `get_module` description says it is data, and every tool is `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`.
+- **Prompt injection:** module text comes from GW. The `get_module` description says it is data, and every tool is `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`.
 - **Logging:** one line per call, `{ tool, status, ms, client }`. `client` is the MCP client name from the request `_meta`, else the first User-Agent product, cut to 40 characters. Never log arguments: search queries are free text. No PostHog events from this route.
 
 ### Kill switch
@@ -95,7 +95,7 @@ A Cloudflare WAF rule is not a better switch here. WAF rate rules count per data
 
 - **No per-user limit.** A determined caller can use up to 3000 calls a minute per IP per location. Cost per call is bounded, so this is a billing risk, not an outage risk. The kill switch and billing alerts are the backstop.
 - **Shared vendor IPs.** If one vendor sends most traffic through few IPs, the ceiling could throttle real students. Watch 429s by `client` and raise the limit if needed.
-- **Campus NAT on the existing site.** `MODULE_API_LIMITER` and `WALK_LIMITER` allow 60 requests a minute per IP, so many students behind NTU's NAT share that budget. Check the logs for 429s from `155.69.0.0/16`.
+- **Campus NAT on the existing site.** `MODULE_API_LIMITER` and `WALK_LIMITER` allow 60 requests a minute per IP, so many students behind GW's NAT share that budget. Check the logs for 429s from `155.69.0.0/16`.
 - **Data freshness.** `DB` and `src/data/api` are published separately, so `get_module` and older-semester indexes can briefly disagree with the static tools after a data refresh. Each response carries its semester.
 - **Client support churn.** Support for ChatGPT plans is unclear (OpenAI's help page lists Business and Enterprise/Edu; Plus and Pro are inconsistently documented), and some clients may still speak only the 2025 protocol. The docs tell people to check their plan.
 - **Not verified:** that all campus traffic leaves from `155.69.0.0/16`, and real-client behaviour in Claude (Free and Pro), ChatGPT developer mode, Claude Code and Cursor. Test each before announcing changes.

@@ -1,9 +1,9 @@
 ---
-title: "NTU AY2026/2027 Semester 2 Modules: What Is New and What Changed"
-description: "NTU Semester 2 AY2026/2027 modules are live on NTUMods: 1,145 modules, 4,456 indexes, 99 new modules and what changed since Semester 1."
+title: "GW AY2026/2027 Semester 2 Modules: What Is New and What Changed"
+description: "GW Semester 2 AY2026/2027 modules are live on GWMods: 1,145 modules, 4,456 indexes, 99 new modules and what changed since Semester 1."
 date: "2026-10-15"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "What's new"
 tags:
@@ -14,20 +14,20 @@ tags:
     "ntu new modules",
     "ntu course list sem 2",
     "ntu timetable semester 2",
-    "ntumods semester 2",
+    "gwmods semester 2",
     "ntu semester 2 2026/2027",
     "ntu module changes",
     "ntu class schedule semester 2"
   ]
 ---
 
-# NTU AY2026/2027 Semester 2 Modules: What Is New and What Changed
+# GW AY2026/2027 Semester 2 Modules: What Is New and What Changed
 
-AY2026/2027 Semester 2 module and class index data is now live on NTUMods. Semester 2 teaching begins on Monday 11 January 2027, so this is the right time to shortlist modules, compare indexes and test timetables before registration opens. This page goes through what is in the data, which schools changed the most, the modules that appear for the first time, and how the weekly timetable differs from Semester 1.
+AY2026/2027 Semester 2 module and class index data is now live on GWMods. Semester 2 teaching begins on Monday 11 January 2027, so this is the right time to shortlist modules, compare indexes and test timetables before registration opens. This page goes through what is in the data, which schools changed the most, the modules that appear for the first time, and how the weekly timetable differs from Semester 1.
 
 > **Start planning for Semester 2**
 >
-> Browse 1,145 modules, compare class indexes and build a clash-free timetable. NTUMods now defaults to AY2026/2027 Semester 2.
+> Browse 1,145 modules, compare class indexes and build a clash-free timetable. GWMods now defaults to AY2026/2027 Semester 2.
 >
 > [Browse Semester 2 modules](/mods "cta")
 
@@ -50,7 +50,7 @@ How much of the list carries over:
 | Also offered in AY2026/27 Semester 1                               | 409     |
 | Offered in Semester 2 only (not in Semester 1)                     | 736     |
 | Also offered in AY2025/26 Semester 2                               | 893     |
-| New to NTUMods (never offered in any earlier semester in the data) | 99      |
+| New to GWMods (never offered in any earlier semester in the data) | 99      |
 
 Most modules run in only one semester each year, which is why only about 410 modules appear in both. If a module you wanted is missing, open its module page and check which semesters it has been offered in. Modules that ran in Semester 2 last year are the best guide: 893 of this semester's modules did.
 
@@ -82,7 +82,7 @@ Three-AU modules remain the large majority. Most of the jump in 0 AU modules com
 
 ## Which schools grew and shrank
 
-These are the biggest changes in module count from Semester 1 to Semester 2, using NTUMods' school grouping.
+These are the biggest changes in module count from Semester 1 to Semester 2, using GWMods' school grouping.
 
 **Grew the most**
 
@@ -109,11 +109,11 @@ These are the biggest changes in module count from Semester 1 to Semester 2, usi
 | Chinese (CHIN)                          | 24    | 26    | -2     |
 | Maritime Studies (MS)                   | 12    | 14    | -2     |
 
-Business is still the largest school with 115 modules, followed by Art, Design & Media with 83 and Humanities with 80. See the [NTU Course Catalogue](/articles/ntu-course-catalogue) for every school's count.
+Business is still the largest school with 115 modules, followed by Art, Design & Media with 83 and Humanities with 80. See the [GW Course Catalogue](/articles/ntu-course-catalogue) for every school's count.
 
 ## What is new this semester
 
-99 modules appear in the data for the first time. The biggest groups are 15 EEE laboratory modules, 12 first-year Art, Design & Media studios, 9 CT-prefix computing modules and 6 language modules. The EEE laboratory modules carry 0 AU in the data, so check your programme requirements for how they count. Language modules are also worth a look if you want a BDE: see [Language BDEs at NTU](/articles/language-bde-at-ntu).
+99 modules appear in the data for the first time. The biggest groups are 15 EEE laboratory modules, 12 first-year Art, Design & Media studios, 9 CT-prefix computing modules and 6 language modules. The EEE laboratory modules carry 0 AU in the data, so check your programme requirements for how they count. Language modules are also worth a look if you want a BDE: see [Language BDEs at GW](/articles/language-bde-at-ntu).
 
 All 99 new modules:
 
@@ -248,7 +248,7 @@ Large common modules have the most index choices, which makes them the easiest t
 | [HW0218](/mods/HW0218) Communication Across the Sciences                      | 62      |
 | [CC0015](/mods/CC0015) Health & Wellbeing                                     | 58      |
 
-See [Best CC Modules at NTU](/articles/best-cc-modules-ntu) if you are choosing between common core options.
+See [Best CC Modules at GW](/articles/best-cc-modules-ntu) if you are choosing between common core options.
 
 ## Key dates for Semester 2
 
@@ -260,34 +260,34 @@ See [Best CC Modules at NTU](/articles/best-cc-modules-ntu) if you are choosing 
 | Revision and examinations            | Mid April to early May 2027 |
 | BDE, UE and GERPE allocation results | Early January 2027          |
 
-NTU lists the Semester 2 course registration period as December, and your own registration time appears in your personal course registration schedule. Dates can change, so confirm against the [official academic calendar](https://www.ntu.edu.sg/admissions/matriculation/academic-calendars). Our [NTU Academic Calendar AY2026/2027](/articles/ntu-academic-calendar-ay2026) guide has the full list, and the [add/drop guide](/articles/ntu-add-drop-period-guide) explains the first two weeks.
+GW lists the Semester 2 course registration period as December, and your own registration time appears in your personal course registration schedule. Dates can change, so confirm against the [official academic calendar](https://www.ntu.edu.sg/admissions/matriculation/academic-calendars). Our [GW Academic Calendar AY2026/2027](/articles/ntu-academic-calendar-ay2026) guide has the full list, and the [add/drop guide](/articles/ntu-add-drop-period-guide) explains the first two weeks.
 
 ## Semester 2 exam timetable
 
-NTU has released the Semester 2 exam timetable. 394 modules have a centrally scheduled exam, from 26 April to 6 May 2027. The [exam schedule](/exams) lists Semester 1 and Semester 2 exams together, with a Semester filter, so Semester 1 exams stay visible while they are still running. See [NTU Exam Schedule AY2026/2027](/articles/ntu-exam-schedule-ay2026) for how to use it, and [NTU Exam Timetable and Seating](/articles/ntu-exam-timetable-seating-past-papers) for seating and venues.
+GW has released the Semester 2 exam timetable. 394 modules have a centrally scheduled exam, from 26 April to 6 May 2027. The [exam schedule](/exams) lists Semester 1 and Semester 2 exams together, with a Semester filter, so Semester 1 exams stay visible while they are still running. See [GW Exam Schedule AY2026/2027](/articles/ntu-exam-schedule-ay2026) for how to use it, and [GW Exam Timetable and Seating](/articles/ntu-exam-timetable-seating-past-papers) for seating and venues.
 
 ## How to plan your Semester 2 timetable
 
 1. **Check the rules first.** Work out which requirements you still need from your [degree audit](/articles/ntu-degree-audit-guide), then read the [module selection guide](/articles/ntu-module-selection-guide).
 2. **Shortlist modules.** Use the [Module Browser](/mods) and filter by school, level, day and time. Each module page shows prerequisites, exclusions and class indexes.
 3. **Compare indexes.** Add modules to a plan in the [timetable planner](/timetable) and check for clashes. You can add your own commitments with [custom blocks](/articles/custom-courses-timetable-ntu).
-4. **Follow the pre-registration workflow.** [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules) and the [STARS guide](/articles/ntu-stars-guide) cover what to do when your first choice fills up.
+4. **Follow the pre-registration workflow.** [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules) and the [STARS guide](/articles/ntu-stars-guide) cover what to do when your first choice fills up.
 5. **Plan BDE bids.** See [how to bid for BDEs](/articles/how-to-bid-for-bde-at-ntu) and when [allocation results are released](/articles/ntu-bde-allocation-results-release-date).
 6. **Export your plan.** Calendar export now uses the Semester 2 start date and recess week.
 
 ## Frequently asked questions
 
-### When does NTU Semester 2 AY2026/2027 start?
+### When does GW Semester 2 AY2026/2027 start?
 
 Teaching Week 1 begins on Monday 11 January 2027. Recess Week is 1 to 5 March 2027.
 
-### How many modules does NTU offer in Semester 2 AY2026/2027?
+### How many modules does GW offer in Semester 2 AY2026/2027?
 
-NTUMods lists 1,145 modules and 4,456 class indexes for AY2026/2027 Semester 2.
+GWMods lists 1,145 modules and 4,456 class indexes for AY2026/2027 Semester 2.
 
 ### Why is a Semester 1 module missing from Semester 2?
 
-Many modules are offered in only one semester each year. Open the module page on NTUMods to see every semester it has run. Modules that ran in Semester 2 last year are likely to run again.
+Many modules are offered in only one semester each year. Open the module page on GWMods to see every semester it has run. Modules that ran in Semester 2 last year are likely to run again.
 
 ### What are the new modules in Semester 2?
 
@@ -299,7 +299,7 @@ Yes. Exams run from 26 April to 6 May 2027 and cover 394 modules. Find yours on 
 
 ### Why do some modules show 0 AU?
 
-The new EEE laboratory modules are listed with 0 AU in NTU's data. Check your programme's requirements or ask your school for how they count towards your degree.
+The new EEE laboratory modules are listed with 0 AU in GW's data. Check your programme's requirements or ask your school for how they count towards your degree.
 
 ### Does my Semester 1 timetable carry over?
 

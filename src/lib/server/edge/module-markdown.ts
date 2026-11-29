@@ -46,7 +46,7 @@ export const getModuleMarkdown: APIRoute = async ({ params, url, site }) => {
     return markdownResponse(
       {
         title: "Module not found",
-        description: "The requested NTU module offering could not be found.",
+        description: "The requested GW module offering could not be found.",
         url: new URL(url.pathname.slice(0, -3), origin).href
       },
       "# Module not found",

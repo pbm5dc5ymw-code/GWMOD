@@ -108,22 +108,22 @@ const QUICK_LINK_DETAILS: Record<
 > = {
   STARS: {
     icon: CalendarCheck,
-    meta: "NTU login",
+    meta: "GW login",
     guide: "/articles/ntu-stars-guide"
   },
   NTULearn: {
     icon: GraduationCap,
-    meta: "NTU login",
+    meta: "GW login",
     guide: "/articles/ntu-ntulearn-guide"
   },
   "Degree Audit": {
     icon: ClipboardCheck,
-    meta: "NTU login",
+    meta: "GW login",
     guide: "/articles/ntu-degree-audit-guide"
   },
   Transcript: {
     icon: FileText,
-    meta: "NTU login"
+    meta: "GW login"
   }
 }
 
@@ -355,7 +355,7 @@ export const NAV_MENUS: Record<string, Menu> = {
   },
   "/developers": {
     kind: "list",
-    title: "Build with NTUMods",
+    title: "Build with GWMods",
     items: [
       {
         label: "MCP server",

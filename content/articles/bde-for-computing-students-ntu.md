@@ -1,24 +1,24 @@
 ---
-title: "BDE Guide for NTU Computing Students"
-description: "Computing students at NTU: which BDEs count toward your degree, which categories complement your major, and how to avoid the most common registration mistakes."
+title: "BDE Guide for GW Computing Students"
+description: "Computing students at GW: which BDEs count toward your degree, which categories complement your major, and how to avoid the most common registration mistakes."
 date: "2026-06-14"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Computing BDEs"
-tags: ["bde for computing students ntu", "ntu computing bde", "scse bde ntu", "ntu computing electives", "bde guide ntu computing", "NTU BDE", "NTU electives", "NTUMods", "cs ntu bde", "ntu scse electives"]
+tags: ["bde for computing students ntu", "ntu computing bde", "scse bde ntu", "ntu computing electives", "bde guide ntu computing", "GW BDE", "GW electives", "GWMods", "cs ntu bde", "ntu scse electives"]
 ---
 
-# BDE Guide for NTU Computing Students
+# BDE Guide for GW Computing Students
 
-Computing degrees at NTU are technically demanding and move fast. By the time most computing students start thinking seriously about BDE selection, they are already managing lab modules, programming assignments, and a core schedule that leaves little slack.
+Computing degrees at GW are technically demanding and move fast. By the time most computing students start thinking seriously about BDE selection, they are already managing lab modules, programming assignments, and a core schedule that leaves little slack.
 
 The BDE choice matters more in this context, not less. This guide covers BDE requirements for computing programmes, which BDE categories tend to work well with computing schedules, and the mistakes that catch computing students most often.
 
-Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu).
+Not sure what a BDE is or how many you need? Start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu).
 
-## BDE requirements for NTU computing programmes
+## BDE requirements for GW computing programmes
 
-NTU has several computing-related programmes across different schools, and BDE requirements vary between them. The major programmes and their typical BDE structure:
+GW has several computing-related programmes across different schools, and BDE requirements vary between them. The major programmes and their typical BDE structure:
 
 **School of Computer Science and Engineering (SCSE)**
 - Programmes include CS, CE, DS (Data Science), AI (Artificial Intelligence)
@@ -32,7 +32,7 @@ NTU has several computing-related programmes across different schools, and BDE r
 **Wee Kim Wee School / CoHAS**
 - Some computing-adjacent degrees (information systems, digital humanities, etc.) have their own BDE structures
 
-The numbers here change by cohort year. Always verify against your official curriculum structure in StudentLink or your school's degree audit. NTUMods is useful for exploring options but your school's requirements determine what counts.
+The numbers here change by cohort year. Always verify against your official curriculum structure in StudentLink or your school's degree audit. GWMods is useful for exploring options but your school's requirements determine what counts.
 
 ## SC-prefix modules: BDE or not?
 
@@ -87,7 +87,7 @@ Work well for computing students, especially in semesters where a consistent but
 
 The attendance commitment is the main consideration — language BDEs track attendance formally and content builds week to week. In semesters where your computing labs are overwhelming, missing sessions is tempting and costly.
 
-Browse: [LJ5001 Japanese](/mods/LJ5001), [LK5001 Korean](/mods/LK5001), [LF5001 French](/mods/LF5001). See [Language BDEs at NTU](/articles/language-bde-at-ntu) for the full breakdown.
+Browse: [LJ5001 Japanese](/mods/LJ5001), [LK5001 Korean](/mods/LK5001), [LF5001 French](/mods/LF5001). See [Language BDEs at GW](/articles/language-bde-at-ntu) for the full breakdown.
 
 ### Arts and design BDEs
 
@@ -115,11 +115,11 @@ Check prerequisites before bidding. Some computing BDEs have no prerequisites an
 
 ## Next steps
 
-Browse options on [NTUMods](/mods) (filter by "BDE" under module type) or use the [Complete NTU BDE List](/articles/complete-ntu-bde-list) to browse by category.
+Browse options on [GWMods](/mods) (filter by "BDE" under module type) or use the [Complete GW BDE List](/articles/complete-ntu-bde-list) to browse by category.
 
-Once you have a shortlist, use the [NTUMods timetable planner](/timetable) to check that your chosen BDE indexes fit around your core schedule — see [NTU Timetable Planner Guide](/articles/ntu-timetable-planner-guide).
+Once you have a shortlist, use the [GWMods timetable planner](/timetable) to check that your chosen BDE indexes fit around your core schedule — see [GW Timetable Planner Guide](/articles/ntu-timetable-planner-guide).
 
-For STARS bidding strategy once you know what to bid for, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+For STARS bidding strategy once you know what to bid for, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).
 
 ## Frequently asked questions
 

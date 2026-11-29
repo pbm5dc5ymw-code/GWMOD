@@ -10,7 +10,7 @@ Include what you found, the steps to reproduce it, and the impact you expect. Yo
 
 ## Scope
 
-The live site at [ntumods.com](https://ntumods.com) and the code in this repository. Please do not run automated scanners or load tests against production, and do not access data that is not yours.
+The live site at [gwmods.com](https://gwmods.com) and the code in this repository. Please do not run automated scanners or load tests against production, and do not access data that is not yours.
 
 ## Secrets
 

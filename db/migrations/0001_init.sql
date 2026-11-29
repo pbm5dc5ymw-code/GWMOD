@@ -1,4 +1,4 @@
--- NTUMods D1 schema — initial migration.
+-- GWMods D1 schema — initial migration.
 --
 -- Design rule (see D1_MIGRATION_PLAN.md §4):
 --   Derive at LOAD when every input is inside one semester
@@ -12,7 +12,7 @@
 
 CREATE TABLE semesters (
   sem      TEXT PRIMARY KEY,  -- "2025_2"
-  code     TEXT NOT NULL,     -- "2025;2" (NTU portal form)
+  code     TEXT NOT NULL,     -- "2025;2" (GW portal form)
   year     TEXT NOT NULL,
   semester TEXT NOT NULL,     -- 1 | 2 | S | T
   name     TEXT NOT NULL,     -- "Acad Yr 2025 Semester 2"
@@ -43,7 +43,7 @@ CREATE TABLE offerings (
   not_offered_as_bde TEXT,
   not_offered_as_ue  TEXT,
   mutually_exclusive_with TEXT,  -- JSON array
-  extras TEXT,                   -- JSON object; scraper catch-all, so new NTU
+  extras TEXT,                   -- JSON object; scraper catch-all, so new GW
                                  -- fields never require a migration
   PRIMARY KEY (code, sem)
 );

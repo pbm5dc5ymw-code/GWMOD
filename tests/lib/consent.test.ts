@@ -31,10 +31,10 @@ it("updates active tabs when another tab withdraws consent", () => {
   setConsent("granted")
   const update = vi.fn()
   const unsubscribe = onConsentChange(update)
-  localStorage.setItem("ntumods-consent", "denied")
+  localStorage.setItem("gwmods-consent", "denied")
   window.dispatchEvent(
     new StorageEvent("storage", {
-      key: "ntumods-consent",
+      key: "gwmods-consent",
       storageArea: localStorage
     })
   )
@@ -44,7 +44,7 @@ it("updates active tabs when another tab withdraws consent", () => {
 
 it("defaults to on for Singapore until the visitor chooses", async () => {
   vi.resetModules()
-  sessionStorage.setItem("ntumods-consent-default", "1")
+  sessionStorage.setItem("gwmods-consent-default", "1")
   const consent = await import("@/lib/consent")
   await Promise.resolve()
   expect(consent.hasAnalyticsConsent()).toBe(true)
@@ -56,7 +56,7 @@ it("defaults to on for Singapore until the visitor chooses", async () => {
 
 it("asks visitors outside Singapore", async () => {
   vi.resetModules()
-  sessionStorage.setItem("ntumods-consent-default", "0")
+  sessionStorage.setItem("gwmods-consent-default", "0")
   const consent = await import("@/lib/consent")
   await Promise.resolve()
   expect(consent.hasAnalyticsConsent()).toBe(false)

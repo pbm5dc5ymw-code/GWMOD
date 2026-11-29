@@ -149,7 +149,7 @@ interface Props {
   className?: string
 }
 
-const INTRO_KEY = "ntumods-map-fullscreen-intro"
+const INTRO_KEY = "gwmods-map-fullscreen-intro"
 
 const measureCentre = (el: HTMLDivElement) => {
   const r = el.getBoundingClientRect()

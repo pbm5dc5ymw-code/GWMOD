@@ -18,7 +18,7 @@ describe("calendar.json", () => {
     }
   )
 
-  it("matches the AY2026-27 dates NTU announced", () => {
+  it("matches the AY2026-27 dates GW announced", () => {
     expect(getSemesterCalendar("2026;1")?.teachingWeeks["1"]).toBe("2026-08-10")
     expect(getSemesterCalendar("2026;2")?.teachingWeeks["1"]).toBe("2027-01-11")
     expect(getSemesterCalendar("2026;2")?.recess).toEqual({

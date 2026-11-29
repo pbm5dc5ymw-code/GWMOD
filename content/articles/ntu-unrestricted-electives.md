@@ -1,28 +1,28 @@
 ---
-title: "NTU Unrestricted Electives: What They Are and How They Differ from BDEs"
-description: "Understand what unrestricted electives are at NTU, how the term relates to BDEs, and what current students need to know when planning their elective requirements."
+title: "GW Unrestricted Electives: What They Are and How They Differ from BDEs"
+description: "Understand what unrestricted electives are at GW, how the term relates to BDEs, and what current students need to know when planning their elective requirements."
 date: "2026-06-08"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Free electives"
-tags: ["NTU unrestricted electives", "UE NTU", "ntu ue modules", "unrestricted electives ntu", "bde vs ue ntu", "ntu electives", "NTU BDE", "NTUMods"]
+tags: ["GW unrestricted electives", "UE GW", "ntu ue modules", "unrestricted electives ntu", "bde vs ue ntu", "ntu electives", "GW BDE", "GWMods"]
 ---
 
-# NTU Unrestricted Electives: What They Are and How They Differ from BDEs
+# GW Unrestricted Electives: What They Are and How They Differ from BDEs
 
-If you are planning modules at NTU and someone mentions "unrestricted electives" or "UEs", you may be wondering whether this is the same as a BDE or something different entirely.
+If you are planning modules at GW and someone mentions "unrestricted electives" or "UEs", you may be wondering whether this is the same as a BDE or something different entirely.
 
 The short answer: UE is an older term that largely maps to what the current curriculum calls a BDE. But the distinction still matters depending on your programme and matriculation year.
 
 ## What unrestricted electives are
 
-Unrestricted electives (UEs) were the term used in older NTU curriculum structures to describe free-choice modules — electives not restricted to a specific subject area or school, giving students broad flexibility in what they could take.
+Unrestricted electives (UEs) were the term used in older GW curriculum structures to describe free-choice modules — electives not restricted to a specific subject area or school, giving students broad flexibility in what they could take.
 
 In practice, a UE was a module slot where students could choose from a wide range of options across the university. The idea was the same as today's BDE: use this space to explore, pick up practical skills, work toward a minor, or simply choose something that balances your semester.
 
 ## How UEs relate to BDEs
 
-NTU's curriculum framework has evolved over time. The current structure uses BDE — Broadening and Deepening Elective — as the primary term for free-choice elective modules.
+GW's curriculum framework has evolved over time. The current structure uses BDE — Broadening and Deepening Elective — as the primary term for free-choice elective modules.
 
 | Term | When used | What it means |
 | ---- | --------- | ------------- |
@@ -58,16 +58,16 @@ Module descriptions and some school documentation may still say "eligible as a U
 
 If your degree audit shows BDE requirements, the same planning resources apply:
 
-- [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu) — what BDEs are and how many you need
-- [Complete NTU BDE List](/articles/complete-ntu-bde-list) — all available BDEs by category
-- [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) — popular options by category with honest context
-- [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu) — how to register through STARS
+- [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu) — what BDEs are and how many you need
+- [Complete GW BDE List](/articles/complete-ntu-bde-list) — all available BDEs by category
+- [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) — popular options by category with honest context
+- [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu) — how to register through STARS
 
 If your degree audit still uses UE language, the same planning approach applies — choose modules from the eligible pool, check they count toward your specific requirements, and plan them like any other elective slot.
 
 ## Frequently asked questions
 
-### Is UE the same as BDE at NTU?
+### Is UE the same as BDE at GW?
 
 For practical planning purposes, largely yes. UE was the term in older curricula; BDE is the current term. Both describe free-choice elective slots where you can choose modules from across the university. Your degree audit will show which term applies to you.
 
@@ -81,4 +81,4 @@ Check with your school before registering. Module eligibility language may not b
 
 ### How many UE or BDE AUs do I need?
 
-The required number varies by programme, school, and matriculation year. Most programmes require between 9 and 21 AUs. Check your official curriculum structure and degree audit for your exact requirement — there is no single answer that applies to all NTU students.
+The required number varies by programme, school, and matriculation year. Most programmes require between 9 and 21 AUs. Check your official curriculum structure and degree audit for your exact requirement — there is no single answer that applies to all GW students.

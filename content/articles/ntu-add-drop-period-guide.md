@@ -1,15 +1,15 @@
 ---
-title: "NTU Add/Drop Period: How It Works and How to Use It"
-description: "Check when NTU add/drop opens, where to confirm your STARS timeslot and what to do if a class is full, clashes or is missing from your timetable."
+title: "GW Add/Drop Period: How It Works and How to Use It"
+description: "Check when GW add/drop opens, where to confirm your STARS timeslot and what to do if a class is full, clashes or is missing from your timetable."
 date: "2026-08-06"
 updated: "2026-11-26"
-author: "NTUMods"
+author: "GWMods"
 category: "STARS"
 thumbnailText: "Add / Drop"
 tags: ["ntu add drop period 2026 dates", "ntu add drop reddit", "ntu add drop results", "ntu add drop week", "ntu add drop period", "ntu add/drop period 2026", "add drop period ntu", "add drop ntu 2026", "ntu add drop", "add/drop ntu"]
 ---
 
-# NTU Add/Drop Period: How It Works and How to Use It
+# GW Add/Drop Period: How It Works and How to Use It
 
 Add/drop is the window after STARS bidding closes and the semester begins, where students can still add or drop modules as seats reopen. Many students assume it is too late by then — in practice, it is often the best chance to get a module that was full during Round 1 and Round 2.
 
@@ -44,9 +44,9 @@ Because of this, the very first few days of add/drop typically see the most move
 
 **Check daily, especially the first week.** Seats can appear and disappear within hours. Checking once is not enough — the [Module Browser](/mods) reflects live seat availability, so check the specific module and index you want each day.
 
-**Check every index of the module you want**, not just the one you originally bid for. A module can have multiple indexes at different times — one index reopening does not mean all of them are full or all of them are open. See [NTU STARS: How the Module Registration System Works](/articles/ntu-stars-guide) for how indexes work across rounds.
+**Check every index of the module you want**, not just the one you originally bid for. A module can have multiple indexes at different times — one index reopening does not mean all of them are full or all of them are open. See [GW STARS: How the Module Registration System Works](/articles/ntu-stars-guide) for how indexes work across rounds.
 
-**Have your backup shortlist ready.** If your first-choice module has not reopened by mid add/drop, do not wait indefinitely — check your backup options from your original planning shortlist. See [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules) for building a shortlist with real backups.
+**Have your backup shortlist ready.** If your first-choice module has not reopened by mid add/drop, do not wait indefinitely — check your backup options from your original planning shortlist. See [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules) for building a shortlist with real backups.
 
 **Re-verify against your degree audit.** A module reopening during add/drop does not confirm it still satisfies your programme's requirements — cross-check with your [degree audit](/articles/ntu-degree-audit-guide) before committing, especially for BDE or UE slots.
 
@@ -58,7 +58,7 @@ Add/drop only affects registration availability. It does not change:
 
 - **Prerequisite requirements** — a failed prerequisite check will still block registration during add/drop, the same as during STARS
 - **Programme restrictions** — modules restricted to specific programmes remain restricted
-- **AU limits** — NTU's per-semester AU cap still applies; you cannot exceed it just because it is add/drop
+- **AU limits** — GW's per-semester AU cap still applies; you cannot exceed it just because it is add/drop
 - **Whether a module counts toward graduation** — always confirm against your [degree audit](/articles/ntu-degree-audit-guide), not just STARS/add-drop availability
 
 ## Add/drop vs Round 1 vs Round 2
@@ -72,9 +72,9 @@ Add/drop only affects registration availability. It does not change:
 
 ## Frequently asked questions
 
-### When does NTU add/drop start?
+### When does GW add/drop start?
 
-For full-time undergraduates, NTU runs add/drop during Teaching Weeks 1 and 2 of each semester. For AY2026/2027, Semester 1 add/drop starts in the week of 10 August 2026 and Semester 2 in the week of 11 January 2027. BDE, UE and GERPE allocation results are released shortly before, in early August and early January. See [NTU BDE Allocation Results](/articles/ntu-bde-allocation-results-release-date) for how that fits together. Before you swap a module, test the new index in the [NTUMods timetable planner](/timetable) so you know it does not clash with what you already have.
+For full-time undergraduates, GW runs add/drop during Teaching Weeks 1 and 2 of each semester. For AY2026/2027, Semester 1 add/drop starts in the week of 10 August 2026 and Semester 2 in the week of 11 January 2027. BDE, UE and GERPE allocation results are released shortly before, in early August and early January. See [GW BDE Allocation Results](/articles/ntu-bde-allocation-results-release-date) for how that fits together. Before you swap a module, test the new index in the [GWMods timetable planner](/timetable) so you know it does not clash with what you already have.
 
 ### Can I still get a popular module during add/drop?
 
@@ -82,7 +82,7 @@ Sometimes. Popular modules that were full through Round 1 and Round 2 do occasio
 
 ### Is add/drop the same as dropping a module after the deadline?
 
-No. Add/drop is the official window where registration changes are unrestricted. Dropping after add/drop officially ends typically requires going through your school and may result in a transcript notation — check official NTU policy for your situation.
+No. Add/drop is the official window where registration changes are unrestricted. Dropping after add/drop officially ends typically requires going through your school and may result in a transcript notation — check official GW policy for your situation.
 
 ### Does add/drop availability mean a module counts toward my degree?
 

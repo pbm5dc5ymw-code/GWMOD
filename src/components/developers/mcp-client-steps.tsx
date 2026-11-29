@@ -61,11 +61,11 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
             <>
               Open the{" "}
               <a href={p.directoryUrl} target="_blank" rel="noopener">
-                NTUMods listing in the Claude directory
+                GWMods listing in the Claude directory
               </a>{" "}
               and choose to connect it.
             </>,
-            "Start a chat, click the + button, open Connectors and check that NTUMods is turned on.",
+            "Start a chat, click the + button, open Connectors and check that GWMods is turned on.",
             "Ask a question, for example “What is SC1004?”."
           ]
         },
@@ -75,7 +75,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
             "Go to Customize, then Connectors.",
             "Click Add custom connector.",
             <>
-              Enter <code>NTUMods</code> as the name and <code>{p.mcpUrl}</code>{" "}
+              Enter <code>GWMods</code> as the name and <code>{p.mcpUrl}</code>{" "}
               as the server URL.
             </>,
             "Set Authentication to No sign-in, then click Add."
@@ -104,7 +104,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         {
           steps: [
             <>
-              Start <code>claude</code> and run <code>/mcp</code>. ntumods
+              Start <code>claude</code> and run <code>/mcp</code>. gwmods
               should be listed as connected.
             </>,
             "Ask a question, for example “Which modules list SC1004 as a prerequisite?”."
@@ -126,11 +126,11 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
             "Turn on Developer mode under the advanced settings.",
             "Create a new app.",
             <>
-              Enter <code>NTUMods</code> as the name and <code>{p.mcpUrl}</code>{" "}
+              Enter <code>GWMods</code> as the name and <code>{p.mcpUrl}</code>{" "}
               as the server URL.
             </>,
             "Choose No authentication, then create the app.",
-            "In a new chat, turn NTUMods on from the plus menu, under More, then Developer mode, and ask a question."
+            "In a new chat, turn GWMods on from the plus menu, under More, then Developer mode, and ask a question."
           ]
         },
         {
@@ -149,13 +149,13 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         },
         { code: p.codexToml, lang: "toml", title: "config.toml" },
         {
-          note: "Prefer a window? In the Codex desktop app, open Settings, then MCP servers, then Add server. In the IDE extension, use the gear menu, then MCP servers, then Add server. Enter NTUMods as the name, choose Streamable HTTP, enter the URL above, leave sign-in empty, save, then restart."
+          note: "Prefer a window? In the Codex desktop app, open Settings, then MCP servers, then Add server. In the IDE extension, use the gear menu, then MCP servers, then Add server. Enter GWMods as the name, choose Streamable HTTP, enter the URL above, leave sign-in empty, save, then restart."
         },
         {
           steps: [
             <>
               Run <code>codex mcp list</code>, or start <code>codex</code> and
-              type <code>/mcp</code>, to check that ntumods is active.
+              type <code>/mcp</code>, to check that gwmods is active.
             </>,
             "Ask a question, for example “When is the SC1004 exam?”."
           ]
@@ -179,7 +179,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         { code: p.cursorConfig, lang: "json", title: "mcp.json" },
         {
           steps: [
-            "Open Customize in the sidebar (Settings, then Tools & MCP, in versions without it) and check that ntumods is turned on.",
+            "Open Customize in the sidebar (Settings, then Tools & MCP, in versions without it) and check that gwmods is turned on.",
             "In an Agent chat, ask a question, for example “What indexes does SC1004 have?”."
           ]
         }
@@ -197,7 +197,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
               Enter <code>{p.mcpUrl}</code> as the URL.
             </>,
             <>
-              Enter <code>ntumods</code> as the server ID.
+              Enter <code>gwmods</code> as the server ID.
             </>,
             "Choose Global to use it everywhere, or Workspace for this project only."
           ]
@@ -212,7 +212,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         { code: p.vscodeConfig, lang: "json", title: "mcp.json" },
         {
           steps: [
-            "Open the Chat view in Agent mode, click Configure Tools and make sure ntumods is checked.",
+            "Open the Chat view in Agent mode, click Configure Tools and make sure gwmods is checked.",
             "Ask a question, for example “Is there an exam for SC1004?”."
           ]
         }

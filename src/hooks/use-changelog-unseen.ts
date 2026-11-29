@@ -8,7 +8,7 @@ import { useHydrated } from "./use-hydrated"
 import { usePathname } from "./use-pathname"
 
 const SEEN_KEY = "changelog-last-seen"
-const SEEN_EVENT = "ntumods:changelog-seen"
+const SEEN_EVENT = "gwmods:changelog-seen"
 
 const countUnseen = (seenId: string | null): number => {
   if (seenId === null) return CHANGELOG_IDS.length

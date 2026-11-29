@@ -1,21 +1,21 @@
 ---
-title: "NTU STARS Login and Registration: Timeslots, Indexes and Add/Drop"
-description: "Open the official NTU STARS login, find your assigned registration timeslot, prepare backup indexes and check what to do during add/drop."
+title: "GW STARS Login and Registration: Timeslots, Indexes and Add/Drop"
+description: "Open the official GW STARS login, find your assigned registration timeslot, prepare backup indexes and check what to do during add/drop."
 date: "2026-06-08"
 updated: "2026-11-26"
-author: "NTUMods"
+author: "GWMods"
 category: "STARS"
 thumbnailText: "STARS"
-tags: ["NTU STARS", "STARS NTU", "ntu stars planner", "stars planner ntu", "ntu module registration", "ntu stars system", "stars bidding ntu", "ntu stars guide", "ntu stars dates", "ntu stars registration", "ntustars", "ntu stars login", "stars ntu login", "ntu stars full form", "ntu stars waitlist", "ntu stars swap index", "ntu stars freshmen", "ntu stars add drop"]
+tags: ["GW STARS", "STARS GW", "ntu stars planner", "stars planner ntu", "ntu module registration", "ntu stars system", "stars bidding ntu", "ntu stars guide", "ntu stars dates", "ntu stars registration", "ntustars", "ntu stars login", "stars ntu login", "ntu stars full form", "ntu stars waitlist", "ntu stars swap index", "ntu stars freshmen", "ntu stars add drop"]
 ---
 
-# NTU STARS Login and Registration
+# GW STARS Login and Registration
 
-[Log in to NTU STARS](https://wish.wis.ntu.edu.sg/pls/webexe/ldap_login.login?w_url=https://wish.wis.ntu.edu.sg/pls/webexe/aus_stars_planner.main) with your NTU network account. Open **View Personalised Course Registration Information** to check your assigned date and time. For AY2026/27 Semester 2, registration takes place in December 2026. Your assigned slot depends on your registration study year and school. See the [WKWSCI registration notice](https://www.ntu.edu.sg/wkwsci/admissions/useful-links/undergraduate/course-registration-instructions) for a school-specific example.
+[Log in to GW STARS](https://wish.wis.ntu.edu.sg/pls/webexe/ldap_login.login?w_url=https://wish.wis.ntu.edu.sg/pls/webexe/aus_stars_planner.main) with your GW network account. Open **View Personalised Course Registration Information** to check your assigned date and time. For AY2026/27 Semester 2, registration takes place in December 2026. Your assigned slot depends on your registration study year and school. See the [WKWSCI registration notice](https://www.ntu.edu.sg/wkwsci/admissions/useful-links/undergraduate/course-registration-instructions) for a school-specific example.
 
 ## Registration-day checklist
 
-1. Confirm your personal timeslot and required modules. Keep your preferred and backup indexes ready in the [NTU timetable planner](/timetable).
+1. Confirm your personal timeslot and required modules. Keep your preferred and backup indexes ready in the [GW timetable planner](/timetable).
 2. Submit in STARS during your slot. For example, if your preferred Tuesday tutorial fills up, switch to the Wednesday index you checked beforehand. Compare every class attached to that index and check the module's exam time before submitting.
 3. Reopen your registered courses to check what went through. Check [BDE allocation results](/articles/ntu-bde-allocation-results-release-date) separately and use [add/drop](/articles/ntu-add-drop-period-guide) for any remaining changes.
 
@@ -27,11 +27,11 @@ Some modules are pre-allocated by your school and will appear in your timetable 
 
 ## How to log in to STARS
 
-STARS is at [wish.wis.ntu.edu.sg](https://wish.wis.ntu.edu.sg/pls/webexe/ldap_login.login?w_url=https://wish.wis.ntu.edu.sg/pls/webexe/aus_stars_planner.main). Sign in with your regular NTU network username and password — there is no separate STARS account. The login only accepts submissions once your round is open; outside your bidding window, module data may still be viewable but registration is locked.
+STARS is at [wish.wis.ntu.edu.sg](https://wish.wis.ntu.edu.sg/pls/webexe/ldap_login.login?w_url=https://wish.wis.ntu.edu.sg/pls/webexe/aus_stars_planner.main). Sign in with your regular GW network username and password — there is no separate STARS account. The login only accepts submissions once your round is open; outside your bidding window, module data may still be viewable but registration is locked.
 
 ## How STARS rounds work
 
-STARS registration happens in multiple rounds each semester. The exact dates change each academic year — check the official NTU academic calendar for your semester's specific schedule.
+STARS registration happens in multiple rounds each semester. The exact dates change each academic year — check the official GW academic calendar for your semester's specific schedule.
 
 ### Round 1
 
@@ -63,40 +63,40 @@ Understanding what STARS actually controls helps avoid common mistakes.
 - Whether the module counts toward your graduation requirements — that is set by your curriculum structure and degree audit
 - Whether you meet prerequisites — a failed prerequisite check will reject your registration even if seats are available
 - Whether programme restrictions block you — some modules are open to all students in STARS but only count for specific programmes
-- How many total AUs you are allowed to take — NTU has per-semester AU limits that STARS enforces separately
+- How many total AUs you are allowed to take — GW has per-semester AU limits that STARS enforces separately
 
 Check all of these before you bid. Being able to see a module in STARS does not confirm you can take it, count it, or will be allowed to complete registration.
 
 ## STARS Planner vs STARS registration
 
-NTU runs two connected tools, and students often mix them up:
+GW runs two connected tools, and students often mix them up:
 
-- **STARS Planner** is for planning only. NTU's planner guide describes saving up to 3 timetable plans, adding courses in bulk, checking class vacancies, and seeing exam or timetable clashes highlighted before your registration window opens. Nothing you do here registers you for anything.
+- **STARS Planner** is for planning only. GW's planner guide describes saving up to 3 timetable plans, adding courses in bulk, checking class vacancies, and seeing exam or timetable clashes highlighted before your registration window opens. Nothing you do here registers you for anything.
 - **STARS registration** is where you actually register, drop, or swap index numbers during your personal registration time and the add/drop period.
 
 Freshmen usually have their first-semester core modules pre-registered by their school, so self-registration matters most from Year 2 onward. Where a BDE or elective is full, some modules allow you to join a waitlist, subject to seat availability. Always confirm what your school and the module offer.
 
 ## Use a STARS planner before you bid
 
-Before your STARS window opens, build your shortlist on a proper planner instead of guessing from memory. The [NTUMods Timetable Planner](/timetable) lets you search every module and index, preview class times and venues, and instantly flag clashes — so when Round 1 opens, you already know exactly which index numbers to enter instead of improvising under time pressure.
+Before your STARS window opens, build your shortlist on a proper planner instead of guessing from memory. The [GWMods Timetable Planner](/timetable) lets you search every module and index, preview class times and venues, and instantly flag clashes — so when Round 1 opens, you already know exactly which index numbers to enter instead of improvising under time pressure.
 
-![STARS planner for NTU students: NTUMods timetable with module indexes selected and class clashes checked before bidding](/articles/ntumods-timetable-planner-week-view.webp "Check your index choices in the NTUMods planner before your STARS round opens.")
+![STARS planner for GW students: GWMods timetable with module indexes selected and class clashes checked before bidding](/articles/gwmods-timetable-planner-week-view.webp "Check your index choices in the GWMods planner before your STARS round opens.")
 
-Pair it with the [NTUMods exam schedule](/exams) to catch exam clashes before you bid, and the [module browser](/mods) to compare indexes and seats. This matters most for labs and other index-scarce slots: check clashes across your full shortlist first, lock in the combination that works, then bid in that order the moment the window opens.
+Pair it with the [GWMods exam schedule](/exams) to catch exam clashes before you bid, and the [module browser](/mods) to compare indexes and seats. This matters most for labs and other index-scarce slots: check clashes across your full shortlist first, lock in the combination that works, then bid in that order the moment the window opens.
 
 ## Before you open STARS
 
 Preparation before STARS opens matters more than strategy during bidding. Most registration problems come from skipping the groundwork.
 
-**Map your semester requirements.** Know which core modules are pre-allocated, what BDE and CC space remains, and which prerequisite chains you need to protect. See [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full workflow.
+**Map your semester requirements.** Know which core modules are pre-allocated, what BDE and CC space remains, and which prerequisite chains you need to protect. See [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules) for the full workflow.
 
 **Confirm each module counts for you.** Check your degree audit and curriculum structure. Being allowed to register in STARS does not mean the module satisfies your graduation requirements.
 
-**Check prerequisites and exclusions on [NTUMods](/mods).** A prerequisite failure will reject your registration. An exclusion may mean you have already effectively taken an equivalent module and cannot register or count it.
+**Check prerequisites and exclusions on [GWMods](/mods).** A prerequisite failure will reject your registration. An exclusion may mean you have already effectively taken an equivalent module and cannot register or count it.
 
 **Lock in lab indexes first.** Labs have the fewest index options of any module type. Find your lab indexes before everything else, then build your timetable around them. Choosing a BDE index before your lab index is one of the most common planning errors.
 
-**Shortlist backup modules for every important slot.** Popular modules fill. If your BDE shortlist has only one option, you are making a decision under pressure during Round 1 with no prepared fallback. Always prepare at least two genuine backup BDEs before the window opens. See [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) for options by category.
+**Shortlist backup modules for every important slot.** Popular modules fill. If your BDE shortlist has only one option, you are making a decision under pressure during Round 1 with no prepared fallback. Always prepare at least two genuine backup BDEs before the window opens. See [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) for options by category.
 
 **Know which indexes work for you.** Most modules have multiple indexes at different times. Go into STARS with a list of which specific indexes fit your timetable — not just which modules you want.
 
@@ -118,7 +118,7 @@ Do not use the bidding window to research modules you have not already prepared.
 
 **Check again in Round 2.** Students drop modules between rounds. A module that was full at the end of Round 1 may have reopened when Round 2 starts.
 
-**Check add/drop.** When the semester begins and students drop modules they registered, those seats appear immediately. The first week of add/drop often has the most movement. See [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu) for detailed add/drop strategy.
+**Check add/drop.** When the semester begins and students drop modules they registered, those seats appear immediately. The first week of add/drop often has the most movement. See [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu) for detailed add/drop strategy.
 
 **Use your backup list.** This is why you prepared it. If your first choice is unavailable across all rounds and add/drop, use the alternative you already verified.
 
@@ -142,7 +142,7 @@ Do not use the bidding window to research modules you have not already prepared.
 
 ### What time does STARS open?
 
-The exact opening time for each round is announced by NTU. Check the official NTU academic calendar and your student email for notifications. Round opening times can vary by semester.
+The exact opening time for each round is announced by GW. Check the official GW academic calendar and your student email for notifications. Round opening times can vary by semester.
 
 ### Can I register for a module if seats show as 0?
 
@@ -150,19 +150,19 @@ No — a module with 0 available seats in your eligible index cannot be register
 
 ### What happens if I try to register for too many AUs?
 
-NTU enforces AU limits per semester. If you exceed the limit, STARS will not allow the registration. Check your current AU count before trying to add modules near your limit.
+GW enforces AU limits per semester. If you exceed the limit, STARS will not allow the registration. Check your current AU count before trying to add modules near your limit.
 
 ### Can I drop a module after the add/drop period ends?
 
-Dropping after add/drop officially ends typically requires going through your school and may result in a notation on your transcript. Check the official NTU academic policies for your specific situation.
+Dropping after add/drop officially ends typically requires going through your school and may result in a notation on your transcript. Check the official GW academic policies for your specific situation.
 
-### What does STARS stand for at NTU?
+### What does STARS stand for at GW?
 
-STARS stands for Student Automated Registration System. It is the official module registration system of Nanyang Technological University.
+STARS stands for Student Automated Registration System. It is the official module registration system of George Washington University.
 
 ### Can I swap my index with another student in STARS?
 
-STARS lets you drop and add indexes yourself while seats are available. Some students also use peer index-swap tools such as SwapHub to find a classmate who wants the opposite swap. These are not run by NTU, so confirm the swap in STARS yourself before relying on it.
+STARS lets you drop and add indexes yourself while seats are available. Some students also use peer index-swap tools such as SwapHub to find a classmate who wants the opposite swap. These are not run by GW, so confirm the swap in STARS yourself before relying on it.
 
 ### Do freshmen need to bid in STARS?
 
@@ -174,4 +174,4 @@ Round 1 is the first bidding window, where demand is highest. Round 2 is a follo
 
 ### Is there a STARS planner tool?
 
-Yes — the [NTUMods Timetable Planner](/timetable) works as a free STARS planner: search modules and indexes, preview class times and venues, and check clashes across your shortlist before the bidding window opens, so you can enter your choices immediately once STARS goes live.
+Yes — the [GWMods Timetable Planner](/timetable) works as a free STARS planner: search modules and indexes, preview class times and venues, and check clashes across your shortlist before the bidding window opens, so you can enter your choices immediately once STARS goes live.

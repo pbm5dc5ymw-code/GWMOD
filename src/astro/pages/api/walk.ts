@@ -16,7 +16,7 @@ import {
 
 export const prerender = false
 
-// Walking route between two places on the NTU campus, via MazeMap's public
+// Walking route between two places on the GW campus, via MazeMap's public
 // routing service. Proxied (not called from the browser) so answers can be
 // cached at the edge and a student's venues are not sent to a third party
 // directly.

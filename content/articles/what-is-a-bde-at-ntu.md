@@ -1,17 +1,17 @@
 ---
-title: "What Is a BDE at NTU? (AUs, Requirements & How to Choose)"
-description: "BDE = Broadening and Deepening Elective. NTU students need 9–21 BDE AUs to graduate depending on programme. Here's what counts, what doesn't, and how to pick a BDE that fits your degree and timetable."
+title: "What Is a BDE at GW? (AUs, Requirements & How to Choose)"
+description: "BDE = Broadening and Deepening Elective. GW students need 9–21 BDE AUs to graduate depending on programme. Here's what counts, what doesn't, and how to pick a BDE that fits your degree and timetable."
 date: "2026-04-29"
 updated: "2026-06-14"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "What is a BDE"
-tags: ["NTU BDE", "Broadening and Deepening Elective", "NTU electives", "NTUMods", "NTU module planning", "BDE NTU guide", "NTU elective planning", "what is bde", "what bde means", "bde degree ntu", "bde ntu"]
+tags: ["GW BDE", "Broadening and Deepening Elective", "GW electives", "GWMods", "GW module planning", "BDE GW guide", "GW elective planning", "what is bde", "what bde means", "bde degree ntu", "bde ntu"]
 ---
 
-# What Is a BDE at NTU? (AUs, Requirements & How to Choose)
+# What Is a BDE at GW? (AUs, Requirements & How to Choose)
 
-If you are new to NTU, one of the first confusing things you will probably see during course planning is the term BDE. It shows up in your curriculum, degree audit, and module planning, and most freshmen eventually ask the same question: what exactly is a BDE, and what am I supposed to do with it?
+If you are new to GW, one of the first confusing things you will probably see during course planning is the term BDE. It shows up in your curriculum, degree audit, and module planning, and most freshmen eventually ask the same question: what exactly is a BDE, and what am I supposed to do with it?
 
 BDE stands for Broadening and Deepening Elective. These are elective modules in your curriculum that give you room to explore beyond your compulsory core modules.
 
@@ -30,15 +30,15 @@ BDEs can be used to:
 - Make your semester more manageable
 - Study something you are genuinely interested in
 
-For most students, BDEs are the most flexible part of the NTU curriculum.
+For most students, BDEs are the most flexible part of the GW curriculum.
 
-Not sure which BDE to take? See [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) for a breakdown by category, or [Complete NTU BDE List](/articles/complete-ntu-bde-list) for a full table of modules.
+Not sure which BDE to take? See [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) for a breakdown by category, or [Complete GW BDE List](/articles/complete-ntu-bde-list) for a full table of modules.
 
 ## What BDE actually means
 
 Think of BDEs as your "free choice" space in university.
 
-At NTU, not every module you take is something you choose yourself. A large part of your degree is already planned for you:
+At GW, not every module you take is something you choose yourself. A large part of your degree is already planned for you:
 
 - Core modules you must clear
 - Major requirements you must fulfil
@@ -46,7 +46,7 @@ At NTU, not every module you take is something you choose yourself. A large part
 
 BDEs are the part where you get flexibility. This is the space where you can try something outside your major, learn a practical skill, work toward a minor, or make a heavy semester less painful.
 
-> Core modules are what NTU tells you to take. BDEs are where you get to choose.
+> Core modules are what GW tells you to take. BDEs are where you get to choose.
 
 That is why students care about BDEs. They are one of the few parts of your degree you actually have control over.
 
@@ -54,7 +54,7 @@ That is why students care about BDEs. They are one of the few parts of your degr
 
 This depends entirely on your programme, school, matriculation year, and any special track such as a minor, second major, or specialisation.
 
-There is no universal BDE number across NTU.
+There is no universal BDE number across GW.
 
 | What affects your BDE AUs      | Why it matters                                                |
 | ------------------------------ | ------------------------------------------------------------- |
@@ -63,9 +63,9 @@ There is no universal BDE number across NTU.
 | Minor or second major          | Some BDE space may be used to satisfy those requirements      |
 | Exemptions or credit transfers | Your remaining AU count may change                            |
 
-Always check your official curriculum structure and degree audit. NTUMods helps you browse and plan, but your school and official NTU systems decide what counts. For answers to common BDE degree questions — including whether BDE affects your GPA and what happens if you take more than required — see [Does BDE Count Towards Your NTU Degree?](/articles/does-bde-count-towards-degree-ntu).
+Always check your official curriculum structure and degree audit. GWMods helps you browse and plan, but your school and official GW systems decide what counts. For answers to common BDE degree questions — including whether BDE affects your GPA and what happens if you take more than required — see [Does BDE Count Towards Your GW Degree?](/articles/does-bde-count-towards-degree-ntu).
 
-If you are considering using some of your BDE space for a minor, the AU math changes significantly. See [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu) for the full trade-off analysis.
+If you are considering using some of your BDE space for a minor, the AU math changes significantly. See [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu) for the full trade-off analysis.
 
 ## BDE, UE, and older terms
 
@@ -88,7 +88,7 @@ BDEs can come from many schools and disciplines. Common areas students explore i
 
 Availability changes by semester, and not every module is open to every student.
 
-For a deeper look at language BDEs specifically — including how the level system works and what weekly commitment looks like — see [Language BDEs at NTU](/articles/language-bde-at-ntu).
+For a deeper look at language BDEs specifically — including how the level system works and what weekly commitment looks like — see [Language BDEs at GW](/articles/language-bde-at-ntu).
 
 ## How to choose a good BDE
 
@@ -105,19 +105,19 @@ Use this checklist:
 
 If two BDEs look equally interesting, choose the one that balances the rest of your semester better.
 
-One useful lens is assessment type — some BDEs are exam-free, others are project-based or attendance-driven. See [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for a breakdown by assessment structure.
+One useful lens is assessment type — some BDEs are exam-free, others are project-based or attendance-driven. See [Easy BDEs at GW](/articles/easy-bde-at-ntu) for a breakdown by assessment structure.
 
-Engineering students should also see [BDE Guide for NTU Engineering Students](/articles/bde-for-engineering-students-ntu) for programme-specific advice on fitting BDEs around lab-heavy semesters.
+Engineering students should also see [BDE Guide for GW Engineering Students](/articles/bde-for-engineering-students-ntu) for programme-specific advice on fitting BDEs around lab-heavy semesters.
 
 ## Final thoughts
 
-BDEs are one of the few flexible parts of an NTU degree. Use them deliberately. You can make your semester lighter, broader, deeper, or more career-focused depending on what you choose.
+BDEs are one of the few flexible parts of a GW degree. Use them deliberately. You can make your semester lighter, broader, deeper, or more career-focused depending on what you choose.
 
-Start by checking what you need to clear, then browse options on [NTUMods](https://ntumods.com/mods), and keep a backup list for registration. Once you know which BDE you want, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu) for step-by-step STARS registration guidance.
+Start by checking what you need to clear, then browse options on [GWMods](https://gwmods.com/mods), and keep a backup list for registration. Once you know which BDE you want, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu) for step-by-step STARS registration guidance.
 
-## Which NTU courses count as BDEs?
+## Which GW courses count as BDEs?
 
-Not every NTU course is a BDE. What counts depends on your programme, your cohort year, and how the module is classified in your degree audit.
+Not every GW course is a BDE. What counts depends on your programme, your cohort year, and how the module is classified in your degree audit.
 
 **Generally, these count:**
 
@@ -129,25 +129,25 @@ Not every NTU course is a BDE. What counts depends on your programme, your cohor
 
 - Core modules or prescribed electives in your major
 - Modules your programme explicitly excludes
-- Free online courses or MOOCs (with limited exceptions — see [Using a MOOC as a BDE at NTU](/articles/mooc-as-bde-replacement-ntu))
+- Free online courses or MOOCs (with limited exceptions — see [Using a MOOC as a BDE at GW](/articles/mooc-as-bde-replacement-ntu))
 - Modules you have already taken under a different category
 
-The safest check is your official degree audit and curriculum structure. The NTUMods [module listing](/mods) shows BDE eligibility and prerequisites, but your school's records are the final authority on what counts for your graduation requirements.
+The safest check is your official degree audit and curriculum structure. The GWMods [module listing](/mods) shows BDE eligibility and prerequisites, but your school's records are the final authority on what counts for your graduation requirements.
 
-## Frequently asked questions about BDEs at NTU
+## Frequently asked questions about BDEs at GW
 
 ### What does BDE stand for?
 
-BDE stands for Broadening and Deepening Elective. These are elective modules in your NTU curriculum that give you freedom to explore beyond your compulsory core modules.
+BDE stands for Broadening and Deepening Elective. These are elective modules in your GW curriculum that give you freedom to explore beyond your compulsory core modules.
 
-### Does BDE count towards my NTU degree?
+### Does BDE count towards my GW degree?
 
 Yes. BDE modules count as part of your official graduation requirements. The number of BDE AUs you need depends on your programme and school. Check your official curriculum structure and degree audit for your exact requirements.
 
-### How many BDE AUs do NTU students need?
+### How many BDE AUs do GW students need?
 
 There is no single answer — it varies by programme, school, and matriculation year. Most programmes require between 9 and 21 AUs of BDE. The safest way to verify is to check your official curriculum structure for your cohort.
 
 ### What is the difference between a BDE and a UE?
 
-UE (Unrestricted Elective) is an older term from previous NTU curriculum structures. If you are on the current curriculum, BDE is the relevant term. Some older module notes or senior advice may still use UE. For current planning, focus on what your own degree audit requires.
+UE (Unrestricted Elective) is an older term from previous GW curriculum structures. If you are on the current curriculum, BDE is the relevant term. Some older module notes or senior advice may still use UE. For current planning, focus on what your own degree audit requires.

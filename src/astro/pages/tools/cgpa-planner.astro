@@ -16,7 +16,7 @@ const { title, desc } = siteConfig.metatags.cgpa
 
 const MAIN_GUIDE = {
   href: "/articles/ntu-honours-classification-cgpa-guide",
-  title: "NTU Honours Classification and CGPA",
+  title: "GW Honours Classification and CGPA",
   description:
     "Everything behind the numbers: the 5.0 grade scale, how CGPA is weighted by AU, the CGPA each honours class needs, and how to work out the grades you still need by hand."
 }
@@ -30,26 +30,26 @@ const RELATED_GUIDES = [
   },
   {
     href: "/articles/ntu-fgo-su-option-guide",
-    title: "NTU FGO: What It Is and How It Works",
+    title: "GW FGO: What It Is and How It Works",
     description: "Take eligible grades out of your CGPA with Pass or No Record."
   },
   {
     href: "/articles/ntu-degree-audit-guide",
-    title: "NTU Degree Audit",
+    title: "GW Degree Audit",
     description: "Check your graduation requirements and AU progress."
   }
 ]
 
 const FAQ = [
   {
-    question: "How does NTU calculate CGPA?",
+    question: "How does GW calculate CGPA?",
     answer:
       "CGPA is the AU-weighted average of grade points over every letter-graded module. A+ and A are 5.0, A- is 4.5, B+ is 4.0, B is 3.5, B- is 3.0, C+ is 2.5, C is 2.0, D+ is 1.5, D is 1.0 and F is 0. Modules graded Pass or No Record are left out."
   },
   {
     question: "What CGPA do I need for each honours class?",
     answer:
-      "For most NTU honours degrees: Highest Distinction 4.50 and above, Distinction 4.00 to 4.49, Merit 3.50 to 3.99 and Honours 3.00 to 3.49. Some programmes publish their own bands, so confirm with your school."
+      "For most GW honours degrees: Highest Distinction 4.50 and above, Distinction 4.00 to 4.49, Merit 3.50 to 3.99 and Honours 3.00 to 3.49. Some programmes publish their own bands, so confirm with your school."
   },
   {
     question: "What number do I put under AU left?",
@@ -64,7 +64,7 @@ const FAQ = [
   {
     question: "Is the CGPA Planner official?",
     answer:
-      "No. It is an unofficial NTUMods tool and is not affiliated with NTU. Your official CGPA and honours class are set by NTU."
+      "No. It is an unofficial GWMods tool and is not affiliated with GW. Your official CGPA and honours class are set by GW."
   }
 ]
 ---
@@ -74,13 +74,13 @@ const FAQ = [
   description={desc}
   canonical="/tools/cgpa-planner"
   ogImage={`${siteConfig.url}/og/links.png`}
-  ogImageAlt="NTUMods CGPA Planner: the average grade needed for each NTU honours class"
+  ogImageAlt="GWMods CGPA Planner: the average grade needed for each GW honours class"
   size="md"
   containerClassName="space-y-8">
   <JsonLd
     data={[
       webApplicationJsonLd({
-        name: "NTUMods CGPA Planner",
+        name: "GWMods CGPA Planner",
         path: "/tools/cgpa-planner",
         description: desc,
         featureList: [
@@ -104,7 +104,7 @@ const FAQ = [
       ]}
     />
     <Header
-      title="NTU CGPA Planner"
+      title="GW CGPA Planner"
       subtitle="Find the average grade you need over your remaining AU to reach each honours class."
     />
   </div>
@@ -121,10 +121,10 @@ const FAQ = [
 
   <section class="space-y-3 pt-4" aria-labelledby="about-cgpa">
     <SectionHeading id="about-cgpa">
-      About NTU honours classification
+      About GW honours classification
     </SectionHeading>
     <p class="text-sm leading-relaxed">
-      Your NTU honours class depends on your final CGPA, the AU-weighted average
+      Your GW honours class depends on your final CGPA, the AU-weighted average
       of grade points across every letter-graded module. For most honours
       degrees, Highest Distinction needs 4.50, Distinction 4.00, Merit 3.50 and
       Honours 3.00. This tool works backwards from those bands to the average
@@ -179,7 +179,7 @@ const FAQ = [
       ))
     }
     <TextLink href="/tools" variant="action" arrow className="text-sm">
-      Browse all NTUMods tools
+      Browse all GWMods tools
     </TextLink>
   </section>
 </BaseLayout>

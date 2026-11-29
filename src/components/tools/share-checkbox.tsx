@@ -16,7 +16,7 @@ export function ShareCheckbox({
       />
       <span>
         Share module codes, terms, academic units and grades to help improve
-        NTUMods. This requires analytics consent. The shared data excludes your
+        GWMods. This requires analytics consent. The shared data excludes your
         name and matriculation number.
       </span>
     </label>

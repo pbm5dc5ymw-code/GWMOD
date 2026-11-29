@@ -40,7 +40,7 @@ export const organizationJsonLd = (): JsonLd => ({
   ...organization,
   logo: absoluteUrl("/logo.png"),
   description:
-    "Free, independent timetable planner and module browser for Nanyang Technological University students. Not affiliated with NTU."
+    "Free, independent timetable planner and module browser for George Washington University students. Not affiliated with GW."
 })
 
 export const websiteJsonLd = (): JsonLd => ({
@@ -48,7 +48,7 @@ export const websiteJsonLd = (): JsonLd => ({
   ...website,
   publisher: organization,
   description:
-    "NTU timetable planner and module browser for Nanyang Technological University students."
+    "GW timetable planner and module browser for George Washington University students."
 })
 
 export const webApplicationJsonLd = ({
@@ -218,7 +218,7 @@ export const campusMapJsonLd = ({
       about: {
         "@type": "Place",
         "@id": absoluteUrl(`${path}#campus`),
-        name: "Nanyang Technological University campus"
+        name: "George Washington University campus"
       }
     }
   })
@@ -312,7 +312,7 @@ export const courseJsonLd = ({
       units >= 0 && { numberOfCredits }),
     provider: {
       "@type": "CollegeOrUniversity",
-      name: "Nanyang Technological University",
+      name: "George Washington University",
       sameAs: "https://www.ntu.edu.sg"
     }
   }

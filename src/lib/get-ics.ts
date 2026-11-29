@@ -17,8 +17,8 @@ import { parseTeachingWeeks } from "./teaching-weeks"
 
 const SEMESTER_CODE = `${latestYear};${latestSemester}`
 
-// From the official NTU academic calendar PDF (scraper/academic_calendar.py).
-// Missing for a semester NTU has no calendar for, such as a special term.
+// From the official GW academic calendar PDF (scraper/academic_calendar.py).
+// Missing for a semester GW has no calendar for, such as a special term.
 const SEMESTER_CALENDAR = getSemesterCalendar(SEMESTER_CODE)
 const YEAR_CALENDAR = getAcademicYearCalendar(SEMESTER_CODE)
 
@@ -67,7 +67,7 @@ const NO_CLASS_WINDOWS = (YEAR_CALENDAR?.events ?? []).filter(
 )
 
 /**
- * Why a class on this day does not run, or undefined if it does. Only NTU
+ * Why a class on this day does not run, or undefined if it does. Only GW
  * classes are affected, never a student's own custom blocks.
  */
 const cancelledBecause = (start: Date, end: Date) => {
@@ -117,7 +117,7 @@ const DEFAULT_TABLE_CELL: IcsTableCellSettings = {
  * duplicating them. Anything outside the RFC 5545 URI-safe set becomes a dash.
  */
 const eventUid = (moduleKey: string, indexKey: string, weekNumber: number) =>
-  `${moduleKey}-${indexKey}-w${weekNumber}@ntumods.com`.replace(
+  `${moduleKey}-${indexKey}-w${weekNumber}@gwmods.com`.replace(
     /[^A-Za-z0-9.@_-]/g,
     "-"
   )

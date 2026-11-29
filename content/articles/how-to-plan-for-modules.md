@@ -1,23 +1,23 @@
 ---
-title: "How to Plan NTU Modules Before STARS Opens: Step-by-Step"
-description: "Step-by-step guide to planning NTU modules using NTUMods — map degree requirements, build your timetable, check prerequisites, balance workload, and lock in your plan before STARS bidding starts."
+title: "How to Plan GW Modules Before STARS Opens: Step-by-Step"
+description: "Step-by-step guide to planning GW modules using GWMods — map degree requirements, build your timetable, check prerequisites, balance workload, and lock in your plan before STARS bidding starts."
 date: "2026-04-29"
 updated: "2026-06-14"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "Plan modules"
-tags: ["NTU modules", "NTU timetable", "STARS", "NTUMods", "module planning", "ntu module selection", "ntu course planner", "module planning ntu", "ntu planner", "ntu timetable planner", "ntu module planner"]
+tags: ["GW modules", "GW timetable", "STARS", "GWMods", "module planning", "ntu module selection", "ntu course planner", "module planning ntu", "ntu planner", "ntu timetable planner", "ntu module planner"]
 ---
 
-# How to Plan NTU Modules Before STARS Opens
+# How to Plan GW Modules Before STARS Opens
 
-Planning modules at NTU is partly about meeting graduation requirements and partly about protecting your week from becoming a beautifully arranged disaster. A good plan starts with your curriculum, but it should also account for workload, prerequisites, exam timing, commute gaps, and the way you actually study.
+Planning modules at GW is partly about meeting graduation requirements and partly about protecting your week from becoming a beautifully arranged disaster. A good plan starts with your curriculum, but it should also account for workload, prerequisites, exam timing, commute gaps, and the way you actually study.
 
 ## Start with your degree requirements
 
-Before looking at individual modules, map out what you must clear. Most NTU students will deal with a mix of core modules, major prescribed electives, ICC or general curriculum requirements, and Broadening and Deepening Electives.
+Before looking at individual modules, map out what you must clear. Most GW students will deal with a mix of core modules, major prescribed electives, ICC or general curriculum requirements, and Broadening and Deepening Electives.
 
-Use your official curriculum structure and degree audit as the source of truth. NTUMods is useful for exploring and planning, but your school requirements decide what actually counts.
+Use your official curriculum structure and degree audit as the source of truth. GWMods is useful for exploring and planning, but your school requirements decide what actually counts.
 
 ## Build around immovable modules first
 
@@ -31,7 +31,7 @@ Good candidates to place first include:
 - Lab-heavy modules with limited slots
 - Final-year project or internship-adjacent requirements
 
-Once the fixed pieces are in place, use electives and BDEs to smooth out the rest of the timetable. If you are still deciding which BDE to take, see [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for a breakdown by assessment type, or [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu) if you are weighing a minor.
+Once the fixed pieces are in place, use electives and BDEs to smooth out the rest of the timetable. If you are still deciding which BDE to take, see [Easy BDEs at GW](/articles/easy-bde-at-ntu) for a breakdown by assessment type, or [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu) if you are weighing a minor.
 
 ## Check prerequisites and exclusions
 
@@ -39,7 +39,7 @@ Do not choose modules only by title. Check prerequisites, exclusions, and not-av
 
 Prerequisites affect whether you can register. Exclusions affect whether you can count the module if you have taken a similar one. Programme restrictions can also block a module even if it looks open at first glance.
 
-> If a module matters for graduation, verify it through your school or official NTU systems before treating it as confirmed.
+> If a module matters for graduation, verify it through your school or official GW systems before treating it as confirmed.
 
 ## Balance AUs with workload
 
@@ -60,7 +60,7 @@ A high-AU semester can be manageable if the deadlines are spread out. A normal-A
 
 A timetable is not just a grid. It is your sleep, meals, commute, study blocks, CCA, part-time work, and recovery time.
 
-When using [NTUMods](https://ntumods.com/timetable), try a few versions of the same semester:
+When using [GWMods](https://gwmods.com/timetable), try a few versions of the same semester:
 
 - A compact timetable with fewer campus days
 - A balanced timetable with space between classes
@@ -77,7 +77,7 @@ Also watch coursework clustering. Project modules may not have final exams, but 
 
 ## Keep backup modules ready
 
-Module registration is not only about preference. Slots, indexes, waitlists, and clashes can change your plan quickly. For a full walkthrough of how STARS bidding works and what to do if your first choice fills up, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+Module registration is not only about preference. Slots, indexes, waitlists, and clashes can change your plan quickly. For a full walkthrough of how STARS bidding works and what to do if your first choice fills up, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).
 
 Keep a short backup list before registration starts:
 
@@ -101,11 +101,11 @@ Start with a four-column list:
 
 Then build the timetable in that order. After that, check prerequisites, restrictions, exam dates, and workload. Finally, save a backup timetable with alternative indexes.
 
-## Using NTUMods as your NTU module planner
+## Using GWMods as your GW module planner
 
-[NTUMods](/timetable) has a built-in timetable planner that lets you add modules, pick indexes, and see clashes before STARS opens. You do not need to commit to anything — it is a planning tool, not a registration system.
+[GWMods](/timetable) has a built-in timetable planner that lets you add modules, pick indexes, and see clashes before STARS opens. You do not need to commit to anything — it is a planning tool, not a registration system.
 
-![NTU module planner timetable built on NTUMods, with registered modules listed in the sidebar and each class placed on the week view](/articles/ntumods-timetable-planner-week-view.webp "A semester plan in the NTUMods module planner: registered modules on the right, the full week on the left.")
+![GW module planner timetable built on GWMods, with registered modules listed in the sidebar and each class placed on the week view](/articles/gwmods-timetable-planner-week-view.webp "A semester plan in the GWMods module planner: registered modules on the right, the full week on the left.")
 
 A few things it helps with:
 
@@ -114,17 +114,17 @@ A few things it helps with:
 - **Timetable versions:** Try a compact layout and a spread-out layout to compare how each week feels
 - **Backup planning:** Build a backup timetable with alternative indexes before you need it
 
-For exam planning, the [NTU Exam Schedule](/exams) now lists AY2026/2027 Semester 1 exam dates. Cross-referencing your shortlisted modules against the exam schedule before you bid helps you avoid clustering several papers in the same two-day stretch. See [NTU Exam Schedule Guide](/articles/ntu-exam-schedule-ay2026) for how to use it.
+For exam planning, the [GW Exam Schedule](/exams) now lists AY2026/2027 Semester 1 exam dates. Cross-referencing your shortlisted modules against the exam schedule before you bid helps you avoid clustering several papers in the same two-day stretch. See [GW Exam Schedule Guide](/articles/ntu-exam-schedule-ay2026) for how to use it.
 
-If you want a detailed walkthrough of how the timetable planner works, see [NTU Timetable Planner: How to Build Your Semester Schedule](/articles/ntu-timetable-planner-guide).
+If you want a detailed walkthrough of how the timetable planner works, see [GW Timetable Planner: How to Build Your Semester Schedule](/articles/ntu-timetable-planner-guide).
 
 ## Final thoughts
 
-Module planning is easier when you treat it as a system instead of a one-time scramble. Clear requirements first, protect future prerequisites, avoid workload pileups, and keep a backup plan. For a broader framework on choosing between module types, see [NTU Module Selection Guide](/articles/ntu-module-selection-guide). Your semester does not need to be perfect. It just needs to be sturdy enough to survive real life.
+Module planning is easier when you treat it as a system instead of a one-time scramble. Clear requirements first, protect future prerequisites, avoid workload pileups, and keep a backup plan. For a broader framework on choosing between module types, see [GW Module Selection Guide](/articles/ntu-module-selection-guide). Your semester does not need to be perfect. It just needs to be sturdy enough to survive real life.
 
 ## Frequently asked questions
 
-### When should I start planning my NTU modules?
+### When should I start planning my GW modules?
 
 As soon as your school publishes the next semester's module offerings — well before STARS Round 1 opens. Planning early gives you time to check prerequisites, compare indexes, and build a backup, instead of deciding under time pressure during bidding.
 
@@ -132,9 +132,9 @@ As soon as your school publishes the next semester's module offerings — well b
 
 At minimum, one backup core/elective, one backup BDE, and a backup index for each module you care about. See the backup table above for the reasoning behind each.
 
-### Does NTUMods register my modules for me?
+### Does GWMods register my modules for me?
 
-No. [NTUMods](/timetable) is a planning tool — it helps you build and compare timetables before you bid, but registration itself happens in STARS.
+No. [GWMods](/timetable) is a planning tool — it helps you build and compare timetables before you bid, but registration itself happens in STARS.
 
 ### What's the difference between planning and STARS bidding?
 

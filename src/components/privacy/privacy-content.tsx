@@ -15,16 +15,16 @@ const PrivacyContent = () => {
       </div>
 
       <p className="text-sm">
-        This Privacy Policy describes how NTUMods (&quot;we&quot;,
+        This Privacy Policy describes how GWMods (&quot;we&quot;,
         &quot;us&quot;, or &quot;our&quot;) handles information when you use{" "}
         <TextLink
-          href="https://ntumods.com"
+          href="https://gwmods.com"
           rel="external nofollow noopener"
           target="_blank">
-          ntumods.com
+          gwmods.com
         </TextLink>{" "}
-        (the &quot;Service&quot;). NTUMods is a free, open-source timetable
-        planning tool for NTU students. We do not sell your data, and we do not
+        (the &quot;Service&quot;). GWMods is a free, open-source timetable
+        planning tool for GW students. We do not sell your data, and we do not
         require an account to use the Service.
       </p>
 
@@ -91,7 +91,7 @@ const PrivacyContent = () => {
         <p>We do not record session replays or screen recordings.</p>
 
         <p>
-          PostHog requests are routed through our own domain (ntumods.com)
+          PostHog requests are routed through our own domain (gwmods.com)
           rather than sent straight from your browser. Data is processed by
           PostHog, Inc. in the United States. See{" "}
           <TextLink
@@ -213,7 +213,7 @@ const PrivacyContent = () => {
 
         <p>
           We do not keep feedback in a database. It is sent as an email to the
-          NTUMods maintainer through Resend, an email delivery service, and
+          GWMods maintainer through Resend, an email delivery service, and
           stays in that inbox. It is used solely to read and act on your
           feedback. We do not use it for marketing or share it with third
           parties. We also record, via PostHog, that a submission happened,
@@ -228,7 +228,7 @@ const PrivacyContent = () => {
 
         <p>
           The <TextLink href="/developers">developers page</TextLink> documents
-          a free, read-only API and open data files with NTU module, class index
+          a free, read-only API and open data files with GW module, class index
           and exam data. They contain no personal data, and we do not ask
           callers for an account or an API key. To limit abuse, we count
           requests to the API per IP address using Cloudflare&apos;s rate
@@ -242,7 +242,7 @@ const PrivacyContent = () => {
         </SectionHeading>
 
         <p>
-          Our public MCP server at ntumods.com/mcp gives AI assistants read-only
+          Our public MCP server at gwmods.com/mcp gives AI assistants read-only
           access to the same public module, class index and exam data. It needs
           no account or key and does not read or change anything stored in your
           browser. For each call we log the tool name, the result status, how
@@ -267,7 +267,7 @@ const PrivacyContent = () => {
 
         <p>
           In a browser that supports WebMCP, an AI assistant you use can call
-          tools that NTUMods offers on the page, such as searching modules or
+          tools that GWMods offers on the page, such as searching modules or
           reading and changing your saved timetables, favourites and settings.
           These tools run in your browser on the data stored there. They do not
           send your plans to our servers. The assistant itself is a separate
@@ -451,7 +451,7 @@ const PrivacyContent = () => {
         <SectionHeading>Links to other websites</SectionHeading>
 
         <p>
-          The Service may contain links to external websites (e.g. NTU course
+          The Service may contain links to external websites (e.g. GW course
           catalogues). We have no control over and assume no responsibility for
           the content or privacy practices of those sites.
         </p>

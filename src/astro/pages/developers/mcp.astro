@@ -22,7 +22,7 @@ const { title, desc } = siteConfig.metatags.developersMcp
   path="/developers/mcp"
   eyebrow="MCP"
   heading="MCP server"
-  intro="A public, read-only MCP server for NTU modules, class indexes and exams. No sign-in and no key.">
+  intro="A public, read-only MCP server for GW modules, class indexes and exams. No sign-in and no key.">
   <div class="flex flex-col gap-4">
     <h2 id="what-is-mcp">
       What is MCP?<HeadingAnchor id="what-is-mcp" label="What is MCP?" />
@@ -41,9 +41,9 @@ const { title, desc } = siteConfig.metatags.developersMcp
       />
     </h2>
     <p>
-      NTUMods runs a read-only MCP server at <code>{mcpUrl}</code>. Once you add
+      GWMods runs a read-only MCP server at <code>{mcpUrl}</code>. Once you add
       it, your assistant can look up modules, class indexes and exams in the
-      real NTU data instead of guessing: what a module needs as a prerequisite,
+      real GW data instead of guessing: what a module needs as a prerequisite,
       which indexes it has and when they run, and when the exam is. It serves
       the same data as the <a href="/developers/api">REST API and data files</a
       >, and needs no sign-in or key. Use the API or the data files in your own
@@ -65,7 +65,7 @@ const { title, desc } = siteConfig.metatags.developersMcp
       Connect<HeadingAnchor id="connect" label="Connect" />
     </h2>
     <p>
-      Use Claude or ChatGPT? Install the official NTUMods connector in one
+      Use Claude or ChatGPT? Install the official GWMods connector in one
       click:
     </p>
     <div class="grid gap-3 sm:grid-cols-2">
@@ -89,7 +89,7 @@ const { title, desc } = siteConfig.metatags.developersMcp
                 <p class="text-base font-semibold">Add to {l.name}</p>
                 <p class="text-muted-foreground text-sm">
                   {l.url
-                    ? `Install the official NTUMods connector in ${l.name}.`
+                    ? `Install the official GWMods connector in ${l.name}.`
                     : `The ${l.name} connector is coming soon. Use the steps below until then.`}
                 </p>
               </div>

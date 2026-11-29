@@ -36,28 +36,28 @@ const CATEGORY_META: Record<
   { title: string; desc: string; heading: string; subheading: string }
 > = {
   bde: {
-    title: "NTU BDE Guides | NTUMods",
-    desc: "Guides on choosing, bidding for, and planning NTU Broadening and Deepening Electives. Find easy BDEs, compare options, and plan around your timetable.",
-    heading: "NTU BDE Guides",
-    subheading: "Guides on choosing and planning your NTU electives."
+    title: "GW BDE Guides | GWMods",
+    desc: "Guides on choosing, bidding for, and planning GW Broadening and Deepening Electives. Find easy BDEs, compare options, and plan around your timetable.",
+    heading: "GW BDE Guides",
+    subheading: "Guides on choosing and planning your GW electives."
   },
   stars: {
-    title: "NTU STARS Guides | NTUMods",
-    desc: "Guides on NTU STARS course registration: when to bid, how to plan indexes, add/drop strategies, and preparing your backup modules.",
-    heading: "NTU STARS Guides",
+    title: "GW STARS Guides | GWMods",
+    desc: "Guides on GW STARS course registration: when to bid, how to plan indexes, add/drop strategies, and preparing your backup modules.",
+    heading: "GW STARS Guides",
     subheading: "Guides on STARS bidding and course registration."
   },
   "common-core": {
-    title: "NTU Common Core Module Guides | NTUMods",
-    desc: "Guides on NTU Common Core modules: what CC0001–CC0007 are like, how to plan your CC requirements, and what to expect from each category.",
-    heading: "NTU Common Core Guides",
-    subheading: "Guides on NTU Common Core modules and requirements."
+    title: "GW Common Core Module Guides | GWMods",
+    desc: "Guides on GW Common Core modules: what CC0001–CC0007 are like, how to plan your CC requirements, and what to expect from each category.",
+    heading: "GW Common Core Guides",
+    subheading: "Guides on GW Common Core modules and requirements."
   },
   "module-planning": {
-    title: "NTU Module Planning Guides | NTUMods",
-    desc: "Guides on planning NTU modules: balancing AUs and workload, checking prerequisites, avoiding clashes, and preparing for STARS registration.",
-    heading: "NTU Module Planning Guides",
-    subheading: "Guides on planning your NTU modules and timetable."
+    title: "GW Module Planning Guides | GWMods",
+    desc: "Guides on planning GW modules: balancing AUs and workload, checking prerequisites, avoiding clashes, and preparing for STARS registration.",
+    heading: "GW Module Planning Guides",
+    subheading: "Guides on planning your GW modules and timetable."
   }
 }
 
@@ -115,7 +115,7 @@ if (kind === "category") {
   const meta = CATEGORY_META[slug]
   const categoryName = categoryArticles[0].category
   categoryHeading = meta?.heading ?? `${categoryName} Articles`
-  categorySubheading = meta?.subheading ?? `NTUMods guides on ${categoryName}.`
+  categorySubheading = meta?.subheading ?? `GWMods guides on ${categoryName}.`
   categoryArticleList = categoryArticles
 
   categoryLd = [
@@ -197,12 +197,12 @@ if (kind === "article" && !article) {
 
 const pageTitle =
   kind === "category"
-    ? (CATEGORY_META[slug]?.title ?? `${categoryHeading} | NTUMods`)
+    ? (CATEGORY_META[slug]?.title ?? `${categoryHeading} | GWMods`)
     : article?.title
 const pageDescription =
   kind === "category"
     ? (CATEGORY_META[slug]?.desc ??
-      `${categorySubheading} Practical NTU guides, tips and how-tos from NTUMods.`)
+      `${categorySubheading} Practical GW guides, tips and how-tos from GWMods.`)
     : article?.description
 ---
 

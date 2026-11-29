@@ -2,7 +2,7 @@ export const CLAUDE_COLOUR = "#D97757" // taste-skill-ignore: brand colour
 export const OPENAI_COLOUR = "#10A37F"
 export const CURSOR_COLOUR = "#26251E"
 
-// Marks from Simple Icons (CC0), used only to name the assistants NTUMods works in.
+// Marks from Simple Icons (CC0), used only to name the assistants GWMods works in.
 const Mark = ({
   d,
   ...props

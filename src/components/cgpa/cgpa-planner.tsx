@@ -148,7 +148,7 @@ const CgpaPlanner = () => {
       setError(
         isExpectedTranscriptError(e)
           ? `${(e as Error).message} You can also type your CGPA below.`
-          : "Could not read that PDF. Use the official transcript from the NTU Self-Help Transcript System, a Degree Audit PDF, or type your CGPA."
+          : "Could not read that PDF. Use the official transcript from the GW Self-Help Transcript System, a Degree Audit PDF, or type your CGPA."
       )
     } finally {
       setBusy(false)

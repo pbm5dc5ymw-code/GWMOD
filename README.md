@@ -6,23 +6,23 @@
 </p>
 
 > **Based on [NTUMods](https://github.com/Dallas-Ng/ntu-mods) by Dallas Ng (MIT License).**
-> This project is being adapted from NTUMods for GW. The rest of this README still describes
-> the original NTU site and will be rewritten as the GW version takes shape.
+> This project is being adapted from NTUMods for GW. Parts of this README still describe
+> NTUMods features and will be rewritten as the GW version takes shape.
 
 ---
 
 <p align="center">
-  A free, open source timetable planner for Nanyang Technological University students.<br />
+  A free, open source timetable planner for George Washington University students.<br />
   Browse modules, compare class indexes, and build a clash-free timetable without logging into STARS.
 </p>
 
 <p align="center">
-  <a href="https://ntumods.com">Live site</a> ·
-  <a href="https://github.com/Dallas-Ng/ntu-mods/issues/new/choose">Report a bug</a> ·
-  <a href="https://github.com/Dallas-Ng/ntu-mods/issues/new/choose">Request a feature</a>
+  <a href="https://gwmods.com">Live site</a> ·
+  <a href="https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose">Report a bug</a> ·
+  <a href="https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose">Request a feature</a>
 </p>
 
-![NTUMods banner](/public/og-image.png)
+![GWMods banner](/public/og-image.png)
 
 **Quick links**
 
@@ -35,8 +35,8 @@
 - [Contributing](#contributing)
 - [Deployment](docs/deployment.md)
 - [Maintenance](docs/maintenance.md)
-- [Changelog](https://ntumods.com/changelog)
-- [Developers](https://ntumods.com/developers)
+- [Changelog](https://gwmods.com/changelog)
+- [Developers](https://gwmods.com/developers)
 
 ## Features
 
@@ -51,7 +51,7 @@
 
 **Modules and exams**
 
-- Every NTU module and class index, with historical data back to AY2014
+- Every GW module and class index, with historical data back to AY2014
 - Filter modules by the days and time window you are free
 - Module pages with prerequisites, exam dates, workload information and past index history
 - Exam timetable browser with search and grouping
@@ -71,8 +71,8 @@
 
 **For developers and AI assistants**
 
-- Free public module API and open JSON data for modules, indexes and exams, documented in the [developer docs](https://ntumods.com/developers) with an OpenAPI file
-- A public, read-only [MCP server](https://ntumods.com/developers/mcp) for Claude, ChatGPT, Claude Code and Cursor; see [docs/mcp.md](docs/mcp.md)
+- Free public module API and open JSON data for modules, indexes and exams, documented in the [developer docs](https://gwmods.com/developers) with an OpenAPI file
+- A public, read-only [MCP server](https://gwmods.com/developers/mcp) for Claude, ChatGPT, Claude Code and Cursor; see [docs/mcp.md](docs/mcp.md)
 - [WebMCP](https://github.com/webmachinelearning/webmcp) support (developer preview), so a supporting browser can let an assistant search modules and generate timetables from your saved plans
 - `llms.txt` for AI crawlers and [per-page Markdown](docs/markdown.md)
 
@@ -83,7 +83,7 @@
 
 ## Built with
 
-[Astro](https://astro.build/) and React, TypeScript, Tailwind CSS with [shadcn/ui](https://ui.shadcn.com/), and Zustand. Course data is scraped from NTU portals by a Python pipeline and served from static JSON plus Cloudflare D1. The site runs on Cloudflare Workers.
+[Astro](https://astro.build/) and React, TypeScript, Tailwind CSS with [shadcn/ui](https://ui.shadcn.com/), and Zustand. Course data is scraped from GW portals by a Python pipeline and served from static JSON plus Cloudflare D1. The site runs on Cloudflare Workers.
 
 See [docs/architecture.md](docs/architecture.md) for how the pieces fit together.
 
@@ -125,11 +125,11 @@ Useful commands:
 
 ## Contributing
 
-Contributions of every size are welcome, whether that is a typo fix, a bug report, or a new feature. You do not need to be an NTU student to help.
+Contributions of every size are welcome, whether that is a typo fix, a bug report, or a new feature. You do not need to be a GW student to help.
 
 **Ways to help**
 
-- Report a bug or suggest an idea through an [issue](https://github.com/Dallas-Ng/ntu-mods/issues/new/choose)
+- Report a bug or suggest an idea through an [issue](https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose)
 - Fix a bug or improve the documentation
 - Improve accessibility, performance, or the mobile experience
 - Write or improve an article in `content/articles/`

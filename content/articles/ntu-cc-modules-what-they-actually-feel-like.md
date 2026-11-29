@@ -1,26 +1,26 @@
 ---
-title: "NTU CC Modules Guide: What Each Category Is Actually Like"
-description: "A guide to all NTU CC modules — AY, LA, BM, PE, and more. What each category is actually like, which ones are manageable, and how to plan your CC requirements without wrecking your semester."
+title: "GW CC Modules Guide: What Each Category Is Actually Like"
+description: "A guide to all GW CC modules — AY, LA, BM, PE, and more. What each category is actually like, which ones are manageable, and how to plan your CC requirements without wrecking your semester."
 date: "2026-04-29"
 updated: "2026-07-23"
-author: "NTUMods"
+author: "GWMods"
 category: "Common Core"
 thumbnailText: "CC modules"
-tags: ["NTU", "NTUMods", "Common Core", "CC Modules", "ntu cc mods", "cc mods ntu", "best cc modules ntu", "ntu common core", "easy cc modules ntu", "CC0001", "CC0002", "CC0003", "CC0004", "CC0005", "CC0006", "CC0007", "NTU CC modules", "NTU common core requirements"]
+tags: ["GW", "GWMods", "Common Core", "CC Modules", "ntu cc mods", "cc mods ntu", "best cc modules ntu", "ntu common core", "easy cc modules ntu", "CC0001", "CC0002", "CC0003", "CC0004", "CC0005", "CC0006", "CC0007", "GW CC modules", "GW common core requirements"]
 ---
 
-# NTU CC Modules: What to Expect, What's Worth It, and How to Plan
+# GW CC Modules: What to Expect, What's Worth It, and How to Plan
 
-Ask any NTU student about CC mods and you will usually get one of two answers:
+Ask any GW student about CC mods and you will usually get one of two answers:
 
-If you are looking for which CC mods are actually worth taking, see [Best CC Modules at NTU](/articles/best-cc-modules-ntu). This article covers what CC modules feel like — the experience, expectations, and honest reality.
+If you are looking for which CC mods are actually worth taking, see [Best CC Modules at GW](/articles/best-cc-modules-ntu). This article covers what CC modules feel like — the experience, expectations, and honest reality.
 
 1. “Free GPA.”
 2. “Why am I doing this.”
 
 Both are kind of true.
 
-CC (Common Core) modules are NTU’s university-wide compulsory mods. Everyone takes them, regardless of major. In theory, they are meant to make you more well-rounded. In practice, they are the mods most students complain about, mostly because they are project-heavy, vague, and sometimes feel painfully detached from your actual degree. ([reddit.com](https://www.reddit.com/r/NTU/comments/1oorbmn/i_really_cant_stand_icc_modules/?utm_source=chatgpt.com))
+CC (Common Core) modules are GW’s university-wide compulsory mods. Everyone takes them, regardless of major. In theory, they are meant to make you more well-rounded. In practice, they are the mods most students complain about, mostly because they are project-heavy, vague, and sometimes feel painfully detached from your actual degree. ([reddit.com](https://www.reddit.com/r/NTU/comments/1oorbmn/i_really_cant_stand_icc_modules/?utm_source=chatgpt.com))
 
 That said, not all CC mods are useless. Some are genuinely manageable. Some are decent GPA buffers. Some are annoying but teach skills you will unfortunately need later.
 
@@ -35,7 +35,7 @@ That said, not all CC mods are useless. Some are genuinely manageable. Some are 
 
 ## What CC mods are supposed to do
 
-NTU’s pitch is simple: your major teaches you your domain, CC teaches you how to function outside it.
+GW’s pitch is simple: your major teaches you your domain, CC teaches you how to function outside it.
 
 That usually means:
 
@@ -225,7 +225,7 @@ The problem is that these are useful _workplace_ skills disguised as _academic_ 
 
 That is the real CC experience.
 
-## Which CC modules at NTU are worth taking?
+## Which CC modules at GW are worth taking?
 
 The honest answer: the ones with a professor who cares, an assessment design that is clear, and a group you get along with. Those three things matter more than the module code.
 
@@ -241,7 +241,7 @@ That said, students consistently find that certain types of CC modules are easie
 
 The most consistent advice: pick modules where you have heard something specific and positive about the professor, not just the module name. For CC, the professor matters more than it does for most other modules.
 
-If you are building your full semester plan around CC and BDE requirements, see [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules) for the broader module planning workflow. If you are comparing CC space versus your BDE space in your curriculum, see [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu).
+If you are building your full semester plan around CC and BDE requirements, see [How to Plan Your GW Modules](/articles/how-to-plan-for-modules) for the broader module planning workflow. If you are comparing CC space versus your BDE space in your curriculum, see [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu).
 
 ## Final takeaway
 
@@ -255,25 +255,25 @@ Treat them like this:
 - not your freest mods
 - disproportionately dependent on prof, group, and coursework design
 
-That is the actual way to think about CC in NTU.
+That is the actual way to think about CC in GW.
 
 Not hard enough to panic over.  
 Not free enough to ignore.
 
 ## Frequently asked questions
 
-### Are NTU CC modules hard?
+### Are GW CC modules hard?
 
-Most CC modules are not intellectually difficult. What usually makes them feel hard is the coursework format — frequent small submissions, group projects, and subjective grading — not the underlying content. See [Best CC Modules at NTU](/articles/best-cc-modules-ntu) for which categories are easiest to manage.
+Most CC modules are not intellectually difficult. What usually makes them feel hard is the coursework format — frequent small submissions, group projects, and subjective grading — not the underlying content. See [Best CC Modules at GW](/articles/best-cc-modules-ntu) for which categories are easiest to manage.
 
-### How many CC modules do NTU students need to take?
+### How many CC modules do GW students need to take?
 
 The number and mix of CC modules depends on your school and curriculum. Check your degree audit for your exact CC requirement rather than assuming it matches another student's course.
 
 ### Can I choose which CC module I take?
 
-Some CC categories offer multiple module options; others are fixed by your intake batch. Check current availability on [NTUMods](/mods) and confirm against your curriculum structure before STARS opens.
+Some CC categories offer multiple module options; others are fixed by your intake batch. Check current availability on [GWMods](/mods) and confirm against your curriculum structure before STARS opens.
 
 ### Do CC modules affect my GPA?
 
-Yes. CC modules are graded and count toward your GPA the same way major modules do, unless you specifically apply an S/U (satisfactory/unsatisfactory) declaration through the FGO portal. If a CC module drags your CGPA down, the [NTUMods FGO Optimiser](/tools/fgo-optimiser) shows whether it is worth using your FGO quota on it, and the [NTU FGO guide](/articles/ntu-fgo-su-option-guide) explains the rules.
+Yes. CC modules are graded and count toward your GPA the same way major modules do, unless you specifically apply an S/U (satisfactory/unsatisfactory) declaration through the FGO portal. If a CC module drags your CGPA down, the [GWMods FGO Optimiser](/tools/fgo-optimiser) shows whether it is worth using your FGO quota on it, and the [GW FGO guide](/articles/ntu-fgo-su-option-guide) explains the rules.

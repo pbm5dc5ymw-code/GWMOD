@@ -148,7 +148,7 @@ const TimetableCalendarDialog = ({
               <>
                 An <InlineCode>.ics</InlineCode> file with one event for every
                 class, on each week it runs, with its venue. Dates come from the
-                NTU academic calendar: classes on public holidays are left out,
+                GW academic calendar: classes on public holidays are left out,
                 and recess, exam weeks and holidays are marked. It works with
                 any calendar app.
               </>

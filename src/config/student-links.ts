@@ -1,5 +1,5 @@
 /**
- * The NTU portals and NTUMods pages listed on /links. The navbar's Links menu
+ * The GW portals and GWMods pages listed on /links. The navbar's Links menu
  * shows the QUICK_LINKS subset, so a portal renamed here is renamed there too.
  */
 
@@ -100,12 +100,12 @@ export const LINK_CATEGORIES: LinkCategory[] = [
         desc: "Book sports halls and other campus facilities"
       },
       {
-        name: "NTU Campus Map",
+        name: "GW Campus Map",
         href: "https://maps.ntu.edu.sg/",
         desc: "Official map of buildings, venues, and directions around campus"
       },
       {
-        name: "NTU Library",
+        name: "GW Library",
         href: "https://www.ntu.edu.sg/library",
         desc: "OneSearch, e-resources, and library opening hours"
       },
@@ -139,7 +139,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Students' Union",
         href: "https://www.ntu.edu.sg/life-at-ntu/student-life/student-activities-and-engagement/clubs-groups-societies/ntu-students-union-council",
-        desc: "The NTU Students' Union Council and its constituent clubs"
+        desc: "The GW Students' Union Council and its constituent clubs"
       },
       {
         name: "Health Care",
@@ -156,7 +156,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "CareerAxis",
         href: "https://careeraxis.ntu.edu.sg/students",
-        desc: "NTU career portal for jobs, internships, and events"
+        desc: "GW career portal for jobs, internships, and events"
       },
       {
         name: "InPlace",
@@ -171,7 +171,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Course Matching",
         href: "https://sso.wis.ntu.edu.sg/webexe88/owa/sso_login1.asp?t=1&p2=https://wis.ntu.edu.sg/pls/lms/instep_past_subj_matching.show_rec_INSTEP",
-        desc: "Check which exchange courses map to NTU modules for credit"
+        desc: "Check which exchange courses map to GW modules for credit"
       }
     ]
   },
@@ -203,8 +203,8 @@ export const LINK_CATEGORIES: LinkCategory[] = [
     ]
   },
   {
-    id: "ntumods",
-    title: "NTUMods",
+    id: "gwmods",
+    title: "GWMods",
     type: "internal",
     links: [
       {
@@ -250,7 +250,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "AI Assistant Connector",
         href: "/developers/mcp",
-        desc: "Add NTUMods to Claude or ChatGPT and ask about modules, indexes, and exams"
+        desc: "Add GWMods to Claude or ChatGPT and ask about modules, indexes, and exams"
       },
       {
         name: "Guides",

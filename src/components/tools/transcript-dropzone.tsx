@@ -63,7 +63,7 @@ export function TranscriptDropzone({
       </span>
       <div className="space-y-2">
         <h2 className="text-2xl font-bold tracking-tighter">
-          {busy ? "Reading your transcript..." : "Upload your NTU transcript"}
+          {busy ? "Reading your transcript..." : "Upload your GW transcript"}
         </h2>
         <p className="text-muted-foreground mx-auto max-w-md text-sm leading-relaxed text-pretty">
           {description}

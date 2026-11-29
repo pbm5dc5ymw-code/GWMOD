@@ -162,7 +162,7 @@ export default function FgoOptimiser() {
       setError(
         isExpectedTranscriptError(e)
           ? (e as Error).message
-          : "Could not read that PDF. Use the official transcript from the NTU Self-Help Transcript System, a Degree Audit PDF, or the NIE Academic Progress Report."
+          : "Could not read that PDF. Use the official transcript from the GW Self-Help Transcript System, a Degree Audit PDF, or the NIE Academic Progress Report."
       )
     } finally {
       setBusy(false)
@@ -592,7 +592,7 @@ export default function FgoOptimiser() {
             Set Type to BDE for your Broadening and Deepening Electives, since
             only Core, ICC and MPE count towards the 12 AU cap. This tool does
             not check your minimum letter-graded AU or academic sanctions, and
-            it is not official. Confirm against the NTU FGO portal before
+            it is not official. Confirm against the GW FGO portal before
             declaring.
           </p>
         </div>

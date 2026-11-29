@@ -7,7 +7,7 @@ const stamp = new Date("2026-11-06T02:46:32Z")
 const event = (
   overrides: Partial<Parameters<typeof createIcs>[0][number]> = {}
 ) => ({
-  uid: "CZ2001-IDX1-w1@ntumods.com",
+  uid: "CZ2001-IDX1-w1@gwmods.com",
   start: new Date(2026, 7, 10, 8, 30),
   end: new Date(2026, 7, 10, 9, 30),
   summary: "[CZ2001] LEC (1)",

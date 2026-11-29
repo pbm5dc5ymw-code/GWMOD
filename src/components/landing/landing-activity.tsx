@@ -21,7 +21,7 @@ const LandingActivity = () => (
       Built in 2023. Still improving.
     </h2>
     <p className="mt-4 max-w-2xl text-sm md:text-base">
-      NTUMods is still looked after, with new features and fresh course data
+      GWMods is still looked after, with new features and fresh course data
       added over time.
     </p>
 

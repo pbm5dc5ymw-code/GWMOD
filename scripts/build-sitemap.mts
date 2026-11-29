@@ -20,7 +20,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, "..")
-const SITE_URL = process.env.SITE_URL || "https://ntumods.com"
+const SITE_URL = process.env.SITE_URL || "https://gwmods.com"
 const SITEMAP_SIZE = 5000
 const OUT_DIR = path.join(ROOT, "dist", "client")
 

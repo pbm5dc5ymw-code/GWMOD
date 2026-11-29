@@ -1,23 +1,23 @@
 ---
-title: "BDE Guide for NTU Engineering Students"
-description: "How NTU engineering students should approach BDE selection given dense core schedules, lab commitments, and the specific BDE categories that pair well with engineering workloads."
+title: "BDE Guide for GW Engineering Students"
+description: "How GW engineering students should approach BDE selection given dense core schedules, lab commitments, and the specific BDE categories that pair well with engineering workloads."
 date: "2026-05-19"
 updated: "2026-05-19"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Engineering BDEs"
-tags: ["NTU BDE", "engineering BDE NTU", "NTU engineering electives", "NTUMods", "NTU electives", "NTU module planning", "bde ntu engineering", "ntu engineering modules", "bde guide ntu"]
+tags: ["GW BDE", "engineering BDE GW", "GW engineering electives", "GWMods", "GW electives", "GW module planning", "bde ntu engineering", "ntu engineering modules", "bde guide ntu"]
 ---
 
-# BDE Guide for NTU Engineering Students
+# BDE Guide for GW Engineering Students
 
 Generic BDE advice is written for a student with a reasonably flexible timetable, a few core modules, and some room to absorb a demanding BDE if they happen to pick one.
 
 Engineering students are often not that student.
 
-Engineering degrees at NTU are core-heavy, lab-intensive, and tend to stack project deadlines from multiple modules in the same two-week window. The BDE that works fine for a business student in a standard semester can be genuinely damaging in an engineering semester where you are already at capacity. This guide is specifically for that situation.
+Engineering degrees at GW are core-heavy, lab-intensive, and tend to stack project deadlines from multiple modules in the same two-week window. The BDE that works fine for a business student in a standard semester can be genuinely damaging in an engineering semester where you are already at capacity. This guide is specifically for that situation.
 
-Not sure what a BDE is or how many you need? Start with [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu).
+Not sure what a BDE is or how many you need? Start with [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu).
 
 ## Why engineering students need a different BDE approach
 
@@ -106,7 +106,7 @@ This is a general pattern, not a rule. Your specific programme and module choice
 
 ## Can engineering BDEs count toward a minor?
 
-Some engineering students pursue minors — Business, Computing, and Entrepreneurship are common. If your BDE AUs go toward a minor, your free elective space shrinks. The full decision framework for this is in [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu). The short version: run the AU numbers before committing. Engineering programmes vary in how much BDE space they have, and some have less room for a minor than students assume.
+Some engineering students pursue minors — Business, Computing, and Entrepreneurship are common. If your BDE AUs go toward a minor, your free elective space shrinks. The full decision framework for this is in [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu). The short version: run the AU numbers before committing. Engineering programmes vary in how much BDE space they have, and some have less room for a minor than students assume.
 
 ## Timetable planning tips
 
@@ -124,4 +124,4 @@ In heavy engineering semesters, the BDE's job is to be worth your time without a
 
 Start with your lab indexes. Then find a BDE that fits around them. Then check the assessment type before bidding. In that order.
 
-Browse BDE options on [NTUMods](/mods) and see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) for a breakdown of BDE categories. See [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for a breakdown of which assessment types are lowest-pressure. For the broader module planning workflow, see [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules).
+Browse BDE options on [GWMods](/mods) and see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) for a breakdown of BDE categories. See [Easy BDEs at GW](/articles/easy-bde-at-ntu) for a breakdown of which assessment types are lowest-pressure. For the broader module planning workflow, see [How to Plan Your GW Modules](/articles/how-to-plan-for-modules).

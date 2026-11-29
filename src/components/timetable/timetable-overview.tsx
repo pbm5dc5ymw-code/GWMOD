@@ -121,7 +121,7 @@ const TimetableOverview = () => {
         check the finalised exam timetable with exam seat information, which
         will be available at the &apos;Examination Seating Arrangement&apos;
         webpage, 2 weeks before start of examination. You may visit{" "}
-        <TextLink href="/exams">NTUMods exams page</TextLink> for more
+        <TextLink href="/exams">GWMods exams page</TextLink> for more
         information.
       </p>
     </div>

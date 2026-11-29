@@ -349,7 +349,7 @@ export const formatOtherVenues = (
 /**
  * Classes on `day` (1 = Monday), earliest first.
  *
- * NTU often lists the same class multiple times for the same day and time when
+ * GW often lists the same class multiple times for the same day and time when
  * it moves online on e-Learning week (e.g. "ONLINE" in Wk10 alongside a room in
  * Wk1-9,11-13) or changes rooms on specific weeks. Fold those variations into
  * one stop anchored to its primary physical venue so they do not appear as

@@ -11,7 +11,7 @@ export const prerender = true
 export const GET: APIRoute = async () =>
   new Response(
     `${markdownFrontmatter({
-      title: "NTUMods",
+      title: "GWMods",
       description: siteConfig.metatags.default.desc,
       url: `${siteConfig.url}/llms.md`
     })}\n\n${getLlmsContent(await getSiteFacts()).trimEnd()}\n\n---\n\n${MARKDOWN_FOOTER}\n`,

@@ -1,16 +1,16 @@
 ---
-title: "HP1000 at NTU: What to Expect from Introduction to Psychology as a BDE"
-description: "HP1000 Introduction to Psychology is one of the most-searched NTU BDEs. Here's what the module covers, how it's assessed, who it suits, and what to expect week to week."
+title: "HP1000 at GW: What to Expect from Introduction to Psychology as a BDE"
+description: "HP1000 Introduction to Psychology is one of the most-searched GW BDEs. Here's what the module covers, how it's assessed, who it suits, and what to expect week to week."
 date: "2026-06-14"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "HP1000"
 tags: ["hp1000 ntu", "hp1000 bde", "hp1000 introduction to psychology ntu", "ntu psychology bde", "hp1000 ntu review", "easy bde ntu", "ntu bde psychology", "introduction to psychology ntu"]
 ---
 
-# HP1000 at NTU: What to Expect from Introduction to Psychology as a BDE
+# HP1000 at GW: What to Expect from Introduction to Psychology as a BDE
 
-[HP1000 Introduction to Psychology](/mods/HP1000) is one of the most-taken BDE modules at NTU. It consistently appears in student shortlists and fills most semesters before the bidding window closes.
+[HP1000 Introduction to Psychology](/mods/HP1000) is one of the most-taken BDE modules at GW. It consistently appears in student shortlists and fills most semesters before the bidding window closes.
 
 If you are considering it, here is what it actually involves — what the module covers, how it is assessed, who it fits, and what to expect during the semester.
 
@@ -39,7 +39,7 @@ Assessment varies by semester and instructor, but HP1000 typically uses a mix of
 - **Final examination** — similar format, covering the second half of the semester
 - **In-class components** — quizzes, participation, or short assignments depending on the section
 
-It is primarily exam-based, which means the workload is not heavy week to week but concentrates during the exam period. If you are looking for a BDE with no finals, HP1000 is not that — see [Easy BDEs at NTU](/articles/easy-bde-at-ntu) for exam-free options.
+It is primarily exam-based, which means the workload is not heavy week to week but concentrates during the exam period. If you are looking for a BDE with no finals, HP1000 is not that — see [Easy BDEs at GW](/articles/easy-bde-at-ntu) for exam-free options.
 
 The reading load is manageable. Most students use the textbook as the primary study resource alongside lecture notes. There is no required programming, calculation-heavy work, or group project.
 
@@ -70,18 +70,18 @@ Compared to other psychology BDEs at higher levels (HP2000-level modules), HP100
 
 ## How to check availability and bid for HP1000
 
-Check the current semester's availability at [ntumods.com/mods/HP1000](/mods/HP1000). You can see:
+Check the current semester's availability at [gwmods.com/mods/HP1000](/mods/HP1000). You can see:
 
 - Whether HP1000 is offered this semester
 - Available indexes (session times)
 - The assessment structure for the current offering
 - Prerequisites and programme restrictions
 
-HP1000 has high demand. It is worth bidding in Round 1 if it is on your shortlist — checking in Round 2 is viable but less certain. For STARS bidding strategy, see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+HP1000 has high demand. It is worth bidding in Round 1 if it is on your shortlist — checking in Round 2 is viable but less certain. For STARS bidding strategy, see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).
 
 ## If HP1000 is full
 
-Psychology at NTU has multiple BDE options beyond HP1000. If HP1000 fills before you can bid:
+Psychology at GW has multiple BDE options beyond HP1000. If HP1000 fills before you can bid:
 
 | Module | What it covers |
 | --- | --- |
@@ -93,15 +93,15 @@ Psychology at NTU has multiple BDE options beyond HP1000. If HP1000 fills before
 | [CS2056](/mods/CS2056) | Psychology & Communication |
 | [AED10A](/mods/AED10A) | Educational Psychology I |
 
-The higher-level psychology BDEs (HP2000-level and above) may require HP1000 or equivalent as a prerequisite — check prerequisites on [NTUMods](/mods) before you bid.
+The higher-level psychology BDEs (HP2000-level and above) may require HP1000 or equivalent as a prerequisite — check prerequisites on [GWMods](/mods) before you bid.
 
-For a full list of psychology BDEs and other popular options, see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu) or the [Complete NTU BDE List](/articles/complete-ntu-bde-list).
+For a full list of psychology BDEs and other popular options, see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu) or the [Complete GW BDE List](/articles/complete-ntu-bde-list).
 
 ## Frequently asked questions
 
 ### Does HP1000 have exams?
 
-Yes. HP1000 is typically assessed with a midterm and a final examination, plus some in-class components depending on the semester. It is not an exam-free BDE — see [Easy BDEs at NTU](/articles/easy-bde-at-ntu) if that's what you're looking for.
+Yes. HP1000 is typically assessed with a midterm and a final examination, plus some in-class components depending on the semester. It is not an exam-free BDE — see [Easy BDEs at GW](/articles/easy-bde-at-ntu) if that's what you're looking for.
 
 ### Is HP1000 a good BDE for engineering or computing students?
 
@@ -109,7 +109,7 @@ Yes, for most students. It's a common pick for STEM students who want a humaniti
 
 ### Do I need a prerequisite to take HP1000?
 
-No. HP1000 is the introductory psychology module and generally has no prerequisite. Higher-level psychology BDEs (HP2000-level and above) may require HP1000 or an equivalent — check the specific module page on [NTUMods](/mods) before bidding.
+No. HP1000 is the introductory psychology module and generally has no prerequisite. Higher-level psychology BDEs (HP2000-level and above) may require HP1000 or an equivalent — check the specific module page on [GWMods](/mods) before bidding.
 
 ### What happens if HP1000 is full when I bid?
 

@@ -1,19 +1,19 @@
 ---
-title: "NTU Module Selection Guide: How to Choose Modules You Won't Regret"
-description: "A practical NTU module selection guide — how to choose between BDE, CC, core, and electives, balance workload across a semester, and avoid common planning mistakes."
+title: "GW Module Selection Guide: How to Choose Modules You Won't Regret"
+description: "A practical GW module selection guide — how to choose between BDE, CC, core, and electives, balance workload across a semester, and avoid common planning mistakes."
 date: "2026-05-21"
 updated: "2026-05-21"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "Pick modules"
-tags: ["ntu module selection", "ntu course planner", "ntu module planning", "NTU modules", "NTUMods", "module planning ntu", "ntu module guide", "ntu elective planning"]
+tags: ["ntu module selection", "ntu course planner", "ntu module planning", "GW modules", "GWMods", "module planning ntu", "ntu module guide", "ntu elective planning"]
 ---
 
-# NTU Module Selection Guide: How to Choose Modules You Won't Regret
+# GW Module Selection Guide: How to Choose Modules You Won't Regret
 
-Module selection at NTU is not just about picking what sounds interesting. It is about building a semester that actually works — one where your workload is manageable, your graduation requirements are being met, and you are not creating problems for future semesters.
+Module selection at GW is not just about picking what sounds interesting. It is about building a semester that actually works — one where your workload is manageable, your graduation requirements are being met, and you are not creating problems for future semesters.
 
-This guide covers the decision framework. For the step-by-step timetable planning process, see [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules).
+This guide covers the decision framework. For the step-by-step timetable planning process, see [How to Plan Your GW Modules](/articles/how-to-plan-for-modules).
 
 ## The real problem with module selection
 
@@ -36,7 +36,7 @@ Before you open any module list, map out what you are required to take:
 
 This determines the structure of your semester before you have made a single choice. Students who skip this step often discover in Year 3 that they have a constraint they did not see coming and no easy way to fix it.
 
-Your official curriculum structure and degree audit are the authoritative sources. NTUMods is useful for browsing and planning, but your school decides what counts toward graduation.
+Your official curriculum structure and degree audit are the authoritative sources. GWMods is useful for browsing and planning, but your school decides what counts toward graduation.
 
 ## Step 2: Decide what this semester is for
 
@@ -64,7 +64,7 @@ Questions to answer before picking a BDE:
 
 In a heavy semester, your BDE's job is to not add pressure. In a lighter semester, you have more room to take a BDE that genuinely challenges or teaches you something you care about.
 
-See [Complete NTU BDE List](/articles/complete-ntu-bde-list) for all BDE options by category. See [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu) if you are still deciding whether to pursue a minor.
+See [Complete GW BDE List](/articles/complete-ntu-bde-list) for all BDE options by category. See [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu) if you are still deciding whether to pursue a minor.
 
 ## Step 4: Evaluate the workload mix, not just individual modules
 
@@ -112,15 +112,15 @@ When two modules look equally suitable:
 
 ## Where to go from here
 
-- Browse all BDE options: [Complete NTU BDE List](/articles/complete-ntu-bde-list)
-- Step-by-step timetable planning: [How to Plan Your NTU Modules](/articles/how-to-plan-for-modules)
-- BDE vs minor decision: [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu)
-- CC module planning: [Best CC Modules at NTU](/articles/best-cc-modules-ntu)
-- STARS registration strategy: [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu)
+- Browse all BDE options: [Complete GW BDE List](/articles/complete-ntu-bde-list)
+- Step-by-step timetable planning: [How to Plan Your GW Modules](/articles/how-to-plan-for-modules)
+- BDE vs minor decision: [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu)
+- CC module planning: [Best CC Modules at GW](/articles/best-cc-modules-ntu)
+- STARS registration strategy: [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu)
 
 ## Frequently asked questions
 
-### What's the biggest mistake in NTU module selection?
+### What's the biggest mistake in GW module selection?
 
 Treating your BDE choice as an afterthought. Students who finalise core and CC modules first and add the BDE last often find the popular options already gone — plan your BDE with the same priority as the rest of your semester.
 

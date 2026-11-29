@@ -154,7 +154,7 @@ function buildSql(sem, scopes, sources, semesterLabel) {
   const chunks = []
 
   // The semesters catalogue is the one table where upsert is correct: it is
-  // append-only reference data, and NTU does not un-publish past semesters.
+  // append-only reference data, and GW does not un-publish past semesters.
   const s = parseSem(sem)
   chunks.push(
     `INSERT INTO semesters (sem, code, year, semester, name, sort_key)\n` +

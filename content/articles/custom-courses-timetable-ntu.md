@@ -1,22 +1,22 @@
 ---
-title: "How to Add Custom Courses to Your NTU Timetable"
-description: "Use NTUMods custom courses to block out personal time — gym, lunch, CCA, or off-campus commitments — and instantly see clashes with your registered modules."
+title: "How to Add Custom Courses to Your GW Timetable"
+description: "Use GWMods custom courses to block out personal time — gym, lunch, CCA, or off-campus commitments — and instantly see clashes with your registered modules."
 date: "2026-06-22"
-author: "NTUMods"
+author: "GWMods"
 category: "Timetable Planning"
 thumbnailText: "Custom blocks"
-tags: ["NTU timetable", "NTUMods", "timetable planning", "custom course", "ntu planner", "block time", "ntu schedule", "personal schedule ntu"]
+tags: ["GW timetable", "GWMods", "timetable planning", "custom course", "ntu planner", "block time", "ntu schedule", "personal schedule ntu"]
 ---
 
-# How to Add Custom Courses to Your NTU Timetable
+# How to Add Custom Courses to Your GW Timetable
 
 When you plan a semester, registered modules are only part of the picture. Gym sessions, CCA meetings, part-time work shifts, and long lunches all take real time — and if they do not appear on your timetable grid, it is easy to accidentally schedule a tutorial right over them.
 
-NTUMods now lets you add **custom courses**: named time blocks that sit on the timetable grid alongside your registered modules. They show up visually, flag clashes, and persist per plan so each of your five timetable plans can have a different set.
+GWMods now lets you add **custom courses**: named time blocks that sit on the timetable grid alongside your registered modules. They show up visually, flag clashes, and persist per plan so each of your five timetable plans can have a different set.
 
 ## What custom courses are for
 
-Custom courses are useful any time you have a recurring commitment that is not in the NTU module database:
+Custom courses are useful any time you have a recurring commitment that is not in the GW module database:
 
 - **CCA and sports** — weekly training, rehearsals, or committee meetings
 - **Gym or fitness** — time you want to protect before it gets crowded out
@@ -29,7 +29,7 @@ Anything you would pencil into a physical planner can go here.
 
 ## How to add a custom course
 
-1. Open the [Timetable](https://ntumods.com/timetable) page.
+1. Open the [Timetable](https://gwmods.com/timetable) page.
 2. In the right sidebar (or via the mobile modifier button), scroll to **Custom Blocks**.
 3. Click **Add custom block**.
 4. Fill in the details:
@@ -41,11 +41,11 @@ Anything you would pencil into a physical planner can go here.
 5. Add more sessions if the commitment recurs on several days.
 6. Click **Save**.
 
-![Add custom block dialog in the NTUMods NTU timetable planner with name, session days, venue, start time and end time fields](/articles/ntumods-add-custom-block-dialog.webp "The Add custom block dialog: name it, pick the days, then set the venue and times.")
+![Add custom block dialog in the GWMods GW timetable planner with name, session days, venue, start time and end time fields](/articles/gwmods-add-custom-block-dialog.webp "The Add custom block dialog: name it, pick the days, then set the venue and times.")
 
 The block appears on the timetable grid immediately.
 
-![NTU timetable with custom Gym blocks on Monday, Wednesday and Friday shown next to registered modules in NTUMods](/articles/ntumods-timetable-custom-gym-blocks.webp "Custom Gym blocks sit on the grid beside registered modules, so clashes are visible straight away.")
+![GW timetable with custom Gym blocks on Monday, Wednesday and Friday shown next to registered modules in GWMods](/articles/gwmods-timetable-custom-gym-blocks.webp "Custom Gym blocks sit on the grid beside registered modules, so clashes are visible straight away.")
 
 ## Options: letting the generator choose the timing
 
@@ -75,7 +75,7 @@ Each of your five timetable plans has its own independent set of custom courses.
 
 Custom blocks can travel with a shared timetable. Open the actions menu, choose **Share**, and leave **Include custom blocks** ticked — the blocks are packed into the link, and whoever opens it sees them on the grid. Untick it to share only your registered modules.
 
-Links have a practical length limit, so for many blocks use **Copy as text** instead. That gives you a code starting with `NTUMODS1-` that you can paste anywhere. The receiver pastes it into **Import from text** in the same menu and picks which of their five plans to import into. Import also accepts a pasted share link, so either form works.
+Links have a practical length limit, so for many blocks use **Copy as text** instead. That gives you a code starting with `GWMODS1-` that you can paste anywhere. The receiver pastes it into **Import from text** in the same menu and picks which of their five plans to import into. Import also accepts a pasted share link, so either form works.
 
 Both carriers keep every option of every block, along with which one is currently selected.
 
@@ -99,9 +99,9 @@ The same approach works for CCA commitments, work shifts, or anything else with 
 
 ## Related
 
-- [How to Plan NTU Modules Before STARS Opens](/articles/how-to-plan-for-modules)
-- [Easy BDEs at NTU](/articles/easy-bde-at-ntu)
-- [Complete NTU BDE List](/articles/complete-ntu-bde-list)
+- [How to Plan GW Modules Before STARS Opens](/articles/how-to-plan-for-modules)
+- [Easy BDEs at GW](/articles/easy-bde-at-ntu)
+- [Complete GW BDE List](/articles/complete-ntu-bde-list)
 
 ## Frequently asked questions
 

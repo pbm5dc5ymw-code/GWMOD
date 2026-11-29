@@ -1,6 +1,6 @@
 # ntu-mods
 
-Astro + Cloudflare site for NTU course data. Package manager is **pnpm**.
+Astro + Cloudflare site for GW course data. Package manager is **pnpm**.
 
 - **Refreshing course data → [AGENTS.md](AGENTS.md).** Read it before touching anything under `scraper/` or `src/data/api/`.
 - **Changing anything visible (components, styles, copy) → read [docs/design.md](docs/design.md) first** and follow it. Update it in the same change if a rule must change.

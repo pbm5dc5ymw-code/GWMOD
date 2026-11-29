@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react"
 export type Theme = "light" | "dark" | "system"
 
 export const THEME_STORAGE_KEY = "theme"
-const THEME_CHANGE_EVENT = "ntumods:theme-change"
+const THEME_CHANGE_EVENT = "gwmods:theme-change"
 
 const getSystemTheme = (): "light" | "dark" =>
   typeof window !== "undefined" &&

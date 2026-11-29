@@ -1,7 +1,7 @@
 import CALENDAR_JSON from "@/data/api/calendar.json"
 
 /**
- * NTU's academic calendar, read from the official semester calendar PDF by
+ * GW's academic calendar, read from the official semester calendar PDF by
  * scraper/academic_calendar.py. Keyed by academic year ("2026" = AY2026-27).
  * Dates are ISO "YYYY-MM-DD" in Singapore time.
  */
@@ -53,7 +53,7 @@ const CALENDAR = CALENDAR_JSON as Record<string, AcademicYearCalendar>
 export const getAcademicYearCalendar = (semesterCode: string) =>
   CALENDAR[semesterCode.split(";")[0]]
 
-/** The semester's teaching weeks, recess and exams, if NTU has published them. */
+/** The semester's teaching weeks, recess and exams, if GW has published them. */
 export const getSemesterCalendar = (semesterCode: string) =>
   getAcademicYearCalendar(semesterCode)?.semesters[semesterCode]
 

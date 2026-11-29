@@ -40,10 +40,10 @@ describe("share link + text bundle roundtrip", () => {
     })
   })
 
-  it("round-trips through the NTUMODS1- text bundle format", () => {
+  it("round-trips through the GWMODS1- text bundle format", () => {
     const timetable = { CZ2001: "A1" }
     const bundle = encodeTextBundle(timetable, [customCourse()])
-    expect(bundle.startsWith("NTUMODS1-")).toBe(true)
+    expect(bundle.startsWith("GWMODS1-")).toBe(true)
 
     const decoded = decodeTextBundle(bundle)
     expect(decoded?.timetable).toEqual(timetable)
@@ -52,7 +52,7 @@ describe("share link + text bundle roundtrip", () => {
 
   it("rejects garbage input instead of throwing", () => {
     expect(decodeTextBundle("not a real bundle")).toBeUndefined()
-    expect(decodeTextBundle("NTUMODS1-%%%not-base64%%%")).toBeUndefined()
+    expect(decodeTextBundle("GWMODS1-%%%not-base64%%%")).toBeUndefined()
   })
 
   it("drops a session with an invalid time range rather than keeping bad data", () => {

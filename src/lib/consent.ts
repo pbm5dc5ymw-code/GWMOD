@@ -1,9 +1,9 @@
-const KEY = "ntumods-consent"
-const EVENT = "ntumods:consent"
+const KEY = "gwmods-consent"
+const EVENT = "gwmods:consent"
 
 export type Consent = "granted" | "denied"
 
-const REGION_KEY = "ntumods-consent-default"
+const REGION_KEY = "gwmods-consent-default"
 
 let sessionChoice: Consent | undefined
 // Singapore visitors with no saved choice are on by default. `null` until the

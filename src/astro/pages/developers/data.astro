@@ -28,15 +28,15 @@ const files = [
   ],
   [
     "/data/api/calendar.json",
-    "The NTU academic calendar: teaching weeks, recess, exam weeks, holidays and no-class days.",
+    "The GW academic calendar: teaching weeks, recess, exam weeks, holidays and no-class days.",
     "Academic year, then its semesters, holidays and events. Dates are YYYY-MM-DD."
   ]
 ]
 
 const path = "/developers/data"
-const title = "NTUMods data reference"
+const title = "GWMods data reference"
 const description =
-  "What the NTUMods data files contain: file layout, semester codes, how modules, class indexes and exams join, and what each field means."
+  "What the GWMods data files contain: file layout, semester codes, how modules, class indexes and exams join, and what each field means."
 const [classes, exams] = await Promise.all([
   getLatestSemester(),
   getLatestExamSemester()
@@ -47,13 +47,13 @@ const academicTerm = ({ year, semester }: { year: string; semester: string }) =>
 const catalogue = [
   {
     id: "module-summaries",
-    name: "NTU module summaries",
+    name: "GW module summaries",
     description: files[1][1],
     url: files[1][0]
   },
   {
     id: "class-indexes",
-    name: `NTU class indexes for ${academicTerm(classes)}`,
+    name: `GW class indexes for ${academicTerm(classes)}`,
     description:
       "Class indexes for one semester, keyed by module code and index number, with the times and venues for each class slot.",
     url: `/data/api/indexes/${classes.year}_${classes.semester}.json`
@@ -62,7 +62,7 @@ const catalogue = [
     ? [
         {
           id: "exam-timetable",
-          name: `NTU exam timetable for ${academicTerm(exams)}`,
+          name: `GW exam timetable for ${academicTerm(exams)}`,
           description:
             "Exam dates, times and durations for one semester, keyed by module code.",
           url: `/data/api/exams/${exams.year}_${exams.semester}.json`
@@ -71,7 +71,7 @@ const catalogue = [
     : []),
   {
     id: "academic-calendar",
-    name: "NTU academic calendar",
+    name: "GW academic calendar",
     description: files[4][1],
     url: files[4][0]
   }
@@ -241,7 +241,7 @@ const sample = {
         <code>duration</code> is in half hours, so <code>4</code> is two hours.
       </li>
       <li>
-        <code>remarks</code> is NTU's own note and is empty when there is none. It
+        <code>remarks</code> is GW's own note and is empty when there is none. It
         often gives the weeks the class runs, such as <code
           >Teaching Wk2-13</code
         >, or alternate weeks such as <code>Teaching Wk2,4,6,8,10,12</code>. It
@@ -256,7 +256,7 @@ const sample = {
     <ul>
       <li>
         <code>date</code>, <code>start_time</code> and
-        <code>end_time</code> are text as NTU writes them. Times use a dot, as in
+        <code>end_time</code> are text as GW writes them. Times use a dot, as in
         <code>9.00 am</code>, not a colon.
       </li>
       <li>
@@ -291,7 +291,7 @@ const sample = {
         <code>GERP</code> for general education, and a few others.
       </li>
       <li>
-        The <code>restrictions</code> fields are free text exactly as NTU publishes
+        The <code>restrictions</code> fields are free text exactly as GW publishes
         them, or <code>null</code>. <code>description</code>, <code
           >gradeType</code
         > and <code>school</code> can also be <code>null</code>. Lists are

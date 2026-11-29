@@ -1,25 +1,25 @@
 ---
-title: "Language BDEs at NTU: What to Expect Before You Register"
-description: "A practical guide to NTU language BDEs: how the level system works, which language to choose, attendance requirements, weekly workload, and whether prior knowledge helps."
+title: "Language BDEs at GW: What to Expect Before You Register"
+description: "A practical guide to GW language BDEs: how the level system works, which language to choose, attendance requirements, weekly workload, and whether prior knowledge helps."
 date: "2026-05-19"
 updated: "2026-10-15"
-author: "NTUMods"
+author: "GWMods"
 category: "BDE"
 thumbnailText: "Language BDEs"
-tags: ["language BDE NTU", "NTU language elective", "NTU BDE", "Japanese BDE NTU", "Korean BDE NTU", "NTUMods", "NTU electives", "bde ntu", "ntu bde language", "japanese ntu", "korean ntu", "tamil bde ntu", "spanish bde ntu", "chinese language bde ntu", "chinese creative writing ntu", "hf5101 ntu", "lc5001 ntu"]
+tags: ["language BDE GW", "GW language elective", "GW BDE", "Japanese BDE GW", "Korean BDE GW", "GWMods", "GW electives", "bde ntu", "ntu bde language", "japanese ntu", "korean ntu", "tamil bde ntu", "spanish bde ntu", "chinese language bde ntu", "chinese creative writing ntu", "hf5101 ntu", "lc5001 ntu"]
 ---
 
-# Language BDEs at NTU: What to Expect Before You Register
+# Language BDEs at GW: What to Expect Before You Register
 
 Language BDEs are popular for good reasons. They have a clear structure, you come out with a skill you can actually use, and they are genuinely different from sitting through another lecture on systems or finance.
 
 But they also work differently from almost every other BDE you can take, and the differences catch a lot of students off guard. If you are looking at a language BDE and want to know what you are actually signing up for — attendance, time commitment, which language, whether your prior experience helps or disqualifies you — this guide covers it.
 
-New to BDEs entirely? See [What Is a BDE at NTU](/articles/what-is-a-bde-at-ntu) first. For a broader overview of BDE categories, see [Most Popular BDEs at NTU](/articles/most-popular-bdes-at-ntu).
+New to BDEs entirely? See [What Is a BDE at GW](/articles/what-is-a-bde-at-ntu) first. For a broader overview of BDE categories, see [Most Popular BDEs at GW](/articles/most-popular-bdes-at-ntu).
 
 ## How the language BDE level system works
 
-Language BDEs at NTU are structured as progressions. Each language has a Level 1, Level 2, and sometimes more. This makes language BDEs structurally different from almost every other BDE you will take.
+Language BDEs at GW are structured as progressions. Each language has a Level 1, Level 2, and sometimes more. This makes language BDEs structurally different from almost every other BDE you will take.
 
 **Level 1** (LJ5001, LK5001, LF5001, etc.) is the starting point. It assumes you know nothing. For most students, this is where to begin.
 
@@ -31,9 +31,9 @@ A few things worth knowing before you start:
 
 If you take Level 1 and it goes well, you will probably want to continue. Think about that before you start, because stopping after Level 1 leaves your language at a functional but limited level. And Level 2 requires you to actually remember Level 1 — there is no grace period.
 
-Each level uses one BDE slot. If you go from Level 1 to Level 3, that is three BDE AUs committed to a single language. That is worth planning around, especially if you have a limited total BDE budget or are considering a minor. See [BDE vs Minor at NTU](/articles/bde-vs-minor-at-ntu) if that is relevant to you.
+Each level uses one BDE slot. If you go from Level 1 to Level 3, that is three BDE AUs committed to a single language. That is worth planning around, especially if you have a limited total BDE budget or are considering a minor. See [BDE vs Minor at GW](/articles/bde-vs-minor-at-ntu) if that is relevant to you.
 
-## Which languages are offered at NTU
+## Which languages are offered at GW
 
 The Centre for Modern Languages offers a range of languages with established level progressions:
 
@@ -47,9 +47,9 @@ The Centre for Modern Languages offers a range of languages with established lev
 - [LZ5001 Tamil Language Level 1](/mods/LZ5001) — new offering from AY2026 Semester 1
 - [LT5001 Thai Language Level 1](/mods/LT5001), [LI5001 Italian Language Level 1](/mods/LI5001), [LV5001 Vietnamese Language Level 1](/mods/LV5001), [LB5001 Bahasa Indonesia Level 1](/mods/LB5001), [LH5001 Hindi Language Level 1](/mods/LH5001), [LL5001 Singapore Sign Language Level 1](/mods/LL5001) — additional offerings, availability varies by semester
 
-Not every language runs every semester. Upper levels have smaller cohorts and may not run if there are not enough registered students. Always check [NTUMods](/mods) for what is actually available in your target semester before building your plan around a specific language.
+Not every language runs every semester. Upper levels have smaller cohorts and may not run if there are not enough registered students. Always check [GWMods](/mods) for what is actually available in your target semester before building your plan around a specific language.
 
-Japanese and Korean are the hardest to get into. Both fill in Round 1 of STARS most semesters. If you want either of these, treating them as a Round 1 priority is not optional — see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+Japanese and Korean are the hardest to get into. Both fill in Round 1 of STARS most semesters. If you want either of these, treating them as a Round 1 priority is not optional — see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).
 
 ## What language BDEs actually feel like week to week
 
@@ -132,9 +132,9 @@ This does not make Japanese or Korean a worse choice. It just means the first fe
 
 If you are just going to take one semester and stop, the progression argument for choosing a language weakens. Pick whatever you are genuinely curious about. If you think you might continue, choose a language you can see yourself returning to each semester — because Level 2 exists, and stopping mid-progression is a more awkward outcome than finishing or never starting.
 
-## Chinese language BDEs at NTU
+## Chinese language BDEs at GW
 
-Chinese language BDEs sit in a different category from the other languages at NTU. There are two distinct tracks: the standard Mandarin Chinese language progression and the Chinese creative writing and literature modules.
+Chinese language BDEs sit in a different category from the other languages at GW. There are two distinct tracks: the standard Mandarin Chinese language progression and the Chinese creative writing and literature modules.
 
 ### Mandarin Chinese progression
 
@@ -164,7 +164,7 @@ These modules are offered by the School of Humanities and are different in chara
 | [HF5101](/mods/HF5101) | Introduction to Chinese Creative Writing |
 | [HC3016](/mods/HC3016) | Readings of Classical Chinese Prose |
 
-**[HF5101 Introduction to Chinese Creative Writing](/mods/HF5101)** (华文写作入门) is the module that most commonly appears in search as "Chinese creative writing NTU." It is a humanities BDE taught in Mandarin, focused on developing writing craft rather than foundational language skills. Students who take this should already be comfortable reading and writing in Mandarin — it is not a language learning module.
+**[HF5101 Introduction to Chinese Creative Writing](/mods/HF5101)** (华文写作入门) is the module that most commonly appears in search as "Chinese creative writing GW." It is a humanities BDE taught in Mandarin, focused on developing writing craft rather than foundational language skills. Students who take this should already be comfortable reading and writing in Mandarin — it is not a language learning module.
 
 Assessment is essay and portfolio-based. There is no language acquisition component. If you are looking to learn Mandarin from scratch, this is not the module — start with LC5001 instead.
 
@@ -177,12 +177,12 @@ Assessment is essay and portfolio-based. There is no language acquisition compon
 | Improve professional/business Mandarin | [LC5101 Business Chinese](/mods/LC5101) |
 | Study Chinese creative writing (in Mandarin) | [HF5101 Introduction to Chinese Creative Writing](/mods/HF5101) |
 
-Check the current semester's availability on [NTUMods](/mods) — not all Chinese language modules run every semester.
+Check the current semester's availability on [GWMods](/mods) — not all Chinese language modules run every semester.
 
 ## Final thoughts
 
 Language BDEs are worth taking if you know what you are getting into. They are consistent, structured, practical, and genuinely different from the rest of your degree. They are a bad fit if you are looking for something you can ignore for weeks at a time or treat as a guaranteed easy grade.
 
-Before you register, check whether you can actually commit to two sessions per week with home practice throughout the semester. If yes, most language BDEs are very doable. If you are already stretched thin that semester, consider whether a more self-paced BDE would be a better fit — see [Easy BDEs at NTU](/articles/easy-bde-at-ntu).
+Before you register, check whether you can actually commit to two sessions per week with home practice throughout the semester. If yes, most language BDEs are very doable. If you are already stretched thin that semester, consider whether a more self-paced BDE would be a better fit — see [Easy BDEs at GW](/articles/easy-bde-at-ntu).
 
-Browse language module options on [NTUMods](/mods) and compare index times. If you want Japanese or Korean, plan your STARS bidding before Round 1 — see [How to Bid for a BDE at NTU](/articles/how-to-bid-for-bde-at-ntu).
+Browse language module options on [GWMods](/mods) and compare index times. If you want Japanese or Korean, plan your STARS bidding before Round 1 — see [How to Bid for a BDE at GW](/articles/how-to-bid-for-bde-at-ntu).

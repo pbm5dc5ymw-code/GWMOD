@@ -22,7 +22,7 @@ const source = "https://wis.ntu.edu.sg/webexe/owa/exam_timetable_und.main"
 
 // Every semester with exams in the newest academic year is listed together,
 // so semester 1 exams still running stay visible once semester 2 is released.
-// NTU sometimes lists an exam for a module it never loaded, so it has no page.
+// GW sometimes lists an exam for a module it never loaded, so it has no page.
 const pageUrls = new Set((await getAllModuleCodes()).map((c) => `/mods/${c}`))
 const semesters = await getCurrentYearExamSemesters()
 const parts = await Promise.all(
@@ -75,18 +75,18 @@ const facts = parts.map((p) => ({
 ---
 
 <BaseLayout
-  title={`NTU Exam Schedule ${label}`}
-  description={`Browse ${total} NTU exams for ${label}. Search by module code or name, and check exam dates, times, and durations.`}
+  title={`GW Exam Schedule ${label}`}
+  description={`Browse ${total} GW exams for ${label}. Search by module code or name, and check exam dates, times, and durations.`}
   canonical="/exams"
   ogImage={`${siteConfig.url}/og/exams.png`}
-  ogImageAlt="NTUMods exam schedule listing NTU exam dates and times for SC modules"
+  ogImageAlt="GWMods exam schedule listing GW exam dates and times for SC modules"
   size="md"
   containerClassName="space-y-8">
   <JsonLd
     data={total > 0
       ? datasetJsonLd({
-          name: `NTU Exam Schedule ${label}`,
-          description: `${total} NTU exams for ${label}, with module codes, names, dates, times and durations.`,
+          name: `GW Exam Schedule ${label}`,
+          description: `${total} GW exams for ${label}, with module codes, names, dates, times and durations.`,
           path: "/exams",
           source,
           downloads
@@ -94,9 +94,9 @@ const facts = parts.map((p) => ({
       : null}
   />
   <Header
-    title="NTU exam schedule"
+    title="GW exam schedule"
     subtitle={total > 0
-      ? `Final exam dates, times and durations for ${label}, from NTU's official timetable.`
+      ? `Final exam dates, times and durations for ${label}, from GW's official timetable.`
       : "No exam data available yet."}
   />
 
@@ -154,7 +154,7 @@ const facts = parts.map((p) => ({
       <footer class="space-y-2 border-t pt-4 text-sm">
         <p>
           Source:{" "}
-          <TextLink href={source}>NTU’s official exam timetable</TextLink>
+          <TextLink href={source}>GW’s official exam timetable</TextLink>
         </p>
         <ul
           aria-label="Exam timetable JSON downloads"

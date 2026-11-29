@@ -89,9 +89,9 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
       Authorization: `Bearer ${RESEND_KEY}`
     },
     body: JSON.stringify({
-      from: "feedback@ntumods.com",
+      from: "feedback@gwmods.com",
       to: "ngdallas1@gmail.com",
-      subject: "New Feedback on NTUMods",
+      subject: "New Feedback on GWMods",
       text: emailLines.join("\n")
     }),
     signal: AbortSignal.timeout(15_000)
@@ -109,8 +109,8 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
     // Access, so Resend's own words are only read by us, and they are the
     // fastest way to tell a stale key from an unverified sending domain.
     const isProduction =
-      requestUrl.hostname === "ntumods.com" ||
-      requestUrl.hostname === "www.ntumods.com"
+      requestUrl.hostname === "gwmods.com" ||
+      requestUrl.hostname === "www.gwmods.com"
     const reason = isProduction
       ? `Resend ${res.status}`
       : `Resend ${res.status}: ${error.slice(0, 300)}`

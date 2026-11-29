@@ -44,7 +44,7 @@ const FeedbackSection = () => {
               Found something wrong?
             </h2>
             <p className="max-w-md text-base leading-relaxed text-pretty md:text-lg">
-              NTUMods is built and maintained by one person, so a short note
+              GWMods is built and maintained by one person, so a short note
               goes a long way. Pick what fits, add the details, and I will look
               at it.
             </p>

@@ -26,7 +26,7 @@ export const DEV_PAGES = [
     href: "/developers/mcp",
     label: "MCP server",
     description:
-      "Add NTUMods to Claude, ChatGPT, Claude Code or Cursor. Tools, limits and errors."
+      "Add GWMods to Claude, ChatGPT, Claude Code or Cursor. Tools, limits and errors."
   },
   {
     group: "AI assistants",

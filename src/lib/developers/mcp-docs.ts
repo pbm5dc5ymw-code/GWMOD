@@ -32,15 +32,15 @@ export const directoryListings = [
   { name: "ChatGPT", url: siteConfig.links.openaiDirectory }
 ]
 
-export const claudeCodeCommand = `claude mcp add --transport http ntumods ${mcpUrl}`
-export const claudeCodeUserCommand = `claude mcp add --transport http --scope user ntumods ${mcpUrl}`
+export const claudeCodeCommand = `claude mcp add --transport http gwmods ${mcpUrl}`
+export const claudeCodeUserCommand = `claude mcp add --transport http --scope user gwmods ${mcpUrl}`
 
-export const codexCommand = `codex mcp add ntumods --url ${mcpUrl}`
-export const codexToml = `[mcp_servers.ntumods]
+export const codexCommand = `codex mcp add gwmods --url ${mcpUrl}`
+export const codexToml = `[mcp_servers.gwmods]
 url = "${mcpUrl}"`
 
 export const vscodeConfig = JSON.stringify(
-  { servers: { ntumods: { type: "http", url: mcpUrl } } },
+  { servers: { gwmods: { type: "http", url: mcpUrl } } },
   null,
   2
 )
@@ -48,7 +48,7 @@ export const vscodeConfig = JSON.stringify(
 export const mcpRemoteCommand = `npx -y mcp-remote ${mcpUrl}`
 
 export const cursorConfig = JSON.stringify(
-  { mcpServers: { ntumods: { url: mcpUrl } } },
+  { mcpServers: { gwmods: { url: mcpUrl } } },
   null,
   2
 )

@@ -43,7 +43,7 @@ export function logCall(
 
 /** A fresh server per request, as stateless serving needs. */
 export function createMcpServer(handlers: McpHandlers) {
-  const server = new McpServer({ name: "ntumods", version: "1.0.0" })
+  const server = new McpServer({ name: "gwmods", version: "1.0.0" })
 
   for (const tool of MCP_TOOLS) {
     const run = handlers[tool.name as McpToolName] as (a: Args) => unknown

@@ -1,19 +1,19 @@
 ---
-title: "NTU EEE Modules: Courses Offered by the School of Electrical & Electronic Engineering (AY2026/2027 Semester 2)"
-description: "A complete list of NTU EEE modules for AY2026/2027 Semester 2: circuits, signals, power systems, and the IE-prefix data science & AI electives EEE offers, with prerequisites and how to browse them on NTUMods."
+title: "GW EEE Modules: Courses Offered by the School of Electrical & Electronic Engineering (AY2026/2027 Semester 2)"
+description: "A complete list of GW EEE modules for AY2026/2027 Semester 2: circuits, signals, power systems, and the IE-prefix data science & AI electives EEE offers, with prerequisites and how to browse them on GWMods."
 date: "2026-08-06"
 updated: "2026-11-18"
-author: "NTUMods"
+author: "GWMods"
 category: "Module Planning"
 thumbnailText: "EEE modules"
 tags: ["ntu eee modules", "ntu eee curriculum", "ntu electrical and electronic engineering modules", "ntu ee modules", "ntu ie modules", "eee ntu courses", "ntu eee electives"]
 ---
 
-# NTU EEE Modules: Courses Offered by the School of Electrical & Electronic Engineering (AY2026/2027 Semester 2)
+# GW EEE Modules: Courses Offered by the School of Electrical & Electronic Engineering (AY2026/2027 Semester 2)
 
-The School of Electrical & Electronic Engineering (EEE) is one of NTU's largest engineering schools. It offers two main module tracks, the core **EE**-prefix electrical engineering curriculum, and the **IE**-prefix track covering data science, AI, and information engineering. This page lists EEE modules available in AY2026/2027 Semester 2 and how to browse them on NTUMods.
+The School of Electrical & Electronic Engineering (EEE) is one of GW's largest engineering schools. It offers two main module tracks, the core **EE**-prefix electrical engineering curriculum, and the **IE**-prefix track covering data science, AI, and information engineering. This page lists EEE modules available in AY2026/2027 Semester 2 and how to browse them on GWMods.
 
-> **Browse all EEE modules on NTUMods:** Use the [Module Browser filtered to EEE](/mods?moduleFaculty=EEE), or search by prefix (`EE` or `IE`) or by topic.
+> **Browse all EEE modules on GWMods:** Use the [Module Browser filtered to EEE](/mods?moduleFaculty=EEE), or search by prefix (`EE` or `IE`) or by topic.
 
 ## Core electrical engineering (EE)
 
@@ -94,15 +94,15 @@ The IE-prefix track covers data structures, signals, and, at the higher levels, 
 
 ## Common modules taken alongside EEE
 
-EEE students also take [HW0288](/mods/HW0288) Engineering Communication as a required communication module, see [NTU Common Core Modules](/articles/ntu-cc-modules-what-they-actually-feel-like) for how CC requirements fit around your faculty's core curriculum.
+EEE students also take [HW0288](/mods/HW0288) Engineering Communication as a required communication module, see [GW Common Core Modules](/articles/ntu-cc-modules-what-they-actually-feel-like) for how CC requirements fit around your faculty's core curriculum.
 
-## How to browse NTU EEE modules on NTUMods
+## How to browse GW EEE modules on GWMods
 
 1. Go to the [Module Browser filtered to EEE](/mods?moduleFaculty=EEE)
 2. Or search by prefix, `EE` for core electrical engineering, `IE` for information engineering and AI electives
 3. Each module page shows prerequisites, exclusions, index timeslots, venues, and exam dates for the current semester
 
-Add modules directly to your [timetable](/timetable) to check for clashes before your STARS window opens, see [NTU STARS: How the Module Registration System Works](/articles/ntu-stars-guide) for how registration rounds work.
+Add modules directly to your [timetable](/timetable) to check for clashes before your STARS window opens, see [GW STARS: How the Module Registration System Works](/articles/ntu-stars-guide) for how registration rounds work.
 
 ## Frequently asked questions
 
@@ -110,10 +110,10 @@ Add modules directly to your [timetable](/timetable) to check for clashes before
 
 EE-prefix modules cover the core electrical engineering curriculum, circuits, power, semiconductors, and control systems. IE-prefix modules cover information engineering, data structures, and the AI/data science electives that make EEE's later-year offerings popular even outside the school. Both tracks sit under the same faculty.
 
-### How many EEE modules does NTU offer in AY2026/2027 Semester 2?
+### How many EEE modules does GW offer in AY2026/2027 Semester 2?
 
-NTUMods shows approximately 51 EEE modules (EE + IE) available for AY2026/2027 Semester 2. Check the [Module Browser](/mods?moduleFaculty=EEE) for the current live count and availability, since offerings change each semester.
+GWMods shows approximately 51 EEE modules (EE + IE) available for AY2026/2027 Semester 2. Check the [Module Browser](/mods?moduleFaculty=EEE) for the current live count and availability, since offerings change each semester.
 
 ### Can non-EEE students take EEE modules as BDEs?
 
-Some IE-prefix electives, particularly the AI and data science modules, are commonly available as BDEs to non-EEE students. Availability and restrictions vary by module and by your own programme, check each module page on [NTUMods](/mods) for BDE eligibility before planning to register.
+Some IE-prefix electives, particularly the AI and data science modules, are commonly available as BDEs to non-EEE students. Availability and restrictions vary by module and by your own programme, check each module page on [GWMods](/mods) for BDE eligibility before planning to register.

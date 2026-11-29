@@ -1,6 +1,6 @@
 # Contributing to ntu-mods
 
-Thank you for helping. Contributions of every size are welcome, and you do not need to be an NTU student. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thank you for helping. Contributions of every size are welcome, and you do not need to be a GW student. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Before you start
 

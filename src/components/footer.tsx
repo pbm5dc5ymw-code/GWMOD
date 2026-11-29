@@ -66,7 +66,7 @@ const Footer = () => {
           </a>
 
           <p className="text-muted-foreground max-w-xs leading-6">
-            Plan NTU timetables, browse modules, compare indexes, and keep
+            Plan GW timetables, browse modules, compare indexes, and keep
             course planning links close at hand.
           </p>
 
@@ -107,8 +107,8 @@ const Footer = () => {
         <p className="text-muted-foreground">
           {/* Server-rendered, so the year is fixed per request. */}
           {/* oxlint-disable-next-line react/purity */}
-          &copy; {new Date().getFullYear()} NTUMods.com. Not affiliated with
-          Nanyang Technological University.
+          &copy; {new Date().getFullYear()} GWMods.com. Not affiliated with
+          George Washington University.
         </p>
         <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-2">
           {LEGAL_LINKS.map((link) => (

@@ -99,8 +99,8 @@ const contentLine = (name: string, value: string) =>
 export const createIcs = (
   events: IcsEvent[],
   {
-    prodId = "-//NTUMods//Timetable export//EN",
-    name = "NTUMods timetable",
+    prodId = "-//GWMods//Timetable export//EN",
+    name = "GWMods timetable",
     refresh,
     stamp = new Date()
   }: {

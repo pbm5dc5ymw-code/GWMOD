@@ -1,5 +1,5 @@
 /**
- * NTU timetables store a slot's time as `HHmm-HHmm` ("0830-0930"). These read
+ * GW timetables store a slot's time as `HHmm-HHmm` ("0830-0930"). These read
  * that string directly; no date parser is needed for four digits.
  */
 
