@@ -106,13 +106,14 @@ const TermsContent = () => {
       </section>
 
       <section className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
-        <SectionHeading>Changes</SectionHeading>
+        <SectionHeading>Changes and governing law</SectionHeading>
 
         <p>
           We may change these terms or the Service at any time, and will update
           the date above. Continued use after a change means you accept it.
-          Nothing in these terms affects mandatory consumer rights you have
-          where you live.
+          These terms are governed by the laws of the District of Columbia,
+          United States, without affecting any mandatory consumer rights you
+          have where you live.
         </p>
       </section>
     </Container>
