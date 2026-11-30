@@ -46,7 +46,7 @@ export const siteConfig = {
     },
     privacy: {
       title: "Privacy Policy",
-      desc: "Learn what GWMods stores locally, what analytics may collect, how feedback submissions are handled, and how your timetable data stays on your device."
+      desc: "How GWMods handles your data: timetables stay in your browser, no analytics or tracking cookies, and short-lived server logs at our host."
     },
     terms: {
       title: "Terms of Use",

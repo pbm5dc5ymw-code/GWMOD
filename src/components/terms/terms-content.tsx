@@ -11,14 +11,14 @@ const TermsContent = () => {
       <div>
         <Header
           title="Terms of Use"
-          subtitle="Last updated: 27 November 2026"
+          subtitle="Last updated: 30 November 2026"
         />
       </div>
 
       <p className="text-sm">
-        By using GWMods (&quot;we&quot;, &quot;us&quot;) at
-        gwmod.gwmods.workers.dev (the &quot;Service&quot;), you agree to these
-        terms. If you do not agree, please do not use the Service.
+        By using GWMods (&quot;we&quot;, &quot;us&quot;) at{" "}
+        {new URL(siteConfig.url).host} (the &quot;Service&quot;), you agree to
+        these terms. If you do not agree, please do not use the Service.
       </p>
 
       <section className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
@@ -54,8 +54,9 @@ const TermsContent = () => {
         <p>
           The Service is provided &quot;as is&quot; and &quot;as
           available&quot;, without warranties of any kind. We do not guarantee
-          it will be accurate, uninterrupted or error free, and results from
-          tools such as the CGPA planner or FGO optimiser are estimates only.
+          it will be accurate, uninterrupted or error free. Timetables it
+          generates are suggestions, not a guarantee that you can register for
+          those sections.
         </p>
       </section>
 
@@ -75,8 +76,8 @@ const TermsContent = () => {
         <SectionHeading>Your data and privacy</SectionHeading>
 
         <p>
-          Your timetable and settings are stored in your browser. How we handle
-          analytics, cookies and your choices is described in the{" "}
+          Your timetable and settings are stored in your browser. What we
+          collect, and what we do not, is described in the{" "}
           <TextLink href="/privacy">Privacy Policy</TextLink>.
         </p>
       </section>
@@ -92,20 +93,26 @@ const TermsContent = () => {
             rel="noopener noreferrer">
             GitHub
           </TextLink>{" "}
-          under the licence in its repository. Course and exam data is
-          GW&apos;s; we present it for convenience. Articles and site design
-          remain with their authors unless stated otherwise.
+          under the MIT licence. GWMods is adapted from{" "}
+          <TextLink
+            href="https://github.com/Dallas-Ng/ntu-mods"
+            target="_blank"
+            rel="noopener noreferrer">
+            NTUMods
+          </TextLink>{" "}
+          by Dallas Ng, also MIT licensed. Course and exam data is published by
+          George Washington University; we present it for convenience.
         </p>
       </section>
 
       <section className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
-        <SectionHeading>Changes and governing law</SectionHeading>
+        <SectionHeading>Changes</SectionHeading>
 
         <p>
           We may change these terms or the Service at any time, and will update
           the date above. Continued use after a change means you accept it.
-          These terms are governed by the laws of Singapore, without affecting
-          any mandatory consumer rights you have in your country of residence.
+          Nothing in these terms affects mandatory consumer rights you have
+          where you live.
         </p>
       </section>
     </Container>
