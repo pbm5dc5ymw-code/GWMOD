@@ -91,9 +91,9 @@ const PrivacyContent = () => {
         <p>We do not record session replays or screen recordings.</p>
 
         <p>
-          PostHog requests are routed through our own domain (gw-mods.gwmods.workers.dev) rather
-          than sent straight from your browser. Data is processed by PostHog,
-          Inc. in the United States. See{" "}
+          PostHog requests are routed through our own domain
+          (gw-mods.gwmods.workers.dev) rather than sent straight from your
+          browser. Data is processed by PostHog, Inc. in the United States. See{" "}
           <TextLink
             href="https://posthog.com/privacy"
             rel="external nofollow noopener"
@@ -242,22 +242,22 @@ const PrivacyContent = () => {
         </SectionHeading>
 
         <p>
-          Our public MCP server at gw-mods.gwmods.workers.dev/mcp gives AI assistants read-only
-          access to the same public course, class section and exam data. It
-          needs no account or key and does not read or change anything stored in
-          your browser. For each call we log the tool name, the result status,
-          how long it took, and the name of the client (the MCP client name, or
-          the start of its User-Agent). We do not log what you or the assistant
-          searched for or asked about, and we do not store calls in our own
-          database. We do not share these logs, and we do not use them for
-          advertising. As with the API, we count requests per IP address using
-          Cloudflare&apos;s rate limiting, and Cloudflare may keep standard
-          server logs, including IP addresses. The assistant you connect is a
-          separate service, and what you tell it is handled by its provider
-          under that provider&apos;s own privacy policy. We keep no account or
-          profile for MCP users, so we have nothing of ours to look up or
-          delete. Server logs held by Cloudflare follow its retention settings.
-          For questions or requests, use our{" "}
+          Our public MCP server at gw-mods.gwmods.workers.dev/mcp gives AI
+          assistants read-only access to the same public course, class section
+          and exam data. It needs no account or key and does not read or change
+          anything stored in your browser. For each call we log the tool name,
+          the result status, how long it took, and the name of the client (the
+          MCP client name, or the start of its User-Agent). We do not log what
+          you or the assistant searched for or asked about, and we do not store
+          calls in our own database. We do not share these logs, and we do not
+          use them for advertising. As with the API, we count requests per IP
+          address using Cloudflare&apos;s rate limiting, and Cloudflare may keep
+          standard server logs, including IP addresses. The assistant you
+          connect is a separate service, and what you tell it is handled by its
+          provider under that provider&apos;s own privacy policy. We keep no
+          account or profile for MCP users, so we have nothing of ours to look
+          up or delete. Server logs held by Cloudflare follow its retention
+          settings. For questions or requests, use our{" "}
           <TextLink href="/feedback">feedback page</TextLink>.
         </p>
 
