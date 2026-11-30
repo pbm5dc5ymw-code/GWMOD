@@ -6,6 +6,7 @@ import { getIndexTypeStyle } from "@/lib/get-index-type-style"
 import { TRUN_DAY_MAP } from "@/lib/module-constants"
 import { cn } from "@/lib/utils"
 import { useSettings } from "@/hooks/use-settings"
+import { formatTimeRange } from "@/lib/format"
 
 interface Props {
   moduleKey: string
@@ -90,7 +91,9 @@ const TimetableCell = (props: Props) => {
               <></>
             ) : (
               <p>
-                {(fullCell || tableCell.time) && <>{index.time}</>}
+                {(fullCell || tableCell.time) && (
+                  <>{formatTimeRange(index.time)}</>
+                )}
 
                 {(fullCell || tableCell.day) && index.day > 0 && (
                   <> {(TRUN_DAY_MAP as Record<number, string>)[index.day]}</>

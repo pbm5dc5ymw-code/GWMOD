@@ -1,5 +1,5 @@
 // Types and helpers for the campus map (data from scraper/venues.py).
-import { formatRemarks } from "./format"
+import { formatMinutes, formatRemarks } from "./format"
 import {
   ALL_TEACHING_WEEKS,
   parseTeachingWeeks,
@@ -353,8 +353,8 @@ export interface Stop {
 const toMin = (hhmm: string) =>
   Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(2, 4))
 
-export const fmtMin = (m: number) =>
-  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
+/** Minutes since midnight as a 12-hour time: 570 -> "9:30 AM". */
+export const fmtMin = formatMinutes
 
 /** No room to walk to: online, to be announced, or arranged by the department. */
 const isNonPhysicalVenue = (venueKey: string) => {

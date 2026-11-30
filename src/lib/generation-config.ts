@@ -1,14 +1,10 @@
 import { STARS_TIMESLOTS } from "@/lib/module-constants"
+import { formatHhmm } from "@/lib/format"
 
 export const TIME_OPTIONS = STARS_TIMESLOTS.filter(
   (t) => t.start >= 700 && t.start <= 2200
 ).map((t) => {
-  const h = Math.floor(t.start / 100)
-  const m = t.start % 100
-  return {
-    value: t.start,
-    label: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
-  }
+  return { value: t.start, label: formatHhmm(t.start) }
 })
 
 export const CONSECUTIVE_OPTIONS = [

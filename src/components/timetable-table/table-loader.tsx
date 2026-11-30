@@ -2,11 +2,18 @@ import { TABLE_SETTINGS } from "@/config/table-settings"
 import { STARS_TIMESLOTS } from "@/lib/module-constants"
 
 import { TimetableTableThead } from "./thead"
+import { formatHhmm } from "@/lib/format"
+
+/** "10 AM" on the hour, "10:30" on the half hour: short enough for the column. */
+const slotLabel = (hhmm: number) =>
+  hhmm % 100 === 0
+    ? formatHhmm(hhmm, true)
+    : formatHhmm(hhmm).replace(/ [AP]M$/, "")
 
 export const TimeSlotItem = ({ startTime }: { startTime: number }) => (
   <th scope="row" className="text-foreground relative">
-    <span className="bg-card absolute top-[-8px] left-0 w-full px-1 text-center">
-      {startTime}
+    <span className="bg-card absolute top-[-8px] left-0 w-full px-0.5 text-center whitespace-nowrap">
+      {slotLabel(startTime)}
     </span>
 
     <div className={TABLE_SETTINGS.TIMESLOT_CLASS} />

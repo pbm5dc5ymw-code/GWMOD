@@ -218,8 +218,8 @@ const TimetableDayPanel = () => {
       </div>
 
       <p className="text-muted-foreground mt-6 text-center text-xs">
-        Walking times are estimates. Map data from GW Maps (MazeMap) and
-        OpenStreetMap.{" "}
+        Walking times are estimates. Map data from OpenStreetMap and GW&apos;s
+        building list.{" "}
         <TextLink
           href="/maps"
           target="_blank"

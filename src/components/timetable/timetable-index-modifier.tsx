@@ -33,6 +33,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 import { Textarea } from "../ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group"
 import InfoTip from "./info-tip"
+import { formatTimeRange } from "@/lib/format"
 
 type Indexes = Record<string, Index[]>
 
@@ -53,7 +54,9 @@ const IndexCommandItem = ({ index }: { index: Index }) => {
       </div>
 
       <div className="text-muted-foreground flex w-full justify-between gap-2 text-xs">
-        <span>{isOnline ? "No scheduled timeslot" : index.time}</span>
+        <span>
+          {isOnline ? "No scheduled timeslot" : formatTimeRange(index.time)}
+        </span>
         <span>{index.venue}</span>
       </div>
     </div>

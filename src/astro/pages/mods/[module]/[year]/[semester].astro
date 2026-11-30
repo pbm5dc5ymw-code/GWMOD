@@ -1,4 +1,5 @@
 ---
+import { formatExamTime } from "@/lib/format"
 import { termLabel } from "@/lib/semesters"
 import { TriangleAlert } from "lucide-react"
 
@@ -226,7 +227,7 @@ const crumbs = [
                 exam?.varies
                   ? "Varies by section. See the exam schedule for each section's time."
                   : exam
-                    ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+                    ? `${exam.date}, ${formatExamTime(exam.start_time)}–${formatExamTime(exam.end_time)}${exam.venue ? ` (${exam.venue})` : ""}`
                     : ""
               }
             </td>

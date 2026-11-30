@@ -24,6 +24,7 @@ import {
   PopoverContent,
   PopoverTrigger
 } from "@/components/ui/popover"
+import { formatExamTime } from "@/lib/format"
 
 type FilterKey = "semester" | "date" | "school" | "level" | "time"
 type Filters = Record<FilterKey, string[]>
@@ -190,7 +191,8 @@ function ExamTable({ items }: { items: ListedExam[] }) {
             </span>
             <span className="text-muted-foreground shrink-0 text-xs tabular-nums md:w-56 md:text-right">
               <span className="whitespace-nowrap">
-                {exam.start_time} to {exam.end_time}
+                {formatExamTime(exam.start_time)} to{" "}
+                {formatExamTime(exam.end_time)}
               </span>
               {formatDuration(exam.start_time, exam.end_time) && (
                 <span className="bg-background ml-2 rounded-md px-1.5 py-0.5 whitespace-nowrap">

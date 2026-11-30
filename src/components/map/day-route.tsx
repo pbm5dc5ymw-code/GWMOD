@@ -37,8 +37,18 @@ export interface Leg {
   status: LegStatus
 }
 
-/** Past this gap nobody is rushing, so the walk is not looked up. */
+/** Past this gap nobody is rushing: the walk is drawn, but never flagged. */
 export const MAX_GAP = 90
+
+/**
+ * Pairs of classes in a row that both have a place on the map, skipping classes
+ * in between that have none (online, another campus), since that is still the
+ * walk the student makes.
+ */
+const mappedPairs = (stops: Stop[]) => {
+  const mapped = stops.filter((s) => s.venue)
+  return mapped.slice(1).map((b, i) => [mapped[i], b] as const)
+}
 
 export const typeColour = (type: string) =>
   `hsl(var(--index-${getIndexType(type).toLowerCase()}-border))`
@@ -78,13 +88,11 @@ export const useDayRoute = (
     if (!data) return
     let live = true
     ;(async () => {
-      for (let i = 1; i < stops.length; i++) {
-        const a = stops[i - 1]
-        const b = stops[i]
+      for (const [a, b] of mappedPairs(stops)) {
         if (!a.venue || !b.venue || a.venueKey === b.venueKey) continue
         if (!weeksOverlap(a.physicalWeeks, b.physicalWeeks)) continue
         const gap = b.start - a.end
-        if (gap < 0 || gap > MAX_GAP) continue
+        if (gap < 0) continue
         const walk = await fetchWalk(a.venue, b.venue)
         if (!live) return
         const w = walk ?? estimateWalk(a.venue, b.venue)
@@ -96,7 +104,7 @@ export const useDayRoute = (
             estimated: !walk,
             gap,
             walkMin,
-            status: legStatus(gap, walkMin)
+            status: gap > MAX_GAP ? "ok" : legStatus(gap, walkMin)
           }
         }))
       }
@@ -138,28 +146,28 @@ export const useDayRoute = (
     return [...byVenue.values()]
   }, [stops, clashes])
 
-  const routes: RouteLayer[] = useMemo(() => {
-    const selIdx = stops.findIndex((s) => s.id === selected)
-    return stops.slice(1).flatMap((b, i) => {
-      const id = `${stops[i].id}>${b.id}`
-      const leg = legs[id]
-      return leg
-        ? [
-            {
-              id,
-              walk: leg.walk,
-              status: leg.status,
-              active: selIdx === i || selIdx === i + 1
-            }
-          ]
-        : []
-    })
-  }, [stops, legs, selected])
+  const routes: RouteLayer[] = useMemo(
+    () =>
+      mappedPairs(stops).flatMap(([a, b]) => {
+        const id = `${a.id}>${b.id}`
+        const leg = legs[id]
+        return leg
+          ? [
+              {
+                id,
+                walk: leg.walk,
+                status: leg.status,
+                active: selected === a.id || selected === b.id
+              }
+            ]
+          : []
+      }),
+    [stops, legs, selected]
+  )
 
   const summary = useMemo(() => {
-    const all = stops
-      .slice(1)
-      .map((b, i) => legs[`${stops[i].id}>${b.id}`])
+    const all = mappedPairs(stops)
+      .map(([a, b]) => legs[`${a.id}>${b.id}`])
       .filter(Boolean)
     return {
       metres: all.reduce((n, l) => n + l.walk.metres, 0),
@@ -262,7 +270,6 @@ export const LegRow = ({ a, b, leg }: { a: Stop; b: Stop; leg?: Leg }) => {
   else if (
     !a.venue ||
     !b.venue ||
-    gap > MAX_GAP ||
     !weeksOverlap(a.physicalWeeks, b.physicalWeeks)
   )
     text = `${gap} min break`

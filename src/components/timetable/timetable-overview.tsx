@@ -7,6 +7,7 @@ import { latestSemester, latestYear } from "@/lib/semesters"
 import { useAllModules } from "@/hooks/use-all-modules"
 import { useTimetable } from "@/hooks/use-timetable"
 import { ExternalLinkIcon, TextLink } from "@/components/ui/text-link"
+import { formatExamTime } from "@/lib/format"
 
 const TimetableOverview = () => {
   const { timetable } = useTimetable()
@@ -73,7 +74,7 @@ const TimetableOverview = () => {
                 ? courseExam.sections?.[lectureCrn]
                 : courseExam
               const examDisplay = exam
-                ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+                ? `${exam.date}, ${formatExamTime(exam.start_time)}–${formatExamTime(exam.end_time)}${exam.venue ? ` (${exam.venue})` : ""}`
                 : courseExam?.varies
                   ? "Varies by section"
                   : "-"

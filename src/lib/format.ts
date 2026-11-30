@@ -11,11 +11,47 @@ export const formatTitle = (courseTitle: string) => {
 export const getModulePrefix = (code: string) =>
   code.match(/^[A-Z]+/)?.[0] ?? "#"
 
-export function formatHhmm(hhmm: number): string {
+const meridiem = (h: number) => (h % 24 < 12 ? "AM" : "PM")
+const hour12 = (h: number) => h % 12 || 12
+
+/**
+ * 12-hour clock: 930 -> "9:30 AM", 1300 -> "1:00 PM". With `compact`, whole
+ * hours drop the minutes ("1 PM"), for tight spots like the timetable's time
+ * column.
+ */
+export function formatHhmm(hhmm: number, compact = false): string {
   const h = Math.floor(hhmm / 100)
   const m = hhmm % 100
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
+  if (compact && m === 0) return `${hour12(h)} ${meridiem(h)}`
+  return `${hour12(h)}:${String(m).padStart(2, "0")} ${meridiem(h)}`
 }
+
+/** Minutes since midnight -> "9:30 AM". */
+export const formatMinutes = (min: number) =>
+  formatHhmm(Math.floor(min / 60) * 100 + (min % 60))
+
+/**
+ * A class time as stored ("1110-1225") in 12-hour form: "11:10 AM–12:25 PM", or
+ * "9:35–10:50 AM" when both ends share AM/PM. Anything else is returned
+ * unchanged.
+ */
+export function formatTimeRange(range: string): string {
+  const m = /^(\d{3,4})\s*-\s*(\d{3,4})$/.exec(range.trim())
+  if (!m) return range
+  const a = Number(m[1])
+  const b = Number(m[2])
+  const sameHalf =
+    meridiem(Math.floor(a / 100)) === meridiem(Math.floor(b / 100))
+  const start = formatHhmm(a)
+  return `${sameHalf ? start.replace(/ [AP]M$/, "") : start}–${formatHhmm(b)}`
+}
+
+/** An exam time as stored ("10.20 am") -> "10:20 AM". */
+export const formatExamTime = (t: string) =>
+  t.replace(
+    /^(\d{1,2})[.:](\d{2})\s*([ap])\.?m\.?$/i,
+    (_, h, mm, ap) => `${Number(h)}:${mm} ${ap.toUpperCase()}M`
+  )
 
 export const formatRemarks = (remarks: string) => {
   let formattedRemarks = remarks

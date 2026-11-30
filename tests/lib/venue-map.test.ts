@@ -267,7 +267,7 @@ describe("geometry helpers", () => {
     expect(levelShort(data, -2)).toBe("B2")
     expect(levelShort(data, 4)).toBe("L4")
     expect(levelShort(data, 0)).toBe("G")
-    expect(fmtMin(545)).toBe("09:05")
+    expect(fmtMin(545)).toBe("9:05 AM")
   })
 })
 

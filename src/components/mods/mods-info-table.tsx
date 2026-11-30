@@ -3,6 +3,7 @@ import type { DbExam, DbModule } from "@/lib/server/db/types"
 import { cn } from "@/lib/utils"
 import { cardVariants } from "@/components/ui/card"
 import { TextLink } from "@/components/ui/text-link"
+import { formatExamTime } from "@/lib/format"
 
 interface Props {
   module: DbModule
@@ -82,7 +83,7 @@ const ModsInfoTable = ({ module, exam, knownCodes }: Props) => (
           {exam?.varies
             ? "Varies by section. Pick a section on the timetable to see its exam."
             : exam
-              ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+              ? `${exam.date}, ${formatExamTime(exam.start_time)}–${formatExamTime(exam.end_time)}${exam.venue ? ` (${exam.venue})` : ""}`
               : "None"}
         </dd>
       </div>
