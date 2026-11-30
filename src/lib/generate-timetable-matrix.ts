@@ -4,10 +4,10 @@ import { STARS_TIMESLOTS } from "./module-constants"
 import { parseTimeNumber } from "./parse-time"
 
 /**
- * The half-hour row a time falls in. GW classes start at times like 11:10, so
- * a class is placed in the row that contains its start (11:00-11:30) rather
- * than needing an exact match. Times before the first row clamp to it; -1 if
- * the time is past the last row.
+ * The half-hour row a time falls in. GW classes start at times like 11:10, so a
+ * class is placed in the row that contains its start (11:00-11:30) rather than
+ * needing an exact match. Times before the first row clamp to it; -1 if the
+ * time is past the last row.
  */
 export const getTsIndexForTime = (time: number) => {
   if (time < STARS_TIMESLOTS[0].start) return 0
