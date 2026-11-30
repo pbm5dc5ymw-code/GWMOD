@@ -41,6 +41,12 @@ export interface DbExam {
   key: string
   name: string
   duration?: number
+  /** Where the exam is held, e.g. "FNGR 108" or "See instructor". */
+  venue?: string
+  /** GW schedules exams per section; true when this course's sections differ. */
+  varies?: boolean
+  /** Each lecture section's exam, keyed by CRN. Only when `varies`. */
+  sections?: Record<string, Omit<DbExam, "varies" | "sections">>
 }
 
 export interface DbPrerequisiteNode {

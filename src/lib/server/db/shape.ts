@@ -57,6 +57,8 @@ export interface DbExamRow {
   end_time: string | null
   name: string | null
   duration: number | null
+  /** JSON: venue, varies, sections (see db/migrations/0005_exam_extras.sql). */
+  extras?: string | null
 }
 
 export interface DbSemesterRow {
@@ -178,6 +180,7 @@ export function toDbExam(row: DbExamRow): DbExam {
     end_time: row.end_time,
     key: row.code,
     name: row.name,
-    duration: row.duration
+    duration: row.duration,
+    ...parseJson<Partial<DbExam>>(row.extras)
   } as unknown as DbExam
 }

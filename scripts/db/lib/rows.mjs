@@ -71,8 +71,8 @@ function prepareAll(db) {
        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ),
     exam: db.prepare(
-      `INSERT INTO exams (code, sem, date, day, start_time, end_time, name, duration)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO exams (code, sem, date, day, start_time, end_time, name, duration, extras)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ),
     prereq: db.prepare(
       `INSERT OR IGNORE INTO prerequisites
@@ -216,6 +216,15 @@ export function writeCourses(db, sem, { metadata, indexes }, { stmts, conflicts 
   return counts
 }
 
+/** The exam fields beyond the fixed columns, as JSON, or null. */
+export function examExtras(e) {
+  const extras = {}
+  for (const k of ["venue", "varies", "sections"]) {
+    if (e[k] !== undefined) extras[k] = e[k]
+  }
+  return Object.keys(extras).length ? JSON.stringify(extras) : null
+}
+
 export function writeExams(db, sem, exams, { stmts } = {}) {
   const s = stmts ?? prepareAll(db)
   let n = 0
@@ -228,7 +237,8 @@ export function writeExams(db, sem, exams, { stmts } = {}) {
       e.start_time ?? null,
       e.end_time ?? null,
       e.name ?? null,
-      e.duration ?? null
+      e.duration ?? null,
+      examExtras(e)
     )
     n++
   }

@@ -1,4 +1,5 @@
 ---
+import { termLabel } from "@/lib/semesters"
 import { siteConfig } from "@/config/site"
 import { formatDisplayDateShort, parseDisplayDateUtc } from "@/lib/format"
 import { datasetJsonLd } from "@/lib/json-ld"
@@ -18,7 +19,7 @@ import BaseLayout from "@/astro/layouts/BaseLayout.astro"
 
 export const prerender = true
 
-const source = "https://wis.ntu.edu.sg/webexe/owa/exam_timetable_und.main"
+const source = "https://my.gwu.edu/mod/exam_schedules/"
 
 // Every semester with exams in the newest academic year is listed together,
 // so semester 1 exams still running stay visible once semester 2 is released.
@@ -27,16 +28,30 @@ const pageUrls = new Set((await getAllModuleCodes()).map((c) => `/mods/${c}`))
 const semesters = await getCurrentYearExamSemesters()
 const parts = await Promise.all(
   semesters.map(async ({ year, semester }) => {
-    const short =
-      semester === "1" || semester === "2" ? `S${semester}` : semester
-    const label = `AY${year} ${short}`
+    const label = termLabel(year, semester)
     const exams = Object.values(await getSemesterExamsData(year, semester))
     return { year, semester, label, exams }
   })
 )
 
+// GW schedules exams per lecture section. A course whose sections sit at
+// different times gets one row per time, noting which sections it covers.
+const expand = (e: (typeof parts)[number]["exams"][number]) => {
+  if (!e.varies || !e.sections) return [{ ...e, sectionNote: undefined }]
+  const slots = new Map<string, { exam: typeof e; crns: string[] }>()
+  for (const [crn, s] of Object.entries(e.sections)) {
+    const id = `${s.date}|${s.start_time}|${s.end_time}`
+    const slot = slots.get(id) ?? { exam: { ...e, ...s }, crns: [] }
+    slot.crns.push(crn)
+    slots.set(id, slot)
+  }
+  return [...slots.values()].map(({ exam, crns }) => ({
+    ...exam,
+    sectionNote: `${crns.length === 1 ? "Section" : "Sections"} ${crns.join(", ")}`
+  }))
+}
 const examList: ListedExam[] = parts.flatMap((p) =>
-  p.exams.map((e) => ({
+  p.exams.flatMap(expand).map((e) => ({
     ...e,
     semester: p.label,
     hasPage: pageUrls.has(getExamModuleUrl(e.key))
@@ -48,12 +63,7 @@ const downloads = parts.map(({ year, semester, label }) => ({
   url: `/data/api/exams/${year}_${semester}.json`
 }))
 
-const termName = (semester: string) =>
-  semester === "S" || semester === "T" ? "Special Term" : `Semester ${semester}`
-const label =
-  parts.length === 0
-    ? ""
-    : `AY${parts[0].year} ${parts.map((p) => termName(p.semester)).join(" and ")}`
+const label = parts.map((p) => p.label).join(" and ")
 
 // Exam dates are "23 November 2026" strings, so sort them as dates.
 const sortDates = (list: { date: string }[]) =>
@@ -70,7 +80,7 @@ const facts = parts.map((p) => ({
   label: `${p.label} exam period`,
   period: periodOf(p.exams),
   modules: new Set(p.exams.map((e) => e.key)).size,
-  exams: p.exams.length
+  exams: p.exams.flatMap(expand).length
 }))
 ---
 
@@ -108,13 +118,14 @@ const facts = parts.map((p) => ({
     <div class="min-w-0 space-y-1">
       <p class="text-xl font-bold tracking-tight">Find your exam dates</p>
       <p class="text-muted-foreground text-sm text-pretty">
-        Check when and where you sit each paper, and what to bring on the day.
+        GW schedules exams per lecture section. Add your courses to the
+        timetable to see the exam for each section you picked.
       </p>
     </div>
     <a
-      href="/articles/ntu-exam-schedule-ay2026"
+      href="/timetable"
       class={buttonVariants({ size: "lg", className: "group shrink-0" })}>
-      Read the guide
+      Open the timetable
       <LinkArrow />
     </a>
   </div>
@@ -136,7 +147,7 @@ const facts = parts.map((p) => ({
             </dd>
           </div>
           <div class="space-y-1">
-            <dt class="text-muted-foreground text-sm">Modules</dt>
+            <dt class="text-muted-foreground text-sm">Courses</dt>
             <dd class="text-xl font-bold tracking-tight">{modules}</dd>
           </div>
           <div class="space-y-1">

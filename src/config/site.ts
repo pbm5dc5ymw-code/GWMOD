@@ -125,11 +125,12 @@ export const siteConfig = {
       ]
     }
   },
-  // Maps, Exams, Calendar, Articles and Links are NTU features that are not
+  // Maps, Calendar, Articles and Links are NTU features that are not
   // linked until GW versions exist; their pages are still in the codebase.
   navLinks: [
     { label: "Timetable", route: "/timetable" },
     { label: "Courses", route: "/mods" },
+    { label: "Exams", route: "/exams" },
     { label: "Tools", route: "/tools" },
     { label: "Developers", route: "/developers" }
   ],

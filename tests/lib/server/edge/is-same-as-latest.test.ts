@@ -13,12 +13,14 @@ describe("historical snapshot canonical URL", () => {
   it("canonicalises equivalent historical offerings to the latest", async () => {
     const db = new DatabaseSync(":memory:")
     try {
-      db.exec(
-        readFileSync(
-          new URL("../../../../db/migrations/0001_init.sql", import.meta.url),
-          "utf8"
+      for (const migration of ["0001_init.sql", "0005_exam_extras.sql"]) {
+        db.exec(
+          readFileSync(
+            new URL(`../../../../db/migrations/${migration}`, import.meta.url),
+            "utf8"
+          )
         )
-      )
+      }
       db.exec(`
         INSERT INTO semesters (sem, code, year, semester, name, sort_key) VALUES
           ('2024_1', '2024;1', '2024', '1', 'AY2024 Semester 1', 20241),

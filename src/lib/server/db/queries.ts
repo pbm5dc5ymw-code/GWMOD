@@ -83,7 +83,7 @@ export const OFFERING_INDEX_KEYS_SQL = `
 `
 
 export const OFFERING_EXAM_SQL = `
-  SELECT code, date, day, start_time, end_time, name, duration
+  SELECT code, date, day, start_time, end_time, name, duration, extras
     FROM exams
    WHERE code = ? AND sem = ?
 `

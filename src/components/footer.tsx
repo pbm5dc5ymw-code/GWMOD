@@ -6,7 +6,8 @@ const FOOTER_GROUPS = [
     title: "Product",
     links: [
       { label: "Timetable", href: "/timetable" },
-      { label: "Courses", href: "/mods" }
+      { label: "Courses", href: "/mods" },
+      { label: "Exams", href: "/exams" }
     ]
   },
   {

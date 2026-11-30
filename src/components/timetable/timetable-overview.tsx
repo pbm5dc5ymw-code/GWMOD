@@ -13,9 +13,7 @@ const TimetableOverview = () => {
   const year = latestYear
   const semester = latestSemester
   const { modules } = useAllModules()
-  const [examMap, setExamMap] = useState<
-    Record<string, { date: string; start_time: string; end_time: string }>
-  >({})
+  const [examMap, setExamMap] = useState<Record<string, Exam>>({})
 
   useEffect(() => {
     const controller = new AbortController()
@@ -67,10 +65,18 @@ const TimetableOverview = () => {
               const meta = moduleMetaMap[moduleKey]
               const moduleTitle = meta?.title ?? ""
               const au = meta?.au ?? "0"
-              const exam = examMap[moduleKey]
+              // GW schedules exams per section: use the picked lecture's CRN
+              // (the first CRN in a "lecture-lab" key) when sections differ.
+              const courseExam = examMap[moduleKey]
+              const lectureCrn = String(indexKey).split("-")[0]
+              const exam = courseExam?.varies
+                ? courseExam.sections?.[lectureCrn]
+                : courseExam
               const examDisplay = exam
-                ? `${exam.date}, ${exam.start_time} - ${exam.end_time}`
-                : "-"
+                ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+                : courseExam?.varies
+                  ? "Varies by section"
+                  : "-"
 
               return (
                 <tr key={moduleKey}>
@@ -117,12 +123,13 @@ const TimetableOverview = () => {
         </table>
       </div>
       <p className="text-muted-foreground mt-3 text-xs">
-        The Exam information shown may be subject to changes. Students are to
-        check the finalised exam timetable with exam seat information, which
-        will be available at the &apos;Examination Seating Arrangement&apos;
-        webpage, 2 weeks before start of examination. You may visit{" "}
-        <TextLink href="/exams">GWMods exams page</TextLink> for more
-        information.
+        Exam times come from GW&apos;s{" "}
+        <TextLink href="https://my.gwu.edu/mod/exam_schedules/">
+          final exam schedule
+        </TextLink>{" "}
+        and can change. Exams are scheduled per lecture section, so the time
+        shown is for the section you picked. Check with your instructor before
+        the exam period.
       </p>
     </div>
   )

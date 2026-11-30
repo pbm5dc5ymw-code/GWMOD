@@ -93,14 +93,17 @@ function buildFromJson() {
     process.exit(1)
   }
 
-  const migration = path.join(ROOT, "db/migrations/0001_init.sql")
+  // The course-data schema: the base tables plus later columns on them.
+  const migrations = ["0001_init.sql", "0005_exam_extras.sql"].map((f) =>
+    path.join(ROOT, "db/migrations", f)
+  )
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true })
   for (const p of [OUT, `${OUT}-wal`, `${OUT}-shm`]) fs.rmSync(p, { force: true })
 
   const db = new DatabaseSync(OUT)
   db.exec("PRAGMA journal_mode = WAL")
-  db.exec(fs.readFileSync(migration, "utf-8"))
+  for (const m of migrations) db.exec(fs.readFileSync(m, "utf-8"))
 
   const stmts = prepareAll(db)
   const semesters = collectSemesters(src)

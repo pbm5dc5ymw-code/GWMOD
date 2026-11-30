@@ -40,6 +40,8 @@ const TIME_BUCKETS = ["Morning", "Afternoon", "Evening"] as const
 /** An exam tagged with the semester it belongs to, e.g. "AY2026 S1". */
 export type ListedExam = DbExam & {
   semester: string
+  /** "Sections 52950, 55398" when the course's sections sit at different times. */
+  sectionNote?: string
   /** False when GW lists an exam for a module that has no page on the site. */
   hasPage: boolean
 }
@@ -120,7 +122,9 @@ function groupByDate(exams: ListedExam[]) {
   )
 }
 
+/** NTU titles were ALL CAPS; GW's are already cased, so leave those alone. */
 function toTitleCase(str: string) {
+  if (str !== str.toUpperCase()) return str
   return str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
@@ -164,20 +168,25 @@ function ExamTable({ items }: { items: ListedExam[] }) {
     <div translate="no" className={cn(cardVariants(), "overflow-hidden")}>
       {/* Header, desktop only */}
       <div className="text-muted-foreground hidden items-center gap-4 px-5 py-3 text-xs font-medium md:flex">
-        <span className="w-24 shrink-0">Module</span>
+        <span className="w-24 shrink-0">Course</span>
         <span className="flex-1">Name</span>
         <span className="w-56 shrink-0 text-right">Time</span>
       </div>
       <div className="divide-background divide-y-2">
         {items.map((exam) => (
           <Row
-            key={`${exam.semester}-${exam.key}`}
+            key={`${exam.semester}-${exam.key}-${exam.date}-${exam.start_time}`}
             href={exam.hasPage ? getExamModuleUrl(exam.key) : undefined}>
             <span className="w-24 shrink-0 text-sm font-semibold whitespace-nowrap">
               {exam.key}
             </span>
             <span className="min-w-0 flex-1 text-sm text-pretty">
               {toTitleCase(exam.name)}
+              {(exam.sectionNote || exam.venue) && (
+                <span className="text-muted-foreground block text-xs">
+                  {[exam.sectionNote, exam.venue].filter(Boolean).join(" · ")}
+                </span>
+              )}
             </span>
             <span className="text-muted-foreground shrink-0 text-xs tabular-nums md:w-56 md:text-right">
               <span className="whitespace-nowrap">

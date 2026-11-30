@@ -79,19 +79,22 @@ const ModsInfoTable = ({ module, exam, knownCodes }: Props) => (
       <div className={ROW_CLASS}>
         <dt className="text-muted-foreground">Exam</dt>
         <dd>
-          {exam
-            ? `${exam.date}, ${exam.start_time} - ${exam.end_time}`
-            : "None"}
+          {exam?.varies
+            ? "Varies by section. Pick a section on the timetable to see its exam."
+            : exam
+              ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+              : "None"}
         </dd>
       </div>
     </dl>
 
     {exam && (
       <p className="text-muted-foreground px-1 text-xs text-pretty">
-        The Exam information shown may be subject to changes. Students are to
-        check the finalised exam timetable with exam seat information, which
-        will be available at the &apos;Examination Seating Arrangement&apos;
-        webpage, 2 weeks before start of examination.
+        From GW&apos;s{" "}
+        <TextLink href="https://my.gwu.edu/mod/exam_schedules/">
+          final exam schedule
+        </TextLink>
+        . Times can change, so check with your instructor.
       </p>
     )}
   </div>

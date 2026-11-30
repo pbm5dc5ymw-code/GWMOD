@@ -194,6 +194,7 @@ function verifySemester(db, sem) {
         key: r.code,
         name: r.name,
         duration: r.duration,
+        ...(r.extras ? JSON.parse(r.extras) : {}),
       }
       if (!same(got, e)) fail(`${sem} ${code} exam`)
     }

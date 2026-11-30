@@ -223,9 +223,11 @@ const crumbs = [
             <td>Exam</td>
             <td>
               {
-                exam
-                  ? `${exam.date}, ${exam.start_time} - ${exam.end_time}`
-                  : ""
+                exam?.varies
+                  ? "Varies by section. See the exam schedule for each section's time."
+                  : exam
+                    ? `${exam.date}, ${exam.start_time} - ${exam.end_time}${exam.venue ? ` (${exam.venue})` : ""}`
+                    : ""
               }
             </td>
           </tr>
