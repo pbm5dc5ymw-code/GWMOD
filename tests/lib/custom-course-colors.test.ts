@@ -9,14 +9,14 @@ import {
 } from "@/lib/custom-course-colors"
 import { getIndexTypeStyle } from "@/lib/get-index-type-style"
 
-describe("custom course module keys", () => {
-  it("round-trips a course id through its module key", () => {
+describe("custom course course keys", () => {
+  it("round-trips a course id through its course key", () => {
     const key = customCourseModuleKey("abc123")
     expect(isCustomCourseKey(key)).toBe(true)
     expect(customCourseIdFromKey(key)).toBe("abc123")
   })
 
-  it("does not treat a real module code as a custom course key", () => {
+  it("does not treat a real course code as a custom course key", () => {
     expect(isCustomCourseKey("CZ2001")).toBe(false)
   })
 })

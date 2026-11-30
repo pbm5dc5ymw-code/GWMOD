@@ -7,7 +7,7 @@ export const prerender = true
 
 const limits = [
   [
-    "Module API, `/api/modules/{code}`",
+    "Course API, `/api/modules/{code}`",
     "About 60 requests a minute from one address, counted per Cloudflare location. Cached responses do not count.",
     "`429` with `Retry-After`"
   ],
@@ -18,7 +18,7 @@ const limits = [
   ],
   [
     "MCP server, `/mcp`",
-    "3,000 requests a minute from one address. A body over 16 KB is refused, and results are capped at 100 modules or 200 exams.",
+    "3,000 requests a minute from one address. A body over 16 KB is refused, and results are capped at 100 courses or 200 exams.",
     "`429` with `Retry-After`"
   ]
 ]
@@ -27,12 +27,12 @@ const codes = [
   ["200", "Success."],
   [
     "308",
-    "The module URL was not canonical. Follow the `Location` header, or send an uppercase code and no query string."
+    "The course URL was not canonical. Follow the `Location` header, or send an uppercase code and no query string."
   ],
-  ["400", "The module code is not letters and digits, 2 to 12 characters."],
+  ["400", "The course code is not letters and digits, 2 to 12 characters."],
   [
     "404",
-    "No such module, or no such semester file. The error body names what was missing."
+    "No such course, or no such semester file. The error body names what was missing."
   ],
   [
     "429",
@@ -135,17 +135,17 @@ const code = (text: string) => text.replace(/`([^`]+)`/g, "<code>$1</code>")
     </h2>
     <ul>
       <li>
-        Module API responses are cached for an hour in the browser and up to a
+        Course API responses are cached for an hour in the browser and up to a
         week at the edge. Data files are cached for a day.
       </li>
       <li>
-        The module API and the data files send <code
+        The course API and the data files send <code
           >Access-Control-Allow-Origin: *</code
         >, so JavaScript on any site can read them. The MCP server does not, and
         refuses browsers on other sites.
       </li>
       <li>
-        Unknown module codes are cached too, so a repeated miss is cheap for you
+        Unknown course codes are cached too, so a repeated miss is cheap for you
         and for the server.
       </li>
       <li>
@@ -171,7 +171,7 @@ const code = (text: string) => text.replace(/`([^`]+)`/g, "<code>$1</code>")
         Do not retry <code>400</code> or <code>404</code>. Fix the request.
       </li>
       <li>
-        Send requests one at a time or in small groups. For many modules,
+        Send requests one at a time or in small groups. For many courses,
         download <code>modules.json</code> instead.
       </li>
     </ul>

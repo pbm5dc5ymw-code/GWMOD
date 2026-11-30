@@ -14,13 +14,13 @@ const idx = (key: string, day: number, time: string): Index => ({
 })
 
 describe("resolveBestIndex", () => {
-  it("picks the first index when nothing conflicts", () => {
+  it("picks the first section when nothing conflicts", () => {
     const moduleIndexes = { A: [idx("A1", 1, "0900-1000")] }
     const result = resolveBestIndex(moduleIndexes, {}, {})
     expect(result).toBe("A1")
   })
 
-  it("skips an index that overlaps an already-scheduled module", () => {
+  it("skips a section that overlaps an already-scheduled course", () => {
     const moduleIndexes = {
       A: [idx("A1", 1, "0900-1000"), idx("A2", 2, "0900-1000")]
     }
@@ -40,7 +40,7 @@ describe("resolveBestIndex", () => {
     expect(result).toBe("A2")
   })
 
-  it("falls back to the first index when every option conflicts", () => {
+  it("falls back to the first section when every option conflicts", () => {
     const moduleIndexes = { A: [idx("A1", 1, "0900-1000")] }
     const result = resolveBestIndex(moduleIndexes, {}, {}, [
       idx("gym", 1, "0900-1000")
@@ -48,7 +48,7 @@ describe("resolveBestIndex", () => {
     expect(result).toBe("A1")
   })
 
-  it("ignores a module in the timetable with no selection yet", () => {
+  it("ignores a course in the timetable with no selection yet", () => {
     const moduleIndexes = { A: [idx("A1", 1, "0900-1000")] }
     // B has an empty-string selection: should not be treated as a real slot
     const result = resolveBestIndex(moduleIndexes, { B: "" }, {})

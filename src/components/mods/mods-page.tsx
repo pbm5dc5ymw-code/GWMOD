@@ -209,7 +209,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
 
   return (
     <div className="relative space-y-3">
-      <Header title="GW modules" subtitle={termLabel(year, semester)} />
+      <Header title="GW courses" subtitle={termLabel(year, semester)} />
 
       <div className="flex w-full flex-col gap-2">
         <div className="flex gap-2">

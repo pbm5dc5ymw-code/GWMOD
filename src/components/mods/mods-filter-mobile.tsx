@@ -200,7 +200,7 @@ function ShowResults({ count, label }: { count: number; label?: string }) {
         <Button className="h-11 w-full text-base">
           {label ??
             (count === 0
-              ? "No modules match"
+              ? "No courses match"
               : `Show ${count} module${count === 1 ? "" : "s"}`)}
         </Button>
       </DrawerClose>
@@ -284,7 +284,7 @@ export const ModsFilterDrawer = ({
             {drawer.view === "all" ? "Filters" : "Type"}
           </DrawerTitle>
           <DrawerDescription className="sr-only">
-            Narrow the module list.
+            Narrow the course list.
           </DrawerDescription>
 
           {drawer.view === "types" ? (
@@ -321,7 +321,7 @@ export const ModsFilterDrawer = ({
                       {LATEST_SEMESTER_LABEL_COMPACT} only
                     </span>
                     <span className="text-muted-foreground block text-xs">
-                      Hide modules not offered in{" "}
+                      Hide courses not offered in{" "}
                       {LATEST_SEMESTER_LABEL_COMPACT}
                     </span>
                   </span>

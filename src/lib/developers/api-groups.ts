@@ -56,11 +56,11 @@ export async function getApiGroups(): Promise<ApiGroup[]> {
     getModule: { schema: moduleSchema },
     getModuleList: {
       schema: schemas.ModuleList.properties.modules.items,
-      note: "Each item in the `modules` array."
+      note: "Each item in the `courses` array."
     },
     getIndexes: {
       schema: schemas.ClassSlot,
-      note: "Each class slot, found at `{code}.{index}[]`."
+      note: "Each class slot, found at `{code}.{section}[]`."
     },
     getExams: {
       schema: schemas.Exam,

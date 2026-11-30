@@ -111,7 +111,7 @@ describe("getIcs", () => {
     expect(ics).toContain("SUMMARY:Revision and exam weeks")
   })
 
-  it("produces no events for indexes not conducted during teaching weeks", () => {
+  it("produces no events for sections not conducted during teaching weeks", () => {
     const ics = getIcs(
       { CZ2001: "IDX1" },
       {
@@ -148,17 +148,17 @@ describe("getIcs", () => {
     expect(ics).not.toContain("(1)")
   })
 
-  it("includes module and index-level remarks with index override taking priority", () => {
+  it("includes course and index-level remarks with section override taking priority", () => {
     const ics = getIcs(
       { CZ2001: "IDX1" },
       { IDX1: [index()] },
       { CZ2001: "Algorithms" },
       undefined,
       undefined,
-      { CZ2001: "module note" },
-      { "CZ2001:IDX1": "index note" }
+      { CZ2001: "course note" },
+      { "CZ2001:IDX1": "section note" }
     )
-    expect(ics).toContain("Note: index note")
-    expect(ics).not.toContain("Note: module note")
+    expect(ics).toContain("Note: section note")
+    expect(ics).not.toContain("Note: course note")
   })
 })

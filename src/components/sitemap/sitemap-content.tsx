@@ -13,25 +13,25 @@ const CORE_LINKS = [
   {
     label: "Home",
     href: "/",
-    description: "Overview of GWMods: timetable, modules, exams, and guides"
+    description: "Overview of GWMods: timetable, courses, exams, and guides"
   },
   {
     label: "Timetable",
     href: "/timetable",
     description:
-      "Plan your GW timetable, compare indexes, and export to calendar"
+      "Plan your GW timetable, compare sections, and export to calendar"
   },
   {
-    label: "Mods",
+    label: "Courses",
     href: "/mods",
     description:
-      "Browse all GW modules, view class times, venues, and prerequisites"
+      "Browse all GW courses, view class times, venues, and prerequisites"
   },
   {
     label: "Exams",
     href: "/exams",
     description:
-      "Check GW exam dates and times by module for the current semester"
+      "Check GW exam dates and times by course for the current semester"
   },
   {
     label: "Academic calendar",
@@ -54,13 +54,13 @@ const CORE_LINKS = [
   {
     label: "Articles",
     href: "/articles",
-    description: "Guides on choosing modules, BDEs, Common Core, and STARS prep"
+    description: "Guides on choosing courses, BDEs, Common Core, and GWeb prep"
   },
   {
     label: "Links",
     href: "/links",
     description:
-      "Quick access to top GW student portals: STARS, NTULearn, CareerAxis, and more"
+      "Quick access to top GW student portals: GWeb, NTULearn, CareerAxis, and more"
   },
   {
     label: "FAQ",
@@ -99,7 +99,7 @@ const TOOL_LINKS = [
     label: "Developers",
     href: "/developers",
     description:
-      "Free public API and open data for GW modules, indexes and exams"
+      "Free public API and open data for GW courses, sections and exams"
   },
   {
     label: "Quickstart",
@@ -109,7 +109,7 @@ const TOOL_LINKS = [
   {
     label: "REST API and open data",
     href: "/developers/api",
-    description: "The module API and whole-dataset JSON files, with OpenAPI"
+    description: "The course API and whole-dataset JSON files, with OpenAPI"
   },
   {
     label: "MCP server",
@@ -210,7 +210,7 @@ const SitemapContent = async () => {
     <Container size="md" className="space-y-8">
       <Header
         title="Sitemap"
-        subtitle="Everything on GWMods, organized in one place. Explore the tools, guides, and module pages below."
+        subtitle="Everything on GWMods, organized in one place. Explore the tools, guides, and course pages below."
       />
 
       <section className="space-y-4">
@@ -274,9 +274,9 @@ const SitemapContent = async () => {
 
       <section className="space-y-4">
         <div>
-          <SectionHeading>Modules</SectionHeading>
+          <SectionHeading>Courses</SectionHeading>
           <p className="text-muted-foreground mt-1 text-sm">
-            Module pages are grouped by course code prefix.
+            Course pages are grouped by course code prefix.
           </p>
         </div>
 

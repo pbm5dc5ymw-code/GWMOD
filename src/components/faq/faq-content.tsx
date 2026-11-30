@@ -43,14 +43,14 @@ const FAQ_CONFIG: FaqConfig[] = [
     group: "about",
     question: "What is GWMods?",
     answer:
-      "GWMods is a timetable planner and module browser for George Washington University (GW) students. It lets you browse modules, compare indexes, and plan your schedule, without needing to log into STARS."
+      "GWMods is a timetable planner and course browser for George Washington University (GW) students. It lets you browse courses, compare sections, and plan your schedule, without needing to log into GWeb."
   },
   {
     id: "ntu-affiliation",
     group: "about",
     question: "Is GWMods affiliated with GW?",
     answer:
-      "No. GWMods is an independent project and is not affiliated with, endorsed by, or connected to George Washington University. Module and timetable data is sourced from GW's publicly accessible systems."
+      "No. GWMods is an independent project and is not affiliated with, endorsed by, or connected to George Washington University. Course and timetable data is sourced from GW's publicly accessible systems."
   },
   {
     id: "current-semester",
@@ -69,9 +69,9 @@ const FAQ_CONFIG: FaqConfig[] = [
   {
     id: "live-vacancies",
     group: "about",
-    question: "Can you show live vacancies for indexes?",
+    question: "Can you show live vacancies for sections?",
     answer:
-      "No. Vacancy data is not publicly available from GW's systems. Use GWMods to figure out which indexes fit your schedule, then check STARS for real-time availability when registration opens."
+      "No. Vacancy data is not publicly available from GW's systems. Use GWMods to figure out which sections fit your schedule, then check GWeb for real-time availability when registration opens."
   },
   {
     id: "plan-timetable",
@@ -80,42 +80,35 @@ const FAQ_CONFIG: FaqConfig[] = [
     answer: (
       <>
         Head to the <TextLink href="/timetable">timetable</TextLink> page and
-        search for a module by code or title. Select it, then choose an index
+        search for a course by code or title. Select it, then choose a section
         that fits your schedule. The app automatically detects conflicts with
         your existing classes and highlights them.
       </>
     ),
     answerText:
-      "Head to the timetable page at /timetable and search for a module by code or title. Select it, then choose an index that fits your schedule. The app automatically detects conflicts with your existing classes and highlights them."
+      "Head to the timetable page at /timetable and search for a course by code or title. Select it, then choose a section that fits your schedule. The app automatically detects conflicts with your existing classes and highlights them."
   },
   {
     id: "what-is-an-index",
     group: "planning",
-    question: "What is an index?",
+    question: "What is a section?",
     answer:
-      "An index is a specific class group for a module. It has a fixed set of timeslots and venues for lectures, tutorials, and labs. Different indexes cover the same course content but meet at different times. You pick one index per module when registering in STARS."
+      "A section is a specific class group for a course. It has a fixed set of timeslots and venues for lectures, tutorials, and labs. Different sections cover the same course content but meet at different times. You pick one section per course when registering in GWeb."
   },
   {
     id: "browse-modules",
     group: "planning",
-    question: "How do I browse modules?",
+    question: "How do I browse courses?",
     answer: (
       <>
-        Use the <TextLink href="/mods">mods</TextLink> page to search and filter
-        all GW modules. Click on any module to see its full details:
-        description, academic units, prerequisites, exam schedule, and all
-        available indexes with their timeslots and venues.
+        Use the <TextLink href="/mods">courses</TextLink> page to search and
+        filter all GW courses. Click on any course to see its full details:
+        description, credits, prerequisites, exam schedule, and all available
+        sections with their timeslots and venues.
       </>
     ),
     answerText:
-      "Use the mods page at /mods to search and filter all GW modules. Click on any module to see its full details: description, academic units, prerequisites, exam schedule, and all available indexes with their timeslots and venues."
-  },
-  {
-    id: "walking-between-classes",
-    group: "planning",
-    question: "Can I check if I have enough time to walk between classes?",
-    answer:
-      "Yes. On the timetable page, open Walking between classes under Generate Timetable and pick a day. It shows your classes in order on the campus map, the walking time between each pair of venues, and a warning when a gap is shorter than the walk or two classes overlap. Times are estimates, so leave extra room for lifts and stairs."
+      "Use the courses page at /mods to search and filter all GW courses. Click on any course to see its full details: description, credits, prerequisites, exam schedule, and all available sections with their timeslots and venues."
   },
   {
     id: "export-timetable",
@@ -144,20 +137,15 @@ const FAQ_CONFIG: FaqConfig[] = [
     question: "Do you track my data?",
     answer: (
       <>
-        We use two analytics tools, Google Analytics and PostHog, to collect
-        page views, usage patterns and error reports. We don&apos;t record your
-        screen or sessions. We don&apos;t collect your name or contact details.
         Everything you add to your timetable is stored only in your browser and
-        never sent to our servers. See the{" "}
+        never sent to our servers. We don&apos;t collect your name or contact
+        details. If analytics are turned on for this site, you are asked first,
+        and you can change your choice at any time. See the{" "}
         <TextLink href="/privacy">Privacy Policy</TextLink> for full details.
-        The CGPA and FGO tools read your transcript PDF in your browser and
-        never upload the file. By default, module codes, terms and grades (never
-        your name or matric number) are also sent for analytics. Untick the
-        share box before uploading to opt out.
       </>
     ),
     answerText:
-      "We use two analytics tools, Google Analytics and PostHog, to collect page views, usage patterns and error reports. We don't record your screen or sessions. We don't collect your name or contact details. Everything you add to your timetable is stored only in your browser and never sent to our servers. The CGPA and FGO tools read your transcript PDF in your browser and never upload the file. By default, module codes, terms and grades (never your name or matric number) are also sent for analytics. Untick the share box before uploading to opt out."
+      "Everything you add to your timetable is stored only in your browser and never sent to our servers. We don't collect your name or contact details. If analytics are turned on for this site, you are asked first, and you can change your choice at any time. See the Privacy Policy for full details."
   },
   {
     id: "open-source",
@@ -169,12 +157,19 @@ const FAQ_CONFIG: FaqConfig[] = [
         <TextLink href={REPO_URL} target="_blank" rel="noopener noreferrer">
           GitHub
         </TextLink>
-        . Module and exam data belongs to GW and is presented here for
+        . It is based on{" "}
+        <TextLink
+          href="https://github.com/Dallas-Ng/ntu-mods"
+          target="_blank"
+          rel="noopener noreferrer">
+          NTUMods
+        </TextLink>{" "}
+        by Dallas Ng. Course data belongs to GW and is presented here for
         convenience.
       </>
     ),
     answerText:
-      "Yes. The code is released under the MIT licence and lives on GitHub at github.com/Dallas-Ng/ntu-mods. Module and exam data belongs to GW and is presented here for convenience."
+      "Yes. The code is released under the MIT licence and lives on GitHub at github.com/pbm5dc5ymw-code/GWMOD. It is based on NTUMods by Dallas Ng. Course data belongs to GW and is presented here for convenience."
   },
   {
     id: "contribute",
@@ -212,11 +207,11 @@ const FAQ_CONFIG: FaqConfig[] = [
           rel="noopener noreferrer">
           GitHub issue
         </TextLink>
-        . For wrong module data, include the module code and semester.
+        . For wrong course data, include the course code and semester.
       </>
     ),
     answerText:
-      "Use the feedback form or open a GitHub issue. For wrong module data, include the module code and semester."
+      "Use the feedback form or open a GitHub issue. For wrong course data, include the course code and semester."
   },
   {
     id: "report-security-issue",
@@ -231,13 +226,12 @@ const FAQ_CONFIG: FaqConfig[] = [
           target="_blank"
           rel="noopener noreferrer">
           SECURITY.md
-        </TextLink>{" "}
-        and in the site&apos;s{" "}
-        <TextLink href="/.well-known/security.txt">security.txt</TextLink>.
+        </TextLink>
+        .
       </>
     ),
     answerText:
-      "Please do not open a public issue. Use GitHub's private vulnerability reporting, described in SECURITY.md in the repository and in the site's security.txt at /.well-known/security.txt."
+      "Please do not open a public issue. Use GitHub's private vulnerability reporting, described in SECURITY.md in the repository."
   }
 ]
 
@@ -294,7 +288,7 @@ const FaqContent = ({ children, mobileNav, dataStatus = [] }: Props) => {
 
           <Header
             title="Frequently asked questions"
-            subtitle="Answers for planning timetables, browsing modules, exporting schedules, understanding how your data is stored, and contributing to the open-source project."
+            subtitle="Answers for planning timetables, browsing courses, exporting schedules, understanding how your data is stored, and contributing to the open-source project."
           />
 
           {FAQ_GROUPS.map((group) => (

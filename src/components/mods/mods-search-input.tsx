@@ -57,8 +57,8 @@ const ModsSearchInput = ({ paramsValue }: { paramsValue: string }) => {
         type="search"
         name="searchTerm"
         autoComplete="off"
-        aria-label="Search modules"
-        placeholder="Search by module name or code…"
+        aria-label="Search courses"
+        placeholder="Search by course name or code…"
         value={currSearchTerm}
         onChange={(e) => setCurrSearchTerm(e.target.value)}
       />

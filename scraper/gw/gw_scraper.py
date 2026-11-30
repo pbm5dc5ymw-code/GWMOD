@@ -228,7 +228,8 @@ def parse_row(tr) -> dict | None:
         "code": m.group(1) + m.group(2),
         "section": tds[3].get_text(strip=True),
         "title": " ".join(tds[4].get_text(" ", strip=True).split()),
-        "credits": credits.group(0) if credits else "0",
+        # "3.00" -> "3", "1.50" -> "1.5"
+        "credits": f"{float(credits.group(0)):g}" if credits else "0",
         "instructor": " ".join(tds[6].get_text(" ", strip=True).split()),
         "meetings": parse_meetings(tds[8], tds[7]),
     }

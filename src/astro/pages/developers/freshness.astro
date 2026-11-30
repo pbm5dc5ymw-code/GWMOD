@@ -45,7 +45,7 @@ const snapshot: [string, string, string][] = [
     `${facts.semesterLabel} (\`${sem}\`)`,
     `${n(facts.modules)} offered, out of ${n(facts.uniqueModuleCodes)} codes on record since AY2014 Semester 1`
   ],
-  ["Class indexes", `${facts.semesterLabel} (\`${sem}\`)`, n(facts.indexes)],
+  ["Class sections", `${facts.semesterLabel} (\`${sem}\`)`, n(facts.indexes)],
   ...examSemesters.map((e): [string, string, string] => [
     "Exams",
     `AY${e.year} ${termName(e.semester)} (\`${e.file}\`)`,
@@ -61,13 +61,13 @@ const delivery = [
     "Browsers and the edge keep a copy for a day, and may serve an older one for up to a week while it refreshes."
   ],
   [
-    "Module API, `/api/modules/{code}`",
+    "Course API, `/api/modules/{code}`",
     "Read from the database, which is updated with the files.",
     "Browsers keep it for an hour. The edge keeps it for up to a week, and the copy is cleared after each refresh."
   ],
   [
     "MCP server",
-    "Search, exams and the latest class indexes read the files. Module records and older class indexes read the database.",
+    "Search, exams and the latest class sections read the files. Course records and older class sections read the database.",
     "The two can disagree for a few minutes after a refresh. Every answer names its semester."
   ]
 ]
@@ -121,7 +121,7 @@ const delivery = [
       </table>
     </div>
     <p>
-      Older semesters stay available: class indexes and exams go back to AY2014
+      Older semesters stay available: class sections and exams go back to AY2014
       Semester 1, one file per semester.
     </p>
 
@@ -146,7 +146,7 @@ const delivery = [
     <p>
       Everything is taken from GW's public course content, class schedule and
       exam timetable pages. GWMods is not affiliated with GW, and the data is
-      not official. When it disagrees with STARS, STARS is right.
+      not official. When it disagrees with GWeb, GWeb is right.
     </p>
 
     <h2 id="updates">
@@ -208,7 +208,7 @@ const delivery = [
       <li>
         Every row in <code>modules.json</code> has <code>latestYear</code>, <code
           >latestSemester</code
-        > and <code>isCurrentSemester</code>. A module record has the same facts
+        > and <code>isCurrentSemester</code>. A course record has the same facts
         under <code>latestOffering</code>.
       </li>
       <li>
@@ -228,7 +228,7 @@ const delivery = [
     </h2>
     <ul>
       <li>
-        Seat vacancies, bidding results and waitlists. Those live in STARS.
+        Seat vacancies, bidding results and waitlists. Those live in GWeb.
       </li>
       <li>Exam venues and seats.</li>
       <li>Grades, past papers and student reviews.</li>
@@ -237,7 +237,7 @@ const delivery = [
       </li>
     </ul>
     <p>
-      Check STARS before you register, bid or drop anything. For caching, rate
+      Check GWeb before you register, bid or drop anything. For caching, rate
       limits and error codes, see <a href="/developers/status"
         >status and limits</a
       >.

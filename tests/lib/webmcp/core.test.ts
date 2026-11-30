@@ -151,7 +151,7 @@ describe("registerTools", () => {
       [def("known"), def("bug")],
       {
         known: () => {
-          throw new ToolError("No module XX0000")
+          throw new ToolError("No course XX0000")
         },
         bug: () => {
           throw new Error("secret internals")
@@ -160,7 +160,7 @@ describe("registerTools", () => {
       "/"
     )
     expect(await tools.get("known")!.execute({})).toEqual({
-      error: "No module XX0000"
+      error: "No course XX0000"
     })
     const hidden = JSON.stringify(await tools.get("bug")!.execute({}))
     expect(hidden).toContain("failed unexpectedly")

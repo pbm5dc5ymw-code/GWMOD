@@ -27,8 +27,8 @@ const ModsEmptyCard = ({
       <div>
         <p className="text-sm">
           {searchTerm
-            ? `No modules match "${searchTerm}"`
-            : "No modules match your filters"}
+            ? `No courses match "${searchTerm}"`
+            : "No courses match your filters"}
         </p>
       </div>
 

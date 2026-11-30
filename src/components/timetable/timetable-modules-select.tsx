@@ -81,7 +81,7 @@ const TimetableModulesSelect = () => {
 
       if (!indexes || Object.keys(indexes).length === 0) {
         // Expected: module not offered this semester, not an error to report
-        toast.error(`${moduleKey} has no indexes available this semester`)
+        toast.error(`${moduleKey} has no sections available this semester`)
         return false
       }
 
@@ -120,7 +120,7 @@ const TimetableModulesSelect = () => {
       <div ref={ref} className="rounded-lg border-2">
         <Command shouldFilter={false} className="bg-background">
           <CommandInput
-            placeholder="Search or paste AA1234, BB2345, ..."
+            placeholder="Search or paste CSCI1111, MATH1231, ..."
             value={inputValue}
             onValueChange={(val) => setInputValue(val)}
             onKeyDown={(e) => {

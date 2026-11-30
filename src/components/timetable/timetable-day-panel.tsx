@@ -126,7 +126,7 @@ const TimetableDayPanel = () => {
       {empty && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1 bg-black/60 p-4 text-center text-sm text-white">
           <p className="font-medium">
-            Add modules to your plan to see the walks between classes.
+            Add courses to your plan to see the walks between classes.
           </p>
           <p className="text-white/80">
             Just want to look around?{" "}

@@ -6,19 +6,19 @@ export const siteConfig = {
     "GWMods: build your GW timetable in minutes, shown with a weekly class schedule",
   metatags: {
     default: {
-      title: "GW Timetable Planner and Module Finder | GWMods",
-      desc: "Plan GW timetables, compare indexes, check exams, and use free tools like the FGO optimiser and CGPA planner. Share and export your schedule.",
+      title: "GW Timetable Planner and Course Finder | GWMods",
+      desc: "Plan GW timetables, compare sections, check exams, and use free tools like the FGO optimiser and CGPA planner. Share and export your schedule.",
       keywords: [
         "GW",
         "George Washington University",
         "stars",
         "STARS",
         "gwmods",
-        "gw mods",
+        "gw courses",
         "ntu stars",
         "ntu courses",
         "ntu timetable",
-        "ntu modules",
+        "ntu courses",
         "ntu course planner"
       ],
       authors: [
@@ -29,20 +29,20 @@ export const siteConfig = {
       ]
     },
     timetable: {
-      title: "GW Timetable Planner: Build Your STARS Schedule",
-      desc: "Plan your GW timetable for STARS registration. Compare indexes, check clashes, see the walk between classes on the campus map, and share or export to calendar. No login."
+      title: "GW Timetable Planner: Build Your GWeb Schedule",
+      desc: "Plan your GW timetable for GW registration. Compare sections, check clashes, see the walk between classes on the campus map, and share or export to calendar. No login."
     },
     share: {
       title: "Shared GW Timetable",
-      desc: "Open a shared GW timetable, review the modules and class times, then copy it into your own GWMods planner to edit."
+      desc: "Open a shared GW timetable, review the courses and class times, then copy it into your own GWMods planner to edit."
     },
     mods: {
-      title: "GW Modules, Courses & Indexes",
-      desc: "Browse all GW courses and modules. Search by code or title, compare indexes, check exam dates, view class times, venues, and prerequisites. Updated each semester."
+      title: "GW Courses, Courses & Sections",
+      desc: "Browse all GW courses and courses. Search by code or title, compare sections, check exam dates, view class times, venues, and prerequisites. Updated each semester."
     },
     faq: {
       title: "FAQ: Frequently Asked Questions",
-      desc: "Find quick answers for planning GW timetables, browsing modules, choosing indexes, exporting schedules, sharing links, and understanding how your data is stored."
+      desc: "Find quick answers for planning GW timetables, browsing courses, choosing sections, exporting schedules, sharing links, and understanding how your data is stored."
     },
     privacy: {
       title: "Privacy Policy",
@@ -62,23 +62,23 @@ export const siteConfig = {
     },
     changelog: {
       title: "Changelog",
-      desc: "See recent GWMods updates, including timetable planning improvements, module browser changes, article guides, data refreshes, and export fixes."
+      desc: "See recent GWMods updates, including timetable planning improvements, course browser changes, article guides, data refreshes, and export fixes."
     },
     articles: {
-      title: "GW Module Planning Guides",
-      desc: "Read GWMods guides on planning GW modules, choosing BDEs, understanding Common Core modules, balancing workload, and preparing for STARS."
+      title: "GW Course Planning Guides",
+      desc: "Read GWMods guides on planning GW courses, choosing BDEs, understanding Common Core courses, balancing workload, and preparing for GWeb."
     },
     developers: {
       title: "GWMods API for Developers",
-      desc: "Free public API and open data for GW modules, class indexes and exam timetables. No key needed. Built for student projects and AI tools."
+      desc: "Free public API and open data for GW courses, class sections and exam timetables. No key needed. Built for student projects and AI tools."
     },
     developersApi: {
       title: "GWMods REST API and Open Data",
-      desc: "Free public module API and open JSON files for GW modules, class indexes and exam timetables. No key needed, with an OpenAPI file."
+      desc: "Free public course API and open JSON files for GW courses, class sections and exam timetables. No key needed, with an OpenAPI file."
     },
     developersMcp: {
       title: "GWMods MCP Server for Claude and ChatGPT",
-      desc: "Add the GWMods MCP server to Claude, ChatGPT, Claude Code or Cursor to look up GW modules, class indexes and exams. Free, read-only, no sign-in."
+      desc: "Add the GWMods MCP server to Claude, ChatGPT, Claude Code or Cursor to look up GW courses, class sections and exams. Free, read-only, no sign-in."
     },
     developersWebmcp: {
       title: "GWMods WebMCP and AI Discovery Files",
@@ -86,11 +86,11 @@ export const siteConfig = {
     },
     sitemap: {
       title: "Sitemap",
-      desc: "Browse every major GWMods page, planning guide, and GW module detail page from one organized sitemap."
+      desc: "Browse every major GWMods page, planning guide, and GW course detail page from one organized sitemap."
     },
     debug: {
       title: "Reset Data",
-      desc: "Inspect and reset local GWMods timetable data when your planner, settings, or saved modules behave unexpectedly after an update."
+      desc: "Inspect and reset local GWMods timetable data when your planner, settings, or saved courses behave unexpectedly after an update."
     },
     feedback: {
       title: "Feedback",
@@ -98,23 +98,23 @@ export const siteConfig = {
     },
     studentLinks: {
       title: "GW Student Links",
-      desc: "Quick links to the most-used GW student portals: STARS, NTULearn, Degree Audit, CareerAxis, GEM, library booking, and more."
+      desc: "Quick links to the most-used GW student portals: GWeb, NTULearn, Degree Audit, CareerAxis, GEM, library booking, and more."
     },
     tools: {
       title: "GW Student Tools",
-      desc: "Free tools for GW students: the FGO Optimiser for choosing which modules to Flexible-Grade, a CGPA planner for honours classes, a timetable wallpaper maker, and more."
+      desc: "Free tools for GW students: the FGO Optimiser for choosing which courses to Flexible-Grade, a CGPA planner for honours classes, a timetable wallpaper maker, and more."
     },
     cgpa: {
       title: "GW CGPA Calculator: What Grades Do You Need for Honours?",
-      desc: "Free GW CGPA planner. Enter your CGPA and remaining AU, or upload your transcript, to see the average grade needed for Merit, Distinction or Highest Distinction. Runs in your browser."
+      desc: "Free GW CGPA planner. Enter your CGPA and remaining credits, or upload your transcript, to see the average grade needed for Merit, Distinction or Highest Distinction. Runs in your browser."
     },
     fgo: {
-      title: "GW FGO Optimiser: Which Modules Should You FGO?",
-      desc: "Upload your GW transcript and find the modules to Flexible-Grade (FGO) for the highest CGPA. Handles earlier FGO and S/U use. Runs in your browser, nothing is uploaded."
+      title: "GW FGO Optimiser: Which Courses Should You FGO?",
+      desc: "Upload your GW transcript and find the courses to Flexible-Grade (FGO) for the highest CGPA. Handles earlier FGO and S/U use. Runs in your browser, nothing is uploaded."
     },
     exams: {
       title: "GW Exam Schedule",
-      desc: "Browse the GW exam schedule by date, time, and module code. Find exam durations and search by module for the current semester.",
+      desc: "Browse the GW exam schedule by date, time, and course code. Find exam durations and search by course for the current semester.",
       keywords: [
         "GW exam schedule",
         "GW exam timetable",
@@ -142,7 +142,7 @@ export const siteConfig = {
       name: "AI Assistant Connector",
       href: "/developers/mcp",
       isNew: true,
-      desc: "Add GWMods to Claude or ChatGPT and ask about modules, class indexes and exams",
+      desc: "Add GWMods to Claude or ChatGPT and ask about courses, class sections and exams",
       facts: ["No sign-in", "Read-only course data"],
       time: "1 min",
       guide: {

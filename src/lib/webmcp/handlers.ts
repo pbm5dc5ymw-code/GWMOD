@@ -116,7 +116,7 @@ async function requireOffered(code: string) {
     loadLatestIndexes()
   ])
   const found = modules.find((m) => m.code === code)
-  if (!found) throw new ToolError(`No module ${code} exists in the GW data.`)
+  if (!found) throw new ToolError(`No course ${code} exists in the GW data.`)
   const moduleIndexes = indexes[code]
   if (!moduleIndexes || Object.keys(moduleIndexes).length === 0) {
     throw new ToolError(
@@ -129,9 +129,9 @@ async function requireOffered(code: string) {
 async function fetchModuleRecord(code: string) {
   const res = await fetch(`/api/modules/${code}`)
   if (res.status === 404)
-    throw new ToolError(`No module ${code} exists in the GW data.`)
+    throw new ToolError(`No course ${code} exists in the GW data.`)
   if (!res.ok)
-    throw new ToolError("The module service is unavailable. Try again shortly.")
+    throw new ToolError("The course service is unavailable. Try again shortly.")
   return res.json()
 }
 
@@ -321,7 +321,7 @@ async function addModule(
   let chosen = indexKey
   if (chosen !== undefined && !moduleIndexes[chosen]) {
     throw new ToolError(
-      `${code} has no index ${chosen}. Valid: ${Object.keys(moduleIndexes).slice(0, 40).join(", ")}.`
+      `${code} has no section ${chosen}. Valid: ${Object.keys(moduleIndexes).slice(0, 40).join(", ")}.`
     )
   }
   chosen ??= resolveBestIndex(
@@ -435,11 +435,11 @@ function sanitiseGenerationConfig(input: unknown): Partial<GenerationConfig> {
 const PAGES = [
   [
     "/timetable",
-    "Timetable planner: add modules, compare indexes, detect clashes, generate timetables, share and export."
+    "Timetable planner: add courses, compare sections, detect clashes, generate timetables, share and export."
   ],
   [
     "/mods",
-    "Module browser: search and filter every GW module, with a page per module."
+    "Course browser: search and filter every GW course, with a page per course."
   ],
   ["/exams", "Exam schedule for the current semester."],
   [
@@ -453,10 +453,10 @@ const PAGES = [
   ],
   [
     "/tools/fgo-optimiser",
-    "Pick modules for the Flexible Grading Option from a transcript PDF."
+    "Pick courses for the Flexible Grading Option from a transcript PDF."
   ],
-  ["/articles", "Guides on STARS, planning, honours and FGO."],
-  ["/links", "Student portals: STARS, NTULearn, degree audit and more."],
+  ["/articles", "Guides in GWeb, planning, honours and FGO."],
+  ["/links", "Student portals: GWeb, NTULearn, degree audit and more."],
   ["/faq", "Frequently asked questions."],
   ["/changelog", "What changed and when."]
 ] as const
@@ -467,11 +467,11 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     return {
       name: "GWMods",
       description:
-        "Free, independent timetable planner, module browser and exam schedule for GW Singapore students. Not affiliated with GW. No account needed; plans are stored in the browser.",
+        "Free, independent timetable planner, course browser and exam schedule for GW Singapore students. Not affiliated with GW. No account needed; plans are stored in the browser.",
       currentSemester: LATEST_SEMESTER_LABEL,
       modulesThisSemester: modules.filter((m) => m.isCurrentSemester).length,
       limits: [
-        "No live index vacancies and no registration: students still register on STARS.",
+        "No live section vacancies and no registration: students still register in GWeb.",
         "Exam data has dates and times but no venues.",
         "Prerequisites are as scraped from GW and may be free text."
       ],
@@ -530,7 +530,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
 
   get_current_module: () => {
     const code = MODULE_PATH.exec(location.pathname)?.[1]
-    if (!code) throw new ToolError("The user is not on a module page.")
+    if (!code) throw new ToolError("The user is not on a course page.")
     return fetchModuleRecord(code.toUpperCase())
   },
 
@@ -540,7 +540,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     const all = await fetchSeasonIndexes(year, semester)
     const moduleIndexes = all[code]
     if (!moduleIndexes) {
-      throw new ToolError(`${code} has no indexes in ${year};${semester}.`)
+      throw new ToolError(`${code} has no sections in ${year};${semester}.`)
     }
     return {
       code,
@@ -792,7 +792,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     const plan = await loadPlan(planIndex)
     const moduleKeys = Object.keys(plan.timetable)
     if (moduleKeys.length === 0)
-      throw new ToolError("Add modules to the plan first.")
+      throw new ToolError("Add courses to the plan first.")
 
     const config: GenerationConfig = {
       ...plan.state.generationConfig,
@@ -959,7 +959,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     const wanted = Boolean(args.favourite)
     const modules = await loadModules()
     if (!modules.some((m) => m.code === code)) {
-      throw new ToolError(`No module ${code} exists in the GW data.`)
+      throw new ToolError(`No course ${code} exists in the GW data.`)
     }
     if (store().favouriteModules.includes(code) !== wanted)
       store().toggleFavourite(code)

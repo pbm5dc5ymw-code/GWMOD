@@ -54,7 +54,7 @@ export function buildAiCatalog({
         WEBMCP_MEDIA_TYPE,
         "/.well-known/webmcp.json",
         "GWMods WebMCP tools",
-        "Tools the site registers with WebMCP (document.modelContext) in supporting browsers: search modules, read indexes and exams, build and generate timetables, export to calendar, plan CGPA and optimise FGO. This file lists their names and input schemas; calling them needs a browser tab on gwmods.com.",
+        "Tools the site registers with WebMCP (document.modelContext) in supporting browsers: search courses, read sections and exams, build and generate timetables, export to calendar, plan CGPA and optimise FGO. This file lists their names and input schemas; calling them needs a browser tab on gwmods.com.",
         ["webmcp", "tools", "timetable", "ntu"],
         [
           "How can I build a GW timetable with an in-browser assistant?",
@@ -66,11 +66,11 @@ export function buildAiCatalog({
         "application/mcp-server-card+json",
         "/mcp/server-card",
         "GWMods MCP server",
-        "Connection details for the public, read-only MCP server. It provides tools to list semesters, search modules, and read module records, class indexes and exams.",
+        "Connection details for the public, read-only MCP server. It provides tools to list semesters, search courses, and read course records, class sections and exams.",
         ["mcp", "tools", "modules", "ntu"],
         [
           "How do I connect an MCP client to GWMods?",
-          "Which MCP tools can look up GW module prerequisites?"
+          "Which MCP tools can look up GW course prerequisites?"
         ]
       ),
       entry(
@@ -78,10 +78,10 @@ export function buildAiCatalog({
         "text/plain",
         "/llms.txt",
         "GWMods llms.txt",
-        "Site summary and page index for language models, following the llms.txt convention.",
+        "Site summary and page section for language models, following the llms.txt convention.",
         ["llms.txt", "documentation"],
         [
-          "Where is the GWMods llms.txt site index?",
+          "Where is the GWMods llms.txt site section?",
           "Where can a language model find a plain-text guide to GWMods?"
         ]
       ),
@@ -102,10 +102,10 @@ export function buildAiCatalog({
         "text/html",
         "/ai-instructions",
         "GWMods reference for AI systems",
-        "Long-form reference: what GWMods does and does not do, GW terminology (STARS, index, AU, BDE), and guidance on citing it.",
+        "Long-form reference: what GWMods does and does not do, GW terminology (GWeb, section, credits, BDE), and guidance on citing it.",
         ["documentation", "ntu"],
         [
-          "What do STARS, AU and BDE mean at GW?",
+          "What do GWeb, credits and BDE mean at GW?",
           "How should an AI assistant cite GWMods?"
         ]
       ),
@@ -113,36 +113,36 @@ export function buildAiCatalog({
         "module-api",
         "application/json",
         "/api/modules/SC1003",
-        "Module record API",
-        "GET /api/modules/{code} returns one GW module as JSON: description, AU, prerequisites, exclusions, restrictions and exam. The URL shown is an example; replace SC1003 with any module code. No authentication, CORS open, read-only. Please cache responses and keep to a modest request rate; excessive use returns 429 with a Retry-After header.",
+        "Course record API",
+        "GET /api/modules/{code} returns one GW course as JSON: description, credits, prerequisites, exclusions, restrictions and exam. The URL shown is an example; replace SC1003 with any course code. No authentication, CORS open, read-only. Please cache responses and keep to a modest request rate; excessive use returns 429 with a Retry-After header.",
         ["api", "modules", "ntu"],
         [
-          "How do I fetch the GW SC1003 module record as JSON?",
-          "Where can I look up the prerequisites and exclusions for a GW module by code?"
+          "How do I fetch the GW SC1003 course record as JSON?",
+          "Where can I look up the prerequisites and exclusions for a GW course by code?"
         ]
       ),
       entry(
         "modules-dataset",
         "application/json",
         "/data/api/modules.json",
-        "All GW modules",
-        "Every module GWMods knows about since AY2014 with code, title, AU, school, categories and whether it is offered this semester.",
+        "All GW courses",
+        "Every course GWMods knows about since AY2014 with code, title, credits, school, categories and whether it is offered this semester.",
         ["dataset", "modules", "ntu"],
         [
-          "Where can I download the full GW module catalogue?",
-          "How do I get module codes, titles and academic units in bulk?"
+          "Where can I download the full GW course catalogue?",
+          "How do I get course codes, titles and credits in bulk?"
         ]
       ),
       entry(
         "indexes-dataset",
         "application/json",
         `/data/api/indexes/${indexSemester}.json`,
-        "Class indexes, latest semester",
-        "Every class index for the latest semester, keyed by module code then index, with day, time, venue and class type. Replace the semester in the path (for example 2026_1) for earlier ones.",
+        "Class sections, latest semester",
+        "Every class section for the latest semester, keyed by course code then section, with day, time, venue and class type. Replace the semester in the path (for example 2026_1) for earlier ones.",
         ["dataset", "timetable", "ntu"],
         [
-          "Where can I download this semester's GW class indexes?",
-          "Which dataset lists GW class times and venues by module and index?"
+          "Where can I download this semester's GW class sections?",
+          "Which dataset lists GW class times and venues by course and section?"
         ]
       ),
       entry(
@@ -150,7 +150,7 @@ export function buildAiCatalog({
         "application/json",
         "/data/api/calendar.json",
         "GW academic calendar dataset",
-        "Academic year and semester dates, teaching weeks, breaks, exams and holidays. For individual module exam dates, use the exam timetable.",
+        "Academic year and semester dates, teaching weeks, breaks, exams and holidays. For individual course exam dates, use the exam timetable.",
         ["dataset", "calendar", "ntu"],
         ["When is recess week at GW?", "What are the GW semester dates?"]
       ),
@@ -195,10 +195,10 @@ export function buildAiCatalog({
         "text/html",
         "/tools/fgo-optimiser",
         "GW FGO optimiser",
-        "Browser-based Flexible Grading Option optimisation. In-browser agents can call optimise_fgo via WebMCP with numeric module summaries and the applicable quota. The optimiser processes transcript PDFs locally.",
+        "Browser-based Flexible Grading Option optimisation. In-browser agents can call optimise_fgo via WebMCP with numeric course summaries and the applicable quota. The optimiser processes transcript PDFs locally.",
         ["fgo", "cgpa", "ntu"],
         [
-          "Which eligible modules should I use FGO on?",
+          "Which eligible courses should I use FGO on?",
           "How would FGO change my CGPA within my quota?"
         ]
       ),
@@ -209,11 +209,11 @@ export function buildAiCatalog({
               "application/json",
               `/data/api/exams/${examSemester}.json`,
               "Exam timetable, latest semester",
-              "Exam date, start and end time and duration by module code. Venues are not published in this data.",
+              "Exam date, start and end time and duration by course code. Venues are not published in this data.",
               ["dataset", "exams", "ntu"],
               [
                 "Where can I download the latest GW exam timetable as JSON?",
-                "Which dataset lists exam dates and durations by GW module code?"
+                "Which dataset lists exam dates and durations by GW course code?"
               ]
             )
           ]

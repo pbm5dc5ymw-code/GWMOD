@@ -18,7 +18,7 @@ describe("getExamModuleUrl", () => {
 })
 
 describe("getModuleUrl", () => {
-  it("builds the evergreen module URL", () => {
+  it("builds the evergreen course URL", () => {
     expect(getModuleUrl("SC1003")).toBe("/mods/SC1003")
   })
 })

@@ -244,7 +244,7 @@ export default function ModsPrerequisiteGraph({
                 )}
               </>
             ) : (
-              <EmptyPill label="No modules unlocked" />
+              <EmptyPill label="No courses unlocked" />
             )}
           </div>
         </div>

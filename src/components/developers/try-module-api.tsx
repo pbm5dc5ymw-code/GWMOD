@@ -60,7 +60,7 @@ const TryModuleApi = () => {
           maxLength={12}
           autoCapitalize="characters"
           spellCheck={false}
-          aria-label="Module code"
+          aria-label="Course code"
           aria-invalid={!valid}
           className="font-mono"
         />

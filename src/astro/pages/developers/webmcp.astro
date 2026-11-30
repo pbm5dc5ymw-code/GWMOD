@@ -34,8 +34,8 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
       WebMCP lets a website tell a browser assistant what it can do. Today an
       assistant that wants to use a site has to look at the page and guess which
       buttons to press, which is slow and often wrong. With WebMCP the site
-      offers a list of actions with clear descriptions, such as "search modules"
-      or "add a module to the plan". The assistant picks the right action and
+      offers a list of actions with clear descriptions, such as "search courses"
+      or "add a course to the plan". The assistant picks the right action and
       the site carries it out.
     </p>
     <p>
@@ -81,7 +81,7 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
           </tr>
           <tr>
             <td>Sees</td>
-            <td>Public module, index and exam data</td>
+            <td>Public course, section and exam data</td>
             <td>The same data, plus your own saved plans</td>
           </tr>
           <tr>
@@ -98,7 +98,7 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
       </table>
     </div>
     <p>
-      For asking about modules and exams from your own assistant, use the <a
+      For asking about courses and exams from your own assistant, use the <a
         href="/developers/mcp">MCP server</a
       >. WebMCP is for working on your timetable.
     </p>
@@ -122,7 +122,7 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
       </li>
       <li>
         <strong>Everything else is easy to reverse.</strong> Adding, removing and
-        swapping modules works the same as doing it by hand, and you can switch between
+        swapping courses works the same as doing it by hand, and you can switch between
         your five plans as usual.
       </li>
       <li>
@@ -138,10 +138,10 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
       />
     </h2>
     <p>
-      GWMods does not register you for modules. STARS does that. The data also
-      has no live index vacancies and no exam venues, so an assistant cannot
+      GWMods does not register you for courses. GWeb does that. The data also
+      has no live section vacancies and no exam venues, so an assistant cannot
       know either. Treat any plan an assistant builds as a draft, and check it
-      against STARS before registration opens. Assistants can misread a request,
+      against GWeb before registration opens. Assistants can misread a request,
       so look at the plan on screen before you rely on it.
     </p>
 
@@ -155,7 +155,7 @@ const { title, desc } = siteConfig.metatags.developersWebmcp
       More students now ask an AI assistant for help with planning, and
       assistants are getting better at doing tasks, not only answering
       questions. When an assistant guesses at a web page, it can pick the wrong
-      index, miss a clash or quote last semester's data. When it uses actions
+      section, miss a clash or quote last semester's data. When it uses actions
       the site provides, it uses the same data and the same clash checks you see
       on screen.
     </p>

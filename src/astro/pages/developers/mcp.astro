@@ -22,7 +22,7 @@ const { title, desc } = siteConfig.metatags.developersMcp
   path="/developers/mcp"
   eyebrow="MCP"
   heading="MCP server"
-  intro="A public, read-only MCP server for GW modules, class indexes and exams. No sign-in and no key.">
+  intro="A public, read-only MCP server for GW courses, class sections and exams. No sign-in and no key.">
   <div class="flex flex-col gap-4">
     <h2 id="what-is-mcp">
       What is MCP?<HeadingAnchor id="what-is-mcp" label="What is MCP?" />
@@ -42,9 +42,9 @@ const { title, desc } = siteConfig.metatags.developersMcp
     </h2>
     <p>
       GWMods runs a read-only MCP server at <code>{mcpUrl}</code>. Once you add
-      it, your assistant can look up modules, class indexes and exams in the
-      real GW data instead of guessing: what a module needs as a prerequisite,
-      which indexes it has and when they run, and when the exam is. It serves
+      it, your assistant can look up courses, class sections and exams in the
+      real GW data instead of guessing: what a course needs as a prerequisite,
+      which sections it has and when they run, and when the exam is. It serves
       the same data as the <a href="/developers/api">REST API and data files</a
       >, and needs no sign-in or key. Use the API or the data files in your own
       code, and the MCP server when you want an AI assistant to ask the

@@ -9,25 +9,25 @@ export function buildModuleMeta(code: string, moduleData: DbModule) {
   const trimmed = moduleData.description?.replace(/\s+/g, " ").trim()
   const description = trimmed
     ? `${trimmed.slice(0, 100)}${trimmed.length > 100 ? "…" : ""}`
-    : `${code} ${moduleData.title} is a ${moduleData.au} AU GW module. See index schedules, class times, exams, venues and prerequisites.`
+    : `${code} ${moduleData.title} is a ${moduleData.au} credits GW course. See section schedules, class times, exams, venues and prerequisites.`
 
   return {
-    title: `${code} ${moduleData.title} (${moduleData.au} AU) | GWMods`,
+    title: `${code} ${moduleData.title} (${moduleData.au} credits) | GWMods`,
     description
   }
 }
 
 const FACULTY_ARTICLE: Record<string, { href: string; label: string }> = {
-  EEE: { href: "/articles/ntu-eee-modules", label: "GW EEE Modules Guide" },
-  ME: { href: "/articles/ntu-mae-modules", label: "GW MAE Modules Guide" },
-  CEE: { href: "/articles/ntu-cee-modules", label: "GW CEE Modules Guide" },
+  EEE: { href: "/articles/ntu-eee-modules", label: "GW EEE Courses Guide" },
+  ME: { href: "/articles/ntu-mae-modules", label: "GW MAE Courses Guide" },
+  CEE: { href: "/articles/ntu-cee-modules", label: "GW CEE Courses Guide" },
   BUS: {
     href: "/articles/ntu-business-modules",
-    label: "GW Business Modules Guide"
+    label: "GW Business Courses Guide"
   },
   SOH: {
     href: "/articles/ntu-humanities-arts-social-sciences-modules",
-    label: "GW Humanities Modules Guide"
+    label: "GW Humanities Courses Guide"
   }
 }
 
@@ -52,14 +52,14 @@ export function buildRelatedArticles(moduleData: DbModule) {
           }
         ]
       : []),
-    { href: "/articles/ntu-stars-guide", label: "GW STARS Guide" },
+    { href: "/articles/ntu-stars-guide", label: "GWeb Guide" },
     {
       href: "/articles/ntu-degree-audit-guide",
       label: "GW Degree Audit Guide"
     },
     {
       href: "/articles/how-to-plan-for-modules",
-      label: "How to Plan GW Modules Before STARS Opens"
+      label: "How to Plan GW Courses Before GWeb Opens"
     }
   ]
 }

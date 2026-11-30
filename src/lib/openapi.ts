@@ -93,13 +93,13 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
     info: {
       title: "GWMods public API",
       version: "1.0.0",
-      summary: "Open, read-only GW module, class index and exam data.",
+      summary: "Open, read-only GW course, class section and exam data.",
       description:
-        "Free to use, no API key. The data is GW public course data and may be out of date or wrong, so check STARS before you rely on it. Use is at your own risk. The operator may change, limit or remove any API or dataset at any time, without notice. Please cache responses and keep to a modest request rate; excessive use returns `429` with a `Retry-After` header."
+        "Free to use, no API key. The data is GW public course data and may be out of date or wrong, so check GWeb before you rely on it. Use is at your own risk. The operator may change, limit or remove any API or dataset at any time, without notice. Please cache responses and keep to a modest request rate; excessive use returns `429` with a `Retry-After` header."
     },
     servers: [{ url: siteConfig.url }],
     tags: [
-      { name: "Modules", description: "One module as JSON." },
+      { name: "Modules", description: "One course as JSON." },
       { name: "Open data", description: "Whole-dataset JSON files." },
       { name: "Discovery", description: "Files for tools and AI assistants." }
     ],
@@ -109,15 +109,15 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           tags: ["Modules"],
           operationId: "getModule",
           "x-last-updated": UPDATED,
-          summary: "Get one module",
+          summary: "Get one course",
           description:
-            "Returns the record behind the module page `/mods/{code}`. Use an uppercase code and no query string. A lowercase code or a query string gets a `308` redirect to the canonical URL.",
+            "Returns the record behind the course page `/mods/{code}`. Use an uppercase code and no query string. A lowercase code or a query string gets a `308` redirect to the canonical URL.",
           parameters: [
             {
               name: "code",
               in: "path",
               required: true,
-              description: "Module code: uppercase letters and digits.",
+              description: "Course code: uppercase letters and digits.",
               schema: {
                 type: "string",
                 pattern: "^[A-Z0-9]{2,12}$",
@@ -127,7 +127,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           ],
           responses: {
             "200": {
-              description: "The module.",
+              description: "The course.",
               content: json(ref("Module"), MODULE_EXAMPLE)
             },
             "308": {
@@ -138,11 +138,11 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             "400": {
               description:
                 "The code is not 2 to 12 uppercase letters or digits.",
-              content: json(ref("Error"), { error: "Invalid module code" })
+              content: json(ref("Error"), { error: "Invalid course code" })
             },
             "404": {
-              description: "No module with that code.",
-              content: json(ref("Error"), { error: "No module ZZ9999" })
+              description: "No course with that code.",
+              content: json(ref("Error"), { error: "No course ZZ9999" })
             },
             "429": SLOW_DOWN,
             "503": {
@@ -159,14 +159,14 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           tags: ["Open data"],
           operationId: "getModuleList",
           "x-last-updated": UPDATED,
-          summary: "All modules",
+          summary: "All courses",
           description:
-            "Every module since AY2014, with its most recent offering. This is a large file: download it once and cache it instead of fetching it repeatedly.",
-          responses: ok("The module list.", {
+            "Every course since AY2014, with its most recent offering. This is a large file: download it once and cache it instead of fetching it repeatedly.",
+          responses: ok("The course list.", {
             "application/json": {
               schema: ref("ModuleList"),
               "x-example-text": `{
-  "modules": [
+  "courses": [
     {
       "code": "AAA08A",
       "title": "Art As Commodity",
@@ -189,8 +189,8 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           tags: ["Open data"],
           operationId: "getIndexes",
           "x-last-updated": UPDATED,
-          summary: "Class indexes for a semester",
-          description: `Every class index in one semester, keyed by module code and then by index number. The latest semester is \`${indexSemester}\`.`,
+          summary: "Class sections for a semester",
+          description: `Every class section in one semester, keyed by course code and then by section number. The latest semester is \`${indexSemester}\`.`,
           parameters: [
             {
               name: "semester",
@@ -200,7 +200,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             }
           ],
           responses: {
-            ...ok("Indexes by module code.", {
+            ...ok("Sections by course code.", {
               "application/json": {
                 schema: ref("IndexMap"),
                 "x-example-text": `{
@@ -234,7 +234,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           operationId: "getExams",
           "x-last-updated": UPDATED,
           summary: "Exam timetable for a semester",
-          description: `Exam date, start and end time, and duration, by module code. Venues are not in this data.${
+          description: `Exam date, start and end time, and duration, by course code. Venues are not in this data.${
             examSemester ? ` The latest semester is \`${examSemester}\`.` : ""
           }`,
           parameters: [
@@ -246,7 +246,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             }
           ],
           responses: {
-            ...ok("Exams by module code.", {
+            ...ok("Exams by course code.", {
               "application/json": {
                 schema: ref("ExamMap"),
                 "x-example-text": `{
@@ -287,7 +287,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
   },
   "entries": [
     {
-      "displayName": "Module record API",
+      "displayName": "Course record API",
       "type": "application/json",
       "url": "https://gwmods.com/api/modules/SC1003",
       ...
@@ -316,8 +316,8 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
   "tools": [
     {
       "name": "search_modules",
-      "title": "Search modules",
-      "description": "Search GW modules by code or title. ...",
+      "title": "Search courses",
+      "description": "Search GW courses by code or title. ...",
       "inputSchema": { ... },
       ...
     },
@@ -339,12 +339,12 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               schema: { type: "string" },
               "x-example-text": `# GWMods
 
-> GWMods is a free, independent timetable planner, module browser, and exam schedule for George Washington University (GW) students in Singapore. ...
+> GWMods is a free, independent timetable planner, course browser, and exam schedule for George Washington University (GW) students in Singapore. ...
 
 ## Core Tools
 
 - [Timetable Planner](https://gwmods.com/timetable): Visual timetable builder with automatic clash detection ...
-- [Module Browser](https://gwmods.com/mods): Search GW modules by code or title ...
+- [Course Browser](https://gwmods.com/mods): Search GW courses by code or title ...
 ...`
             }
           })
@@ -362,7 +362,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               schema: { type: "string" },
               "x-example-text": `# GWMods
 
-> GWMods is a free, independent timetable planner, module browser, and exam schedule ...
+> GWMods is a free, independent timetable planner, course browser, and exam schedule ...
 
 ## Core Tools
 
@@ -390,9 +390,9 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
         Module: {
           type: "object",
           properties: {
-            code: { type: "string", description: "Module code." },
-            title: { type: "string", description: "Module title." },
-            au: { type: "number", description: "Academic units." },
+            code: { type: "string", description: "Course code." },
+            title: { type: "string", description: "Course title." },
+            au: { type: "number", description: "Credits." },
             description: nullable("string", "Course description."),
             gradeType: nullable("string", "Grading scheme, when stated."),
             school: nullable("string", "Owning school code."),
@@ -405,23 +405,23 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               type: "array",
               items: { type: "array", items: { type: "string" } },
               description:
-                "Groups of module codes. Every group must be met, and any one module in a group meets it."
+                "Groups of course codes. Every group must be met, and any one course in a group meets it."
             },
             requires: {
               type: "array",
               items: { type: "string" },
-              description: "All module codes this module depends on."
+              description: "All course codes this course depends on."
             },
             requiredBy: {
               type: "array",
               items: { type: "string" },
-              description: "Modules that list this one as a prerequisite."
+              description: "Courses that list this one as a prerequisite."
             },
             mutuallyExclusiveWith: {
               type: "array",
               items: { type: "string" },
               description:
-                "Modules that cannot be taken together with this one."
+                "Courses that cannot be taken together with this one."
             },
             restrictions: {
               type: "object",
@@ -449,7 +449,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             },
             latestOffering: {
               type: "object",
-              description: "The most recent semester the module was offered.",
+              description: "The most recent semester the course was offered.",
               properties: {
                 year: {
                   type: "string",
@@ -465,14 +465,14 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
                 },
                 indexCount: {
                   type: "integer",
-                  description: "Number of class indexes in that semester."
+                  description: "Number of class sections in that semester."
                 }
               }
             },
             otherSemesters: {
               type: "array",
               items: ref("Semester"),
-              description: "Earlier semesters the module was offered."
+              description: "Earlier semesters the course was offered."
             },
             exam: {
               oneOf: [ref("Exam"), { type: "null" }],
@@ -481,7 +481,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             url: {
               type: "string",
               format: "uri",
-              description: "The module page."
+              description: "The course page."
             }
           }
         },
@@ -493,11 +493,11 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               items: {
                 type: "object",
                 properties: {
-                  code: { type: "string", description: "Module code." },
-                  title: { type: "string", description: "Module title." },
+                  code: { type: "string", description: "Course code." },
+                  title: { type: "string", description: "Course title." },
                   au: {
                     type: "string",
-                    description: "Academic units, as text such as `3.0`."
+                    description: "Credits, as text such as `3.0`."
                   },
                   faculty: {
                     type: "string",
@@ -533,7 +533,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
         IndexMap: {
           type: "object",
           description:
-            "Module code to index number to the list of class slots.",
+            "Course code to section number to the list of class slots.",
           additionalProperties: {
             type: "object",
             additionalProperties: { type: "array", items: ref("ClassSlot") }
@@ -558,7 +558,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
         ClassSlot: {
           type: "object",
           properties: {
-            key: { type: "string", description: "Index number." },
+            key: { type: "string", description: "Section number." },
             type: {
               type: "string",
               description: "`LEC`, `TUT`, `LAB`, `SEM` and so on."
@@ -580,8 +580,8 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
         Exam: {
           type: "object",
           properties: {
-            key: { type: "string", description: "Module code." },
-            name: { type: "string", description: "Module title." },
+            key: { type: "string", description: "Course code." },
+            name: { type: "string", description: "Course title." },
             date: {
               type: "string",
               description: "Exam date as text.",
@@ -606,7 +606,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
         },
         ExamMap: {
           type: "object",
-          description: "Module code to exam.",
+          description: "Course code to exam.",
           additionalProperties: ref("Exam")
         }
       }

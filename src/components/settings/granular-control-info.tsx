@@ -86,7 +86,7 @@ const GranularControlInfo = ({ onOpen }: { onOpen?: () => void }) => {
         open={open}
         onOpenChange={setOpen}
         title="Granular control"
-        description="Colour and fade each class type, or one module, yourself."
+        description="Colour and fade each class type, or one course, yourself."
         className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <div className="space-y-7 text-sm">
           <p className="text-pretty">
@@ -110,16 +110,16 @@ const GranularControlInfo = ({ onOpen }: { onOpen?: () => void }) => {
           </section>
 
           <section className="space-y-3">
-            <Step n={2} title="Change one module" />
+            <Step n={2} title="Change one course" />
             <p className="text-muted-foreground text-pretty">
-              Each module in your list has a palette button next to remove. It
-              changes that module only, and wins over the class type. The arrow
+              Each course in your list has a palette button next to remove. It
+              changes that course only, and wins over the class type. The arrow
               on a row goes back to the default.
             </p>
             <Shot
               name="granular-module"
-              alt="A module's palette button open on a row for each of its class types"
-              caption="A module's palette button, with one row per class type."
+              alt="A course's palette button open on a row for each of its class types"
+              caption="A course's palette button, with one row per class type."
               className="mx-auto max-w-sm"
               width={410}
               height={208}

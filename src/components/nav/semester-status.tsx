@@ -72,11 +72,11 @@ const StatusCard = () => {
       ) : (
         <dl className="bg-muted divide-background divide-y-2 rounded-lg">
           <Row
-            label="Modules"
+            label="Courses"
             value={status ? formatCount(status.modules) : undefined}
           />
           <Row
-            label="Class indexes"
+            label="Class sections"
             value={status ? formatCount(status.indexes) : undefined}
           />
           <Row label="Exams" value={examsValue} detail={examsDetail} />

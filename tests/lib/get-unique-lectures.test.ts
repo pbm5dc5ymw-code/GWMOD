@@ -46,7 +46,7 @@ describe("getUniqueLectures", () => {
     expect(result).toHaveLength(2)
   })
 
-  it("ignores index key differences when ignoreIndexKey is true (default)", () => {
+  it("ignores section key differences when ignoreIndexKey is true (default)", () => {
     const result = getUniqueLectures({
       A: [idx({ key: "K1" })],
       B: [idx({ key: "K2" })]

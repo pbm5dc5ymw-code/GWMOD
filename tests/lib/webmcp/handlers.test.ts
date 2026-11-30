@@ -70,7 +70,7 @@ beforeEach(() => {
 })
 
 describe("timetable tools", () => {
-  it("keeps edits made while module data is loading", async () => {
+  it("keeps edits made while course data is loading", async () => {
     let releaseModules!: (response: Response) => void
     const modulesResponse = new Promise<Response>((resolve) => {
       releaseModules = resolve
@@ -96,7 +96,7 @@ describe("timetable tools", () => {
     })
   })
 
-  it("picks a non-clashing index when none is given", async () => {
+  it("picks a non-clashing section when none is given", async () => {
     await h.add_module_to_timetable({ code: "aa1001" })
     const result = (await h.add_module_to_timetable({ code: "BB1002" })) as {
       index: string
@@ -106,7 +106,7 @@ describe("timetable tools", () => {
     expect(result.clashesWith).toEqual([])
   })
 
-  it("reports a clash when the agent forces a clashing index", async () => {
+  it("reports a clash when the agent forces a clashing section", async () => {
     await h.add_module_to_timetable({ code: "AA1001" })
     const result = (await h.add_module_to_timetable({
       code: "BB1002",
@@ -122,19 +122,19 @@ describe("timetable tools", () => {
     expect(plan.totalAu).toBe(6)
   })
 
-  it("rejects unknown indexes and modules not offered this semester", async () => {
+  it("rejects unknown sections and courses not offered this semester", async () => {
     await expect(
       h.add_module_to_timetable({ code: "AA1001", index: "999" })
-    ).rejects.toThrow(/no index 999/)
+    ).rejects.toThrow(/no section 999/)
     await expect(h.add_module_to_timetable({ code: "ZZ9999" })).rejects.toThrow(
-      /No module ZZ9999/
+      /No course ZZ9999/
     )
     await expect(h.add_module_to_timetable({ code: "!!" })).rejects.toThrow(
-      /not a valid module code/
+      /not a valid course code/
     )
   })
 
-  it("lists which indexes of a module fit around the plan", async () => {
+  it("lists which sections of a course fit around the plan", async () => {
     await h.add_module_to_timetable({ code: "AA1001" })
     const result = (await h.find_compatible_indexes({ code: "BB1002" })) as {
       fitting: number
@@ -144,7 +144,7 @@ describe("timetable tools", () => {
     expect(result.indexes.find((i) => i.index === "200")?.fits).toBe(false)
   })
 
-  it("imports several modules and reports the ones it skipped", async () => {
+  it("imports several courses and reports the ones it skipped", async () => {
     const result = (await h.import_modules({
       codes: ["AA1001", "ZZ9999", "CC1003"]
     })) as { added: unknown[]; skipped: { code: string }[] }
@@ -281,7 +281,7 @@ describe("grade tools", () => {
 })
 
 describe("data tools", () => {
-  it("searches modules by text", async () => {
+  it("searches courses by text", async () => {
     const result = (await h.search_modules({ query: "bet" })) as {
       modules: { code: string }[]
     }

@@ -91,7 +91,7 @@ const ScreenshotPageInner = () => {
             <ServerCrash className="size-5" />
             <AlertTitle>Your timetable is empty!</AlertTitle>
             <AlertDescription>
-              Click here to add modules into your timetable
+              Click here to add courses into your timetable
             </AlertDescription>
           </Alert>
         </a>

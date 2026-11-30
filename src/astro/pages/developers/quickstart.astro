@@ -18,22 +18,23 @@ const base = siteConfig.url
 
 <DevDocsLayout
   title="GWMods API quickstart"
-  description="Make your first request to the GWMods API in a minute: one module as JSON, the whole module list, class indexes and exams. No key, no sign-up."
+  description="Make your first request to the GWMods API in a minute: one course as JSON, the whole course list, class sections and exams. No key, no sign-up."
   path="/developers/quickstart"
   eyebrow="Get started"
   heading="Quickstart"
   intro="Make your first request in a minute. There is no key and no sign-up, and everything is a plain GET.">
   <div class="flex flex-col gap-4">
     <h2 id="module">
-      Get one module<HeadingAnchor id="module" label="Get one module" />
+      Get one course<HeadingAnchor id="module" label="Get one course" />
     </h2>
     <p>
-      Ask for a module by its code. Use capital letters, with no query string.
+      Ask for a course by its code. Use capital letters, with no query string.
     </p>
     <StaticCode lang="bash" code={`curl ${base}/api/modules/SC1004`} />
     <p>
-      You get one JSON object with the title, AU, description, prerequisites,
-      the semesters it was offered and its exam. Or in JavaScript:
+      You get one JSON object with the title, credits, description,
+      prerequisites, the semesters it was offered and its exam. Or in
+      JavaScript:
     </p>
     <StaticCode
       lang="javascript"
@@ -43,14 +44,14 @@ console.log(module.title, module.au)`}
     />
 
     <h2 id="dataset">
-      Download all modules<HeadingAnchor
+      Download all courses<HeadingAnchor
         id="dataset"
-        label="Download all modules"
+        label="Download all courses"
       />
     </h2>
     <p>
-      For many modules, download the whole list once and search it yourself. Do
-      not call the module API in a loop.
+      For many courses, download the whole list once and search it yourself. Do
+      not call the course API in a loop.
     </p>
     <StaticCode
       lang="bash"
@@ -61,13 +62,13 @@ jq '.modules[] | select(.faculty == "CSC") | .code' modules.json`}
     />
 
     <h2 id="indexes">
-      Class indexes and exams<HeadingAnchor
+      Class sections and exams<HeadingAnchor
         id="indexes"
-        label="Class indexes and exams"
+        label="Class sections and exams"
       />
     </h2>
     <p>
-      Class indexes and exams are one file per semester, named <code
+      Class sections and exams are one file per semester, named <code
         >year_semester</code
       >. The latest semester with classes is <code>{sem}</code>, and the latest
       with an exam timetable is <code>{examSem}</code>.

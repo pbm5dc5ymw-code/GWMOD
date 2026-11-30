@@ -289,7 +289,7 @@ const AppearanceSettings = ({ compact = false }: AppearanceProps) => {
                   "text-muted-foreground",
                   compact && "hidden sm:block"
                 )}>
-                Index 00000
+                Section 00000
               </p>
             </div>
           )
@@ -335,7 +335,7 @@ const AppearanceSettings = ({ compact = false }: AppearanceProps) => {
         </div>
         <p className="text-muted-foreground text-xs">
           Set the colour and opacity of each class type from the boxes above, or
-          of one module from its palette button in the timetable.
+          of one course from its palette button in the timetable.
         </p>
       </div>
 

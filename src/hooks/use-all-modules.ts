@@ -12,7 +12,7 @@ export function fetchAllModules(): Promise<AllModule[]> {
   if (!fetchPromise) {
     fetchPromise = fetch("/data/api/modules.json")
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch modules")
+        if (!res.ok) throw new Error("Failed to fetch courses")
         return res.json()
       })
       .then((data: { modules: AllModule[] }) => {

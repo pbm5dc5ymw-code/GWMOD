@@ -128,7 +128,7 @@ const jsonLd = [
       })
     : null,
   breadcrumbListJsonLd([
-    { name: "Mods", href: "/mods" },
+    { name: "Courses", href: "/mods" },
     { name: `${moduleKey} ${moduleData.title}`, href: `/mods/${moduleKey}` }
   ])
 ]
@@ -207,7 +207,7 @@ const jsonLd = [
   }
 
   <section class="space-y-4">
-    <SectionHeading>Available indexes</SectionHeading>
+    <SectionHeading>Available sections</SectionHeading>
     <ModsIndexTable
       indexes={indexes}
       precomputedMatrix={{ TABLE_MATRIX, TABLE_MAX_DAY_COLUMNS }}
@@ -255,7 +255,7 @@ const jsonLd = [
   }
 
   <section class="space-y-4">
-    <SectionHeading>Other relevant mods</SectionHeading>
+    <SectionHeading>Other relevant courses</SectionHeading>
     <RelatedModules
       related={related}
       emptyHref="/mods"

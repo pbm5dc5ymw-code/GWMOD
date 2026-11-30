@@ -6,7 +6,7 @@ export const SEARCH_SHARDS = 64
 
 export const agentSearch = {
   instructions:
-    "Search GWMods for modules, guides, tools and other public pages. Use keywords or a question. Results are returned in Markdown.",
+    "Search GWMods for courses, guides, tools and other public pages. Use keywords or a question. Results are returned in Markdown.",
   endpoint: `${siteConfig.url}${AGENT_SEARCH_PATH}?q={query}`,
   method: "GET",
   documentation:

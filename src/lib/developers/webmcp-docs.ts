@@ -7,7 +7,7 @@ import { WEBMCP_TOOLS } from "@/lib/webmcp/definitions"
 const GROUPS: [string, string[]][] = [
   ["Orientation", ["get_site_info", "get_current_page", "navigate_to"]],
   [
-    "Module, index and exam data",
+    "Course, section and exam data",
     [
       "list_semesters",
       "search_modules",

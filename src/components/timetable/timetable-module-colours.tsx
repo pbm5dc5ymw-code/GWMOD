@@ -100,7 +100,7 @@ const TimetableModuleColours = ({ moduleKey, indexKey }: Props) => {
       }>
       <div className="space-y-2">
         <p className="text-muted-foreground hidden text-xs sm:block">
-          {moduleKey} colours. Only this module changes.
+          {moduleKey} colours. Only this course changes.
         </p>
 
         {types.map((key) => (

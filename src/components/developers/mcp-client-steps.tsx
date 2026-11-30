@@ -107,7 +107,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
               Start <code>claude</code> and run <code>/mcp</code>. gwmods should
               be listed as connected.
             </>,
-            "Ask a question, for example “Which modules list SC1004 as a prerequisite?”."
+            "Ask a question, for example “Which courses list SC1004 as a prerequisite?”."
           ]
         }
       ]
@@ -180,7 +180,7 @@ const McpClientSteps = ({ id, ...p }: Props & { id: string }) => {
         {
           steps: [
             "Open Customize in the sidebar (Settings, then Tools & MCP, in versions without it) and check that gwmods is turned on.",
-            "In an Agent chat, ask a question, for example “What indexes does SC1004 have?”."
+            "In an Agent chat, ask a question, for example “What sections does SC1004 have?”."
           ]
         }
       ]

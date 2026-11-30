@@ -26,7 +26,7 @@ describe("search_modules", () => {
     expect(result.modules).toHaveLength(100)
   })
 
-  it("filters by AU and links to the site", async () => {
+  it("filters by credits and links to the site", async () => {
     const { handlers } = setup()
     const result = await handlers.search_modules({ au: 4 })
     expect(result.modules.map((m) => m.code)).toEqual(["AB1000"])
@@ -53,7 +53,7 @@ describe("get_module", () => {
     })
   })
 
-  it("rejects an unknown module code", async () => {
+  it("rejects an unknown course code", async () => {
     const { handlers } = setup()
     await expect(handlers.get_module({ code: "ZZ9999" })).rejects.toThrow(
       ToolError
@@ -84,7 +84,7 @@ describe("get_module_indexes", () => {
     })
   })
 
-  it("returns indexes for the requested historical offering", async () => {
+  it("returns sections for the requested historical offering", async () => {
     const { handlers } = setup()
     const result = await handlers.get_module_indexes({
       code: "AB1000",
@@ -105,11 +105,11 @@ describe("get_module_indexes", () => {
     ).rejects.toThrow(ToolError)
   })
 
-  it("errors for a module with no indexes", async () => {
+  it("errors for a course with no sections", async () => {
     const { handlers } = setup()
     await expect(
       handlers.get_module_indexes({ code: "AB1001" })
-    ).rejects.toThrow(/no indexes/)
+    ).rejects.toThrow(/no sections/)
   })
 })
 
@@ -123,7 +123,7 @@ describe("get_exam and list_exams", () => {
     })
   })
 
-  it("errors when a module has no exam", async () => {
+  it("errors when a course has no exam", async () => {
     const { handlers } = setup()
     await expect(handlers.get_exam({ code: "AB1002" })).rejects.toThrow(
       /no exam/

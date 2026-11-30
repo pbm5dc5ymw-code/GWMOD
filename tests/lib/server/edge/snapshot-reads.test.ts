@@ -9,7 +9,7 @@ afterEach(() => {
 })
 
 describe("narrow snapshot reads", () => {
-  it("returns populated and empty class indexes", async () => {
+  it("returns populated and empty class sections", async () => {
     const db = new DatabaseSync(":memory:")
     try {
       db.exec(`

@@ -27,7 +27,7 @@ const LandingAssistant = () => {
             Ask Claude or ChatGPT about GW
           </h2>
           <p className="text-foreground max-w-md text-base leading-relaxed md:text-lg">
-            Add GWMods once and your assistant looks up modules, class indexes
+            Add GWMods once and your assistant looks up courses, class sections
             and exam dates for you. No sign-in, and nothing about you is shared.
           </p>
           <div className="mt-1 flex flex-col gap-5">

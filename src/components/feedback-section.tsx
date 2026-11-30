@@ -10,7 +10,7 @@ import FeedbackCard from "@/components/feedback-card"
 // Each row starts the message for you, so there is less to write.
 const STARTERS = [
   {
-    label: "A module, index, venue or exam date looks wrong",
+    label: "A course, section, venue or exam date looks wrong",
     lead: "Wrong data"
   },
   { label: "I have an idea", lead: "Idea" },

@@ -81,7 +81,7 @@ describe("share link + text bundle roundtrip", () => {
     expect(decodeTextBundle("   ")).toBeUndefined()
   })
 
-  it("returns undefined for a /share link with no modules and no custom blocks", () => {
+  it("returns undefined for a /share link with no courses and no custom blocks", () => {
     expect(decodeTextBundle("https://x.test/share?")).toBeUndefined()
   })
 

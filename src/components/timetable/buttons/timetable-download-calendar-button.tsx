@@ -42,7 +42,7 @@ const TimetableDownloadCalendarButton = ({
   // Explains the file first; the download happens from the dialog.
   const openDialog = () => {
     if (isEmpty) {
-      toast.info("Add modules to your timetable first")
+      toast.info("Add courses to your timetable first")
       return
     }
     setOpen(true)

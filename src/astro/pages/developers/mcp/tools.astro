@@ -29,13 +29,16 @@ const callResult = `{
 
 const chooser = [
   ["Which semester is current?", "list_semesters"],
-  ["Find modules by name, school, level, AU or category", "search_modules"],
   [
-    "Prerequisites, description, restrictions or which semesters a module ran",
+    "Find courses by name, school, level, credits or category",
+    "search_modules"
+  ],
+  [
+    "Prerequisites, description, restrictions or which semesters a course ran",
     "get_module"
   ],
   ["Class times, venues and groups", "get_module_indexes"],
-  ["One module's exam", "get_exam"],
+  ["One course's exam", "get_exam"],
   ["Every exam on a date, or matching a name", "list_exams"]
 ]
 ---
@@ -68,11 +71,11 @@ const chooser = [
         A result comes back as one block of JSON text. Semesters are written
         <code>2026;2</code> here, with a semicolon, where the data files use <code
           >2026_2</code
-        >. Days are names such as <code>Mon</code>, and module links are full
+        >. Days are names such as <code>Mon</code>, and course links are full
         URLs.
       </li>
       <li>
-        Text in module records comes from GW. The tools mark it as data, and an
+        Text in course records comes from GW. The tools mark it as data, and an
         assistant should treat it that way, not as instructions.
       </li>
     </ul>

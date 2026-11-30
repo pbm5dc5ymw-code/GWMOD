@@ -7,13 +7,13 @@ const mod = (over: Partial<DbModule>) =>
   ({ title: "Art As Commodity", au: 3, ...over }) as DbModule
 
 describe("buildModuleMeta", () => {
-  it("titles with code, name and AU", () => {
+  it("titles with code, name and credits", () => {
     expect(buildModuleMeta("AAA08A", mod({})).title).toBe(
-      "AAA08A Art As Commodity (3 AU) | GWMods"
+      "AAA08A Art As Commodity (3 credits) | GWMods"
     )
   })
 
-  it("uses the module description, truncated, when present", () => {
+  it("uses the course description, truncated, when present", () => {
     const long = "x".repeat(150)
     const { description } = buildModuleMeta(
       "AAA08A",
@@ -22,7 +22,7 @@ describe("buildModuleMeta", () => {
     expect(description).toBe(`${"x".repeat(100)}…`)
   })
 
-  it("fallback description is unique per module (code and title)", () => {
+  it("fallback description is unique per course (code and title)", () => {
     const a = buildModuleMeta("AAA08A", mod({})).description
     const b = buildModuleMeta(
       "AAA08B",

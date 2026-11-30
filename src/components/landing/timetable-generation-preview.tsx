@@ -68,7 +68,7 @@ const TimetableGenerationPreview = () => {
     <div className="bg-background flex min-h-90 flex-1 flex-col justify-center gap-3 rounded-lg p-2 sm:p-3">
       <fieldset className="flex flex-wrap gap-2">
         <legend className="text-muted-foreground mb-2 text-xs">
-          Try with sample modules
+          Try with sample courses
         </legend>
         {[
           {

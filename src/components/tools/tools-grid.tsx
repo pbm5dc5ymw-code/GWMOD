@@ -15,7 +15,7 @@ import AssistantPreview from "@/components/tools/assistant-preview"
 const FgoPreview = () => (
   <div className="w-full max-w-xs space-y-1.5 text-xs" aria-hidden>
     <div className="text-muted-foreground flex justify-between px-3 pb-1 font-medium tracking-wide uppercase">
-      <span>Module</span>
+      <span>Course</span>
       <span>Result</span>
     </div>
     {[
@@ -84,7 +84,7 @@ const CgpaPreview = () => (
     ))}
     <p className="bg-muted text-muted-foreground rounded-lg px-3 py-2">
       Average grade needed:{" "}
-      <span className="text-foreground font-semibold">B+</span> over 54 AU
+      <span className="text-foreground font-semibold">B+</span> over 54 credits
     </p>
   </div>
 )

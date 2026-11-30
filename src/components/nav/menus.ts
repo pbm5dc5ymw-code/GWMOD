@@ -84,11 +84,11 @@ export type Menu = ListMenu | CardMenu
 const TOOL_DETAILS: Record<string, { icon: LucideIcon; desc: string }> = {
   "/developers/mcp": {
     icon: Bot,
-    desc: "Ask Claude or ChatGPT about modules and exams"
+    desc: "Ask Claude or ChatGPT about courses and exams"
   },
   "/tools/fgo-optimiser": {
     icon: TrendingUp,
-    desc: "Find which modules to Flexible-Grade"
+    desc: "Find which courses to Flexible-Grade"
   },
   "/tools/cgpa-planner": {
     icon: Calculator,
@@ -145,10 +145,10 @@ const portal = (name: string) => {
 export const NAV_MENUS: Record<string, Menu> = {
   "/mods": {
     kind: "list",
-    title: "Browse modules",
+    title: "Browse courses",
     items: [
       {
-        label: "All modules",
+        label: "All courses",
         href: "/mods",
         desc: "Search by code, title or school",
         icon: Library
@@ -156,7 +156,7 @@ export const NAV_MENUS: Record<string, Menu> = {
       {
         label: "Favourites",
         href: "/mods?favouritesOnly=true",
-        desc: "Modules you have saved",
+        desc: "Courses you have saved",
         icon: Heart
       }
     ]
@@ -248,21 +248,21 @@ export const NAV_MENUS: Record<string, Menu> = {
     title: "Popular guides",
     items: [
       {
-        label: "STARS registration guide",
+        label: "GW registration guide",
         href: "/articles/ntu-stars-guide",
-        desc: "Plan, bid and get the indexes you want",
+        desc: "Plan, bid and get the sections you want",
         icon: CalendarCheck
       },
       {
         label: "Complete BDE list",
         href: "/articles/complete-ntu-bde-list",
-        desc: "Every BDE category and module this semester",
+        desc: "Every BDE category and course this semester",
         icon: Shapes
       },
       {
         label: "FGO and S/U option",
         href: "/articles/ntu-fgo-su-option-guide",
-        desc: "When to Flexible-Grade a module",
+        desc: "When to Flexible-Grade a course",
         icon: TrendingUp
       },
       {
@@ -278,7 +278,7 @@ export const NAV_MENUS: Record<string, Menu> = {
         { label: "BDE", href: "/articles?category=bde" },
         { label: "STARS", href: "/articles?category=stars" },
         {
-          label: "Module planning",
+          label: "Course planning",
           href: "/articles?category=module-planning"
         },
         { label: "Common Core", href: "/articles?category=common-core" },
@@ -325,13 +325,13 @@ export const NAV_MENUS: Record<string, Menu> = {
       {
         label: "MCP server",
         href: "/developers/mcp",
-        desc: "Ask Claude or ChatGPT about modules",
+        desc: "Ask Claude or ChatGPT about courses",
         icon: Bot
       },
       {
         label: "REST API",
         href: "/developers/api",
-        desc: "Modules, indexes and exams as JSON",
+        desc: "Courses, sections and exams as JSON",
         icon: Braces
       },
       {

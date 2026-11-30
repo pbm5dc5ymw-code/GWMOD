@@ -37,7 +37,7 @@ export function renderModuleMarkdown({
   const code = snapshot.moduleData.code
   const { moduleData, indexes, exam, isCurrentOffering } = snapshot
   const details = [
-    ["Academic units", moduleData.au],
+    ["Credits", moduleData.au],
     ["Grade type", moduleData.gradeType],
     [
       "Categories",
@@ -97,16 +97,16 @@ export function renderModuleMarkdown({
     termLabel(offeringYear, offeringSemester),
     isCurrentOffering
       ? ""
-      : `Historical offering. See the [module page](${new URL(getModuleUrl(code), origin).href}) for the latest information.`,
+      : `Historical offering. See the [course page](${new URL(getModuleUrl(code), origin).href}) for the latest information.`,
     moduleData.description && escapeMarkdown(moduleData.description),
     details.join("\n"),
-    "## Available indexes",
+    "## Available sections",
     classes.length
       ? markdownTable(
           ["Index", "Type", "Group", "Day", "Time", "Venue", "Remarks"],
           classes
         )
-      : "No indexes available for this semester.",
+      : "No sections available for this semester.",
     otherOfferings.length &&
       `## Other offerings\n\n${otherOfferings.join("\n")}`
   ]

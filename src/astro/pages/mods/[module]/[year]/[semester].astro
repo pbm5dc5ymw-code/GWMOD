@@ -58,7 +58,7 @@ const categories = moduleData.categories ?? []
 
 const semLabel = termLabel(year, semester)
 const crumbs = [
-  { name: "Mods", label: "Mods", href: "/mods" },
+  { name: "Courses", label: "Courses", href: "/mods" },
   { name: code, label: code, href: getModuleUrl(code) },
   {
     name: semLabel,
@@ -125,8 +125,8 @@ const crumbs = [
       <table class="data-table">
         <tbody>
           <tr>
-            <td>AUs</td>
-            <td>{moduleData.au} AUs</td>
+            <td>Credits</td>
+            <td>{moduleData.au} credits</td>
           </tr>
 
           {
@@ -235,7 +235,7 @@ const crumbs = [
   </div>
 
   <div class="mt-10 space-y-2">
-    <SectionHeading>Available indexes</SectionHeading>
+    <SectionHeading>Available sections</SectionHeading>
     {
       !isCurrentOffering && (
         <Alert variant="warning" role="note">

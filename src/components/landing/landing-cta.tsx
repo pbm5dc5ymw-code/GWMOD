@@ -22,8 +22,8 @@ const LandingCTA = ({ semesterLabel }: Props) => {
       </h1>
 
       <p className="mx-auto mt-6 max-w-xl text-base md:text-lg xl:mx-0">
-        Pick your modules and get every clash-free option in minutes. Compare
-        indexes, check exams and share your plan with friends.
+        Pick your courses and get every clash-free option in minutes. Compare
+        sections, check exams and share your plan with friends.
       </p>
 
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row xl:justify-start">
@@ -35,7 +35,7 @@ const LandingCTA = ({ semesterLabel }: Props) => {
           variant="secondary"
           className="h-12 px-6 text-sm md:px-8"
           asChild>
-          <a href="/mods">Browse modules</a>
+          <a href="/mods">Browse courses</a>
         </Button>
       </div>
     </div>

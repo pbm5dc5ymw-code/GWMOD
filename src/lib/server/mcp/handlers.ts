@@ -39,7 +39,7 @@ export interface McpDeps {
 }
 
 const SITE = "https://gwmods.com"
-const UNAVAILABLE = "The module service is unavailable. Try again shortly."
+const UNAVAILABLE = "The course service is unavailable. Try again shortly."
 
 export function createMcpHandlers(deps: McpDeps) {
   // One promise per file. A failed load is dropped so the next call retries.
@@ -62,7 +62,7 @@ export function createMcpHandlers(deps: McpDeps) {
     const data = await memo<{ modules: AllModule[] } | null>(
       "/data/api/modules.json"
     )
-    if (!data) throw new ToolError("The module list is unavailable.")
+    if (!data) throw new ToolError("The course list is unavailable.")
     return data.modules
   }
 
@@ -74,7 +74,7 @@ export function createMcpHandlers(deps: McpDeps) {
   const knownOrThrow = async (code: string) => {
     const known = await deps.getKnownCodes()
     if (known && !known.has(code)) {
-      throw new ToolError(`No module ${code} exists in the GW data.`)
+      throw new ToolError(`No course ${code} exists in the GW data.`)
     }
   }
 
@@ -125,7 +125,7 @@ export function createMcpHandlers(deps: McpDeps) {
         return snapshot ? toModuleJson(snapshot) : null
       })
       if (!record)
-        throw new ToolError(`No module ${code} exists in the GW data.`)
+        throw new ToolError(`No course ${code} exists in the GW data.`)
       return record
     },
 
@@ -143,7 +143,7 @@ export function createMcpHandlers(deps: McpDeps) {
             return deps.getModuleIndexes(code, year, semester)
           })
       if (!moduleIndexes || Object.keys(moduleIndexes).length === 0) {
-        throw new ToolError(`${code} has no indexes in ${year};${semester}.`)
+        throw new ToolError(`${code} has no sections in ${year};${semester}.`)
       }
       return {
         code,

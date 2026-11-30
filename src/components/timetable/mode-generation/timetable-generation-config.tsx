@@ -103,7 +103,7 @@ const CollisionIgnoreSection = () => {
   return (
     <div className="flex flex-col gap-2">
       <SectionLabel tip="Slots of the selected types won't block other classes and won't be blocked by them. Useful for online lectures where you can watch the recording later.">
-        Allow collisions per module
+        Allow collisions per course
       </SectionLabel>
       <div className="flex flex-col gap-2">
         {rows.map(({ moduleKey, types }) => {
@@ -185,8 +185,8 @@ const LockedModulesSection = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <SectionLabel tip="Locked entries always keep their current index. The generator won't try other options for them. Useful when a module's index is pre-assigned by the school.">
-        Locked modules
+      <SectionLabel tip="Locked entries always keep their current section. The generator won't try other options for them. Useful when a course's section is pre-assigned by the school.">
+        Locked courses
       </SectionLabel>
       <div className="flex flex-col gap-2">
         {rows.map(({ key, label, indexLabel }) => {
@@ -425,7 +425,8 @@ const SettingsForm = ({
       {/* Reset */}
       <div className="flex items-center justify-between border-t pt-3">
         <span className="text-muted-foreground text-xs">
-          Restores every setting above, including blocked slots and index locks
+          Restores every setting above, including blocked slots and section
+          locks
         </span>
         <Button
           variant="outline"
@@ -538,7 +539,7 @@ const UniqueOnlyToggle = ({
   onChange: (value: boolean) => void
 }) => (
   <div className="flex items-center justify-between gap-3">
-    <SectionLabel tip="Skip options that place classes in exactly the same slots and differ only by index number, so all 60 results are layouts you haven't seen.">
+    <SectionLabel tip="Skip options that place classes in exactly the same slots and differ only by section number, so all 60 results are layouts you haven't seen.">
       Unique layouts only
     </SectionLabel>
     <Switch

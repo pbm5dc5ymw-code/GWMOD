@@ -18,7 +18,7 @@ const idx = (overrides: Partial<Index> = {}): Index => ({
 })
 
 describe("getFirstTsIndex", () => {
-  it("finds the STARS_TIMESLOTS row matching an index's start time", () => {
+  it("finds the STARS_TIMESLOTS row matching a section's start time", () => {
     // slots start at 0800 in 30-min steps, so 0900 is the 3rd row (index 2)
     expect(getFirstTsIndex(idx({ time: "0900-1000" }))).toBe(2)
   })
@@ -57,7 +57,7 @@ describe("generateTimetableMatrix", () => {
     expect(TABLE_MATRIX[nineAmRow][0]).toHaveLength(2)
   })
 
-  it("folds same-slot variations of one index into a single entry", () => {
+  it("folds same-slot variations of one section into a single entry", () => {
     const moduleIndexes: TimetableWithIndex = {
       A: [
         idx({
@@ -100,7 +100,7 @@ describe("generateTimetableMatrix", () => {
     expect(TABLE_MAX_DAY_COLUMNS[1]).toBe(1)
   })
 
-  it("does not fold the same slot across different indexes", () => {
+  it("does not fold the same slot across different sections", () => {
     const moduleIndexes: TimetableWithIndex = {
       A: [idx({ key: "A1", type: "TUT" }), idx({ key: "A2", type: "TUT" })]
     }
@@ -124,7 +124,7 @@ describe("generateTimetableMatrix", () => {
     expect(TABLE_MAX_DAY_COLUMNS[7]).toBeUndefined()
   })
 
-  it("keeps Saturday when a Saturday index exists, even with no Sunday one", () => {
+  it("keeps Saturday when a Saturday section exists, even with no Sunday one", () => {
     const { TABLE_MAX_DAY_COLUMNS } = generateTimetableMatrix({
       A: [idx({ day: 6 })]
     })
@@ -145,7 +145,7 @@ describe("generateTimetableMatrix", () => {
     expect(TABLE_OVERFLOW_THRESHOLD).toBe(true)
   })
 
-  it("shows the default empty-state row window when there are no indexes", () => {
+  it("shows the default empty-state row window when there are no sections", () => {
     const { TABLE_MATRIX } = generateTimetableMatrix({})
     const rows = Object.keys(TABLE_MATRIX).map(Number)
     expect(Math.min(...rows)).toBe(3)

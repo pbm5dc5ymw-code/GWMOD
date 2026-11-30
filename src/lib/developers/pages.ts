@@ -19,7 +19,7 @@ export const DEV_PAGES = [
     href: "/developers/api",
     label: "REST API",
     description:
-      "One module as JSON, plus open data files for modules, class indexes and exams."
+      "One course as JSON, plus open data files for courses, class sections and exams."
   },
   {
     group: "AI assistants",

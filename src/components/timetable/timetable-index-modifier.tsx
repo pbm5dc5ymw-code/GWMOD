@@ -155,12 +155,12 @@ const TimetableIndexNote = ({
           <ToggleGroupItem
             value="index"
             className="hover:bg-accent hover:text-foreground data-[state=on]:hover:bg-accent data-[state=on]:hover:text-accent-foreground h-6 px-2 text-xs">
-            This index
+            This section
           </ToggleGroupItem>
           <ToggleGroupItem
             value="module"
             className="hover:bg-accent hover:text-foreground data-[state=on]:hover:bg-accent data-[state=on]:hover:text-accent-foreground h-6 px-2 text-xs">
-            All indexes
+            All sections
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
@@ -291,10 +291,10 @@ const TimetableIndexModifier = (props: Props) => {
         {hasCommonLecture && (
           <div className="w-full shrink-0 space-y-1 border-b px-3 py-2 text-sm">
             <p className="text-muted-foreground flex items-center justify-center text-xs">
-              Common Lecture for Indexes
+              Common Lecture for Sections
               <InfoTip>
-                A lecture every index of this module shares. It stays the same
-                whichever index you pick.
+                A lecture every section of this course shares. It stays the same
+                whichever section you pick.
               </InfoTip>
             </p>
 
@@ -316,7 +316,7 @@ const TimetableIndexModifier = (props: Props) => {
           </div>
         )}
 
-        <CommandEmpty>No indexes code found</CommandEmpty>
+        <CommandEmpty>No sections code found</CommandEmpty>
 
         {/* max-h-none — cmdk's own default caps this at 300px, which left
             dead space below a short list instead of the list filling the
@@ -396,9 +396,9 @@ const TimetableIndexModifier = (props: Props) => {
           // vaul's default 500ms slide reads as sluggish for a row tap
           // that used to open an instant popover — cut it to feel snappier.
           className="border-primary h-[calc(100svh-6rem)] overflow-hidden p-2 !duration-150 focus:outline-none data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[calc(100svh-6rem)] data-[vaul-drawer-direction=bottom]:rounded-t-3xl data-[vaul-drawer-direction=bottom]:border-4 data-[vaul-drawer-direction=bottom]:border-b-0">
-          <DrawerTitle className="sr-only">Select module index</DrawerTitle>
+          <DrawerTitle className="sr-only">Select course section</DrawerTitle>
           <DrawerDescription className="sr-only">
-            Search and select an index for {moduleKey}.
+            Search and select a section for {moduleKey}.
           </DrawerDescription>
 
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden">

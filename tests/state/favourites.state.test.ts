@@ -11,7 +11,7 @@ describe("favourites slice", () => {
     expect(store.getState().favouriteModules).toEqual([])
   })
 
-  it("toggling adds then removes a module", () => {
+  it("toggling adds then removes a course", () => {
     const store = createStore<FavouritesSlice>(createFavouritesSlice)
     store.getState().toggleFavourite("CZ2001")
     expect(store.getState().favouriteModules).toEqual(["CZ2001"])

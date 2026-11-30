@@ -79,8 +79,8 @@ const PrivacyContent = () => {
           </li>
           <li>
             Interactions with the interface, such as clicks and custom events
-            (e.g. adding a module to your timetable, with its module code and
-            index, or downloading a calendar)
+            (e.g. adding a course to your timetable, with its course code and
+            section, or downloading a calendar)
           </li>
           <li>
             Error reports when something breaks, including the error message and
@@ -127,13 +127,13 @@ const PrivacyContent = () => {
         <p>
           Transcript PDFs are read entirely in your browser, and the file itself
           is never uploaded. If you accept analytics and tick the box to share
-          transcript details, PostHog receives the module code, term, academic
-          units and grade for each module on your transcript. The shared data
+          transcript details, PostHog receives the course code, term, academic
+          units and grade for each course on your transcript. The shared data
           excludes your name, matriculation number, programme and PDF file name.
-          We do not link a list of modules and grades to your identity, but it
+          We do not link a list of courses and grades to your identity, but it
           could in principle identify you to someone who already knows your
           results. If you accept analytics and leave the box unticked, we only
-          record counts and flags, such as how many modules were found.
+          record counts and flags, such as how many courses were found.
         </p>
 
         <SectionHeading as="h3" className="mt-4">
@@ -145,7 +145,7 @@ const PrivacyContent = () => {
           the venues of your classes for one day on your device. Only when you
           open it, and only for the pairs of venues that follow each other, it
           asks our server for the walking route between the two venues (see
-          Walking directions under Campus Map below). Module codes, indexes,
+          Walking directions under Campus Map below). Course codes, sections,
           plan names and custom block names are not sent. Your plan names and
           layout choices are saved in localStorage like the rest of your
           timetable.
@@ -228,13 +228,13 @@ const PrivacyContent = () => {
 
         <p>
           The <TextLink href="/developers">developers page</TextLink> documents
-          a free, read-only API and open data files with GW module, class index
-          and exam data. They contain no personal data, and we do not ask
-          callers for an account or an API key. To limit abuse, we count
+          a free, read-only API and open data files with GW course, class
+          section and exam data. They contain no personal data, and we do not
+          ask callers for an account or an API key. To limit abuse, we count
           requests to the API per IP address using Cloudflare&apos;s rate
           limiting. We do not store those addresses or counts in our own
           database. The &quot;Try it&quot; box on that page only sends a request
-          to our own API, with the module code you type.
+          to our own API, with the course code you type.
         </p>
 
         <SectionHeading as="h3" className="mt-4">
@@ -243,11 +243,11 @@ const PrivacyContent = () => {
 
         <p>
           Our public MCP server at gwmods.com/mcp gives AI assistants read-only
-          access to the same public module, class index and exam data. It needs
-          no account or key and does not read or change anything stored in your
-          browser. For each call we log the tool name, the result status, how
-          long it took, and the name of the client (the MCP client name, or the
-          start of its User-Agent). We do not log what you or the assistant
+          access to the same public course, class section and exam data. It
+          needs no account or key and does not read or change anything stored in
+          your browser. For each call we log the tool name, the result status,
+          how long it took, and the name of the client (the MCP client name, or
+          the start of its User-Agent). We do not log what you or the assistant
           searched for or asked about, and we do not store calls in our own
           database. We do not share these logs, and we do not use them for
           advertising. As with the API, we count requests per IP address using
@@ -267,7 +267,7 @@ const PrivacyContent = () => {
 
         <p>
           In a browser that supports WebMCP, an AI assistant you use can call
-          tools that GWMods offers on the page, such as searching modules or
+          tools that GWMods offers on the page, such as searching courses or
           reading and changing your saved timetables, favourites and settings.
           These tools run in your browser on the data stored there. They do not
           send your plans to our servers. The assistant itself is a separate

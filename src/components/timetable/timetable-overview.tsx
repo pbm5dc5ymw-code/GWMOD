@@ -54,10 +54,10 @@ const TimetableOverview = () => {
         <table className="data-table border-border! w-full rounded-lg! border-2! text-xs! [&_td]:px-2.5! [&_td]:py-1.5! [&_th]:px-2.5! [&_th]:py-1.5!">
           <thead>
             <tr>
-              <th>Index</th>
-              <th>Module</th>
+              <th>Section</th>
+              <th>Course</th>
               <th className="hidden lg:table-cell">Title</th>
-              <th>AU</th>
+              <th>Credits</th>
               <th>Exam</th>
             </tr>
           </thead>

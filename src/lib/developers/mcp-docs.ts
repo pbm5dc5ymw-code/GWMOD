@@ -67,28 +67,28 @@ export const mcpToolNotes: Record<
     tip: "Call it first when a question depends on which semester is current."
   },
   search_modules: {
-    ask: "Which 3 AU CSC modules are offered this semester?",
+    ask: "Which 3 credits CSC courses are offered this semester?",
     returns:
-      "{ total, shown, modules[] }. Each module has code, title, au, school, categories, offeredThisSemester, lastOffered and a url. total counts every match, and shown is capped by limit.",
-    tip: "Filters combine. The default is the latest semester only, so set currentSemesterOnly to false to search older modules."
+      "{ total, shown, courses[] }. Each course has code, title, au, school, categories, offeredThisSemester, lastOffered and a url. total counts every match, and shown is capped by limit.",
+    tip: "Filters combine. The default is the latest semester only, so set currentSemesterOnly to false to search older courses."
   },
   get_module: {
     ask: "What are the prerequisites for SC2001?",
     returns:
-      "The full module record: description, grade type, prerequisite groups, requires, requiredBy, mutually exclusive modules, restrictions, semesters offered and the exam. It is the same record as the REST API.",
-    tip: "Prerequisites are groups. Every group must be met, and any one module in a group meets it."
+      "The full course record: description, grade type, prerequisite groups, requires, requiredBy, mutually exclusive courses, restrictions, semesters offered and the exam. It is the same record as the REST API.",
+    tip: "Prerequisites are groups. Every group must be met, and any one course in a group meets it."
   },
   get_module_indexes: {
-    ask: "What indexes does SC1004 have, and when are the labs?",
+    ask: "What sections does SC1004 have, and when are the labs?",
     returns:
-      "{ code, semester, indexCount, indexes[] }. Each index lists its slots with type, group, day name, time, venue and remarks.",
+      "{ code, semester, indexCount, sections[] }. Each section lists its slots with type, group, day name, time, venue and remarks.",
     tip: "Defaults to the latest semester. Pass year and semester for an older one."
   },
   get_exam: {
     ask: "When is the SC1004 exam?",
     returns:
-      "The exam date, start and end time and duration for one module, with the semester it belongs to. Venue is always reported as not published.",
-    tip: "A module with no exam in that semester returns a tool error, not an empty result."
+      "The exam date, start and end time and duration for one course, with the semester it belongs to. Venue is always reported as not published.",
+    tip: "A course with no exam in that semester returns a tool error, not an empty result."
   },
   list_exams: {
     ask: "What else is on 23 November?",

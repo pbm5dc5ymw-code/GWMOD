@@ -53,7 +53,7 @@ export const GET: APIRoute = async ({ params, url, request }) => {
   }
 
   if (!CODE.test(code)) {
-    return reply({ error: "Invalid module code" }, 400, {
+    return reply({ error: "Invalid course code" }, 400, {
       "Cache-Control": MISS_CACHE
     })
   }
@@ -73,7 +73,7 @@ export const GET: APIRoute = async ({ params, url, request }) => {
   // lookup per real module (then cached), however fast someone guesses codes.
   const codes = await getKnownCodes(url.origin)
   if (codes && !codes.has(code)) {
-    return reply({ error: `No module ${code}` }, 404, {
+    return reply({ error: `No course ${code}` }, 404, {
       "Cache-Control": MISS_CACHE
     })
   }
@@ -90,7 +90,7 @@ export const GET: APIRoute = async ({ params, url, request }) => {
   }
 
   if (!snapshot) {
-    return reply({ error: `No module ${code}` }, 404, {
+    return reply({ error: `No course ${code}` }, 404, {
       "Cache-Control": MISS_CACHE
     })
   }

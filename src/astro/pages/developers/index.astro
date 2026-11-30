@@ -16,7 +16,7 @@ const practices: [string, string][] = [
   ],
   [
     "Download files for bulk work.",
-    "If you need many modules, download `/data/api/modules.json` or a semester file once. Do not call `/api/modules/{code}` in a loop."
+    "If you need many courses, download `/data/api/modules.json` or a semester file once. Do not call `/api/modules/{code}` in a loop."
   ],
   [
     "Keep your request rate modest.",
@@ -28,7 +28,7 @@ const practices: [string, string][] = [
   ],
   [
     "Use the canonical URL.",
-    "Send an uppercase module code with no query string, so you skip the `308` redirect."
+    "Send an uppercase course code with no query string, so you skip the `308` redirect."
   ],
   [
     "Do not abuse the service.",
@@ -36,7 +36,7 @@ const practices: [string, string][] = [
   ],
   [
     "Tell your users the data can be wrong.",
-    "Show how fresh your copy is and point them to STARS for anything that affects registration."
+    "Show how fresh your copy is and point them to GWeb for anything that affects registration."
   ]
 ]
 ---
@@ -46,7 +46,7 @@ const practices: [string, string][] = [
   description={desc}
   path="/developers"
   heading="Developers"
-  intro="A free, read-only API, open data and MCP server for GW modules, class indexes and exams.">
+  intro="A free, read-only API, open data and MCP server for GW courses, class sections and exams.">
   <section class="space-y-3" aria-labelledby="start">
     <h2 id="start">
       Where to start<HeadingAnchor id="start" label="Where to start" />
@@ -105,7 +105,7 @@ const practices: [string, string][] = [
       </li>
       <li>
         The data is GW public course data. It can be out of date or wrong, so
-        always check STARS before you rely on it.
+        always check GWeb before you rely on it.
       </li>
       <li>
         A machine-readable <a href="/developers/openapi.json"

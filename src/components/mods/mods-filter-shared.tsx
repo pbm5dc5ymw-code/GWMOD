@@ -339,7 +339,7 @@ export function DaysPicker({
     <div className="flex flex-col gap-3 p-1">
       <PickerHeader
         title="Class days"
-        hint="Only modules with classes on these days"
+        hint="Only courses with classes on these days"
         onClear={days.length > 0 ? () => onChange([]) : undefined}
       />
       <ChipGroup
@@ -434,7 +434,7 @@ export function TimePicker({
     <div className="flex flex-col gap-3 p-1">
       <PickerHeader
         title="Class times"
-        hint="Only modules with classes inside this window"
+        hint="Only courses with classes inside this window"
         onClear={onClear}
       />
       <div className="grid grid-cols-2 gap-3">

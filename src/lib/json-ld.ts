@@ -40,7 +40,7 @@ export const organizationJsonLd = (): JsonLd => ({
   ...organization,
   logo: absoluteUrl("/logo.png"),
   description:
-    "Free, independent timetable planner and module browser for George Washington University students. Not affiliated with GW."
+    "Free, independent timetable planner and course browser for George Washington University students. Not affiliated with GW."
 })
 
 export const websiteJsonLd = (): JsonLd => ({
@@ -48,7 +48,7 @@ export const websiteJsonLd = (): JsonLd => ({
   ...website,
   publisher: organization,
   description:
-    "GW timetable planner and module browser for George Washington University students."
+    "GW timetable planner and course browser for George Washington University students."
 })
 
 export const webApplicationJsonLd = ({
@@ -296,7 +296,7 @@ export const courseJsonLd = ({
   const units = Number(credits)
   const numberOfCredits = Number.isInteger(units)
     ? units
-    : { "@type": "QuantitativeValue", value: units, unitText: "Academic units" }
+    : { "@type": "QuantitativeValue", value: units, unitText: "Credits" }
 
   return {
     "@context": CONTEXT,

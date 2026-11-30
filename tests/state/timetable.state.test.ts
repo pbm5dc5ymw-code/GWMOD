@@ -21,7 +21,7 @@ const gymCourse = (): Omit<CustomCourse, "id"> => ({
 })
 
 describe("timetable slice: timetable CRUD", () => {
-  it("starts with 5 empty timetables at index 0", () => {
+  it("starts with 5 empty timetables at section 0", () => {
     const store = makeStore()
     expect(store.getState().timetables).toHaveLength(5)
     expect(store.getState().timetableIndex).toBe(0)
@@ -37,7 +37,7 @@ describe("timetable slice: timetable CRUD", () => {
     expect(store.getState().timetables[0]).toEqual({})
   })
 
-  it("updateItemIndex overwrites an existing module's selection", () => {
+  it("updateItemIndex overwrites an existing course's selection", () => {
     const store = makeStore()
     store.getState().addItemToTimetable("CZ2001", "A1")
     store.getState().updateItemIndex("CZ2001", "A2")
@@ -60,7 +60,7 @@ describe("timetable slice: timetable CRUD", () => {
     expect(store.getState().timetables[1]).toEqual({})
   })
 
-  it("resetTimetables clears every timetable and custom course, and resets index", () => {
+  it("resetTimetables clears every timetable and custom course, and resets section", () => {
     const store = makeStore()
     store.getState().updateTimetableIndex(3)
     store.getState().addItemToTimetable("CZ2001", "A1")
@@ -101,7 +101,7 @@ describe("timetable slice: generation config", () => {
     )
   })
 
-  it("resetGenerationConfig restores defaults and clears locked modules", () => {
+  it("resetGenerationConfig restores defaults and clears locked courses", () => {
     const store = makeStore()
     store.getState().updateGenerationConfig({ maxConsecutiveSlots: 4 })
     store.getState().toggleModuleLock("CZ2001")
@@ -113,8 +113,8 @@ describe("timetable slice: generation config", () => {
   })
 })
 
-describe("timetable slice: module lock toggle", () => {
-  it("toggles a module lock on then off", () => {
+describe("timetable slice: course lock toggle", () => {
+  it("toggles a course lock on then off", () => {
     const store = makeStore()
     store.getState().toggleModuleLock("CZ2001")
     expect(store.getState().lockedModules).toEqual(["CZ2001"])
@@ -123,8 +123,8 @@ describe("timetable slice: module lock toggle", () => {
   })
 })
 
-describe("timetable slice: module hide toggle", () => {
-  it("toggles a module hidden while it stays registered", () => {
+describe("timetable slice: course hide toggle", () => {
+  it("toggles a course hidden while it stays registered", () => {
     const store = makeStore()
     store.getState().addItemToTimetable("CZ2001", "A1")
 
@@ -148,7 +148,7 @@ describe("timetable slice: module hide toggle", () => {
     expect(store.getState().hiddenModules[1]).toEqual(["CZ2001"])
   })
 
-  it("removing a registered module clears its hidden flag", () => {
+  it("removing a registered course clears its hidden flag", () => {
     const store = makeStore()
     store.getState().addItemToTimetable("CZ2001", "A1")
     store.getState().toggleModuleHidden("CZ2001")
@@ -159,7 +159,7 @@ describe("timetable slice: module hide toggle", () => {
     expect(store.getState().hiddenModules[0]).toEqual([])
   })
 
-  it("re-adding a module through search unhides it", () => {
+  it("re-adding a course through search unhides it", () => {
     const store = makeStore()
     store.getState().addItemToTimetable("CZ2001", "A1")
     store.getState().toggleModuleHidden("CZ2001")
@@ -236,7 +236,7 @@ describe("timetable slice: custom course CRUD", () => {
     expect(store.getState().customCourses[0][0].selectedIndexId).toBe("i2")
   })
 
-  it("setCustomCourses replaces the list for a specific timetable index", () => {
+  it("setCustomCourses replaces the list for a specific timetable section", () => {
     const store = makeStore()
     store.getState().setCustomCourses([{ ...gymCourse(), id: "c1" }], 3)
     expect(store.getState().customCourses[3]).toHaveLength(1)

@@ -7,7 +7,7 @@ describe("resolveHiddenModules", () => {
   const timetables = [plan, {}, {}, {}, {}]
   const hidden = [["CZ2001"], [], [], [], []]
 
-  it("hides modules on the stored plan being viewed", () => {
+  it("hides courses on the stored plan being viewed", () => {
     expect([...resolveHiddenModules(timetables, 0, plan, hidden)]).toEqual([
       "CZ2001"
     ])

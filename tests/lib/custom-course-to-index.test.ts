@@ -43,7 +43,7 @@ describe("getSelectedCustomCourseIndex", () => {
 })
 
 describe("customCoursesToIndexMap", () => {
-  it("converts the selected variant's sessions into slots, keyed by the course's module key", () => {
+  it("converts the selected variant's sessions into slots, keyed by the course's course key", () => {
     const map = customCoursesToIndexMap([gymCourse()])
     const slots = map[customCourseModuleKey("c1")]
     expect(slots).toHaveLength(1)

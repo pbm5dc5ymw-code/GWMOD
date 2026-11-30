@@ -53,8 +53,8 @@ const ModsInfoTable = ({ module, exam, knownCodes }: Props) => (
   <div className="space-y-3">
     <dl className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
       <div className={ROW_CLASS}>
-        <dt className="text-muted-foreground">AUs</dt>
-        <dd>{module.au} AUs</dd>
+        <dt className="text-muted-foreground">Credits</dt>
+        <dd>{module.au} credits</dd>
       </div>
 
       {FIELDS.map(({ key, label }) => {

@@ -81,7 +81,7 @@ describe("tintToken", () => {
 })
 
 describe("mergeTypeOverride", () => {
-  it("lets a module win field by field over the type default", () => {
+  it("lets a course win field by field over the type default", () => {
     expect(
       mergeTypeOverride({ color: "#ff0000", opacity: 50 }, { opacity: 20 })
     ).toEqual({ color: "#ff0000", opacity: 20 })
@@ -100,21 +100,21 @@ describe("getEffectiveOverride", () => {
     moduleOverrides: { AB1501: { lec: { opacity: 20 } } }
   })
 
-  it("lets a module's own setting win over the app-wide type", () => {
+  it("lets a course's own setting win over the app-wide type", () => {
     expect(getEffectiveOverride(appearance, "lec", "AB1501")).toEqual({
       color: "#ff0000",
       opacity: 20
     })
   })
 
-  it("falls back to the type value for a module without its own", () => {
+  it("falls back to the type value for a course without its own", () => {
     expect(getEffectiveOverride(appearance, "lec", "CZ2002")).toEqual({
       color: "#ff0000",
       opacity: 50
     })
   })
 
-  it("returns the app-wide value when no module is named", () => {
+  it("returns the app-wide value when no course is named", () => {
     expect(getEffectiveOverride(appearance, "lec")).toEqual({
       color: "#ff0000",
       opacity: 50
@@ -212,7 +212,7 @@ describe("getModuleCellVars", () => {
     expect(getModuleCellVars(appearance, "AB1501", "lec")).toBeUndefined()
   })
 
-  it("re-tints the module's own blocks", () => {
+  it("re-tints the course's own blocks", () => {
     const appearance = withAppearanceDefaults({
       timetableStyle: "classic",
       granularColors: true,
@@ -224,7 +224,7 @@ describe("getModuleCellVars", () => {
     ).toBe("0 100% 88%")
   })
 
-  it("layers a module's opacity over the type's own colour", () => {
+  it("layers a course's opacity over the type's own colour", () => {
     const appearance = withAppearanceDefaults({
       timetableStyle: "classic",
       granularColors: true,
@@ -237,7 +237,7 @@ describe("getModuleCellVars", () => {
     ).toBe("240 100% 88%")
   })
 
-  it("has nothing for a type the module does not override", () => {
+  it("has nothing for a type the course does not override", () => {
     const appearance = withAppearanceDefaults({
       timetableStyle: "classic",
       granularColors: true,

@@ -21,7 +21,7 @@ const ModsHeader = ({
     <div className="space-y-3">
       <Breadcrumbs
         breadcrumbs={[
-          { label: "Mods", href: "/mods" },
+          { label: "Courses", href: "/mods" },
           {
             label: module.code,
             href: `/mods/${module.code}`

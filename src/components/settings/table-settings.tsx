@@ -117,7 +117,7 @@ const TableSettings = ({ toggleBorder = false }: Props) => {
               onClick={reRollIndex}
               variant="ghost"
               size="icon"
-              aria-label="Show another module"
+              aria-label="Show another course"
               className="shrink-0">
               <RefreshCcw className="size-4" />
             </Button>

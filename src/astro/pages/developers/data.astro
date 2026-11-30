@@ -10,21 +10,21 @@ import DevDocsLayout from "@/astro/layouts/DevDocsLayout.astro"
 export const prerender = true
 
 const files = [
-  ["/api/modules/{code}", "One module, in full.", "A single object."],
+  ["/api/modules/{code}", "One course, in full.", "A single object."],
   [
     "/data/api/modules.json",
-    "Every module since AY2014, one summary row each, with its latest offering.",
+    "Every course since AY2014, one summary row each, with its latest offering.",
     "An object with a list called modules."
   ],
   [
     "/data/api/indexes/{year_semester}.json",
-    "Every class index in one semester.",
-    "Module code, then index number, then a list of class slots."
+    "Every class section in one semester.",
+    "Course code, then section number, then a list of class slots."
   ],
   [
     "/data/api/exams/{year_semester}.json",
     "The exam timetable for one semester.",
-    "Module code, then one exam."
+    "Course code, then one exam."
   ],
   [
     "/data/api/calendar.json",
@@ -36,7 +36,7 @@ const files = [
 const path = "/developers/data"
 const title = "GWMods data reference"
 const description =
-  "What the GWMods data files contain: file layout, semester codes, how modules, class indexes and exams join, and what each field means."
+  "What the GWMods data files contain: file layout, semester codes, how courses, class sections and exams join, and what each field means."
 const [classes, exams] = await Promise.all([
   getLatestSemester(),
   getLatestExamSemester()
@@ -47,15 +47,15 @@ const academicTerm = ({ year, semester }: { year: string; semester: string }) =>
 const catalogue = [
   {
     id: "module-summaries",
-    name: "GW module summaries",
+    name: "GW course summaries",
     description: files[1][1],
     url: files[1][0]
   },
   {
     id: "class-indexes",
-    name: `GW class indexes for ${academicTerm(classes)}`,
+    name: `GW class sections for ${academicTerm(classes)}`,
     description:
-      "Class indexes for one semester, keyed by module code and index number, with the times and venues for each class slot.",
+      "Class sections for one semester, keyed by course code and section number, with the times and venues for each class slot.",
     url: `/data/api/indexes/${classes.year}_${classes.semester}.json`
   },
   ...(exams
@@ -64,7 +64,7 @@ const catalogue = [
           id: "exam-timetable",
           name: `GW exam timetable for ${academicTerm(exams)}`,
           description:
-            "Exam dates, times and durations for one semester, keyed by module code.",
+            "Exam dates, times and durations for one semester, keyed by course code.",
           url: `/data/api/exams/${exams.year}_${exams.semester}.json`
         }
       ]
@@ -197,17 +197,17 @@ const sample = {
     </h2>
     <ul>
       <li>
-        The <strong>module code</strong> is the key in every file. Use it to go from
-        a row in <code>modules.json</code> to its class indexes and exam.
+        The <strong>course code</strong> is the key in every file. Use it to go from
+        a row in <code>modules.json</code> to its class sections and exam.
       </li>
       <li>
-        A <strong>class index</strong> is one group of classes a student picks, such
-        as a lecture with one tutorial. It has a number, such as <code
+        A <strong>class section</strong> is one group of classes a student picks,
+        such as a lecture with one tutorial. It has a number, such as <code
           >10052</code
-        >, and a list of class slots. A student picks one index per module.
+        >, and a list of class slots. A student picks one section per course.
       </li>
       <li>
-        Index numbers are text and are unique within a semester, not across
+        Section numbers are text and are unique within a semester, not across
         semesters.
       </li>
     </ul>
@@ -267,7 +267,7 @@ const sample = {
     </ul>
 
     <h2 id="modules">
-      Module records<HeadingAnchor id="modules" label="Module records" />
+      Course records<HeadingAnchor id="modules" label="Course records" />
     </h2>
     <ul>
       <li>
@@ -276,14 +276,14 @@ const sample = {
       </li>
       <li>
         <code>prerequisites</code> is a list of groups. Every group must be met, and
-        any one module in a group meets it. In the example below you need (MH1812
+        any one course in a group meets it. In the example below you need (MH1812
         or SC1007) and (SC1007 or SC1124). A code with a suffix, such as <code
           >SC1003(Corequisite)</code
         >, may be taken at the same time.
       </li>
       <li>
         <code>requires</code> flattens the groups, and <code>requiredBy</code> lists
-        the modules that need this one.
+        the courses that need this one.
       </li>
       <li>
         <code>categories</code> uses <code>CORE</code>

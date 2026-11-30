@@ -50,7 +50,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Degree Audit",
         href: "https://wish.wis.ntu.edu.sg/pls/webexe/ldap_login.login?w_url=https://wish.wis.ntu.edu.sg/pls/webexe/dars_result_ro.main_display",
-        desc: "View grades and track AU progress"
+        desc: "View grades and track credits progress"
       },
       {
         name: "Transcript",
@@ -60,7 +60,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Class Schedule",
         href: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_schedule.main",
-        desc: "Browse available classes for any module"
+        desc: "Browse available classes for any course"
       },
       {
         name: "FGO Portal",
@@ -75,7 +75,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Course Content",
         href: "https://wish.wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main",
-        desc: "Official module descriptions, AUs, and prerequisites by programme"
+        desc: "Official course descriptions, credits, and prerequisites by programme"
       },
       {
         name: "Student Email",
@@ -171,7 +171,7 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Course Matching",
         href: "https://sso.wis.ntu.edu.sg/webexe88/owa/sso_login1.asp?t=1&p2=https://wis.ntu.edu.sg/pls/lms/instep_past_subj_matching.show_rec_INSTEP",
-        desc: "Check which exchange courses map to GW modules for credit"
+        desc: "Check which exchange courses map to GW courses for credit"
       }
     ]
   },
@@ -210,17 +210,17 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "Timetable Planner",
         href: "/timetable",
-        desc: "Build your STARS timetable, detect clashes, and export to calendar"
+        desc: "Build your GWeb timetable, detect clashes, and export to calendar"
       },
       {
-        name: "Module Browser",
+        name: "Course Browser",
         href: "/mods",
-        desc: "Search modules, view indexes, prerequisites, and exam dates"
+        desc: "Search courses, view sections, prerequisites, and exam dates"
       },
       {
         name: "Exam Schedule",
         href: "/exams",
-        desc: "Browse the AY 2026/2027 Sem 1 exam timetable by date or module"
+        desc: "Browse the AY 2026/2027 Sem 1 exam timetable by date or course"
       },
       {
         name: "Academic calendar",
@@ -230,12 +230,12 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "CGPA Planner",
         href: "/tools/cgpa-planner",
-        desc: "Find the average grade you need over your remaining AU to reach Merit, Distinction or Highest Distinction"
+        desc: "Find the average grade you need over your remaining credits to reach Merit, Distinction or Highest Distinction"
       },
       {
         name: "FGO Optimiser",
         href: "/tools/fgo-optimiser",
-        desc: "Upload your transcript and find the modules to Flexible-Grade for the highest CGPA"
+        desc: "Upload your transcript and find the courses to Flexible-Grade for the highest CGPA"
       },
       {
         name: "Campus Map",
@@ -250,12 +250,12 @@ export const LINK_CATEGORIES: LinkCategory[] = [
       {
         name: "AI Assistant Connector",
         href: "/developers/mcp",
-        desc: "Add GWMods to Claude or ChatGPT and ask about modules, indexes, and exams"
+        desc: "Add GWMods to Claude or ChatGPT and ask about courses, sections, and exams"
       },
       {
         name: "Guides",
         href: "/articles",
-        desc: "Guides on planning modules, choosing BDEs, balancing workload, and preparing for STARS"
+        desc: "Guides on planning courses, choosing BDEs, balancing workload, and preparing for GWeb"
       },
       {
         name: "FAQ",

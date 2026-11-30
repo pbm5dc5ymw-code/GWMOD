@@ -15,9 +15,9 @@ export function ShareCheckbox({
         className="mt-0.5"
       />
       <span>
-        Share module codes, terms, academic units and grades to help improve
-        GWMods. This requires analytics consent. The shared data excludes your
-        name and matriculation number.
+        Share course codes, terms, credits and grades to help improve GWMods.
+        This requires analytics consent. The shared data excludes your name and
+        matriculation number.
       </span>
     </label>
   )

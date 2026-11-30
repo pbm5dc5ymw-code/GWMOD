@@ -14,7 +14,7 @@ const ModsIndexTable = ({ indexes, precomputedMatrix }: Props) => {
     return (
       <div className={cn(cardVariants(), "p-5 text-center text-sm")}>
         <p className="text-muted-foreground">
-          No indexes available for this semester
+          No sections available for this semester
         </p>
       </div>
     )

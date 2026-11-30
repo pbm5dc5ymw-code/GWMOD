@@ -453,7 +453,7 @@ export const CourseModal = ({
           <Label htmlFor="cc-name">
             Name{" "}
             <span className="text-muted-foreground font-normal">
-              (shown like a module code)
+              (shown like a course code)
             </span>
           </Label>
           <Input

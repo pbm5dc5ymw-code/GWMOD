@@ -111,7 +111,7 @@ const TimetableActionsDropdown = ({
   // The Calendar tool explains the file first; the download happens from there.
   const openCalendar = () => {
     if (Object.keys(timetable).length === 0 && customCourses.length === 0) {
-      toast.info("Add modules to your timetable first")
+      toast.info("Add courses to your timetable first")
       return
     }
     setCalendarOpen(true)
@@ -119,7 +119,7 @@ const TimetableActionsDropdown = ({
 
   const handleDownloadCalendar = async () => {
     if (Object.keys(timetable).length === 0 && customCourses.length === 0) {
-      toast.info("Add modules to your timetable first")
+      toast.info("Add courses to your timetable first")
       return
     }
 
@@ -241,8 +241,8 @@ const TimetableActionsDropdown = ({
     active?: boolean
   }[] = [
     {
-      title: indexPickerEnabled ? "Stop picking indexes" : "Pick indexes",
-      hint: "Tap a class to try its other indexes.",
+      title: indexPickerEnabled ? "Stop picking sections" : "Pick sections",
+      hint: "Tap a class to try its other sections.",
       icon: MousePointerClick,
       active: indexPickerEnabled,
       onClick: () => {
@@ -252,7 +252,7 @@ const TimetableActionsDropdown = ({
     },
     {
       title: "Import",
-      hint: "Add modules from pasted text.",
+      hint: "Add courses from pasted text.",
       icon: Download,
       onClick: closeThen(() => setImportOpen(true))
     },
@@ -446,14 +446,14 @@ const TimetableActionsDropdown = ({
               {/* Working on the plan, most used first. */}
               <div className="flex items-center gap-0.5">
                 {tool(
-                  "Pick indexes",
-                  "Tap a class to try its other indexes.",
+                  "Pick sections",
+                  "Tap a class to try its other sections.",
                   <MousePointerClick className="size-4" />,
                   (icon) =>
                     iconButton(
                       indexPickerEnabled
-                        ? "Stop picking indexes"
-                        : "Pick indexes",
+                        ? "Stop picking sections"
+                        : "Pick sections",
                       {
                         children: icon,
                         onClick: onToggleIndexPicker,
@@ -465,7 +465,7 @@ const TimetableActionsDropdown = ({
                 )}
                 {tool(
                   "Import",
-                  "Add modules from pasted text.",
+                  "Add courses from pasted text.",
                   <Download className="size-4" />,
                   (icon) =>
                     iconButton("Import from text", {
@@ -608,7 +608,7 @@ const TimetableActionsDropdown = ({
 
           {indexPickerEnabled && (
             <span className="text-muted-foreground pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 text-center text-xs lg:block">
-              Tap a block to see its other indexes
+              Tap a block to see its other sections
             </span>
           )}
 

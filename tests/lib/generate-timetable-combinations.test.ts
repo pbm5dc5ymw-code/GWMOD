@@ -18,7 +18,7 @@ const idx = (day: number, time: string, type: IndexType = "LEC"): Index => ({
 })
 
 describe("generateCombinations", () => {
-  it("never returns a combination with clashing slots across modules", () => {
+  it("never returns a combination with clashing slots across courses", () => {
     const allIndexes: Record<string, Indexes> = {
       A: { A1: [idx(1, "0900-1000")] },
       B: {
@@ -52,7 +52,7 @@ describe("generateCombinations", () => {
     expect(combinations).toHaveLength(0)
   })
 
-  it("respects a locked module's current selection", () => {
+  it("respects a locked course's current selection", () => {
     const allIndexes: Record<string, Indexes> = {
       A: { A1: [idx(1, "0900-1000")], A2: [idx(3, "0900-1000")] },
       B: { B1: [idx(1, "0900-1000")], B2: [idx(2, "0900-1000")] }

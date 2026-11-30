@@ -45,11 +45,11 @@ export const getModuleMarkdown: APIRoute = async ({ params, url, site }) => {
   if (!snapshot || !offeringYear || !offeringSemester)
     return markdownResponse(
       {
-        title: "Module not found",
-        description: "The requested GW module offering could not be found.",
+        title: "Course not found",
+        description: "The requested GW course offering could not be found.",
         url: new URL(url.pathname.slice(0, -3), origin).href
       },
-      "# Module not found",
+      "# Course not found",
       404
     )
 
@@ -64,7 +64,7 @@ export const getModuleMarkdown: APIRoute = async ({ params, url, site }) => {
       title: `${code} ${moduleData.title}`,
       description:
         moduleData.description ??
-        `Module details and class indexes for ${code}.`,
+        `Course details and class sections for ${code}.`,
       url: new URL(canonicalPath, origin).href
     },
     renderModuleMarkdown({

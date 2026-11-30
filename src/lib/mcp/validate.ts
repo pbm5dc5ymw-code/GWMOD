@@ -21,7 +21,7 @@ export function moduleCode(args: Args): string {
     .trim()
     .toUpperCase()
   if (!MODULE_CODE.test(value)) {
-    throw new ToolError(`"${String(args.code)}" is not a valid module code.`)
+    throw new ToolError(`"${String(args.code)}" is not a valid course code.`)
   }
   return value
 }

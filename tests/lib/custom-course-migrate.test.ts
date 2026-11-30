@@ -32,7 +32,7 @@ describe("normalizeCustomCourse", () => {
     expect(normalized.selectedIndexId).toBe(normalized.indexes[0].id)
   })
 
-  it("leaves an already-migrated course's indexes untouched", () => {
+  it("leaves an already-migrated course's sections untouched", () => {
     const course: CustomCourse = {
       id: "c1",
       name: "Gym",

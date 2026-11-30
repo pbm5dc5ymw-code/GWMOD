@@ -97,7 +97,7 @@ export const ModuleCardDetail = ({
             {highlightText(code, searchTerm)}
           </span>
           {moduleData.au && (
-            <span className="shrink-0">· {moduleData.au} AU</span>
+            <span className="shrink-0">· {moduleData.au} credits</span>
           )}
           {faculty && <span className="truncate">· {faculty}</span>}
         </div>
@@ -186,7 +186,7 @@ export const ModuleListRow = ({
         </div>
 
         <span className="text-muted-foreground hidden shrink-0 text-xs sm:block">
-          {moduleData.au && `${moduleData.au} AU`}
+          {moduleData.au && `${moduleData.au} credits`}
         </span>
 
         <span className="text-muted-foreground hidden w-10 shrink-0 text-right text-xs sm:block">

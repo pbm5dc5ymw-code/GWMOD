@@ -33,7 +33,7 @@ const MobileTimetableModifierButton = ({ hidden = false }: Props) => {
             everywhere else (Plan switcher, Pick indexes, ...). */}
         <Button className="ring-primary/30 fixed inset-x-4 bottom-4 z-30 h-14 gap-2 text-base font-semibold shadow-xl ring-4">
           <ListPlus className="size-4" />
-          Add mods
+          Add courses
         </Button>
       </DrawerTrigger>
 
@@ -43,7 +43,7 @@ const MobileTimetableModifierButton = ({ hidden = false }: Props) => {
       <DrawerContent className="border-primary h-[calc(100svh-6rem)] overflow-hidden p-2 !duration-150 focus:outline-none data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[calc(100svh-6rem)] data-[vaul-drawer-direction=bottom]:rounded-t-3xl data-[vaul-drawer-direction=bottom]:border-4 data-[vaul-drawer-direction=bottom]:border-b-0">
         <DrawerTitle className="sr-only">Timetable modifier</DrawerTitle>
         <DrawerDescription className="sr-only">
-          Add, remove, and change timetable module indexes.
+          Add, remove, and change timetable course sections.
         </DrawerDescription>
 
         <div className="min-h-0 flex-1 overflow-y-auto">

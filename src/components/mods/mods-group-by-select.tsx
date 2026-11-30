@@ -14,7 +14,7 @@ import {
 const GROUP_BY_OPTIONS: { value: ModsGroupBy; label: string }[] = [
   { value: "none", label: "None" },
   { value: "level", label: "Level" },
-  { value: "au", label: "AUs" },
+  { value: "au", label: "Credits" },
   { value: "faculty", label: "School" },
   { value: "type", label: "Type" }
 ]

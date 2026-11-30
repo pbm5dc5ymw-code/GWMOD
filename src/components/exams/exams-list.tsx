@@ -385,7 +385,7 @@ export default function ExamsList({ exams }: Props) {
         <div className="relative flex-1">
           <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
-            placeholder="Search by module code or name"
+            placeholder="Search by course code or name"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"

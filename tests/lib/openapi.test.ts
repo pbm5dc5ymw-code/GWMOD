@@ -29,7 +29,7 @@ describe("openapi", () => {
     expect(JSON.stringify(spec)).not.toMatch(/\b\d+ requests\b/)
   })
 
-  it("documents every module API status", () => {
+  it("documents every course API status", () => {
     const responses = spec.paths["/api/modules/{code}"].get.responses
     expect(Object.keys(responses).sort()).toEqual([
       "200",

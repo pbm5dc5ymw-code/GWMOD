@@ -11,12 +11,12 @@ const STEPS = [
   {
     q: "What is SC1004?",
     tool: "get_module",
-    a: "Linear Algebra for Computing, 4 AU, CSC. Linear algebra and complex numbers for machine learning, computer graphics and data science…"
+    a: "Linear Algebra for Computing, 4 credits, CSC. Linear algebra and complex numbers for machine learning, computer graphics and data science…"
   },
   {
-    q: "What indexes does it have?",
+    q: "What sections does it have?",
     tool: "get_module_indexes",
-    a: "3 indexes this semester. Index 10052: lecture Wed 0930-1120 and Mon 1230-1320 in LT3, tutorial Mon 1630-1720 in TR+19…"
+    a: "3 sections this semester. Section 10052: lecture Wed 0930-1120 and Mon 1230-1320 in LT3, tutorial Mon 1630-1720 in TR+19…"
   },
   {
     q: "When is the exam?",
@@ -132,7 +132,7 @@ const AssistantPreview = ({ compact = false }: { compact?: boolean }) => {
       <div className="bg-muted flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <span className="flex h-5 items-center">
           {typed === null ? (
-            <span className="text-muted-foreground">Ask about GW modules</span>
+            <span className="text-muted-foreground">Ask about GW courses</span>
           ) : (
             <>
               {typed}

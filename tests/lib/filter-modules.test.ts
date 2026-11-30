@@ -39,13 +39,13 @@ describe("getGroupKey / getGroupLabel", () => {
     )
   })
 
-  it("falls back to OTHER when a module has no categories", () => {
+  it("falls back to OTHER when a course has no categories", () => {
     expect(getGroupKey(mod({ categories: [] }), "type")).toBe("OTHER")
   })
 })
 
 describe("groupModules", () => {
-  it("buckets modules and sorts level groups numerically", () => {
+  it("buckets courses and sorts level groups numerically", () => {
     const modules = [
       mod({ code: "CZ1001" }),
       mod({ code: "CZ2001" }),
@@ -77,7 +77,7 @@ describe("parseFilterList", () => {
 })
 
 describe("filterModules", () => {
-  it("filters to current-semester modules only", () => {
+  it("filters to current-semester courses only", () => {
     const modules = [
       mod({ code: "A", isCurrentSemester: true }),
       mod({ code: "B", isCurrentSemester: false })
@@ -96,7 +96,7 @@ describe("filterModules", () => {
     expect(result.map((m) => m.code)).toEqual(["B"])
   })
 
-  it("filters by module type/faculty/level", () => {
+  it("filters by course type/faculty/level", () => {
     const modules = [
       mod({ code: "CZ2001", categories: ["CORE"], faculty: "CSC" }),
       mod({ code: "EE2001", categories: ["GERP"], faculty: "EEE" })
@@ -153,7 +153,7 @@ describe("filterModules", () => {
     expect(result.map((m) => m.code)).toEqual(["CZ2001"])
   })
 
-  it("filters by allowed days, requiring every slot of an index to be on an allowed day", () => {
+  it("filters by allowed days, requiring every slot of a section to be on an allowed day", () => {
     const modules = [mod({ code: "A" }), mod({ code: "B" })]
     const indexes = {
       A: { A1: [{ day: 1 }, { day: 3 }] },
@@ -167,7 +167,7 @@ describe("filterModules", () => {
     expect(result.map((m) => m.code)).toEqual(["A"])
   })
 
-  it("keeps a module with no index data when a day/time filter is active", () => {
+  it("keeps a course with no section data when a day/time filter is active", () => {
     const modules = [mod({ code: "A" })]
     const result = filterModules(modules, {
       ...baseOpts,
@@ -177,7 +177,7 @@ describe("filterModules", () => {
     expect(result.map((m) => m.code)).toEqual(["A"])
   })
 
-  it("filters by time window, requiring every slot of an index to fit inside it", () => {
+  it("filters by time window, requiring every slot of a section to fit inside it", () => {
     const modules = [mod({ code: "A" }), mod({ code: "B" })]
     const indexes = {
       A: { A1: [{ time: "0900-1000" }] },

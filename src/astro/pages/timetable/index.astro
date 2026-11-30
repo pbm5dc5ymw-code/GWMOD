@@ -31,18 +31,18 @@ const counts = await getSemesterCounts(year, semester)
 
 const STEPS = [
   {
-    title: "Add your modules",
-    body: "Search by code or title, or paste a list of module codes to import them in one step.",
+    title: "Add your courses",
+    body: "Search by code or title, or paste a list of course codes to import them in one step.",
     Icon: Search
   },
   {
-    title: "Pick your indexes",
-    body: `Compare ${formatCount(counts.indexes)} class indexes across ${formatCount(counts.modules)} modules. Tap a class to try another index. Clashes are flagged as soon as they appear.`,
+    title: "Pick your sections",
+    body: `Compare ${formatCount(counts.indexes)} class sections across ${formatCount(counts.modules)} courses. Tap a class to try another section. Clashes are flagged as soon as they appear.`,
     Icon: ListChecks
   },
   {
     title: "Lock what you want",
-    body: "Lock the indexes you have already settled on, so generating a plan keeps them.",
+    body: "Lock the sections you have already settled on, so generating a plan keeps them.",
     Icon: Lock
   },
   {
@@ -52,7 +52,7 @@ const STEPS = [
   },
   {
     title: "Add your own blocks",
-    body: "Block out CCA, gym, work or outside classes as custom blocks, and see any clash with your modules.",
+    body: "Block out CCA, gym, work or outside classes as custom blocks, and see any clash with your courses.",
     Icon: CalendarPlus
   },
   {
@@ -62,7 +62,7 @@ const STEPS = [
   },
   {
     title: "Check exam dates",
-    body: "The module table under your timetable lists each module's AU and exam date and time, with your total AUs.",
+    body: "The course table under your timetable lists each course's credits and exam date and time, with your total credits.",
     Icon: GraduationCap
   },
   {
@@ -80,15 +80,15 @@ const STEPS = [
 const GUIDES = [
   {
     href: "/articles/how-to-plan-for-modules",
-    title: "How to Plan GW Modules Before STARS Opens",
+    title: "How to Plan GW Courses Before GWeb Opens",
     description:
-      "Step-by-step workflow for building your semester plan, from mapping AU requirements to locking in lab indexes before bidding opens."
+      "Step-by-step workflow for building your semester plan, from mapping credits requirements to locking in lab sections before bidding opens."
   },
   {
     href: "/articles/ntu-stars-guide",
-    title: "GW STARS: How the Registration System Works",
+    title: "GWeb: How the Registration System Works",
     description:
-      "What happens in each STARS round, how to prepare your shortlist, and what to do when your first choice fills up."
+      "What happens in each GWeb round, how to prepare your shortlist, and what to do when your first choice fills up."
   },
   {
     href: "/calendar",
@@ -106,7 +106,7 @@ const GUIDES = [
     href: "/articles/ntu-timetable-planner-guide",
     title: "GW Timetable Planner Guide",
     description:
-      "How to use GWMods to search modules, compare indexes, detect clashes, and export your schedule to calendar."
+      "How to use GWMods to search courses, compare sections, detect clashes, and export your schedule to calendar."
   }
 ]
 ---
@@ -141,7 +141,7 @@ const GUIDES = [
       <p class="max-w-2xl text-sm leading-relaxed text-pretty">
         A free timetable planner for George Washington University students.
         Build your plan, check it for clashes, and see how it plays out on
-        campus before STARS registration opens.
+        campus before GW registration opens.
       </p>
     </div>
 
@@ -184,7 +184,7 @@ const GUIDES = [
       Timetables are stored in your browser, so no account is needed and your
       plan stays on your device. GWMods is independent and is not affiliated
       with GW. It does not perform registration, so you still register through
-      STARS.
+      GWeb.
     </p>
   </section>
 
@@ -192,9 +192,9 @@ const GUIDES = [
     <div class="space-y-1">
       <SectionHeading id="timetable-guides"> Planning guides </SectionHeading>
       <p class="text-muted-foreground text-sm">
-        {LATEST_SEMESTER_LABEL} · {formatCount(counts.modules)} modules · {
+        {LATEST_SEMESTER_LABEL} · {formatCount(counts.modules)} courses · {
           formatCount(counts.indexes)
-        } class indexes
+        } class sections
       </p>
     </div>
 

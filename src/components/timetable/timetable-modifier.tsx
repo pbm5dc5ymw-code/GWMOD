@@ -87,8 +87,8 @@ const ModuleRow = ({
               )}
               aria-label={
                 remarkScope === "module"
-                  ? "Has a note (all indexes)"
-                  : "Has a note (this index)"
+                  ? "Has a note (all sections)"
+                  : "Has a note (this section)"
               }
             />
           )}
@@ -235,15 +235,15 @@ const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
                 className={cn(triggerClass, horizontal && fixedTrigger)}
                 tabIndex={horizontal ? -1 : undefined}>
                 <span className="inline-flex items-center">
-                  Registered modules
+                  Registered courses
                   {count > 0 && (
                     <span className="text-muted-foreground ml-1.5 text-xs font-normal tabular-nums">
                       {count}
                     </span>
                   )}
-                  <InfoTip title="Registered modules">
-                    The modules in this plan. Click one to see its indexes and
-                    change it. The eye hides a module from the grid and the map
+                  <InfoTip title="Registered courses">
+                    The courses in this plan. Click one to see its sections and
+                    change it. The eye hides a course from the grid and the map
                     without removing it.
                   </InfoTip>
                 </span>
@@ -268,7 +268,7 @@ const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
 
                 {count === 0 && (
                   <p className="text-muted-foreground px-4 py-2 text-center text-sm">
-                    Add modules using the search above.
+                    Add courses using the search above.
                   </p>
                 )}
               </AccordionContent>
@@ -308,7 +308,7 @@ const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
                   Generate timetable
                   <InfoTip title="Generate timetable">
                     Set your preferences, then build clash-free combinations
-                    from your modules.
+                    from your courses.
                   </InfoTip>
                 </span>
               </AccordionTrigger>

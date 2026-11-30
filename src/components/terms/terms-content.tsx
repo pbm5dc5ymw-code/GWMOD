@@ -26,7 +26,7 @@ const TermsContent = () => {
 
         <p>
           GWMods is a free, open-source tool for planning GW timetables and
-          browsing module, index and exam data. You may use it for personal,
+          browsing course, section and exam data. You may use it for personal,
           non-commercial planning. Do not misuse it: do not attempt to disrupt
           it, overload it, scrape it beyond the documented public API, open data
           files and MCP server, or bypass its rate limits. The MCP server is
@@ -42,7 +42,7 @@ const TermsContent = () => {
           GWMods is an independent project. It is not affiliated with, endorsed
           by or operated by George Washington University. Course data comes from
           public GW sources and may be late, incomplete or wrong. Always confirm
-          class indexes, timings, venues, exam details and graduation
+          class sections, timings, venues, exam details and graduation
           requirements with official GW systems before you register or rely on
           them.
         </p>
@@ -92,7 +92,7 @@ const TermsContent = () => {
             rel="noopener noreferrer">
             GitHub
           </TextLink>{" "}
-          under the licence in its repository. Module and exam data is
+          under the licence in its repository. Course and exam data is
           GW&apos;s; we present it for convenience. Articles and site design
           remain with their authors unless stated otherwise.
         </p>

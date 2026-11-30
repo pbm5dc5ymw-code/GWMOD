@@ -257,7 +257,7 @@ describe("protocol", () => {
     expect(res.status).toBe(200)
     const msg = await message(res)
     expect(msg.result.isError).toBe(true)
-    expect(msg.result.content[0].text).toMatch(/No module ZZ9999/)
+    expect(msg.result.content[0].text).toMatch(/No course ZZ9999/)
   })
 
   it("rejects arguments the schema does not allow", async () => {

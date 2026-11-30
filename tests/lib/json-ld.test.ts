@@ -40,7 +40,7 @@ describe("builders", () => {
     })
   })
 
-  it("preserves whole and fractional academic units in the supported types", () => {
+  it("preserves whole and fractional credits in the supported types", () => {
     const course = {
       code: "SC1004",
       title: "Linear Algebra for Computing",
@@ -51,7 +51,7 @@ describe("builders", () => {
       {
         "@type": "QuantitativeValue",
         value: 1.5,
-        unitText: "Academic units"
+        unitText: "Credits"
       }
     )
     expect(courseJsonLd({ ...course, credits: "" })).not.toHaveProperty(
