@@ -33,8 +33,8 @@ describe("semesterOf", () => {
   })
 
   it("accepts a listed older semester", () => {
-    expect(semesterOf({ year: "2025", semester: "1" })).toMatchObject({
-      year: "2025",
+    expect(semesterOf({ year: "2026", semester: "1" })).toMatchObject({
+      year: "2026",
       semester: "1",
       isLatest: false
     })

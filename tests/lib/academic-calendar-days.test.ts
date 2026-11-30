@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { getSemesterCalendar } from "@/lib/academic-calendar"
 import { getAllAcademicYearCalendars } from "@/lib/academic-calendar"
@@ -10,6 +10,12 @@ import {
   semesterWeeks,
   weekLabel
 } from "@/lib/academic-calendar-days"
+
+// The calendar code was written against NTU's academic calendar. GW's isn't
+// scraped yet (src/data/api/calendar.json is empty), so test against NTU's.
+vi.mock("@/data/api/calendar.json", async () => ({
+  default: (await import("../fixtures/ntu-academic-calendar.json")).default
+}))
 
 const s1 = getSemesterCalendar("2026;1")!
 const ay2026 = getAllAcademicYearCalendars().find(

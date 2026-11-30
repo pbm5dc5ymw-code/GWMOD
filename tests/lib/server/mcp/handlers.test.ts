@@ -88,7 +88,7 @@ describe("get_module_indexes", () => {
     const { handlers } = setup()
     const result = await handlers.get_module_indexes({
       code: "AB1000",
-      year: "2025",
+      year: "2026",
       semester: "1"
     })
     expect(result.indexes[0].index).toBe("20001")
@@ -153,7 +153,7 @@ describe("get_exam and list_exams", () => {
 
   it("treats a semester with no exam file as empty", async () => {
     const { handlers } = setup()
-    const result = await handlers.list_exams({ year: "2025", semester: "1" })
+    const result = await handlers.list_exams({ year: "2026", semester: "1" })
     expect(result).toMatchObject({ total: 0, exams: [] })
   })
 })

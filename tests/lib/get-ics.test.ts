@@ -2,6 +2,12 @@ import { describe, expect, it, vi } from "vitest"
 
 import { getIcs } from "@/lib/get-ics"
 
+// The calendar code was written against NTU's academic calendar. GW's isn't
+// scraped yet (src/data/api/calendar.json is empty), so test against NTU's.
+vi.mock("@/data/api/calendar.json", async () => ({
+  default: (await import("../fixtures/ntu-academic-calendar.json")).default
+}))
+
 // Pin the semester so the expected dates do not move when new data ships.
 vi.mock("@/lib/semesters", () => ({
   latestYear: "2026",
