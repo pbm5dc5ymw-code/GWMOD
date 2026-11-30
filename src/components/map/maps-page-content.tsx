@@ -79,22 +79,17 @@ if (typeof window !== "undefined") loadVenueData()
 const isLectureTheatre = (p: PickerPlace) =>
   p.kind === "venue" && /(^|-)LT\d*[A-Z]?$/.test(p.name)
 
-const BROWSE: { key: string; label: string }[] = [
-  { key: "lt", label: "Lecture theatres" },
-  ...(
-    [
-      "hall",
-      "food",
-      "study",
-      "transport",
-      "parking",
-      "sports",
-      "exam",
-      "toilet",
-      "services"
-    ] as const
-  ).map((key) => ({ key, label: CATEGORIES[key].label }))
-]
+const BROWSE: { key: string; label: string }[] = (
+  [
+    "hall",
+    "food",
+    "study",
+    "transport",
+    "sports",
+    "services",
+    "parking"
+  ] as const
+).map((key) => ({ key, label: CATEGORIES[key].label }))
 
 const placeIcon = (p: PickerPlace): string =>
   p.kind === "building"
@@ -807,11 +802,11 @@ const MapsPageContent = () => {
   return (
     <div className="space-y-4">
       <Header
-        title="Campus map"
+        title="Foggy Bottom campus map"
         subtitle={
           <span className="hidden sm:inline">
-            Find any lecture theatre, tutorial room, hall or canteen, see which
-            level it is on, and get the walk there.
+            Find any classroom from your timetable, a library, food or the
+            Metro, and get the walk there.
           </span>
         }
       />
@@ -1170,7 +1165,7 @@ const SearchPill = ({
                         All {categoryHit.label.toLowerCase()}
                       </span>
                       <span className="text-muted-foreground block text-xs">
-                        {categoryHit.count} places, browse by level
+                        {categoryHit.count} places
                       </span>
                     </span>
                   </CommandItem>
@@ -1624,11 +1619,11 @@ const ExplorePanel = ({
 
 /** Walks students make most, as building names in the map data. */
 const POPULAR_WALKS = [
-  ["North Spine", "South Spine"],
-  ["North Spine", "The Arc (Learning Hub North)"],
-  ["South Spine", "Nanyang Business School (S3)"],
-  ["North Spine", "Sports & Recreation Centre (SRC)"],
-  ["South Spine", "Student Services Centre (SSC)"]
+  ["Funger Hall", "Science and Engineering Hall"],
+  ["Gelman Library", "Phillips Hall"],
+  ["1957 E Street", "Duques Hall"],
+  ["University Student Center", "Tompkins Hall"],
+  ["James Monroe Hall", "Milken Institute School of Public Health Building"]
 ] as const
 
 /** "Nanyang Business School (S3)" -> "Nanyang Business School". */
@@ -1852,6 +1847,7 @@ const PlacePanel = ({
 
       <div className="flex flex-wrap gap-1.5">
         {place.kind !== "building" &&
+          data.levels.length > 1 &&
           (place.z !== 0 ? (
             <Pill active={level === place.z} onClick={() => onLevel(place.z)}>
               {levelLabel(data, place.z)}
@@ -1866,7 +1862,7 @@ const PlacePanel = ({
             {building.short}
           </Pill>
         )}
-        {venue?.code && <Pill>{venue.code}</Pill>}
+        {venue?.code && venue.code !== place.name && <Pill>{venue.code}</Pill>}
       </div>
 
       <div className="flex gap-2">
@@ -2109,8 +2105,9 @@ const Route = ({
       </ol>
 
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Walking time is an estimate at an easy pace and includes stairs and
-        lifts. Allow extra at busy class changes.
+        Walking time is an estimate at an easy pace along streets and paths,
+        door to door between building centres. Allow extra at busy class
+        changes.
       </p>
     </div>
   )

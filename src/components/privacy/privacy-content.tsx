@@ -95,6 +95,26 @@ const PrivacyContent = () => {
         </p>
 
         <SectionHeading as="h3" className="mt-4">
+          Campus map
+        </SectionHeading>
+
+        <p>
+          The campus map and the walking times between your classes are worked
+          out in your browser from data served by our own site, so your
+          timetable is not sent anywhere. The map does not use your
+          device&apos;s location. If you switch to the Satellite or Hybrid view,
+          the photos load directly from Esri&apos;s servers, so Esri receives
+          your IP address and the part of the map you are viewing. See{" "}
+          <TextLink
+            href="https://www.esri.com/en-us/privacy/overview"
+            rel="external nofollow noopener"
+            target="_blank">
+            Esri&apos;s Privacy Statement
+          </TextLink>
+          .
+        </p>
+
+        <SectionHeading as="h3" className="mt-4">
           Public API, open data and MCP server
         </SectionHeading>
 
@@ -178,6 +198,10 @@ const PrivacyContent = () => {
           <li>
             <strong>Resend</strong> delivers feedback emails, when the feedback
             form is enabled.
+          </li>
+          <li>
+            <strong>Esri</strong> serves satellite photos, only when you choose
+            the Satellite or Hybrid map view.
           </li>
         </ul>
 

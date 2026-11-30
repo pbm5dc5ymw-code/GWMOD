@@ -1,0 +1,698 @@
+"""
+gw_venues.py
+============
+
+Builds the Foggy Bottom campus map: GW buildings, a pin for every room in the
+schedule, nearby places, background streets and greens, and precomputed walks
+between every pair of buildings. Mount Vernon and the Virginia campus are left
+out for now; classes there show as "not on the map".
+
+Sources (public, no key):
+  - GW building list       https://explore.gwu.edu/buildings  (code, name, address)
+  - OpenStreetMap (ODbL)   building outlines, streets and footpaths, places,
+                           downloaded in tiles from the OpenStreetMap API
+                           (credit shown on the map)
+
+Writes src/data/venues/:
+  venues.json   size/origin, one level, buildings, venues (keyed by the exact
+                venue string in the schedule, e.g. "FNGR 222"), landmarks
+  terrain.json  greens, pitches, roads, paths and other buildings (background)
+  walks.json    shortest walking route between every pair of GW buildings
+
+Usage:
+    python scraper/gw/gw_venues.py              # use cached downloads
+    python scraper/gw/gw_venues.py --refresh    # re-download everything
+"""
+
+from __future__ import annotations
+
+import argparse
+import heapq
+import html
+import json
+import math
+import re
+import sys
+import time
+import unicodedata
+import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = Path(__file__).resolve().parent / "cache"
+OUT = ROOT / "src" / "data" / "venues"
+API = ROOT / "src" / "data" / "api"
+USER_AGENT = "GWMods campus map (unofficial student project)"
+
+# Foggy Bottom, with room for the streets around it and the Flagg Building on 17th St.
+LAT0, LAT1 = 38.8925, 38.9045  # south, north
+LON0, LON1 = -77.0560, -77.0375  # west, east
+M_PER_LAT = 111_132.0
+M_PER_LON = 111_320.0 * math.cos(math.radians((LAT0 + LAT1) / 2))
+
+OSM_API = "https://api.openstreetmap.org/api/0.6/map"
+# Streets reach a little past the box, so walks along its edge still route.
+WIDE = (LAT0 - 0.001, LON0 - 0.0015, LAT1 + 0.001, LON1 + 0.0015)
+TILES = (4, 3)  # columns x rows: each tile stays well under the API's 50,000-node cap
+
+# Buildings on the Foggy Bottom campus that classes use but GW's list leaves
+# out: {code: (name, street address)}. Empty while GW's list covers them all.
+EXTRA_BUILDINGS: dict[str, tuple[str, str]] = {}
+
+# GW buildings that OpenStreetMap maps as part of a larger building, by the
+# OSM building's name. Phillips, Rome and Smith Hall form the Academic Center.
+OSM_NAME_HINTS = {
+    "PHIL": "academic center",
+    "ROME": "academic center",
+    "SMTH": "academic center",
+}
+
+# Venue text that is not a place.
+NOT_A_PLACE = re.compile(r"^(TBA|ON ?LINE|SEE DEPT|SEE INSTR|REMOTE|OFF CAMPUS|ARR)\b", re.I)
+
+WALK_SPEED = 1.25  # metres per second, an unhurried walk between classes
+WALKABLE = {
+    "footway", "path", "pedestrian", "steps", "living_street", "residential",
+    "service", "unclassified", "tertiary", "tertiary_link", "secondary",
+    "secondary_link", "primary", "primary_link", "corridor", "cycleway", "track",
+}
+ROAD_CLASS = {
+    "primary": "major", "primary_link": "major", "secondary": "major",
+    "secondary_link": "major", "tertiary": "major", "tertiary_link": "major",
+    "trunk": "major", "trunk_link": "major", "motorway": "major", "motorway_link": "major",
+    "unclassified": "minor", "residential": "minor", "service": "minor", "living_street": "minor",
+    "pedestrian": "path", "footway": "path", "path": "path", "steps": "path", "cycleway": "path",
+}
+
+
+# ---------------------------------------------------------------------------
+# geometry
+# ---------------------------------------------------------------------------
+
+
+def to_m(lon: float, lat: float) -> tuple[float, float]:
+    return ((lon - LON0) * M_PER_LON, (LAT1 - lat) * M_PER_LAT)
+
+
+def to_lonlat(x: float, y: float) -> tuple[float, float]:
+    return (LON0 + x / M_PER_LON, LAT1 - y / M_PER_LAT)
+
+
+def dist_ll(a: tuple[float, float], b: tuple[float, float]) -> float:
+    ax, ay = to_m(*a)
+    bx, by = to_m(*b)
+    return math.hypot(ax - bx, ay - by)
+
+
+def simplify(pts: list[tuple[float, float]], tol: float) -> list[tuple[float, float]]:
+    """Douglas-Peucker in map metres."""
+    if len(pts) < 3:
+        return pts
+
+    def perp(p, a, b):
+        (px, py), (ax, ay), (bx, by) = p, a, b
+        dx, dy = bx - ax, by - ay
+        if dx == dy == 0:
+            return math.hypot(px - ax, py - ay)
+        t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+        return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        i, j = stack.pop()
+        best, idx = 0.0, None
+        for k in range(i + 1, j):
+            d = perp(pts[k], pts[i], pts[j])
+            if d > best:
+                best, idx = d, k
+        if idx is not None and best > tol:
+            keep[idx] = True
+            stack += [(i, idx), (idx, j)]
+    return [p for p, k in zip(pts, keep) if k]
+
+
+def flat(pts: list[tuple[float, float]]) -> list[float]:
+    return [round(c, 1) for p in pts for c in p]
+
+
+def point_in(poly: list[tuple[float, float]], x: float, y: float) -> bool:
+    hit = False
+    for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+            hit = not hit
+    return hit
+
+
+def centre(ring: list[tuple[float, float]]) -> tuple[float, float]:
+    """Area centroid of a ring in metres (falls back to the vertex mean)."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+        f = x0 * y1 - x1 * y0
+        a += f
+        cx += (x0 + x1) * f
+        cy += (y0 + y1) * f
+    if abs(a) < 1e-6:
+        return (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
+    return (cx / (3 * a), cy / (3 * a))
+
+
+# ---------------------------------------------------------------------------
+# fetching (cached)
+# ---------------------------------------------------------------------------
+
+
+def cached(name: str, refresh: bool, fetch) -> str:
+    path = CACHE / name
+    if path.exists() and not refresh:
+        return path.read_text(encoding="utf-8")
+    text = fetch()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return text
+
+
+def fetch_gw_list() -> str:
+    r = requests.get("https://explore.gwu.edu/buildings", headers={"User-Agent": USER_AGENT}, timeout=60)
+    r.raise_for_status()
+    return r.text
+
+
+def fetch_tile(south: float, west: float, north: float, east: float) -> str:
+    url = f"{OSM_API}?bbox={west:.5f},{south:.5f},{east:.5f},{north:.5f}"
+    for attempt in range(4):
+        try:
+            r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=120)
+            if r.ok and "<osm" in r.text[:400]:
+                return r.text
+            print(f"  {url}: {r.status_code}", file=sys.stderr)
+        except requests.RequestException as e:
+            print(f"  {url}: {str(e)[:80]}", file=sys.stderr)
+        time.sleep(5 * (attempt + 1))
+    sys.exit("OpenStreetMap is unreachable; try again later")
+
+
+def load_osm(refresh: bool) -> dict[str, list[dict]]:
+    """Download the area in tiles from the OpenStreetMap API (cached), merge
+    them, and split the result into the groups the map uses. Elements have the
+    same shape as Overpass "out body geom" output."""
+    nodes: dict[int, dict] = {}
+    ways: dict[int, dict] = {}
+    rels: dict[int, dict] = {}
+    s0, w0, n0, e0 = WIDE
+    cols, rows = TILES
+    for i in range(cols):
+        for j in range(rows):
+            west = w0 + (e0 - w0) * i / cols
+            east = w0 + (e0 - w0) * (i + 1) / cols
+            south = s0 + (n0 - s0) * j / rows
+            north = s0 + (n0 - s0) * (j + 1) / rows
+            text = cached(f"osm_tile_{i}_{j}.osm", refresh, lambda a=(south, west, north, east): fetch_tile(*a))
+            root = ET.fromstring(text)
+            for el in root:
+                tags = {t.get("k"): t.get("v") for t in el.findall("tag")}
+                eid = int(el.get("id", 0))
+                if el.tag == "node":
+                    nodes[eid] = {"type": "node", "id": eid, "lat": float(el.get("lat")),
+                                  "lon": float(el.get("lon")), "tags": tags}
+                elif el.tag == "way":
+                    ways[eid] = {"type": "way", "id": eid, "tags": tags,
+                                 "nodes": [int(nd.get("ref")) for nd in el.findall("nd")]}
+                elif el.tag == "relation":
+                    rels[eid] = {"type": "relation", "id": eid, "tags": tags,
+                                 "members": [{"type": m.get("type"), "ref": int(m.get("ref")),
+                                              "role": m.get("role")} for m in el.findall("member")]}
+    for w in ways.values():
+        w["geometry"] = [{"lat": nodes[n]["lat"], "lon": nodes[n]["lon"]} for n in w["nodes"] if n in nodes]
+        if len(w["geometry"]) != len(w["nodes"]):
+            w["nodes"] = [n for n in w["nodes"] if n in nodes]
+    for r in rels.values():
+        for m in r["members"]:
+            if m["type"] == "way" and m["ref"] in ways:
+                m["geometry"] = ways[m["ref"]]["geometry"]
+
+    def in_box(e: dict) -> bool:
+        pts = e.get("geometry") or [g for m in e.get("members", []) for g in m.get("geometry", [])]
+        if e["type"] == "node":
+            pts = [e]
+        return any(LAT0 <= p["lat"] <= LAT1 and LON0 <= p["lon"] <= LON1 for p in pts)
+
+    def has(e: dict, key: str, values: set[str] | None = None) -> bool:
+        v = e["tags"].get(key)
+        return v is not None and (values is None or v in values)
+
+    every = list(ways.values()) + list(rels.values())
+    return {
+        "buildings": [e for e in every if has(e, "building") and in_box(e)],
+        "highways": [w for w in ways.values() if has(w, "highway")],
+        "pois": [n for n in nodes.values() if n["tags"] and in_box(n) and (
+            has(n, "amenity", {"cafe", "restaurant", "fast_food", "library", "atm", "bank", "pharmacy", "food_court"})
+            or has(n, "railway", {"station", "subway_entrance"}) or has(n, "highway", {"bus_stop"})
+            or has(n, "leisure", {"fitness_centre", "sports_centre"}))],
+        "areas": [w for w in ways.values() if in_box(w) and (
+            has(w, "leisure", {"park", "pitch", "garden"}) or has(w, "landuse", {"grass"})
+            or has(w, "amenity", {"parking"}))],
+    }
+
+
+# ---------------------------------------------------------------------------
+# GW buildings
+# ---------------------------------------------------------------------------
+
+
+def parse_gw_list(page: str) -> dict[str, dict]:
+    """{code: {name, address, lon, lat}} from GW's building list."""
+    soup = BeautifulSoup(page, "html.parser")
+    out = {}
+    for h3 in soup.find_all("h3"):
+        span = h3.find("span", class_="testimonial-light")
+        if not span:
+            continue
+        code = span.get_text(" ", strip=True).strip("() ").replace("\xa0", " ")
+        name = " ".join(h3.get_text(" ", strip=True).replace(span.get_text(" ", strip=True), "").split())
+        p = h3.find_next_sibling("p")
+        address, lon, lat = "", None, None
+        if p and p.find("a"):
+            a = p.find("a")
+            address = " ".join(a.get_text(" ", strip=True).split())
+            m = re.search(r"@(-?\d+\.\d+),(-?\d+\.\d+)", a.get("href", ""))
+            m2 = re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", a.get("href", ""))
+            if m2:
+                lat, lon = float(m2.group(1)), float(m2.group(2))
+            elif m:
+                lat, lon = float(m.group(1)), float(m.group(2))
+        out[code] = {"code": code, "name": html.unescape(name), "address": address, "lon": lon, "lat": lat}
+    return out
+
+
+STREET_WORDS = {"st": "street", "nw": "northwest", "ne": "northeast", "sw": "southwest",
+                "se": "southeast", "ave": "avenue", "av": "avenue", "rd": "road"}
+
+
+def norm_address(a: str) -> str:
+    words = re.sub(r"[^a-z0-9 ]", " ", re.sub(r"\(eye\)", "", a.lower())).split()
+    return " ".join(STREET_WORDS.get(w, w) for w in words)
+
+
+def norm_name(n: str) -> str:
+    """Lower case, no accents ("Duquès" -> "duques"), "&" -> "and"."""
+    n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode()
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", n.lower().replace("&", "and")).split())
+
+
+# ---------------------------------------------------------------------------
+# OSM shapes
+# ---------------------------------------------------------------------------
+
+
+def join_segments(parts: list[list[dict]]) -> list[list[dict]]:
+    """Join a multipolygon's open outer pieces end to end into closed rings."""
+    key = lambda p: (p["lat"], p["lon"])  # noqa: E731
+    rings, open_parts = [], [list(p) for p in parts if p]
+    while open_parts:
+        cur = open_parts.pop()
+        while key(cur[0]) != key(cur[-1]):
+            for i, nxt in enumerate(open_parts):
+                if key(nxt[0]) == key(cur[-1]):
+                    cur += nxt[1:]
+                elif key(nxt[-1]) == key(cur[-1]):
+                    cur += nxt[::-1][1:]
+                else:
+                    continue
+                open_parts.pop(i)
+                break
+            else:
+                break  # cannot close: drop it
+        if key(cur[0]) == key(cur[-1]):
+            rings.append(cur)
+    return rings
+
+
+def outer_rings(e: dict) -> list[list[tuple[float, float]]]:
+    if e["type"] == "way" and e.get("geometry"):
+        rings = [e["geometry"]]
+    elif e["type"] == "relation":
+        rings = join_segments([m["geometry"] for m in e.get("members", [])
+                               if m.get("role") == "outer" and m.get("geometry")])
+    else:
+        rings = []
+    out = []
+    for g in rings:
+        pts = [to_m(p["lon"], p["lat"]) for p in g]
+        if len(pts) >= 4 and pts[0] == pts[-1]:
+            out.append(pts[:-1])
+    return out
+
+
+def osm_address(tags: dict) -> str:
+    if "addr:housenumber" in tags and "addr:street" in tags:
+        return norm_address(f'{tags["addr:housenumber"]} {tags["addr:street"]}')
+    return ""
+
+
+def match_buildings(gw: dict[str, dict], osm_buildings: list[dict]):
+    shapes = []
+    for e in osm_buildings:
+        rings = outer_rings(e)
+        if rings:
+            tags = e.get("tags", {})
+            shapes.append({"id": e["id"], "tags": tags, "rings": rings,
+                           "name": norm_name(tags.get("name", "")), "addr": osm_address(tags)})
+
+    matched, unmatched = {}, []
+    for code, b in gw.items():
+        want = norm_name(b["name"])
+        addr = norm_address(b["address"])
+        cand = [s for s in shapes if s["name"] and (s["name"] == want or want in s["name"] or s["name"] in want)]
+        if not cand and code in OSM_NAME_HINTS:
+            cand = [s for s in shapes if s["name"] == OSM_NAME_HINTS[code]]
+        if not cand and addr:
+            same = [s for s in shapes if s["addr"] == addr]
+            if len(same) == 1:
+                cand = same
+        if not cand and b["lon"] is not None:
+            x, y = to_m(b["lon"], b["lat"])
+            cand = [s for s in shapes if any(point_in(r, x, y) for r in s["rings"])]
+        if cand:
+            best = max(cand, key=lambda s: sum(abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(r, r[1:] + r[:1]))) for r in s["rings"]))
+            matched[code] = best
+        else:
+            unmatched.append(code)
+    return matched, shapes, unmatched
+
+
+# ---------------------------------------------------------------------------
+# venues from the schedule
+# ---------------------------------------------------------------------------
+
+
+def schedule_venues() -> Counter:
+    """Each distinct meeting's venue string, counted."""
+    counts: Counter = Counter()
+    for path in sorted((API / "indexes").glob("*.json")):
+        seen = set()
+        for code, opts in json.loads(path.read_text()).items():
+            for slots in opts.values():
+                for s in slots:
+                    key = (code, s["group"], s["day"], s["time"], s["venue"])
+                    if key not in seen:
+                        seen.add(key)
+                        counts[s["venue"].strip()] += 1
+    return counts
+
+
+def resolve(venue: str, codes: list[str]) -> str | None:
+    """"SEH 1300 AND SEH 1400" -> "SEH"; None when no mapped building is named."""
+    for part in venue.split(" AND "):
+        part = part.strip()
+        if not part or NOT_A_PLACE.match(part):
+            continue
+        for code in codes:  # longest first, so "1957 E" wins over "1957"
+            if part == code or part.startswith(code + " "):
+                return code
+    return None
+
+
+# ---------------------------------------------------------------------------
+# walking network
+# ---------------------------------------------------------------------------
+
+
+def build_graph(highways: list[dict]):
+    coords: dict[int, tuple[float, float]] = {}
+    adj: dict[int, list[tuple[int, float]]] = defaultdict(list)
+    for w in highways:
+        tags = w.get("tags", {})
+        if tags.get("highway") not in WALKABLE or tags.get("foot") == "no" or tags.get("access") == "private":
+            continue
+        nodes, geom = w.get("nodes", []), w.get("geometry", [])
+        if len(nodes) != len(geom):
+            continue
+        for n, g in zip(nodes, geom):
+            coords[n] = (g["lon"], g["lat"])
+        for a, b in zip(nodes, nodes[1:]):
+            d = dist_ll(coords[a], coords[b])
+            adj[a].append((b, d))
+            adj[b].append((a, d))
+    return coords, adj
+
+
+def largest_component(adj) -> set[int]:
+    seen, best = set(), set()
+    for start in adj:
+        if start in seen:
+            continue
+        comp, stack = {start}, [start]
+        while stack:
+            n = stack.pop()
+            for m, _ in adj[n]:
+                if m not in comp:
+                    comp.add(m)
+                    stack.append(m)
+        seen |= comp
+        if len(comp) > len(best):
+            best = comp
+    return best
+
+
+def dijkstra(adj, src: int):
+    dist, prev = {src: 0.0}, {}
+    heap = [(0.0, src)]
+    while heap:
+        d, n = heapq.heappop(heap)
+        if d > dist[n]:
+            continue
+        for m, w in adj[n]:
+            nd = d + w
+            if nd < dist.get(m, math.inf):
+                dist[m] = nd
+                prev[m] = n
+                heapq.heappush(heap, (nd, m))
+    return dist, prev
+
+
+def ll_key(lon: float, lat: float) -> str:
+    return f"{json.dumps(lon)},{json.dumps(lat)}"
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+
+POI_CATEGORY = [
+    (lambda t: t.get("railway") in ("station", "subway_entrance"), "transport"),
+    (lambda t: t.get("highway") == "bus_stop", "transport"),
+    (lambda t: t.get("amenity") in ("cafe", "restaurant", "fast_food", "food_court"), "food"),
+    (lambda t: t.get("amenity") == "library", "study"),
+    (lambda t: t.get("leisure") in ("fitness_centre", "sports_centre"), "sports"),
+    (lambda t: t.get("amenity") in ("atm", "bank", "pharmacy"), "services"),
+    (lambda t: t.get("amenity") == "parking", "parking"),
+]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--refresh", action="store_true", help="re-download the GW list and OpenStreetMap data")
+    a = ap.parse_args()
+
+    gw = parse_gw_list(cached("gw_buildings.html", a.refresh, fetch_gw_list))
+    for code, (name, address) in EXTRA_BUILDINGS.items():
+        gw.setdefault(code, {"code": code, "name": name, "address": address, "lon": None, "lat": None})
+    osm = load_osm(a.refresh)
+
+    matched, shapes, unmatched = match_buildings(gw, osm["buildings"])
+    # Foggy Bottom only: drop matches whose outline is outside the box.
+    w, h = to_m(LON1, LAT0)
+    matched = {c: s for c, s in matched.items()
+               if all(0 <= x <= w and 0 <= y <= h for r in s["rings"] for x, y in r)}
+    print(f"GW buildings: {len(gw)} listed, {len(matched)} on the Foggy Bottom map")
+    off_map = sorted(c for c in gw if c not in matched)
+    print(f"  not on the map (other campuses or no outline): {', '.join(off_map)}")
+
+    # --- venues -----------------------------------------------------------
+    counts = schedule_venues()
+    codes = sorted(matched, key=len, reverse=True)
+    slots_by_code: Counter = Counter()
+    venues = {}
+    centres = {c: centre(max(s["rings"], key=len)) for c, s in matched.items()}
+    for venue, n in counts.items():
+        code = resolve(venue, codes)
+        if not code:
+            continue
+        x, y = centres[code]
+        lon, lat = to_lonlat(x, y)
+        venues[venue] = {
+            "poi": len(venues) + 1,
+            "code": venue,
+            "name": gw[code]["name"],  # shown under the room, e.g. "Tompkins Hall"
+            "b": matched[code]["id"],
+            "z": 0,
+            "floor": None,
+            "lon": round(lon, 6),
+            "lat": round(lat, 6),
+            "x": round(x, 1),
+            "y": round(y, 1),
+            "how": "exact",
+            "slots": n,
+        }
+        slots_by_code[code] += n
+    physical = {v: n for v, n in counts.items() if v and not NOT_A_PLACE.match(v)}
+    on_map = sum(n for v, n in physical.items() if v in venues)
+    total = sum(physical.values())
+    print(f"Class meetings with a room: {total}; on the map: {on_map} ({on_map / total:.0%})")
+    missing = Counter()
+    for v, n in physical.items():
+        if v not in venues:
+            missing[v.split(" AND ")[0].rsplit(" ", 1)[0]] += n
+    print("  most common buildings not on the map:", ", ".join(f"{b} ({n})" for b, n in missing.most_common(15)))
+
+    # --- buildings ----------------------------------------------------------
+    # Codes that share one OSM outline (the Academic Center) become one building.
+    by_shape: dict[int, list[str]] = defaultdict(list)
+    for code, s in matched.items():
+        by_shape[s["id"]].append(code)
+    buildings = []
+    for sid, cs in by_shape.items():
+        cs.sort(key=lambda c: -slots_by_code[c])
+        s = matched[cs[0]]
+        names = [gw[c]["name"] for c in cs]
+        if len(cs) == 1:
+            name = names[0]
+        elif any(c in OSM_NAME_HINTS for c in cs):  # "Academic Center (Phillips Hall, ...)"
+            name = f'{s["tags"].get("name", names[0])} ({", ".join(names)})'
+        else:  # "Ross Hall and Himmelfarb Library"
+            name = " and ".join(names)
+        buildings.append({
+            "id": sid,
+            "name": name,
+            "short": "/".join(cs),
+            "rings": [flat(simplify(r + r[:1], 0.6)[:-1]) for r in s["rings"]],
+            "levels": [0],
+            "slots": sum(slots_by_code[c] for c in cs),
+            "indoor": False,
+            "hall": len(cs) == 1 and "house" in names[0].lower() and not slots_by_code[cs[0]],
+        })
+    buildings.sort(key=lambda b: b["name"])
+    building_ids = {s["id"] for s in matched.values()}
+
+    # --- landmarks ----------------------------------------------------------
+    landmarks = []
+    for e in osm["pois"] + osm["areas"]:
+        tags = e.get("tags", {})
+        cat = next((c for test, c in POI_CATEGORY if test(tags)), None)
+        if not cat:
+            continue
+        if e["type"] == "node":
+            lon, lat = e["lon"], e["lat"]
+            x, y = to_m(lon, lat)
+        else:
+            rings = outer_rings(e)
+            if not rings:
+                continue
+            x, y = centre(rings[0])
+        name = tags.get("name") or {"transport": "Bus stop" if tags.get("highway") == "bus_stop" else "Metro entrance",
+                                    "parking": "Parking"}.get(cat)
+        if not name:
+            continue
+        inside = next((s["id"] for s in matched.values() if any(point_in(r, x, y) for r in s["rings"])), None)
+        landmarks.append({"id": e["id"], "c": cat, "n": name, "b": inside, "z": 0, "x": round(x, 1), "y": round(y, 1)})
+
+    # Residence halls: OSM dormitories that are not one of GW's teaching buildings.
+    for sh in shapes:
+        if sh["tags"].get("building") == "dormitory" and sh["tags"].get("name") and sh["id"] not in building_ids:
+            x, y = centre(max(sh["rings"], key=len))
+            landmarks.append({"id": sh["id"], "c": "hall", "n": sh["tags"]["name"], "b": None,
+                              "z": 0, "x": round(x, 1), "y": round(y, 1)})
+
+    width, height = to_m(LON1, LAT0)
+    data = {
+        "size": {"width": round(width), "height": round(height)},
+        "origin": {"lon0": LON0, "lat1": LAT1, "mPerLon": round(M_PER_LON, 3), "mPerLat": M_PER_LAT},
+        "levels": [{"z": 0, "name": "Ground"}],
+        "buildings": buildings,
+        "venues": dict(sorted(venues.items())),
+        "landmarks": landmarks,
+    }
+
+    # --- terrain (background) ----------------------------------------------
+    terrain = {"green": [], "pitch": [], "water": [], "streams": [],
+               "roads": {"major": [], "minor": [], "path": []}, "blocks": []}
+    for e in osm["areas"]:
+        tags = e.get("tags", {})
+        layer = "pitch" if tags.get("leisure") == "pitch" else "green" if (
+            tags.get("leisure") in ("park", "garden") or tags.get("landuse") == "grass") else None
+        if layer:
+            for r in outer_rings(e):
+                pts = simplify(r + r[:1], 1.5)
+                if len(pts) >= 4:
+                    terrain[layer].append(flat(pts[:-1]))
+    for s in shapes:
+        if s["id"] in building_ids:
+            continue
+        for r in s["rings"]:
+            pts = simplify(r + r[:1], 1.0)
+            if len(pts) >= 4:
+                terrain["blocks"].append(flat(pts[:-1]))
+    for wy in osm["highways"]:
+        cls = ROAD_CLASS.get(wy.get("tags", {}).get("highway"))
+        if cls and wy.get("geometry"):
+            pts = simplify([to_m(g["lon"], g["lat"]) for g in wy["geometry"]], 1.5)
+            if len(pts) >= 2:
+                terrain["roads"][cls].append(flat(pts))
+
+    # --- walks ----------------------------------------------------------------
+    coords, adj = build_graph(osm["highways"])
+    main_part = largest_component(adj)
+    nodes = [n for n in main_part]
+    node_m = {n: to_m(*coords[n]) for n in nodes}
+
+    def snap(x: float, y: float) -> int:
+        return min(nodes, key=lambda n: (node_m[n][0] - x) ** 2 + (node_m[n][1] - y) ** 2)
+
+    stops = {}
+    for code in matched:
+        x, y = centres[code]
+        lon, lat = to_lonlat(x, y)
+        stops[code] = (round(lon, 6), round(lat, 6), x, y, snap(x, y))
+    walks = {}
+    order = sorted(stops)
+    for i, ca in enumerate(order):
+        lon_a, lat_a, xa, ya, na = stops[ca]
+        dist, prev = dijkstra(adj, na)
+        for cb in order[i + 1:]:
+            lon_b, lat_b, xb, yb, nb = stops[cb]
+            if nb not in dist:
+                continue
+            path = [nb]
+            while path[-1] != na:
+                path.append(prev[path[-1]])
+            path.reverse()
+            pts_m = [(xa, ya)] + [node_m[n] for n in path] + [(xb, yb)]
+            metres = dist[nb] + math.dist((xa, ya), node_m[na]) + math.dist((xb, yb), node_m[nb])
+            pts_m = simplify(pts_m, 1.5)
+            pts = []
+            for x, y in pts_m:
+                lon, lat = to_lonlat(x, y)
+                pts += [round(lon, 6), round(lat, 6)]
+            walks[f"{ll_key(lon_a, lat_a)}>{ll_key(lon_b, lat_b)}"] = {
+                "metres": round(metres),
+                "seconds": round(metres / WALK_SPEED),
+                "pts": pts,
+            }
+    print(f"Walks: {len(walks)} building pairs over {len(main_part)} path nodes")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, obj in (("venues.json", data), ("terrain.json", terrain), ("walks.json", walks)):
+        (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"Wrote {OUT}/venues.json ({len(buildings)} buildings, {len(venues)} venues, "
+          f"{len(landmarks)} places), terrain.json and walks.json")
+
+
+if __name__ == "__main__":
+    main()

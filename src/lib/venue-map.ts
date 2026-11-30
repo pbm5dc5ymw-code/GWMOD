@@ -111,13 +111,13 @@ export const CATEGORIES: Record<
   LandmarkCat,
   { label: string; defaultOn: boolean }
 > = {
-  hall: { label: "Halls", defaultOn: true },
+  hall: { label: "Residence halls", defaultOn: true },
   food: { label: "Food", defaultOn: true },
-  transport: { label: "Bus and MRT", defaultOn: true },
+  transport: { label: "Metro and bus", defaultOn: true },
   study: { label: "Study spaces", defaultOn: true },
   sports: { label: "Sports", defaultOn: false },
   exam: { label: "Exam halls", defaultOn: false },
-  services: { label: "Shops and ATMs", defaultOn: false },
+  services: { label: "Banks, ATMs and pharmacies", defaultOn: false },
   parking: { label: "Car parks", defaultOn: false },
   toilet: { label: "Toilets", defaultOn: false },
   aed: { label: "AED points", defaultOn: false }
@@ -229,19 +229,71 @@ export const reverseWalk = (w: WalkResult): WalkResult => ({
   changes: w.changes.map((c) => ({ ...c, from: c.to, to: c.from })).reverse()
 })
 
+// Walks between GW buildings are precomputed (scraper/gw/gw_venues.py) and
+// keyed by "lon,lat>lon,lat" of each building's map point.
+interface StoredWalk {
+  metres: number
+  seconds: number
+  pts: number[]
+}
+let walksPromise: Promise<{
+  walks: Record<string, StoredWalk>
+  stops: [number, number][]
+}> | null = null
+const loadWalks = () =>
+  (walksPromise ??= import("@/data/venues/walks.json").then((m) => {
+    const walks = m.default as unknown as Record<string, StoredWalk>
+    const seen = new Set<string>()
+    const stops: [number, number][] = []
+    for (const key of Object.keys(walks))
+      for (const end of key.split(">"))
+        if (!seen.has(end)) {
+          seen.add(end)
+          const [lon, lat] = end.split(",").map(Number)
+          stops.push([lon, lat])
+        }
+    return { walks, stops }
+  }))
+
+/** The stored building point a place is at or next to (within ~40 m). */
+const stopFor = (stops: [number, number][], p: Place) => {
+  let best: [number, number] | null = null
+  let bestD = 0.0004 ** 2
+  for (const s of stops) {
+    const d = (s[0] - p.lon) ** 2 + (s[1] - p.lat) ** 2
+    if (d < bestD) {
+      bestD = d
+      best = s
+    }
+  }
+  return best && `${best[0]},${best[1]}`
+}
+
+const toWalk = (w: StoredWalk): WalkResult => ({
+  metres: w.metres,
+  seconds: w.seconds,
+  segments: [{ z: 0, pts: w.pts }],
+  changes: []
+})
+
 const walkCache = new Map<string, Promise<WalkResult | null>>()
 const walkKey = (p: Place) => `${p.lon},${p.lat},${p.z}`
 
 export const fetchWalk = (a: Place, b: Place) => {
   const key = `${walkKey(a)}>${walkKey(b)}`
-  const back = walkCache.get(`${walkKey(b)}>${walkKey(a)}`)
   let p = walkCache.get(key)
   if (!p) {
-    p = back
-      ? back.then((w) => w && reverseWalk(w))
-      : fetch(`/api/walk?a=${walkKey(a)}&b=${walkKey(b)}`)
-          .then((r) => (r.ok ? (r.json() as Promise<WalkResult>) : null))
-          .catch(() => null)
+    p = loadWalks()
+      .then(({ walks, stops }) => {
+        const from = stopFor(stops, a)
+        const to = stopFor(stops, b)
+        if (!from || !to || from === to) return null
+        const there = walks[`${from}>${to}`]
+        if (there) return toWalk(there)
+        const back = walks[`${to}>${from}`]
+        return back ? reverseWalk(toWalk(back)) : null
+      })
+      .catch(() => null)
     walkCache.set(key, p)
   }
   return p
@@ -257,7 +309,7 @@ export const estimateWalk = (
     Math.abs(a.z - b.z) * 12
   return {
     metres,
-    seconds: Math.round(metres / 1.1),
+    seconds: Math.round(metres / 1.25),
     segments: [{ z: a.z, pts: [a.lon, a.lat, b.lon, b.lat] }],
     changes: []
   }
@@ -304,9 +356,14 @@ const toMin = (hhmm: string) =>
 export const fmtMin = (m: number) =>
   `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
 
+/** No room to walk to: online, to be announced, or arranged by the department. */
 const isNonPhysicalVenue = (venueKey: string) => {
   const upper = venueKey.toUpperCase()
-  return upper === "" || upper === "ONLINE"
+  return (
+    upper === "" ||
+    upper === "ONLINE" ||
+    /^(ON ?LINE|TBA|SEE DEPT|SEE INSTR|REMOTE)\b/.test(upper)
+  )
 }
 
 /**
@@ -490,7 +547,7 @@ export const legColour: Record<LegStatus, string> = {
 export const CATEGORY_ALIASES: Record<LandmarkCat, string> = {
   hall: "hall hostel dorm dormitory residence",
   food: "food canteen eat drink coffee cafe",
-  transport: "bus stop mrt station shuttle",
+  transport: "bus stop metro subway station foggy bottom shuttle",
   study: "library study lounge",
   sports: "sports gym fitness recreation exercise",
   exam: "exam examination hall",
@@ -508,6 +565,8 @@ export interface Terrain {
   water: number[][]
   streams: number[][]
   roads: { major: number[][]; minor: number[][]; path: number[][] }
+  /** Outlines of nearby buildings that are not GW's, drawn for context. */
+  blocks?: number[][]
 }
 
 export const loadTerrain = () =>

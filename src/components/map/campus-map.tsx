@@ -830,7 +830,15 @@ const CampusMap = ({
     const { origin } = data
     const rad = Math.PI / 180
     const z = clamp(
-      Math.round(Math.log2((156543.03 * Math.cos(1.348 * rad)) / mpp)),
+      Math.round(
+        Math.log2(
+          (156543.03 *
+            Math.cos(
+              (origin.lat1 - data.size.height / 2 / origin.mPerLat) * rad
+            )) /
+            mpp
+        )
+      ),
       15,
       19
     )
@@ -891,7 +899,8 @@ const CampusMap = ({
         streams: linesPath(terrain.streams),
         major: linesPath(terrain.roads.major),
         minor: linesPath(terrain.roads.minor),
-        path: linesPath(terrain.roads.path)
+        path: linesPath(terrain.roads.path),
+        blocks: ringsPath(terrain.blocks ?? [])
       },
     [terrain]
   )
@@ -976,6 +985,14 @@ const CampusMap = ({
               fill="none"
               strokeWidth={1.6}
               className="stroke-foreground/25"
+            />
+            {/* Buildings that are not GW's, for context. */}
+            <path
+              d={terrainPaths.blocks}
+              fillRule="evenodd"
+              className="fill-foreground/[0.02] stroke-foreground/[0.07]"
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
             />
           </g>
         )}
@@ -1315,7 +1332,7 @@ const CampusMap = ({
         style={{ left: 12 + insets.left, bottom: 1 }}>
         {sat
           ? "Imagery © Esri, Maxar, Earthstar Geographics"
-          : "Roads and greenery © OpenStreetMap contributors"}
+          : "© OpenStreetMap contributors"}
       </p>
 
       {/* Top right: label filter, then the level picker. */}

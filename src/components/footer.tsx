@@ -7,7 +7,8 @@ const FOOTER_GROUPS = [
     links: [
       { label: "Timetable", href: "/timetable" },
       { label: "Courses", href: "/mods" },
-      { label: "Exams", href: "/exams" }
+      { label: "Exams", href: "/exams" },
+      { label: "Campus map", href: "/maps" }
     ]
   },
   {

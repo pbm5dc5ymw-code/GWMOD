@@ -32,6 +32,12 @@ const CORE_LINKS = [
     description: "Check GW final exam dates, times and rooms by course"
   },
   {
+    label: "Campus map",
+    href: "/maps",
+    description:
+      "Find the Foggy Bottom building for any class, with walking times between buildings"
+  },
+  {
     label: "Tools",
     href: "/tools",
     description:

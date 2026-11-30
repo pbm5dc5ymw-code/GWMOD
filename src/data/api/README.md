@@ -21,5 +21,6 @@ To refresh:
 ```bash
 python scraper/gw/gw_scraper.py --terms 202603 202701
 python scraper/gw/gw_exams.py
+python scraper/gw/gw_venues.py   # campus map: rooms, places and walks
 pnpm db:seed-local
 ```

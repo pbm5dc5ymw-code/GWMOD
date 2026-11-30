@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 import {
+  Footprints,
   Image as ImageIcon,
   Layers,
   Share2,
@@ -29,6 +30,14 @@ const FEATURES: Feature[] = [
     name: "Auto-generate timetable",
     href: "/timetable",
     desc: "Pick courses, set constraints like no mornings or free Fridays, and get every clash-free option."
+  },
+  {
+    name: "Walking between classes",
+    art: "/landing/maps.svg",
+    artSize: [203, 71],
+    href: "/timetable",
+    isNew: true,
+    desc: "See your day on the Foggy Bottom map with the walk between each class, and a warning when the gap is too short."
   },
   {
     name: "Filter and search",
@@ -93,6 +102,7 @@ const HERO = byName("Auto-generate timetable")
 
 // The timetable features, as small cards
 const CORE: [string, ComponentType<{ className?: string }>][] = [
+  ["Walking between classes", Footprints],
   ["Filter and search", SlidersHorizontal],
   ["Multiple plans", Layers],
   ["Custom blocks", SquareDashed],

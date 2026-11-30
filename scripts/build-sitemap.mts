@@ -158,6 +158,7 @@ const CORE_ROUTES = [
   "/feedback",
   "/llms.txt",
   "/llms.md",
+  "/maps",
   "/mods",
   "/privacy",
   "/timetable",

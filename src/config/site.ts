@@ -117,18 +117,19 @@ export const siteConfig = {
       ]
     }
   },
-  // Maps, Calendar, Articles and Links are NTU features that are not
+  // Calendar, Articles and Links are NTU features that are not
   // linked until GW versions exist; their pages are still in the codebase.
   navLinks: [
     { label: "Timetable", route: "/timetable" },
     { label: "Courses", route: "/mods" },
     { label: "Exams", route: "/exams" },
+    { label: "Map", route: "/maps" },
     { label: "Tools", route: "/tools" },
     { label: "Developers", route: "/developers" }
   ],
   features: {
-    /** NTU's MazeMap campus map and walking times. No GW map yet. */
-    campusMap: false
+    /** Foggy Bottom campus map and walking times between classes. */
+    campusMap: true
   },
   tools: [
     {
