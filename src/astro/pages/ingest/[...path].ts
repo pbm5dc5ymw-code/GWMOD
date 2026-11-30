@@ -25,7 +25,7 @@ const isCacheableAsset = (path: string) =>
 // Headers that describe *this* origin rather than the upstream request, and
 // must not be forwarded verbatim to PostHog.
 const STRIPPED_REQUEST_HEADERS = ["host", "cookie", "cf-connecting-ip"]
-// Upstream must not be able to set cookies on the gwmods.com origin through
+// Upstream must not be able to set cookies on the gw-mods.gwmods.workers.dev origin through
 // the proxy.
 const STRIPPED_RESPONSE_HEADERS = ["set-cookie"]
 

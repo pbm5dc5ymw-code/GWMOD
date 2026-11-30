@@ -38,7 +38,7 @@ export interface McpDeps {
   }
 }
 
-const SITE = "https://gwmods.com"
+const SITE = "https://gw-mods.gwmods.workers.dev"
 const UNAVAILABLE = "The course service is unavailable. Try again shortly."
 
 export function createMcpHandlers(deps: McpDeps) {

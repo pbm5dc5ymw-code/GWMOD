@@ -56,7 +56,7 @@ content. Static and D1-backed module pages share the same module formatter.
 ## Serve Markdown at the HTML URL
 
 Once the build is live, add two **URL Rewrite Rules** in the
-`gwmods.com` zone. Choose **Custom filter expression** and preserve the
+`gw-mods.gwmods.workers.dev` zone. Choose **Custom filter expression** and preserve the
 query string for both.
 
 These Free-plan filters match a single media type of `text/markdown` or
@@ -68,7 +68,7 @@ For **Markdown for agents – homepage**, use the following filter and set
 **Path → Rewrite to → Static** to `/index.md`.
 
 ```text
-http.host eq "gwmods.com"
+http.host eq "gw-mods.gwmods.workers.dev"
 and http.request.method in {"GET" "HEAD"}
 and lower(trim(http.request.headers["accept"][0])) in {"text/markdown" "text/plain"}
 and http.request.uri.path eq "/"
@@ -78,7 +78,7 @@ For **Markdown for agents – pages**, use the following filter and set
 **Path → Rewrite to → Dynamic** to `concat(http.request.uri.path, ".md")`.
 
 ```text
-http.host eq "gwmods.com"
+http.host eq "gw-mods.gwmods.workers.dev"
 and http.request.method in {"GET" "HEAD"}
 and lower(trim(http.request.headers["accept"][0])) in {"text/markdown" "text/plain"}
 and not ends_with(http.request.uri.path, "/")
@@ -100,9 +100,9 @@ After activation, check the following requests in both orders to verify that
 cached HTML and Markdown stay separate.
 
 ```sh
-curl -fsSI https://gwmods.com/
-curl -fsSI -H 'Accept: text/markdown' https://gwmods.com/
-curl -fsSI https://gwmods.com/mods
-curl -fsSI -H 'Accept: text/markdown' https://gwmods.com/mods
-curl -fsSI -H 'Accept: text/plain' https://gwmods.com/mods
+curl -fsSI https://gw-mods.gwmods.workers.dev/
+curl -fsSI -H 'Accept: text/markdown' https://gw-mods.gwmods.workers.dev/
+curl -fsSI https://gw-mods.gwmods.workers.dev/mods
+curl -fsSI -H 'Accept: text/markdown' https://gw-mods.gwmods.workers.dev/mods
+curl -fsSI -H 'Accept: text/plain' https://gw-mods.gwmods.workers.dev/mods
 ```

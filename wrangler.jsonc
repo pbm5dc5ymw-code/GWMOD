@@ -23,7 +23,10 @@
   // Production traffic must only ever reach the app via your
   // custom domain (attached in the dashboard, not here). Set up your own D1
   // database with `wrangler d1 create gw-mods` and paste its ID below.
-  "workers_dev": false,
+  // GWMods has no custom domain yet, so it is served at
+  // https://gw-mods.gwmods.workers.dev. Set this back to false once a custom
+  // domain is attached, so traffic only reaches the app through it.
+  "workers_dev": true,
   // Preview URLs are a separate toggle from workers_dev, but default to
   // matching it when unset — so leaving this out silently killed PR/branch
   // preview deployments too. Force it on so Workers Builds keeps producing
@@ -58,7 +61,7 @@
     {
       "binding": "DB",
       "database_name": "gw-mods",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "a6cd1a34-c3ae-41d2-8820-d7dde5f1dcee",
       "migrations_dir": "db/migrations",
       "remote": true
     }
@@ -72,7 +75,7 @@
       {
         "binding": "DB",
         "database_name": "gw-mods",
-        "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+        "database_id": "a6cd1a34-c3ae-41d2-8820-d7dde5f1dcee",
         "remote": true
       }
     ]

@@ -43,6 +43,6 @@ export function toModuleJson({
     },
     otherSemesters,
     exam,
-    url: `https://gwmods.com/mods/${moduleData.code}`
+    url: `https://gw-mods.gwmods.workers.dev/mods/${moduleData.code}`
   }
 }

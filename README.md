@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://gwmods.com">Live site</a> ·
+  <a href="https://gw-mods.gwmods.workers.dev">Live site</a> ·
   <a href="https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose">Report a bug</a> ·
   <a href="https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose">Request a feature</a>
 </p>
@@ -35,8 +35,8 @@
 - [Contributing](#contributing)
 - [Deployment](docs/deployment.md)
 - [Maintenance](docs/maintenance.md)
-- [Changelog](https://gwmods.com/changelog)
-- [Developers](https://gwmods.com/developers)
+- [Changelog](https://gw-mods.gwmods.workers.dev/changelog)
+- [Developers](https://gw-mods.gwmods.workers.dev/developers)
 
 ## Features
 
@@ -71,8 +71,8 @@
 
 **For developers and AI assistants**
 
-- Free public module API and open JSON data for modules, indexes and exams, documented in the [developer docs](https://gwmods.com/developers) with an OpenAPI file
-- A public, read-only [MCP server](https://gwmods.com/developers/mcp) for Claude, ChatGPT, Claude Code and Cursor; see [docs/mcp.md](docs/mcp.md)
+- Free public module API and open JSON data for modules, indexes and exams, documented in the [developer docs](https://gw-mods.gwmods.workers.dev/developers) with an OpenAPI file
+- A public, read-only [MCP server](https://gw-mods.gwmods.workers.dev/developers/mcp) for Claude, ChatGPT, Claude Code and Cursor; see [docs/mcp.md](docs/mcp.md)
 - [WebMCP](https://github.com/webmachinelearning/webmcp) support (developer preview), so a supporting browser can let an assistant search modules and generate timetables from your saved plans
 - `llms.txt` for AI crawlers and [per-page Markdown](docs/markdown.md)
 

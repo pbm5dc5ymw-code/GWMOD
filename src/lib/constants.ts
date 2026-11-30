@@ -6,6 +6,6 @@ export const IS_DEV = import.meta.env.DEV
 
 export const IS_PROD = import.meta.env.PROD
 
-export const BASE_URL = IS_DEV ? "http://localhost:4321" : "https://gwmods.com"
+export const BASE_URL = IS_DEV ? "http://localhost:4321" : "https://gw-mods.gwmods.workers.dev"
 
 export const BUILD_ENV = import.meta.env.PUBLIC_BUILD_ENV ?? "unknown"
