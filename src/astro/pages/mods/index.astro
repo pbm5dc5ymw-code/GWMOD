@@ -1,4 +1,5 @@
 ---
+import { termLabel } from "@/lib/semesters"
 import { readFile } from "node:fs/promises"
 
 import type { AllModule } from "@/types/mods"
@@ -35,7 +36,7 @@ const directory = [...groups.entries()]
       [prefix, list.sort((a, b) => a.code.localeCompare(b.code))] as const
   )
 const moduleCount = formatCount(Object.keys(modules).length)
-const coverage = `AY${year} Semester ${semester} with ${moduleCount} modules`
+const coverage = `${termLabel(year, semester)} with ${moduleCount} courses`
 
 // The first cards of the default view (current semester, no filters), in the
 // order the client list shows them. Rendering these in the HTML lets the page

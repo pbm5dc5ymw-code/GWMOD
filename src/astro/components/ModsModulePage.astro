@@ -1,4 +1,5 @@
 ---
+import { academicYearLabel, termLabel } from "@/lib/semesters"
 import { generateTimetableMatrix } from "@/lib/generate-timetable-matrix"
 import { breadcrumbListJsonLd, courseJsonLd } from "@/lib/json-ld"
 import { getModuleVersionUrl } from "@/lib/module-url"
@@ -100,10 +101,8 @@ const guides = relatedArticles
   .filter((a): a is NonNullable<typeof a> => Boolean(a))
   .slice(0, 3)
 
-const semesterLabel = (s: { year: string; semester: string }) => {
-  const semName = s.semester === "S" ? "Special Term" : `Semester ${s.semester}`
-  return `AY${s.year}/${parseInt(s.year) + 1} ${semName}`
-}
+const semesterLabel = (s: { year: string; semester: string }) =>
+  termLabel(s.year, s.semester)
 
 const semesterLabelForCurrent = semesterLabel({ year, semester })
 
@@ -222,16 +221,16 @@ const jsonLd = [
         <div class="bg-muted rounded-2xl p-2 text-sm">
           <div class="text-muted-foreground grid grid-cols-[4.5rem_repeat(3,minmax(0,1fr))] items-center gap-1 px-1 pb-1 text-xs font-medium sm:grid-cols-[6rem_repeat(3,minmax(0,1fr))]">
             <span class="px-2">Year</span>
-            <span class="text-center">Sem 1</span>
-            <span class="text-center">Sem 2</span>
-            <span class="text-center">Special</span>
+            <span class="text-center">Fall</span>
+            <span class="text-center">Spring</span>
+            <span class="text-center">Summer</span>
           </div>
           {sortedYears.map((yr) => {
             const sems = offeringsByYear[yr]
             return (
               <div class="grid grid-cols-[4.5rem_repeat(3,minmax(0,1fr))] items-center gap-1 border-t p-1 sm:grid-cols-[6rem_repeat(3,minmax(0,1fr))]">
                 <span class="px-2 font-medium whitespace-nowrap">
-                  AY{yr.slice(2)}/{String(parseInt(yr) + 1).slice(2)}
+                  {academicYearLabel(yr)}
                 </span>
                 {(["1", "2", "S"] as const).map((sem) => {
                   const s = sems.find((o) => o.semester === sem)

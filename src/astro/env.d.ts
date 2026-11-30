@@ -32,6 +32,9 @@ interface WorkerEnv {
   // dev runs that have no remote binding configured.
   DB?: D1Database
   RESEND_KEY?: string
+  // Where feedback emails go, and the sender (a domain verified in Resend).
+  FEEDBACK_TO?: string
+  FEEDBACK_FROM?: string
   // Workers Rate Limiting bindings; absent in local dev.
   MODULE_API_LIMITER?: RateLimiter
   FEEDBACK_LIMITER?: RateLimiter
@@ -55,6 +58,8 @@ declare module "cloudflare:workers" {
 
 interface ImportMetaEnv {
   readonly PUBLIC_POSTHOG_TOKEN: string
+  /** Google Analytics measurement ID ("G-..."). Unset: no GA. */
+  readonly PUBLIC_GA_ID?: string
 }
 
 interface ImportMeta {

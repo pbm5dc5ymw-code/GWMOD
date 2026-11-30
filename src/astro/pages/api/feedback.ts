@@ -29,7 +29,7 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
   // nodejs_compat's process shim, which this worker deliberately runs an older
   // version of (see disable_nodejs_process_v2 in wrangler.jsonc). Astro v6
   // removed Astro.locals.runtime.env, so cloudflare:workers is the way in.
-  const { RESEND_KEY, PUBLIC_POSTHOG_TOKEN } = env
+  const { RESEND_KEY, FEEDBACK_TO, FEEDBACK_FROM, PUBLIC_POSTHOG_TOKEN } = env
 
   let data: unknown
   try {
@@ -61,12 +61,12 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
       ? localData.slice(0, MAX_LOCAL_DATA_LENGTH)
       : ""
 
-  if (!RESEND_KEY) {
+  if (!RESEND_KEY || !FEEDBACK_TO) {
     reportServerError(
       PUBLIC_POSTHOG_TOKEN,
       waitUntil,
       "feedback",
-      new Error("RESEND_KEY is not bound")
+      new Error("RESEND_KEY or FEEDBACK_TO is not bound")
     )
     return json({ success: false, error: "Feedback is not configured" }, 500)
   }
@@ -89,8 +89,8 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
       Authorization: `Bearer ${RESEND_KEY}`
     },
     body: JSON.stringify({
-      from: "feedback@gwmods.com",
-      to: "ngdallas1@gmail.com",
+      from: FEEDBACK_FROM ?? "feedback@gwmods.com",
+      to: FEEDBACK_TO,
       subject: "New Feedback on GWMods",
       text: emailLines.join("\n")
     }),

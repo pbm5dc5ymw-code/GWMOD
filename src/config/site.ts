@@ -23,8 +23,8 @@ export const siteConfig = {
       ],
       authors: [
         {
-          name: "Dallas Ng",
-          url: "https://github.com/Dallas-Ng"
+          name: "GWMods contributors",
+          url: "https://github.com/pbm5dc5ymw-code/GWMOD"
         }
       ]
     },
@@ -125,17 +125,18 @@ export const siteConfig = {
       ]
     }
   },
+  // Maps, Exams, Calendar, Articles and Links are NTU features that are not
+  // linked until GW versions exist; their pages are still in the codebase.
   navLinks: [
     { label: "Timetable", route: "/timetable" },
-    { label: "Mods", route: "/mods" },
-    { label: "Maps", route: "/maps" },
-    { label: "Exams", route: "/exams" },
-    { label: "Calendar", route: "/calendar" },
+    { label: "Courses", route: "/mods" },
     { label: "Tools", route: "/tools" },
-    { label: "Articles", route: "/articles" },
-    { label: "Links", route: "/links" },
     { label: "Developers", route: "/developers" }
   ],
+  features: {
+    /** NTU's MazeMap campus map and walking times. No GW map yet. */
+    campusMap: false
+  },
   tools: [
     {
       name: "AI Assistant Connector",
@@ -150,30 +151,6 @@ export const siteConfig = {
       }
     },
     {
-      name: "FGO Optimiser",
-      href: "/tools/fgo-optimiser",
-      isNew: false,
-      desc: "Upload your transcript and find the modules to Flexible-Grade for the highest CGPA",
-      facts: ["Reads your transcript PDF", "24 or 21 AU quota"],
-      time: "5 min",
-      guide: {
-        label: "Step-by-step guide",
-        href: "/articles/ntu-fgo-optimiser-guide"
-      }
-    },
-    {
-      name: "CGPA Planner",
-      href: "/tools/cgpa-planner",
-      isNew: false,
-      desc: "See the average grade you need over your remaining AU to reach Merit, Distinction or Highest Distinction",
-      facts: ["Type your CGPA or upload", "Grade needed per class"],
-      time: "2 min",
-      guide: {
-        label: "Step-by-step guide",
-        href: "/articles/ntu-cgpa-planner-guide"
-      }
-    },
-    {
       name: "Wallpaper Maker",
       href: "/screenshot",
       isNew: false,
@@ -184,15 +161,13 @@ export const siteConfig = {
     }
   ],
   links: {
-    github: "https://github.com/Dallas-Ng",
-    linkedIn: "https://www.linkedin.com/in/dallas-ng/",
-    repo: "https://github.com/Dallas-Ng/ntu-mods",
-    telegram: "https://t.me/dallas_ng",
-    coffee: "https://buymeacoffee.com/dallasng",
-    sponsor: "https://github.com/sponsors/Dallas-Ng",
-    // Official directory listings of the MCP server.
-    claudeDirectory: "https://claude.ai/directory/gwmods",
-    openaiDirectory:
-      "https://chatgpt.com/plugins/plugin_asdk_app_6adb29ef41c88191a71fe55fc2d0aa6a"
+    github: "https://github.com/pbm5dc5ymw-code",
+    repo: "https://github.com/pbm5dc5ymw-code/GWMOD",
+    // The project this site is based on (MIT), credited in the footer.
+    upstream: "https://github.com/Dallas-Ng/ntu-mods",
+    // Official directory listings of the MCP server. null until GWMods is
+    // listed; the docs show "Coming soon" instead of a link.
+    claudeDirectory: null as string | null,
+    openaiDirectory: null as string | null
   }
 } as const

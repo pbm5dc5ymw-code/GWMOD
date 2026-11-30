@@ -7,6 +7,7 @@ import { Eye, EyeOff, Trash2 } from "lucide-react"
 import { track } from "@/lib/analytics"
 import { getRemarkScope, REMARK_SCOPE_DOT_CLASS } from "@/lib/remark-scope"
 import { cn } from "@/lib/utils"
+import { siteConfig } from "@/config/site"
 import { useTimetable } from "@/hooks/use-timetable"
 import {
   Accordion,
@@ -326,25 +327,27 @@ const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
           </Accordion>
 
           {/* The map stays open: same header and divider, no toggle. */}
-          <div className={cn(horizontal && "border-l")}>
-            <h2 className="px-4 py-3.5 text-sm font-semibold">
-              Walking between classes
-              <InfoTip title="Walking between classes">
-                See your day on the campus map and whether each gap is long
-                enough to walk it.
-              </InfoTip>
-            </h2>
-            <div className="pb-3">
-              <div
-                inert={count === 0}
-                className={cn(
-                  "px-4 transition-opacity",
-                  count === 0 && "pointer-events-none opacity-50"
-                )}>
-                <TimetableDayRoute />
+          {siteConfig.features.campusMap && (
+            <div className={cn(horizontal && "border-l")}>
+              <h2 className="px-4 py-3.5 text-sm font-semibold">
+                Walking between classes
+                <InfoTip title="Walking between classes">
+                  See your day on the campus map and whether each gap is long
+                  enough to walk it.
+                </InfoTip>
+              </h2>
+              <div className="pb-3">
+                <div
+                  inert={count === 0}
+                  className={cn(
+                    "px-4 transition-opacity",
+                    count === 0 && "pointer-events-none opacity-50"
+                  )}>
+                  <TimetableDayRoute />
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </TooltipProvider>

@@ -5,7 +5,8 @@ import { ChevronDown } from "lucide-react"
 import { track } from "@/lib/analytics"
 import {
   LATEST_SEMESTER_LABEL,
-  LATEST_SEMESTER_LABEL_SHORT
+  LATEST_SEMESTER_LABEL_SHORT,
+  termLabel
 } from "@/lib/semesters"
 import {
   Popover,
@@ -16,9 +17,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { TextLink } from "@/components/ui/text-link"
 
 import { formatCount, useDataStatus, useUpdatedLabel } from "./data-status"
-
-const termName = (semester: string) =>
-  semester === "S" || semester === "T" ? "Special Term" : `S${semester}`
 
 const Row = ({
   label,
@@ -55,7 +53,7 @@ const StatusCard = () => {
       : "Not out yet"
   const examsDetail =
     exams.length > 0
-      ? `AY${exams[0].year} ${exams.map((e) => termName(e.semester)).join(" and ")}`
+      ? exams.map((e) => termLabel(e.year, e.semester)).join(" and ")
       : undefined
 
   return (

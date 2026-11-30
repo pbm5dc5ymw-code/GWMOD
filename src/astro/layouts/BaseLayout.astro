@@ -6,10 +6,14 @@ import { X } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 import { BUILD_ENV, IS_PROD } from "@/lib/constants"
+// Ask about analytics cookies only when an analytics service is set up.
+const ANALYTICS_CONFIGURED = Boolean(
+  import.meta.env.PUBLIC_GA_ID || import.meta.env.PUBLIC_POSTHOG_TOKEN
+)
 import { markdownPath } from "@/lib/markdown/metadata"
 import { Toaster } from "@/components/ui/sonner"
 import AppearanceStyleProvider from "@/components/appearance-style-provider"
-import { Banner, BANNER_ID } from "@/components/banner"
+import { BANNER_ID } from "@/components/banner"
 import Container from "@/components/container"
 import FeedbackSection from "@/components/feedback-section"
 import Footer from "@/components/footer"
@@ -195,8 +199,8 @@ const author = defaults.authors.map(({ name }) => name).join(", ")
     {/* Tints the iOS status bar; see .toolbar-edge in globals.css. */}
     <div aria-hidden="true" class="toolbar-edge"></div>
     <AppearanceStyleProvider client:load />
-    <div id="announcement" class="relative [&_p]:px-6">
-      <Banner />
+    {/* No announcement for now; restore <Banner /> here to show one. */}
+    <div id="announcement" hidden class="relative [&_p]:px-6">
       <button
         type="button"
         aria-label="Dismiss announcement"
@@ -231,10 +235,10 @@ const author = defaults.authors.map(({ name }) => name).join(", ")
       {showFeedback && <FeedbackSection client:visible />}
       <Footer />
     </div>
-    <ConsentBanner />
+    {ANALYTICS_CONFIGURED && <ConsentBanner />}
     <MobileTracker client:idle />
     <WebMcpProvider client:idle />
     <Toaster client:idle position="top-center" />
-    {IS_PROD && <Analytics />}
+    {IS_PROD && import.meta.env.PUBLIC_GA_ID && <Analytics />}
   </body>
 </html>

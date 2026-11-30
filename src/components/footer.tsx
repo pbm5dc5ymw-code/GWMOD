@@ -6,11 +6,7 @@ const FOOTER_GROUPS = [
     title: "Product",
     links: [
       { label: "Timetable", href: "/timetable" },
-      { label: "Mods", href: "/mods" },
-      { label: "Exams", href: "/exams" },
-      { label: "Academic calendar", href: "/calendar" },
-      { label: "Campus map", href: "/maps" },
-      { label: "Articles", href: "/articles" }
+      { label: "Courses", href: "/mods" }
     ]
   },
   {
@@ -23,7 +19,6 @@ const FOOTER_GROUPS = [
   {
     title: "Resources",
     links: [
-      { label: "Links", href: "/links" },
       { label: "Changelog", href: "/changelog" },
       { label: "Feedback", href: "/feedback" },
       { label: "FAQ", href: "/faq" }
@@ -50,8 +45,7 @@ const LEGAL_LINKS = [
   { label: "Terms", href: "/terms" },
   { label: "AI instructions", href: "/ai-instructions" },
   { label: "Sitemap", href: "/sitemap" },
-  { label: "Buy me a coffee", href: siteConfig.links.coffee },
-  { label: "Sponsor", href: siteConfig.links.sponsor }
+  { label: "Based on NTUMods", href: siteConfig.links.upstream }
 ] as const
 
 const Footer = () => {

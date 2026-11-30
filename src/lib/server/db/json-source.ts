@@ -26,6 +26,7 @@ import type {
   DbModule,
   DbPrerequisiteNode
 } from "@/lib/server/db/types"
+import { termLabel } from "@/lib/semesters"
 
 const SRC = path.join(process.cwd(), "src/data/api")
 
@@ -51,19 +52,12 @@ function parseSem(sem: string): SemesterEntry {
   return { sem, year, semester, sortKey: sortKeyOf(year, semester) }
 }
 
-const SEM_LABEL: Record<string, string> = {
-  "1": "Semester 1",
-  "2": "Semester 2",
-  S: "Special Term",
-  T: "Teaching Term"
-}
-
 /**
  * Fallback name for a semester the committed semesters.json doesn't already
  * have a portal name for.
  */
 export function semesterName(year: string, semester: string): string {
-  return `Acad Yr ${year} ${SEM_LABEL[semester] ?? `Semester ${semester}`}`
+  return termLabel(year, semester)
 }
 
 const FACULTY_KEYS = Object.keys(MODULE_FACULTY)

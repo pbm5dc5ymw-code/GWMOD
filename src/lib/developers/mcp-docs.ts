@@ -28,7 +28,7 @@ export const mcpTools = MCP_TOOLS.map((tool) => {
 // Official listings, shown first on the docs page. `url: null` renders as
 // "Coming soon", so a listing that is not live yet is never linked.
 export const directoryListings = [
-  { name: "Claude", url: siteConfig.links.claudeDirectory as string | null },
+  { name: "Claude", url: siteConfig.links.claudeDirectory },
   { name: "ChatGPT", url: siteConfig.links.openaiDirectory }
 ]
 

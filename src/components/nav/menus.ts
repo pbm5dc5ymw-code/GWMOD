@@ -7,14 +7,12 @@ import {
   CalendarCheck,
   CalendarDays,
   ClipboardCheck,
-  Compass,
   FileText,
   Footprints,
   Github,
   GraduationCap,
   Heart,
   House,
-  Layers,
   Library,
   Map as MapIcon,
   MousePointerClick,
@@ -156,48 +154,12 @@ export const NAV_MENUS: Record<string, Menu> = {
         icon: Library
       },
       {
-        label: "BDEs",
-        href: "/mods?moduleType=GLOAD",
-        desc: "Broadening and deepening electives",
-        icon: Shapes,
-        count: "GLOAD"
-      },
-      {
-        label: "Minors",
-        href: "/mods?moduleType=MLOAD",
-        desc: "Modules that count to a minor",
-        icon: Layers,
-        count: "MLOAD"
-      },
-      {
-        label: "General Education",
-        href: "/mods?moduleType=GERP",
-        desc: "General Education Requirement",
-        icon: Compass,
-        count: "GERP"
-      },
-      {
         label: "Favourites",
         href: "/mods?favouritesOnly=true",
         desc: "Modules you have saved",
         icon: Heart
       }
-    ],
-    aside: {
-      title: "BDE guides",
-      items: [
-        { label: "Complete BDE list", href: "/articles/complete-ntu-bde-list" },
-        { label: "Easy BDEs", href: "/articles/easy-bde-at-ntu" },
-        {
-          label: "Most popular BDEs",
-          href: "/articles/most-popular-bdes-at-ntu"
-        },
-        {
-          label: "How to bid for a BDE",
-          href: "/articles/how-to-bid-for-bde-at-ntu"
-        }
-      ]
-    }
+    ]
   },
   // Places first: finding food, a lecture theatre or a classroom is a daily
   // need. The map's own features sit in the side list.
@@ -263,19 +225,22 @@ export const NAV_MENUS: Record<string, Menu> = {
   "/tools": {
     kind: "cards",
     title: "Tools",
-    items: siteConfig.tools.map((tool) => ({
-      label: tool.name,
-      href: tool.href,
-      icon: TOOL_DETAILS[tool.href]?.icon,
-      desc: TOOL_DETAILS[tool.href]?.desc ?? tool.desc,
-      isNew: tool.isNew,
-      meta: `${tool.time} · ${tool.facts[0]}`,
-      // No guide link when the guide is the tool page itself.
-      guide:
-        tool.guide && tool.guide.href !== tool.href
-          ? { label: "Guide", href: tool.guide.href }
-          : undefined
-    })),
+    items: siteConfig.tools.map((tool) => {
+      const guide = tool.guide as { label: string; href: string } | null
+      return {
+        label: tool.name,
+        href: tool.href,
+        icon: TOOL_DETAILS[tool.href]?.icon,
+        desc: TOOL_DETAILS[tool.href]?.desc ?? tool.desc,
+        isNew: tool.isNew,
+        meta: `${tool.time} · ${tool.facts[0]}`,
+        // No guide link when the guide is the tool page itself.
+        guide:
+          guide && guide.href !== tool.href
+            ? { label: "Guide", href: guide.href }
+            : undefined
+      }
+    }),
     footer: { label: "All tools", href: "/tools" }
   },
   "/articles": {

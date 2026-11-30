@@ -1,6 +1,5 @@
 import type { ComponentType } from "react"
 import {
-  Footprints,
   Image as ImageIcon,
   Layers,
   Share2,
@@ -117,7 +116,7 @@ const FEATURES: Feature[] = [
   {
     name: "Student tools",
     href: "/tools",
-    desc: "Free tools that run in your browser, from FGO planning to CGPA targets."
+    desc: "Free tools that run in your browser, like a timetable wallpaper maker."
   }
 ]
 
@@ -128,7 +127,6 @@ const HERO = byName("Auto-generate timetable")
 
 // The timetable features, as small cards
 const CORE: [string, ComponentType<{ className?: string }>][] = [
-  ["Walking between classes", Footprints],
   ["Filter and search", SlidersHorizontal],
   ["Multiple plans", Layers],
   ["Custom blocks", SquareDashed],
@@ -137,15 +135,8 @@ const CORE: [string, ComponentType<{ className?: string }>][] = [
 ]
 
 // Everything else is a link in a row under the cards
-const ALSO = [
-  "All courses and indexes",
-  "Exam schedule",
-  "Academic calendar",
-  "Campus map",
-  "Student links",
-  "Planning guides",
-  "Student tools"
-].map(byName)
+// Exams, calendar, map, links and guides were NTU features; not linked yet.
+const ALSO = ["All courses and indexes", "Student tools"].map(byName)
 
 const LandingFeatures = () => (
   <section

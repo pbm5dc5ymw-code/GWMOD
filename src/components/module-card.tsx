@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { cardVariants } from "@/components/ui/card"
 
 import { Skeleton } from "./ui/skeleton"
+import { academicYearLabel, termLabel } from "@/lib/semesters"
 
 interface ModuleCardProps {
   module: { code: string; title: string }
@@ -68,7 +69,7 @@ function getHref(moduleData: AllModule, code: string) {
 
 const lastOffered = (m: AllModule) =>
   m.latestYear
-    ? `Last offered AY${m.latestYear.slice(2)}/${String(parseInt(m.latestYear) + 1).slice(2)}`
+    ? `Last offered ${m.latestSemester ? termLabel(m.latestYear, m.latestSemester) : academicYearLabel(m.latestYear)}`
     : "Not offered"
 
 export const ModuleCardDetail = ({

@@ -1,4 +1,5 @@
 ---
+import { termLabel } from "@/lib/semesters"
 import { TriangleAlert } from "lucide-react"
 
 import { formatTitle } from "@/lib/format"
@@ -55,8 +56,7 @@ Astro.response.headers.set(
 // request — it was the last per-request use of getModuleCategories.
 const categories = moduleData.categories ?? []
 
-const semName = semester === "S" ? "Special Term" : `Semester ${semester}`
-const semLabel = `AY${year}/${parseInt(year) + 1} ${semName}`
+const semLabel = termLabel(year, semester)
 const crumbs = [
   { name: "Mods", label: "Mods", href: "/mods" },
   { name: code, label: code, href: getModuleUrl(code) },
@@ -69,8 +69,8 @@ const crumbs = [
 ---
 
 <BaseLayout
-  title={`${code} ${moduleData.title} | AY${year} ${semName}`}
-  description={`View the AY${year}/${parseInt(year) + 1} ${semName} record for ${code} ${moduleData.title}, including module details, index schedules, class times, venues, and exams.`}
+  title={`${code} ${moduleData.title} | ${semLabel}`}
+  description={`View the ${semLabel} record for ${code} ${moduleData.title}, including module details, index schedules, class times, venues, and exams.`}
   canonical={canonicalToLatest
     ? getModuleUrl(code)
     : getModuleVersionUrl(code, year, semester)}

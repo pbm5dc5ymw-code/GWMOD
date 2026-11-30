@@ -16,7 +16,8 @@
 <script>
   import { onConsentChange, whenConsented } from "@/lib/consent"
 
-  const GA_ID = "G-70VD9Q58Y0"
+  // Your own measurement ID ("G-..."), set as PUBLIC_GA_ID at build time.
+  const GA_ID = import.meta.env.PUBLIC_GA_ID ?? ""
   const w = window as unknown as Record<string, unknown>
 
   function load() {
@@ -60,6 +61,8 @@
     setTimeout(once, 4000)
   }
 
-  if (document.readyState === "complete") schedule()
-  else window.addEventListener("load", schedule)
+  if (GA_ID) {
+    if (document.readyState === "complete") schedule()
+    else window.addEventListener("load", schedule)
+  }
 </script>

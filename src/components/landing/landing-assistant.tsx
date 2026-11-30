@@ -33,7 +33,9 @@ const LandingAssistant = () => {
           <div className="mt-1 flex flex-col gap-5">
             <div className="grid gap-3 sm:w-fit sm:auto-cols-fr sm:grid-flow-col">
               <a
-                href={siteConfig.links.claudeDirectory}
+                href={
+                  siteConfig.links.claudeDirectory ?? "/developers/mcp/claude"
+                }
                 className={cn(
                   controlOnCard,
                   "text-foreground inline-flex h-12 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap sm:px-6"

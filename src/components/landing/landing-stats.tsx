@@ -49,13 +49,7 @@ const LandingStats = ({ semesterLabel, stats }: Props) => {
     <section
       aria-label={`${semesterLabel} data`}
       className="mx-auto max-w-7xl px-4">
-      <p className="mb-4 text-lg font-semibold">
-        What is in{" "}
-        {semesterLabel.replace(
-          /^AY(\d{4})/,
-          (_, y) => `AY${y}/${String(Number(y) + 1).slice(2)}`
-        )}
-      </p>
+      <p className="mb-4 text-lg font-semibold">What is in {semesterLabel}</p>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {tiles.map((t) => (
           <a

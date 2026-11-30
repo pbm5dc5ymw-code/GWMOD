@@ -6,6 +6,10 @@ import { Font } from "astro:assets"
 
 import { siteConfig } from "@/config/site"
 import { IS_PROD } from "@/lib/constants"
+// Ask about analytics cookies only when an analytics service is set up.
+const ANALYTICS_CONFIGURED = Boolean(
+  import.meta.env.PUBLIC_GA_ID || import.meta.env.PUBLIC_POSTHOG_TOKEN
+)
 import { markdownPath } from "@/lib/markdown/metadata"
 import { Toaster } from "@/components/ui/sonner"
 import AppearanceStyleProvider from "@/components/appearance-style-provider"
@@ -120,10 +124,10 @@ const resolvedTitle =
         Cookie settings
       </button>
     </footer>
-    <ConsentBanner />
+    {ANALYTICS_CONFIGURED && <ConsentBanner />}
     <MobileTracker client:idle />
     <WebMcpProvider client:idle />
     <Toaster client:idle position="top-center" />
-    {IS_PROD && <Analytics />}
+    {IS_PROD && import.meta.env.PUBLIC_GA_ID && <Analytics />}
   </body>
 </html>
