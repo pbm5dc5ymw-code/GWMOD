@@ -7,7 +7,7 @@ export const siteConfig = {
   metatags: {
     default: {
       title: "GW Timetable Planner and Course Finder | GWMods",
-      desc: "Plan GW timetables, compare sections, check exams, and use free tools like the FGO optimiser and CGPA planner. Share and export your schedule.",
+      desc: "Plan GW timetables, compare sections and check final exam times. Free, unofficial, and no login needed. Share and export your schedule.",
       keywords: [
         "GW",
         "George Washington University",
@@ -102,19 +102,11 @@ export const siteConfig = {
     },
     tools: {
       title: "GW Student Tools",
-      desc: "Free tools for GW students: the FGO Optimiser for choosing which courses to Flexible-Grade, a CGPA planner for honours classes, a timetable wallpaper maker, and more."
-    },
-    cgpa: {
-      title: "GW CGPA Calculator: What Grades Do You Need for Honours?",
-      desc: "Free GW CGPA planner. Enter your CGPA and remaining credits, or upload your transcript, to see the average grade needed for Merit, Distinction or Highest Distinction. Runs in your browser."
-    },
-    fgo: {
-      title: "GW FGO Optimiser: Which Courses Should You FGO?",
-      desc: "Upload your GW transcript and find the courses to Flexible-Grade (FGO) for the highest CGPA. Handles earlier FGO and S/U use. Runs in your browser, nothing is uploaded."
+      desc: "Free tools for GW students: a timetable wallpaper maker and a connector that lets Claude or ChatGPT look up GW courses and exams."
     },
     exams: {
       title: "GW Exam Schedule",
-      desc: "Browse the GW exam schedule by date, time, and course code. Find exam durations and search by course for the current semester.",
+      desc: "Browse GW's final exam schedule by date, time and course code, with rooms and per-section times.",
       keywords: [
         "GW exam schedule",
         "GW exam timetable",

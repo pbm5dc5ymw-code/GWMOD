@@ -5,7 +5,6 @@
 import SEMESTERS from "@/data/api/semesters.json"
 import { useBoundState } from "@/state/bound.state"
 
-import { classFor, GRADES, planBands, projectedCgpa } from "@/lib/cgpa"
 import {
   customCourseIdFromKey,
   customCourseModuleKey,
@@ -441,22 +440,11 @@ const PAGES = [
     "/mods",
     "Course browser: search and filter every GW course, with a page per course."
   ],
-  ["/exams", "Exam schedule for the current semester."],
+  ["/exams", "GW final exam schedule for the current semester."],
   [
-    "/calendar",
-    "GW academic calendar: teaching weeks, recess, exam weeks, public holidays and a subscribable .ics feed."
+    "/tools",
+    "Student tools: timetable wallpaper maker and the AI assistant connector."
   ],
-  ["/tools", "Student tools: CGPA planner, FGO optimiser, wallpaper maker."],
-  [
-    "/tools/cgpa-planner",
-    "Work out the average grade needed for each honours class."
-  ],
-  [
-    "/tools/fgo-optimiser",
-    "Pick courses for the Flexible Grading Option from a transcript PDF."
-  ],
-  ["/articles", "Guides in GWeb, planning, honours and FGO."],
-  ["/links", "Student portals: GWeb, NTULearn, degree audit and more."],
   ["/faq", "Frequently asked questions."],
   ["/changelog", "What changed and when."]
 ] as const
@@ -964,58 +952,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     if (store().favouriteModules.includes(code) !== wanted)
       store().toggleFavourite(code)
     return { code, favourite: wanted }
-  },
-
-  calculate_cgpa_targets: (args) => {
-    const { cgpa, done, remaining } = cgpaInputs(args)
-    return {
-      note: "Unofficial. Some programmes publish their own honours bands.",
-      currentClass: classFor(cgpa),
-      bands: planBands(cgpa, done, remaining).map((b) => ({
-        class: b.label,
-        minimumCgpa: b.min,
-        averageGradePointsNeeded:
-          b.status === "out of reach" ? null : Math.max(b.required, 0),
-        status: b.status,
-        lowestGradeThatWorks: b.grade
-      }))
-    }
-  },
-
-  optimise_fgo: async (args) => {
-    const { optimiseFgo } = await import("./optimise-fgo")
-    return optimiseFgo(args)
-  },
-
-  project_cgpa: (args) => {
-    const { cgpa, done, remaining } = cgpaInputs(args)
-    const points = GRADES.find(([g]) => g === args.grade)?.[1]
-    if (points === undefined)
-      throw new ToolError("grade must be a letter from A to D.")
-    const projected = projectedCgpa(cgpa, done, remaining, points)
-    return {
-      projectedCgpa: Math.round(projected * 100) / 100,
-      honoursClass: classFor(projected)
-    }
   }
-}
-
-function cgpaInputs(args: Args) {
-  const cgpa = Number(args.currentCgpa)
-  const done = Number(args.auCompleted)
-  const remaining = Number(args.auRemaining)
-  if (
-    ![cgpa, done, remaining].every(Number.isFinite) ||
-    cgpa < 0 ||
-    cgpa > 5 ||
-    done < 0 ||
-    remaining <= 0
-  ) {
-    throw new ToolError(
-      "currentCgpa must be 0-5, auCompleted >= 0 and auRemaining > 0."
-    )
-  }
-  return { cgpa, done, remaining }
 }
 
 export { handlers as webMcpHandlers }

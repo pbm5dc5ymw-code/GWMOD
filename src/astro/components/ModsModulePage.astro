@@ -259,7 +259,7 @@ const jsonLd = [
     <RelatedModules
       related={related}
       emptyHref="/mods"
-      emptyLabel="No Mods Found. Click here to see all Mods"
+      emptyLabel="No courses found. Click here to see all courses"
     />
   </section>
 
@@ -268,12 +268,6 @@ const jsonLd = [
       <section class="space-y-4">
         <div class="flex items-baseline justify-between gap-4">
           <SectionHeading>Planning guides</SectionHeading>
-          <TextLink
-            href="/articles"
-            variant="action"
-            className="text-sm whitespace-nowrap">
-            View all articles
-          </TextLink>
         </div>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((g) => (

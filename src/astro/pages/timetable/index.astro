@@ -15,10 +15,7 @@ import {
 import { siteConfig } from "@/config/site"
 import { formatCount } from "@/lib/format"
 import { webApplicationJsonLd } from "@/lib/json-ld"
-import { LATEST_SEMESTER_LABEL } from "@/lib/semesters"
 import { getLatestSemester, getSemesterCounts } from "@/lib/server/db/repo"
-import { cardVariants } from "@/components/ui/card"
-import { CardCta } from "@/components/ui/text-link"
 import { SectionHeading } from "@/components/header"
 import TimetablePageContent from "@/components/timetable/timetable-page-content"
 import JsonLd from "@/astro/components/JsonLd.astro"
@@ -74,39 +71,6 @@ const STEPS = [
     title: "Share and export",
     body: "Share a plan by link, add it to your calendar as an .ics file, or save it as a phone wallpaper.",
     Icon: Share2
-  }
-]
-
-const GUIDES = [
-  {
-    href: "/articles/how-to-plan-for-modules",
-    title: "How to Plan GW Courses Before GWeb Opens",
-    description:
-      "Step-by-step workflow for building your semester plan, from mapping credits requirements to locking in lab sections before bidding opens."
-  },
-  {
-    href: "/articles/ntu-stars-guide",
-    title: "GWeb: How the Registration System Works",
-    description:
-      "What happens in each GWeb round, how to prepare your shortlist, and what to do when your first choice fills up."
-  },
-  {
-    href: "/calendar",
-    title: "GW Academic Calendar",
-    description:
-      "Every teaching week, recess, the exam weeks and public holidays, with a feed to subscribe to in your calendar app."
-  },
-  {
-    href: "/articles/ntu-timetable-planner-redesign",
-    title: "GW Timetable Planner Redesign",
-    description:
-      "Walking times between classes, named plans, a single toolbar and a new Appearance dialog: what changed and what you can do now."
-  },
-  {
-    href: "/articles/ntu-timetable-planner-guide",
-    title: "GW Timetable Planner Guide",
-    description:
-      "How to use GWMods to search courses, compare sections, detect clashes, and export your schedule to calendar."
   }
 ]
 ---
@@ -186,38 +150,6 @@ const GUIDES = [
       with GW. It does not perform registration, so you still register through
       GWeb.
     </p>
-  </section>
-
-  <section class="mt-12 space-y-4" aria-labelledby="timetable-guides">
-    <div class="space-y-1">
-      <SectionHeading id="timetable-guides"> Planning guides </SectionHeading>
-      <p class="text-muted-foreground text-sm">
-        {LATEST_SEMESTER_LABEL} · {formatCount(counts.modules)} courses · {
-          formatCount(counts.indexes)
-        } class sections
-      </p>
-    </div>
-
-    <div class="grid gap-3 sm:grid-cols-2">
-      {
-        GUIDES.map(({ href, title, description }) => (
-          <a
-            href={href}
-            class:list={[
-              cardVariants({ interactive: true }),
-              "group flex flex-col gap-2 p-5"
-            ]}>
-            <SectionHeading as="h3" className="leading-snug">
-              {title}
-            </SectionHeading>
-            <p class="text-muted-foreground text-sm leading-relaxed text-pretty">
-              {description}
-            </p>
-            <CardCta className="mt-auto pt-1">Read the guide</CardCta>
-          </a>
-        ))
-      }
-    </div>
   </section>
 </BaseLayout>
 

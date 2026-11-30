@@ -1,32 +1,16 @@
 import {
-  BookOpen,
   Bot,
   Braces,
-  BusFront,
-  Calculator,
-  CalendarCheck,
-  CalendarDays,
-  ClipboardCheck,
-  FileText,
-  Footprints,
   Github,
-  GraduationCap,
   Heart,
-  House,
   Library,
-  Map as MapIcon,
   MousePointerClick,
-  Presentation,
   Rocket,
-  Shapes,
   Smartphone,
-  TrendingUp,
-  Utensils,
   type LucideIcon
 } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
-import { LINK_CATEGORIES, QUICK_LINKS } from "@/config/student-links"
 
 /**
  * What each dropdown in the desktop navbar holds. Top-level items without an
@@ -86,60 +70,10 @@ const TOOL_DETAILS: Record<string, { icon: LucideIcon; desc: string }> = {
     icon: Bot,
     desc: "Ask Claude or ChatGPT about courses and exams"
   },
-  "/tools/fgo-optimiser": {
-    icon: TrendingUp,
-    desc: "Find which courses to Flexible-Grade"
-  },
-  "/tools/cgpa-planner": {
-    icon: Calculator,
-    desc: "The grades you need for each honours class"
-  },
   "/screenshot": {
     icon: Smartphone,
     desc: "Turn your timetable into a lock screen"
   }
-}
-
-const QUICK_LINK_DETAILS: Record<
-  string,
-  { icon: LucideIcon; meta?: string; liveWeek?: boolean; guide?: string }
-> = {
-  STARS: {
-    icon: CalendarCheck,
-    meta: "GW login",
-    guide: "/articles/ntu-stars-guide"
-  },
-  NTULearn: {
-    icon: GraduationCap,
-    meta: "GW login",
-    guide: "/articles/ntu-ntulearn-guide"
-  },
-  "Degree Audit": {
-    icon: ClipboardCheck,
-    meta: "GW login",
-    guide: "/articles/ntu-degree-audit-guide"
-  },
-  Transcript: {
-    icon: FileText,
-    meta: "GW login"
-  }
-}
-
-// Portals listed beside the quick links, by their name on /links.
-const MORE_PORTALS = [
-  "Student Email",
-  "Library Booking",
-  "CareerAxis",
-  "GEM Portal",
-  "Fee Payment"
-]
-
-const portal = (name: string) => {
-  const link = LINK_CATEGORIES.flatMap((c) =>
-    c.type === "external" ? c.links : []
-  ).find((l) => l.name === name)
-  if (!link) throw new Error(`Portal "${name}" is not in LINK_CATEGORIES`)
-  return link
 }
 
 export const NAV_MENUS: Record<string, Menu> = {
@@ -161,67 +95,6 @@ export const NAV_MENUS: Record<string, Menu> = {
       }
     ]
   },
-  // Places first: finding food, a lecture theatre or a classroom is a daily
-  // need. The map's own features sit in the side list.
-  "/maps": {
-    kind: "list",
-    columns: 2,
-    title: "Browse places",
-    items: [
-      {
-        label: "Food",
-        href: "/maps?cat=food",
-        desc: "Canteens and cafes",
-        icon: Utensils
-      },
-      {
-        label: "Lecture theatres",
-        href: "/maps?cat=lt",
-        desc: "Every LT on campus",
-        icon: Presentation
-      },
-      {
-        label: "Study spaces",
-        href: "/maps?cat=study",
-        desc: "Libraries and study lounges",
-        icon: Library
-      },
-      {
-        label: "Bus and MRT",
-        href: "/maps?cat=transport",
-        desc: "Shuttle stops and stations",
-        icon: BusFront
-      },
-      {
-        label: "Exam halls",
-        href: "/maps?cat=exam",
-        desc: "Where your papers are held",
-        icon: GraduationCap
-      },
-      {
-        label: "Halls",
-        href: "/maps?cat=hall",
-        desc: "Halls of residence",
-        icon: House
-      }
-    ],
-    aside: {
-      title: "Campus map",
-      items: [
-        { label: "Find a room", href: "/maps", icon: MapIcon },
-        {
-          label: "Walk between classes",
-          href: "/timetable",
-          icon: Footprints
-        },
-        {
-          label: "How to use the map",
-          href: "/articles/ntu-campus-map-guide",
-          icon: BookOpen
-        }
-      ]
-    }
-  },
   "/tools": {
     kind: "cards",
     title: "Tools",
@@ -242,81 +115,6 @@ export const NAV_MENUS: Record<string, Menu> = {
       }
     }),
     footer: { label: "All tools", href: "/tools" }
-  },
-  "/articles": {
-    kind: "list",
-    title: "Popular guides",
-    items: [
-      {
-        label: "GW registration guide",
-        href: "/articles/ntu-stars-guide",
-        desc: "Plan, bid and get the sections you want",
-        icon: CalendarCheck
-      },
-      {
-        label: "Complete BDE list",
-        href: "/articles/complete-ntu-bde-list",
-        desc: "Every BDE category and course this semester",
-        icon: Shapes
-      },
-      {
-        label: "FGO and S/U option",
-        href: "/articles/ntu-fgo-su-option-guide",
-        desc: "When to Flexible-Grade a course",
-        icon: TrendingUp
-      },
-      {
-        label: "Academic calendar",
-        href: "/articles/ntu-academic-calendar-ay2026",
-        desc: "Semester dates, recess and exam weeks",
-        icon: CalendarDays
-      }
-    ],
-    aside: {
-      title: "Topics",
-      items: [
-        { label: "BDE", href: "/articles?category=bde" },
-        { label: "STARS", href: "/articles?category=stars" },
-        {
-          label: "Course planning",
-          href: "/articles?category=module-planning"
-        },
-        { label: "Common Core", href: "/articles?category=common-core" },
-        {
-          label: "Timetable planning",
-          href: "/articles?category=timetable-planning"
-        }
-      ]
-    },
-    footer: { label: "All articles", href: "/articles" }
-  },
-  "/links": {
-    kind: "cards",
-    title: "Most used",
-    items: QUICK_LINKS.map((link) => {
-      const details = QUICK_LINK_DETAILS[link.name]
-      return {
-        label: link.name,
-        href: link.href,
-        desc: link.desc,
-        icon: details?.icon,
-        external: true,
-        meta: details?.meta,
-        liveWeek: details?.liveWeek,
-        guide: details?.guide
-          ? { label: "Guide", href: details.guide }
-          : undefined
-      }
-    }),
-    aside: {
-      title: "More portals",
-      items: MORE_PORTALS.map((name) => ({
-        label: name,
-        href: portal(name).href,
-        external: true
-      }))
-    },
-    footer: { label: "All student links", href: "/links" }
   },
   "/developers": {
     kind: "list",

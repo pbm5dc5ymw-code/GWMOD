@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site"
 export const prerender = true
 
 export const GET: APIRoute = async () => {
-  const name = "ntu-module-lookup"
+  const name = "gw-course-lookup"
   const path = `/.well-known/agent-skills/${name}/SKILL.md`
   const artifact = await readFile(`public${path}`)
 
@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
         name,
         type: "skill-md",
         description:
-          "Look up GW courses, class sections and exam timetables using GWMods public data.",
+          "Look up George Washington University courses, class sections and final exam times using GWMods public data.",
         url: `${siteConfig.url}${path}`,
         digest: `sha256:${createHash("sha256").update(artifact).digest("hex")}`
       }

@@ -1,14 +1,20 @@
+import { termLabel } from "@/lib/semesters"
 import {
   getAllModuleMetadata,
-  getModuleSemesters,
-  getSemesterCounts
+  getLatestExamSemester,
+  getSemesterCounts,
+  getSemesterExamsData
 } from "@/lib/server/db/repo"
 
 export type SemesterStats = {
   modules: number
   indexes: number
-  newModules: number
-  bdeModules: number
+  /** Distinct subject codes this semester, e.g. CSCI, MATH. */
+  subjects: number
+  /** Courses with a scheduled final exam in the latest published schedule. */
+  examCourses: number
+  /** That schedule's term, e.g. "Fall 2026"; null when none is published. */
+  examTerm: string | null
 }
 
 // Everything is derived from the data, so it stays right when a semester loads.
@@ -16,20 +22,25 @@ export const getSemesterStats = async (
   year: string,
   semester: string
 ): Promise<SemesterStats> => {
-  const [{ modules, indexes }, metadata] = await Promise.all([
+  const [{ modules, indexes }, metadata, examSemester] = await Promise.all([
     getSemesterCounts(year, semester),
-    getAllModuleMetadata(year, semester)
+    getAllModuleMetadata(year, semester),
+    getLatestExamSemester()
   ])
-  const codes = Object.keys(metadata)
+  const subjects = new Set(
+    Object.keys(metadata).map((code) => code.match(/^[A-Z]+/)?.[0] ?? code)
+  ).size
+  const exams = examSemester
+    ? await getSemesterExamsData(examSemester.year, examSemester.semester)
+    : {}
 
-  // New = no earlier semester in the data ever offered the module
-  const history = await Promise.all(codes.map((c) => getModuleSemesters(c)))
-  const newModules = history.filter((h) => h.length === 1).length
-
-  // Modules the semester offers as BDEs (the GLOAD tag)
-  const bdeModules = Object.values(metadata).filter((m) =>
-    m.searchKeys.some((k) => k.startsWith("GLOAD"))
-  ).length
-
-  return { modules, indexes, newModules, bdeModules }
+  return {
+    modules,
+    indexes,
+    subjects,
+    examCourses: Object.keys(exams).length,
+    examTerm: examSemester
+      ? termLabel(examSemester.year, examSemester.semester)
+      : null
+  }
 }

@@ -31,14 +31,6 @@ const FEATURES: Feature[] = [
     desc: "Pick courses, set constraints like no mornings or free Fridays, and get every clash-free option."
   },
   {
-    name: "Walking between classes",
-    art: "/landing/maps.svg",
-    artSize: [203, 71],
-    href: "/timetable",
-    isNew: true,
-    desc: "See your day on the campus map with the walk between each class, and a warning when the gap is too short."
-  },
-  {
     name: "Filter and search",
     art: "/landing/filter-search-manage.svg",
     artSize: [109, 115],
@@ -57,7 +49,7 @@ const FEATURES: Feature[] = [
     art: "/landing/custom-blocks.svg",
     artSize: [185, 144],
     href: "/timetable",
-    desc: "Block out CCAs, work shifts or gym sessions right alongside your courses."
+    desc: "Block out work shifts, practice or gym sessions right alongside your courses."
   },
   {
     name: "Share with friends",
@@ -71,7 +63,7 @@ const FEATURES: Feature[] = [
     art: "/landing/all-courses.svg",
     artSize: [150, 90],
     href: "/mods",
-    desc: "Including ICC courses and other special sections not shown in GWeb."
+    desc: "Every GW course and section, with CRNs, times, rooms and instructors."
   },
   {
     name: "Save as photo or calendar",
@@ -85,33 +77,7 @@ const FEATURES: Feature[] = [
     art: "/landing/exams.svg",
     artSize: [203, 71],
     href: "/exams",
-    desc: "Browse exam dates, times and durations by course code for the current semester."
-  },
-  {
-    name: "Academic calendar",
-    href: "/calendar",
-    desc: "See teaching weeks, recess, exams and public holidays, or subscribe in your calendar app."
-  },
-  {
-    name: "Campus map",
-    art: "/landing/maps.svg",
-    artSize: [203, 71],
-    href: "/maps",
-    desc: "Find any lecture theatre or room, see which level it is on and get walking directions."
-  },
-  {
-    name: "Student links",
-    art: "/landing/links.svg",
-    artSize: [190, 157],
-    href: "/links",
-    desc: "GWeb, NTULearn, Degree Audit, library booking and more GW portals in one place."
-  },
-  {
-    name: "Planning guides",
-    art: "/landing/guides.svg",
-    artSize: [175, 173],
-    href: "/articles",
-    desc: "Step by step guides in GWeb, course planning and picking sections."
+    desc: "Browse GW final exam dates, times and rooms by course code."
   },
   {
     name: "Student tools",
@@ -135,8 +101,9 @@ const CORE: [string, ComponentType<{ className?: string }>][] = [
 ]
 
 // Everything else is a link in a row under the cards
-// Exams, calendar, map, links and guides were NTU features; not linked yet.
-const ALSO = ["All courses and sections", "Student tools"].map(byName)
+const ALSO = ["All courses and sections", "Exam schedule", "Student tools"].map(
+  byName
+)
 
 const LandingFeatures = () => (
   <section

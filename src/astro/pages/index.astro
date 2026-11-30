@@ -4,8 +4,6 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld"
 import { LATEST_SEMESTER_LABEL } from "@/lib/semesters"
 import { getLatestSemester } from "@/lib/server/db/repo"
 import { buttonVariants } from "@/components/ui/button"
-import LandingActivity from "@/components/landing/landing-activity"
-import LandingArticles from "@/components/landing/landing-articles"
 import LandingAssistant from "@/components/landing/landing-assistant"
 import LandingCTA from "@/components/landing/landing-cta"
 import LandingDemo from "@/components/landing/landing-demo"
@@ -13,7 +11,6 @@ import LandingFeatures from "@/components/landing/landing-features"
 import LandingShowcase from "@/components/landing/landing-showcase"
 import LandingStats from "@/components/landing/landing-stats"
 import { getSemesterStats } from "@/components/landing/landing-stats-data"
-import LandingTools from "@/components/landing/landing-tools"
 import JsonLd from "@/astro/components/JsonLd.astro"
 import BaseLayout from "@/astro/layouts/BaseLayout.astro"
 
@@ -42,15 +39,6 @@ const stats = await getSemesterStats(year, semester)
     <LandingAssistant client:visible />
     <div class="mt-24 md:mt-36">
       <LandingFeatures client:visible />
-    </div>
-    <div class="mt-24 md:mt-36">
-      <LandingTools client:visible />
-    </div>
-    <div class="mt-24 md:mt-36">
-      <LandingArticles />
-    </div>
-    <div class="mt-24 md:mt-36">
-      <LandingActivity />
     </div>
   </div>
 

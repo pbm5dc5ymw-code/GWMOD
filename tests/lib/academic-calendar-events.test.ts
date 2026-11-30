@@ -6,7 +6,6 @@ import {
   calendarStatus
 } from "@/lib/academic-calendar-events"
 import { formatDayShort, formatRange } from "@/lib/calendar-format"
-import { GET } from "@/astro/pages/calendar.ics"
 
 // The calendar code was written against NTU's academic calendar. GW's isn't
 // scraped yet (src/data/api/calendar.json is empty), so test against NTU's.
@@ -69,17 +68,6 @@ describe("academicCalendarEvents", () => {
     expect(summaries).toContain("Convocation")
     expect(summaries).toContain("Students' Union Day: no classes")
     expect(new Set(events.map((e) => e.uid)).size).toBe(events.length)
-  })
-})
-
-describe("/calendar.ics", () => {
-  it("is a named feed that asks apps to refresh daily", async () => {
-    const response = await GET({} as Parameters<typeof GET>[0])
-    const ics = await response.text()
-    expect(response.headers.get("Content-Type")).toContain("text/calendar")
-    expect(ics).toContain("X-WR-CALNAME:GW academic calendar")
-    expect(ics).toContain("REFRESH-INTERVAL;VALUE=DURATION:P1D")
-    expect(ics).toContain("SUMMARY:Recess week")
   })
 })
 

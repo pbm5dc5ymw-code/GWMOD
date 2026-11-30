@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils"
 import { cardVariants } from "@/components/ui/card"
 import Container from "@/components/container"
 import Header, { SectionHeading } from "@/components/header"
-import { getAllArticles } from "@/astro/lib/articles"
 
 const CORE_LINKS = [
   {
@@ -30,37 +29,13 @@ const CORE_LINKS = [
   {
     label: "Exams",
     href: "/exams",
-    description:
-      "Check GW exam dates and times by course for the current semester"
-  },
-  {
-    label: "Academic calendar",
-    href: "/calendar",
-    description:
-      "GW teaching weeks, recess, exam weeks and public holidays, with a calendar feed"
-  },
-  {
-    label: "Campus map",
-    href: "/maps",
-    description:
-      "Find GW lecture theatres, rooms and halls by level, with walking directions"
+    description: "Check GW final exam dates, times and rooms by course"
   },
   {
     label: "Tools",
     href: "/tools",
     description:
-      "Free GW student tools, including the CGPA Planner and FGO Optimiser"
-  },
-  {
-    label: "Articles",
-    href: "/articles",
-    description: "Guides on choosing courses, BDEs, Common Core, and GWeb prep"
-  },
-  {
-    label: "Links",
-    href: "/links",
-    description:
-      "Quick access to top GW student portals: GWeb, NTULearn, CareerAxis, and more"
+      "Free GW student tools, including the timetable wallpaper maker"
   },
   {
     label: "FAQ",
@@ -199,7 +174,6 @@ function getModuleGroups() {
 }
 
 const SitemapContent = async () => {
-  const articles = await getAllArticles()
   const moduleGroups = getModuleGroups()
   const moduleCount = moduleGroups.reduce(
     (count, group) => count + group.modules.length,
@@ -210,7 +184,7 @@ const SitemapContent = async () => {
     <Container size="md" className="space-y-8">
       <Header
         title="Sitemap"
-        subtitle="Everything on GWMods, organized in one place. Explore the tools, guides, and course pages below."
+        subtitle="Everything on GWMods, organized in one place. Explore the tools and course pages below."
       />
 
       <section className="space-y-4">
@@ -246,31 +220,6 @@ const SitemapContent = async () => {
           ))}
         </div>
       </section>
-
-      {articles.length > 0 && (
-        <section className="space-y-4">
-          <SectionHeading>Articles</SectionHeading>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {articles.map((article) => (
-              <a
-                key={article.slug}
-                href={`/articles/${article.slug}`}
-                className={cn(
-                  cardVariants({ interactive: true }),
-                  "group p-4"
-                )}>
-                <p className="text-muted-foreground mb-1 text-xs">
-                  {article.category}
-                </p>
-                <p className="text-foreground font-semibold">{article.title}</p>
-                <p className="text-muted-foreground mt-0.5 line-clamp-2 text-sm">
-                  {article.description}
-                </p>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section className="space-y-4">
         <div>

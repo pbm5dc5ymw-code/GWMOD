@@ -17,49 +17,14 @@ export function buildModuleMeta(code: string, moduleData: DbModule) {
   }
 }
 
-const FACULTY_ARTICLE: Record<string, { href: string; label: string }> = {
-  EEE: { href: "/articles/ntu-eee-modules", label: "GW EEE Courses Guide" },
-  ME: { href: "/articles/ntu-mae-modules", label: "GW MAE Courses Guide" },
-  CEE: { href: "/articles/ntu-cee-modules", label: "GW CEE Courses Guide" },
-  BUS: {
-    href: "/articles/ntu-business-modules",
-    label: "GW Business Courses Guide"
-  },
-  SOH: {
-    href: "/articles/ntu-humanities-arts-social-sciences-modules",
-    label: "GW Humanities Courses Guide"
-  }
-}
-
 /**
  * Contextual "Planning Guides" links shown on a module page — shared by the
- * static build and the on-demand fallback so they read identically.
+ * static build and the on-demand fallback so they read identically. Empty until
+ * GW guides are written (the NTU ones were removed); callers already handle an
+ * empty list.
  */
-export function buildRelatedArticles(moduleData: DbModule) {
-  return [
-    ...(moduleData.faculty && FACULTY_ARTICLE[moduleData.faculty]
-      ? [FACULTY_ARTICLE[moduleData.faculty]]
-      : []),
-    ...((moduleData.categories ?? []).includes("GLOAD")
-      ? [
-          {
-            href: "/articles/complete-ntu-bde-list",
-            label: "Complete GW BDE List"
-          },
-          {
-            href: "/articles/how-to-bid-for-bde-at-ntu",
-            label: "How to Bid for a BDE at GW"
-          }
-        ]
-      : []),
-    { href: "/articles/ntu-stars-guide", label: "GWeb Guide" },
-    {
-      href: "/articles/ntu-degree-audit-guide",
-      label: "GW Degree Audit Guide"
-    },
-    {
-      href: "/articles/how-to-plan-for-modules",
-      label: "How to Plan GW Courses Before GWeb Opens"
-    }
-  ]
+export function buildRelatedArticles(
+  _moduleData: DbModule
+): { href: string; label: string }[] {
+  return []
 }

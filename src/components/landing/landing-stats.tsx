@@ -23,23 +23,25 @@ const LandingStats = ({ semesterLabel, stats }: Props) => {
       tone: "bg-muted hover:bg-accent"
     },
     {
-      value: stats.newModules,
-      label: "New courses",
-      note: "Offered for the first time",
-      href: "/articles/ntu-ay2026-semester-2-whats-new",
+      value: stats.subjects,
+      label: "Subjects",
+      note: "From Accountancy to Women's Studies",
+      href: "/mods",
       tone: "bg-primary text-primary-foreground hover:bg-primary/90"
     },
     {
-      value: stats.bdeModules,
-      label: "BDE courses",
-      note: "Broadening and Deepening Electives",
-      href: "/articles/complete-ntu-bde-list",
+      value: stats.examCourses,
+      label: "Final exams",
+      note: stats.examTerm
+        ? `Courses with an exam in ${stats.examTerm}`
+        : "Exam schedule not published yet",
+      href: "/exams",
       tone: "bg-muted hover:bg-accent"
     },
     {
       value: stats.indexes,
       label: "Class sections",
-      note: "Tutorial and lab groups to pick from",
+      note: "Lectures, labs and discussions to pick from",
       href: "/timetable",
       tone: "bg-muted hover:bg-accent"
     }

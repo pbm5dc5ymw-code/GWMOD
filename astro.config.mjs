@@ -130,7 +130,6 @@ export default defineConfig({
     "/stars": { status: 301, destination: "/timetable" },
     "/mod": { status: 301, destination: "/mods" },
     "/help": { status: 301, destination: "/faq" },
-    "/fgo": { status: 301, destination: "/tools/fgo-optimiser" },
     "/settings": { status: 301, destination: "/feedback" },
     // The MCP and WebMCP guides became the developer docs.
     "/articles/ntu-mods-mcp-server-guide": {

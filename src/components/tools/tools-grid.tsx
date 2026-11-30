@@ -12,83 +12,6 @@ import AssistantPreview from "@/components/tools/assistant-preview"
 
 // Static miniatures of each tool so the cards read differently at a glance.
 // All share a fixed height so the cards line up.
-const FgoPreview = () => (
-  <div className="w-full max-w-xs space-y-1.5 text-xs" aria-hidden>
-    <div className="text-muted-foreground flex justify-between px-3 pb-1 font-medium tracking-wide uppercase">
-      <span>Course</span>
-      <span>Result</span>
-    </div>
-    {[
-      ["CSC1001", "D+", true],
-      ["MAT2002", "B+", false],
-      ["ECO1003", "C", true]
-    ].map(([code, grade, picked]) => (
-      <div
-        key={code as string}
-        className={cn(
-          "flex items-center justify-between rounded-lg px-3 py-2",
-          picked ? "bg-primary/10 ring-primary/30 ring-1" : "bg-muted"
-        )}>
-        <span className="font-mono">
-          {code}{" "}
-          <span className="text-muted-foreground ml-1 font-sans">{grade}</span>
-        </span>
-        <span
-          className={cn(
-            "w-10 rounded-full py-0.5 text-center font-semibold",
-            picked
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground"
-          )}>
-          {picked ? "P" : "Keep"}
-        </span>
-      </div>
-    ))}
-    <p className="flex justify-between px-3 pt-1.5">
-      <span className="text-muted-foreground">Projected CGPA</span>
-      <span>
-        <span className="text-muted-foreground line-through">3.72</span>{" "}
-        <span className="font-semibold text-emerald-500">3.91</span>
-      </span>
-    </p>
-  </div>
-)
-
-const CgpaPreview = () => (
-  <div className="w-full max-w-xs space-y-3 text-xs" aria-hidden>
-    {[
-      [
-        "Highest Distinction",
-        "4.50+",
-        "Out of reach",
-        "bg-muted-foreground/40",
-        35
-      ],
-      ["Distinction", "4.00+", "Within reach", "bg-primary", 75],
-      ["Merit", "3.50+", "Secured", "bg-emerald-500", 100]
-    ].map(([label, min, status, color, w]) => (
-      <div key={label as string} className="space-y-1.5">
-        <div className="flex justify-between">
-          <span className="font-medium">
-            {label} <span className="text-muted-foreground">{min}</span>
-          </span>
-          <span className="text-muted-foreground">{status}</span>
-        </div>
-        <div className="bg-muted h-1.5 rounded-full">
-          <div
-            className={cn("h-full rounded-full", color as string)}
-            style={{ width: `${w}%` }}
-          />
-        </div>
-      </div>
-    ))}
-    <p className="bg-muted text-muted-foreground rounded-lg px-3 py-2">
-      Average grade needed:{" "}
-      <span className="text-foreground font-semibold">B+</span> over 54 credits
-    </p>
-  </div>
-)
-
 const WallpaperPreview = () => (
   <div
     className="-mb-5 flex h-44 items-end justify-center md:mb-0 md:h-full"
@@ -109,8 +32,6 @@ const WallpaperPreview = () => (
 )
 
 const PREVIEWS: Record<string, () => React.JSX.Element> = {
-  "/tools/fgo-optimiser": FgoPreview,
-  "/tools/cgpa-planner": CgpaPreview,
   "/screenshot": WallpaperPreview,
   "/developers/mcp": () => <AssistantPreview compact />
 }

@@ -10,7 +10,7 @@ const LandingCTA = ({ semesterLabel }: Props) => {
   return (
     <div className="relative w-full text-center xl:text-left">
       <a
-        href="/articles/ntu-ay2026-semester-2-whats-new"
+        href="/mods"
         className="bg-primary-subtle text-foreground hover:bg-accent mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:text-sm">
         <span className="bg-success size-2.5 rounded-full" aria-hidden="true" />
         Now live: {semesterLabel}

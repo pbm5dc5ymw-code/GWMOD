@@ -1,8 +1,7 @@
-// Where browser analytics run by default, with the privacy policy as the
-// notice and Cookie settings as the opt-out. Only Singapore: the PDPA has no
-// cookie or tracker opt-in rule, and allows consent by notification (with an
-// opt-out) or legitimate interests. Everywhere else, and wherever the country
-// is unknown (no header, Tor), analytics wait for an explicit Accept.
-export function defaultsToAnalytics(country?: string | null) {
-  return country?.toUpperCase() === "SG"
+// Where browser analytics run by default, before a visitor chooses. NTUMods
+// turned them on by default in Singapore; GWMods asks everyone first, so
+// analytics always wait for an explicit Accept. Kept as a function so a region
+// rule can be added back here if a future policy calls for one.
+export function defaultsToAnalytics(_country?: string | null) {
+  return false
 }
