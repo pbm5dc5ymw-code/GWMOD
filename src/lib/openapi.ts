@@ -339,7 +339,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
               schema: { type: "string" },
               "x-example-text": `# GWMods
 
-> GWMods is a free, independent timetable planner, course browser, and exam schedule for George Washington University (GW) students in Singapore. ...
+> GWMods is a free, unofficial course browser, timetable planner and final exam schedule for George Washington University (GW) students in Washington, D.C. ...
 
 ## Core Tools
 

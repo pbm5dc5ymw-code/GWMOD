@@ -4,8 +4,8 @@ import { defaultsToAnalytics } from "@/lib/consent-region"
 
 export const prerender = false
 
-// Tells the browser whether the visitor is in Singapore, where analytics run
-// by default. Per-visitor, so only the visitor's own browser may keep it (a
+// Tells the browser whether analytics run by default for the visitor's
+// country (never, today: see lib/consent-region.ts). Per-visitor, so only the visitor's own browser may keep it (a
 // shared edge copy would hand one country's answer to another).
 export const GET: APIRoute = ({ request }) => {
   const cf = (request as { cf?: { country?: string } }).cf

@@ -6,8 +6,9 @@ export type Consent = "granted" | "denied"
 const REGION_KEY = "gwmods-consent-default"
 
 let sessionChoice: Consent | undefined
-// Singapore visitors with no saved choice are on by default. `null` until the
-// lookup finishes, and for visitors outside Singapore.
+// Visitors in a region where analytics default on (none today; see
+// consent-region.ts) start as granted. `null` until the lookup finishes, and
+// everywhere else.
 let regionDefault: Consent | null = null
 let regionResolved = false
 

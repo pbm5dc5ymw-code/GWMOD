@@ -455,7 +455,7 @@ const handlers: Record<WebMcpToolName, ToolHandler> = {
     return {
       name: "GWMods",
       description:
-        "Free, independent timetable planner, course browser and exam schedule for GW Singapore students. Not affiliated with GW. No account needed; plans are stored in the browser.",
+        "Free, unofficial timetable planner, course browser and final exam schedule for George Washington University students. Not affiliated with GW. No account needed; plans are stored in the browser.",
       currentSemester: LATEST_SEMESTER_LABEL,
       modulesThisSemester: modules.filter((m) => m.isCurrentSemester).length,
       limits: [
