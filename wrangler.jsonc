@@ -15,7 +15,7 @@
   // relative to dist/server/). Deploy using THAT file, not this one:
   //   Production build command: pnpm install --prod --frozen-lockfile && pnpm build
   //   Deploy command: npx wrangler deploy --config dist/server/wrangler.json
-  "name": "gw-mods",
+  "name": "gwmod",
   // Keep the production workers.dev route off — deploy re-generates
   // dist/server/wrangler.json from this file each time, so leaving this
   // unset (wrangler defaults to true) silently re-enables the route on
@@ -24,7 +24,7 @@
   // custom domain (attached in the dashboard, not here). Set up your own D1
   // database with `wrangler d1 create gw-mods` and paste its ID below.
   // GWMods has no custom domain yet, so it is served at
-  // https://gw-mods.gwmods.workers.dev. Set this back to false once a custom
+  // https://gwmod.gwmods.workers.dev. Set this back to false once a custom
   // domain is attached, so traffic only reaches the app through it.
   "workers_dev": true,
   // Preview URLs are a separate toggle from workers_dev, but default to

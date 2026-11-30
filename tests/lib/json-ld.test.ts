@@ -13,7 +13,7 @@ import {
 
 describe("absoluteUrl", () => {
   it("prefixes site-relative paths and leaves absolute URLs alone", () => {
-    expect(absoluteUrl("/mods")).toBe("https://gwmods.com/mods")
+    expect(absoluteUrl("/mods")).toBe("https://gwmod.gwmods.workers.dev/mods")
     expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x")
   })
 })
@@ -35,7 +35,7 @@ describe("builders", () => {
     })
     expect(ld.mainEntity).toMatchObject({
       "@type": "Map",
-      url: "https://gwmods.com/maps",
+      url: "https://gwmod.gwmods.workers.dev/maps",
       about: { "@type": "Place" }
     })
   })
@@ -62,7 +62,7 @@ describe("builders", () => {
   it("webPageJsonLd defaults to WebPage with an absolute url", () => {
     const ld = webPageJsonLd({ name: "N", description: "D", path: "/privacy" })
     expect(ld["@type"]).toBe("WebPage")
-    expect(ld.url).toBe("https://gwmods.com/privacy")
+    expect(ld.url).toBe("https://gwmod.gwmods.workers.dev/privacy")
   })
 
   it("numbers breadcrumb items from 1 with absolute urls", () => {
@@ -76,13 +76,13 @@ describe("builders", () => {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://gwmods.com/"
+        item: "https://gwmod.gwmods.workers.dev/"
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Articles",
-        item: "https://gwmods.com/articles"
+        item: "https://gwmod.gwmods.workers.dev/articles"
       }
     ])
   })

@@ -196,7 +196,7 @@ export default defineConfig({
     // Source maps for the browser bundles only, so PostHog can show real stack
     // traces. "hidden" leaves out the sourceMappingURL comment, and
     // scripts/upload-sourcemaps.mjs deletes the .map files after uploading
-    // them, so they are never served from gw-mods.gwmods.workers.dev.
+    // them, so they are never served from gwmod.gwmods.workers.dev.
     environments: {
       client: { build: { sourcemap: "hidden" } }
     }

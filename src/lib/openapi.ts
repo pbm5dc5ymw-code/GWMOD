@@ -1,4 +1,4 @@
-// The public API of gw-mods.gwmods.workers.dev as one OpenAPI 3.1 document. /developers/api renders
+// The public API of gwmod.gwmods.workers.dev as one OpenAPI 3.1 document. /developers/api renders
 // from this and /developers/openapi.json serves it, so the docs cannot drift.
 // Only public, read-only routes belong here. Keep infrastructure details and
 // exact limits out: the abuse notes stay deliberately vague.
@@ -77,7 +77,7 @@ const MODULE_EXAMPLE = {
     { year: "2024", semester: "2" }
   ],
   exam: null,
-  url: "https://gw-mods.gwmods.workers.dev/mods/SC1003"
+  url: "https://gwmod.gwmods.workers.dev/mods/SC1003"
 }
 
 const nullable = (type: string, description: string) => ({
@@ -282,14 +282,14 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
   "specVersion": "1.0",
   "host": {
     "displayName": "GWMods",
-    "identifier": "https://gw-mods.gwmods.workers.dev",
+    "identifier": "https://gwmod.gwmods.workers.dev",
     ...
   },
   "entries": [
     {
       "displayName": "Course record API",
       "type": "application/json",
-      "url": "https://gw-mods.gwmods.workers.dev/api/modules/SC1003",
+      "url": "https://gwmod.gwmods.workers.dev/api/modules/SC1003",
       ...
     },
     ...
@@ -306,13 +306,13 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           "x-last-updated": UPDATED,
           summary: "WebMCP tool list (early developer preview)",
           description:
-            "The names and input schemas of the tools the site registers through WebMCP. The tools only run inside a supporting browser tab on gw-mods.gwmods.workers.dev, on the visitor's own saved plans. This file is for discovery.",
+            "The names and input schemas of the tools the site registers through WebMCP. The tools only run inside a supporting browser tab on gwmod.gwmods.workers.dev, on the visitor's own saved plans. This file is for discovery.",
           responses: ok("The tool list.", {
             "application/json": {
               schema: { type: "object" },
               "x-example-text": `{
   "name": "GWMods",
-  "url": "https://gw-mods.gwmods.workers.dev",
+  "url": "https://gwmod.gwmods.workers.dev",
   "tools": [
     {
       "name": "search_modules",
@@ -343,8 +343,8 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
 
 ## Core Tools
 
-- [Timetable Planner](https://gw-mods.gwmods.workers.dev/timetable): Visual timetable builder with automatic clash detection ...
-- [Course Browser](https://gw-mods.gwmods.workers.dev/mods): Search GW courses by code or title ...
+- [Timetable Planner](https://gwmod.gwmods.workers.dev/timetable): Visual timetable builder with automatic clash detection ...
+- [Course Browser](https://gwmod.gwmods.workers.dev/mods): Search GW courses by code or title ...
 ...`
             }
           })
@@ -366,7 +366,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
 
 ## Core Tools
 
-- [Timetable Planner](https://gw-mods.gwmods.workers.dev/timetable): ...
+- [Timetable Planner](https://gwmod.gwmods.workers.dev/timetable): ...
 ...`
             }
           })

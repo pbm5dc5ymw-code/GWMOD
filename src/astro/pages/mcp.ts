@@ -15,7 +15,7 @@ export const prerender = false
 // The ASSETS binding is fetched with the origin the request came in on: the
 // dev server refuses any other host. Set per request; it is the same host for
 // every request an isolate serves, so interleaved requests cannot disagree.
-let origin = "https://gw-mods.gwmods.workers.dev"
+let origin = "https://gwmod.gwmods.workers.dev"
 
 // Built once per isolate so the memoised data files survive between requests.
 const endpoint = createMcpEndpoint(

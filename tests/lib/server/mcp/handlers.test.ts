@@ -30,7 +30,9 @@ describe("search_modules", () => {
     const { handlers } = setup()
     const result = await handlers.search_modules({ au: 4 })
     expect(result.modules.map((m) => m.code)).toEqual(["AB1000"])
-    expect(result.modules[0].url).toBe("https://gwmods.com/mods/AB1000")
+    expect(result.modules[0].url).toBe(
+      "https://gwmod.gwmods.workers.dev/mods/AB1000"
+    )
   })
 
   it("rejects a long query", async () => {
@@ -49,7 +51,7 @@ describe("get_module", () => {
       title: "Algebra AB1000",
       au: 3,
       latestOffering: { indexCount: 1 },
-      url: "https://gwmods.com/mods/AB1000"
+      url: "https://gwmod.gwmods.workers.dev/mods/AB1000"
     })
   })
 

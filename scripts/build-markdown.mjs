@@ -102,7 +102,14 @@ function indexPage({ url, title, description, text }) {
 
 for (const [page, source] of pageSources) {
   const url = new URL(page, site)
-  const document = createDocument(await readFile(source, "utf8"))
+  // Every page inlines the full stylesheet (build.inlineStylesheets), which
+  // Markdown never uses. Parsing it into a DOM for ~2,600 course pages ran the
+  // build out of memory on Cloudflare's builders, so drop it first.
+  const html = (await readFile(source, "utf8")).replace(
+    /<style\b[^>]*>[\s\S]*?<\/style>/gi,
+    ""
+  )
+  const document = createDocument(html)
   // Astro emits HTML stubs for redirects. Preserve the ordinary redirect path.
   if (document.querySelector('meta[http-equiv="refresh"]')) continue
 

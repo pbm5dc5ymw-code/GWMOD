@@ -5,7 +5,7 @@ import { createMcpEndpoint, MAX_BODY_BYTES } from "@/lib/server/mcp/endpoint"
 
 import { setup } from "./fixtures"
 
-const URL_ = "https://gwmods.com/mcp"
+const URL_ = "https://gwmod.gwmods.workers.dev/mcp"
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
   new Request(URL_, {
@@ -140,7 +140,7 @@ describe("request checks", () => {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          origin: "https://gwmods.com"
+          origin: "https://gwmod.gwmods.workers.dev"
         },
         body: "{}"
       })
@@ -248,7 +248,7 @@ describe("protocol", () => {
     const res = await handle()(call("get_module", { code: "ab1000" }))
     expect(await toolText(res)).toMatchObject({
       code: "AB1000",
-      url: "https://gwmods.com/mods/AB1000"
+      url: "https://gwmod.gwmods.workers.dev/mods/AB1000"
     })
   })
 

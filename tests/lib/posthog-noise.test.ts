@@ -43,7 +43,9 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Object captured as exception with keys: reason", [
-          { filename: "https://gwmods.com/_astro/index-abc123.js" }
+          {
+            filename: "https://gwmod.gwmods.workers.dev/_astro/index-abc123.js"
+          }
         ])
       )
     ).toBe(false)
@@ -53,7 +55,9 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Cannot read properties of undefined", [
-          { filename: "https://gwmods.com/_astro/index-abc123.js" }
+          {
+            filename: "https://gwmod.gwmods.workers.dev/_astro/index-abc123.js"
+          }
         ])
       )
     ).toBe(false)
@@ -63,7 +67,9 @@ describe("PostHog before_send filter", () => {
     expect(
       isNoise(
         exception("Cannot redefine property: ethereum", [
-          { filename: "https://gwmods.com/_astro/index-abc123.js" }
+          {
+            filename: "https://gwmod.gwmods.workers.dev/_astro/index-abc123.js"
+          }
         ])
       )
     ).toBe(true)
@@ -82,8 +88,8 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmods.com/mods" },
-            { filename: "https://gwmods.com/mods" }
+            { filename: "https://gwmod.gwmods.workers.dev/mods" },
+            { filename: "https://gwmod.gwmods.workers.dev/mods" }
           ],
           { $browser: "Google Search App", $os: "iOS" }
         )
@@ -96,7 +102,7 @@ describe("PostHog before_send filter", () => {
       isNoise(
         exception(
           "Maximum call stack size exceeded.",
-          [{ filename: "https://gwmods.com/timetable" }],
+          [{ filename: "https://gwmod.gwmods.workers.dev/timetable" }],
           { $browser: "Chrome iOS", $os: "Mac OS X" }
         )
       )
@@ -109,7 +115,7 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmods.com/mods" },
+            { filename: "https://gwmod.gwmods.workers.dev/mods" },
             { filename: "[native code]" }
           ],
           { $browser: "Mobile Safari", $os: "iOS" }
@@ -124,8 +130,11 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmods.com/mods" },
-            { filename: "https://gwmods.com/_astro/mods-page.abc123.js" }
+            { filename: "https://gwmod.gwmods.workers.dev/mods" },
+            {
+              filename:
+                "https://gwmod.gwmods.workers.dev/_astro/mods-page.abc123.js"
+            }
           ],
           { $browser: "Google Search App", $os: "iOS" }
         )
@@ -150,7 +159,7 @@ describe("PostHog before_send filter", () => {
       isNoise(
         exception(
           "Maximum call stack size exceeded.",
-          [{ filename: "https://gwmods.com/mods" }],
+          [{ filename: "https://gwmod.gwmods.workers.dev/mods" }],
           { $browser: "Chrome", $os: "Mac OS X" }
         )
       )

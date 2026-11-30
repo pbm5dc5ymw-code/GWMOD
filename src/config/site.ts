@@ -1,7 +1,7 @@
 export const siteConfig = {
-  url: "https://gw-mods.gwmods.workers.dev",
+  url: "https://gwmod.gwmods.workers.dev",
   name: "GWMods",
-  ogImage: "https://gw-mods.gwmods.workers.dev/og-image.png",
+  ogImage: "https://gwmod.gwmods.workers.dev/og-image.png",
   ogImageAlt:
     "GWMods: build your GW timetable in minutes, shown with a weekly class schedule",
   metatags: {

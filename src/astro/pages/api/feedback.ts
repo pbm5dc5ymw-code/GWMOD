@@ -109,7 +109,7 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
     // Access, so Resend's own words are only read by us, and they are the
     // fastest way to tell a stale key from an unverified sending domain.
     const isProduction =
-      requestUrl.hostname === "gw-mods.gwmods.workers.dev" ||
+      requestUrl.hostname === "gwmod.gwmods.workers.dev" ||
       requestUrl.hostname === "www.gwmods.com"
     const reason = isProduction
       ? `Resend ${res.status}`

@@ -54,7 +54,7 @@ export function buildAiCatalog({
         WEBMCP_MEDIA_TYPE,
         "/.well-known/webmcp.json",
         "GWMods WebMCP tools",
-        "Tools the site registers with WebMCP (document.modelContext) in supporting browsers: search courses, read sections and exams, build and generate timetables, export to calendar, plan CGPA and optimise FGO. This file lists their names and input schemas; calling them needs a browser tab on gw-mods.gwmods.workers.dev.",
+        "Tools the site registers with WebMCP (document.modelContext) in supporting browsers: search courses, read sections and exams, build and generate timetables, export to calendar, plan CGPA and optimise FGO. This file lists their names and input schemas; calling them needs a browser tab on gwmod.gwmods.workers.dev.",
         ["webmcp", "tools", "timetable", "ntu"],
         [
           "How can I build a GW timetable with an in-browser assistant?",

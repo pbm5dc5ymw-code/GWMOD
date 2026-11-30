@@ -209,10 +209,10 @@ describe("timetable tools", () => {
   })
 
   it("round-trips a plan through a share link", async () => {
-    vi.stubGlobal("location", { origin: "https://gwmods.com" })
+    vi.stubGlobal("location", { origin: "https://gwmod.gwmods.workers.dev" })
     await h.add_module_to_timetable({ code: "AA1001" })
     const { link } = (await h.get_share_link({})) as { link: string }
-    expect(link).toContain("https://gwmods.com/share?")
+    expect(link).toContain("https://gwmod.gwmods.workers.dev/share?")
     await h.load_shared_timetable({ link, plan: 3 })
     expect(useBoundState.getState().timetables[2]).toEqual({ AA1001: "100" })
   })

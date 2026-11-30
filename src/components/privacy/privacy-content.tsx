@@ -18,10 +18,10 @@ const PrivacyContent = () => {
         This Privacy Policy describes how GWMods (&quot;we&quot;,
         &quot;us&quot;, or &quot;our&quot;) handles information when you use{" "}
         <TextLink
-          href="https://gw-mods.gwmods.workers.dev"
+          href="https://gwmod.gwmods.workers.dev"
           rel="external nofollow noopener"
           target="_blank">
-          gw-mods.gwmods.workers.dev
+          gwmod.gwmods.workers.dev
         </TextLink>{" "}
         (the &quot;Service&quot;). GWMods is a free, open-source timetable
         planning tool for GW students. We do not sell your data, and we do not
@@ -92,7 +92,7 @@ const PrivacyContent = () => {
 
         <p>
           PostHog requests are routed through our own domain
-          (gw-mods.gwmods.workers.dev) rather than sent straight from your
+          (gwmod.gwmods.workers.dev) rather than sent straight from your
           browser. Data is processed by PostHog, Inc. in the United States. See{" "}
           <TextLink
             href="https://posthog.com/privacy"
@@ -242,7 +242,7 @@ const PrivacyContent = () => {
         </SectionHeading>
 
         <p>
-          Our public MCP server at gw-mods.gwmods.workers.dev/mcp gives AI
+          Our public MCP server at gwmod.gwmods.workers.dev/mcp gives AI
           assistants read-only access to the same public course, class section
           and exam data. It needs no account or key and does not read or change
           anything stored in your browser. For each call we log the tool name,

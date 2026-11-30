@@ -17,7 +17,7 @@ const TermsContent = () => {
 
       <p className="text-sm">
         By using GWMods (&quot;we&quot;, &quot;us&quot;) at
-        gw-mods.gwmods.workers.dev (the &quot;Service&quot;), you agree to these
+        gwmod.gwmods.workers.dev (the &quot;Service&quot;), you agree to these
         terms. If you do not agree, please do not use the Service.
       </p>
 
