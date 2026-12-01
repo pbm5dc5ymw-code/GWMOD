@@ -71,6 +71,14 @@ OSM_NAME_HINTS = {
     "SMTH": "academic center",
 }
 
+# Campus open spaces that OpenStreetMap only draws as paths, not as an area:
+# {name: (lat, lon, radius in metres)}, centred where their paths meet. The
+# plaza is drawn around its footpaths within the radius (none inside a
+# building) and labelled.
+NAMED_PLAZAS = {
+    "Kogan Plaza": (38.89888, -77.04734, 34),
+}
+
 # Extra doors, by the side of the building they are on, for entrances that
 # neither OpenStreetMap nor GW's list records. Add to this as you find them.
 EXTRA_ENTRANCE_SIDES: dict[str, list[str]] = {
@@ -153,6 +161,36 @@ def point_in(poly: list[tuple[float, float]], x: float, y: float) -> bool:
         if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
             hit = not hit
     return hit
+
+
+def hull(pts: list[tuple[float, float]], pad: float = 0.0) -> list[tuple[float, float]]:
+    """Convex hull (monotone chain), pushed out by `pad` metres from its centre."""
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    ring = lower[:-1] + upper[:-1]
+    if pad:
+        cx = sum(p[0] for p in ring) / len(ring)
+        cy = sum(p[1] for p in ring) / len(ring)
+        out = []
+        for x, y in ring:
+            d = math.hypot(x - cx, y - cy) or 1
+            out.append((x + (x - cx) / d * pad, y + (y - cy) / d * pad))
+        ring = out
+    return ring
 
 
 def centre(ring: list[tuple[float, float]]) -> tuple[float, float]:
@@ -679,7 +717,38 @@ def main() -> None:
 
     # --- terrain (background) ----------------------------------------------
     terrain = {"green": [], "pitch": [], "water": [], "streams": [],
-               "roads": {"major": [], "minor": [], "path": []}, "blocks": []}
+               "roads": {"major": [], "minor": [], "path": []}, "blocks": [],
+               "plaza": [], "labels": []}
+
+    def label(name: str, ring: list[tuple[float, float]]) -> None:
+        x, y = centre(ring)
+        if 0 <= x <= to_m(LON1, LAT0)[0] and 0 <= y <= to_m(LON1, LAT0)[1]:
+            terrain["labels"].append({"n": name, "x": round(x, 1), "y": round(y, 1)})
+
+    # Paved open spaces people walk across: OSM pedestrian areas, and the
+    # named plazas OSM only draws as paths.
+    for wy in osm["highways"]:
+        t = wy.get("tags", {})
+        if t.get("area") == "yes" and t.get("highway") in ("pedestrian", "footway"):
+            for r in outer_rings(wy):
+                pts = simplify(r + r[:1], 1.0)
+                if len(pts) >= 4:
+                    terrain["plaza"].append(flat(pts[:-1]))
+                    if t.get("name"):
+                        label(t["name"], r)
+    building_rings = [r for sh in shapes for r in sh["rings"]]
+    for name, (lat, lon, radius) in NAMED_PLAZAS.items():
+        cx, cy = to_m(lon, lat)
+        pts = [p for wy in osm["highways"]
+               if wy.get("tags", {}).get("highway") in ("footway", "pedestrian", "steps")
+               and wy["tags"].get("footway") not in ("sidewalk", "crossing")
+               for g in wy.get("geometry", [])
+               if math.dist(p := to_m(g["lon"], g["lat"]), (cx, cy)) <= radius
+               and not any(point_in(r, *p) for r in building_rings)]
+        if len(pts) >= 3:
+            ring = hull(pts, pad=4.0)
+            terrain["plaza"].append(flat(ring))
+            label(name, ring)
     for e in osm["areas"]:
         tags = e.get("tags", {})
         layer = "pitch" if tags.get("leisure") == "pitch" else "green" if (
@@ -689,6 +758,8 @@ def main() -> None:
                 pts = simplify(r + r[:1], 1.5)
                 if len(pts) >= 4:
                     terrain[layer].append(flat(pts[:-1]))
+                    if tags.get("name") and layer == "green" and len(r) >= 4:
+                        label(tags["name"], r)
     for s in shapes:
         if s["id"] in building_ids:
             continue

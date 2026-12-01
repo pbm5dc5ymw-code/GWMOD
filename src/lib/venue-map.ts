@@ -567,6 +567,10 @@ export interface Terrain {
   roads: { major: number[][]; minor: number[][]; path: number[][] }
   /** Outlines of nearby buildings that are not GW's, drawn for context. */
   blocks?: number[][]
+  /** Paved open spaces people walk across, e.g. Kogan Plaza. */
+  plaza?: number[][]
+  /** Names of open spaces (plazas, parks, lawns), at their centres. */
+  labels?: { n: string; x: number; y: number }[]
 }
 
 export const loadTerrain = () =>

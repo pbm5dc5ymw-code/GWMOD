@@ -775,6 +775,29 @@ const CampusMap = ({
       })
     }
 
+    // Plazas, parks and lawns, named once you are close enough to read them.
+    if (mapStyle === "standard" && terrain?.labels && mpp < 1.3) {
+      for (const t of terrain.labels) {
+        if (
+          t.x < vx - 40 ||
+          t.x > vx + vw + 40 ||
+          t.y < vy - 40 ||
+          t.y > vy + vh + 40
+        )
+          continue
+        const [x, y] = toPx(t.x, t.y)
+        out.push({
+          key: `t:${t.n}`,
+          x,
+          y,
+          text: t.n,
+          prio: 20,
+          cls: "italic",
+          muted: true
+        })
+      }
+    }
+
     out.sort((a, b) => b.prio - a.prio)
     return out
       .filter((c) => {
@@ -808,6 +831,8 @@ const CampusMap = ({
     ranked,
     activeBuildings,
     data.landmarks,
+    terrain,
+    mapStyle,
     cats,
     level,
     buildingLabels,
@@ -900,7 +925,8 @@ const CampusMap = ({
         major: linesPath(terrain.roads.major),
         minor: linesPath(terrain.roads.minor),
         path: linesPath(terrain.roads.path),
-        blocks: ringsPath(terrain.blocks ?? [])
+        blocks: ringsPath(terrain.blocks ?? []),
+        plaza: ringsPath(terrain.plaza ?? [])
       },
     [terrain]
   )
@@ -957,7 +983,15 @@ const CampusMap = ({
             <path
               d={terrainPaths.green}
               fillRule="evenodd"
-              className="fill-emerald-500/20"
+              className="fill-emerald-500/30 dark:fill-emerald-500/25"
+            />
+            {/* Paved open spaces you can walk across, like Kogan Plaza. */}
+            <path
+              d={terrainPaths.plaza}
+              fillRule="evenodd"
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+              className="fill-amber-200/50 stroke-amber-400/40 dark:fill-amber-200/[0.16] dark:stroke-amber-200/30"
             />
             <path
               d={terrainPaths.water}
