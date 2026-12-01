@@ -2105,9 +2105,9 @@ const Route = ({
       </ol>
 
       <p className="text-muted-foreground text-xs leading-relaxed">
-        Walking time is an estimate at an easy pace along streets and paths,
-        door to door between building centres. Allow extra at busy class
-        changes.
+        Walking time is an estimate at an easy pace along streets, campus paths
+        and plazas, from the nearest entrances of each building. Allow extra at
+        busy class changes.
       </p>
     </div>
   )

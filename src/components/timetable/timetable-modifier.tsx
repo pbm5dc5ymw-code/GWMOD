@@ -71,13 +71,10 @@ const ModuleRow = ({
         <div className="flex items-center gap-1">
           <div
             className={cn(
-              "w-16 font-medium",
+              "font-medium whitespace-nowrap",
               hidden && "text-muted-foreground"
             )}>
             {moduleKey}
-          </div>
-          <div className="text-muted-foreground text-sm tabular-nums">
-            {indexKey}
           </div>
           {remarkScope && (
             <span

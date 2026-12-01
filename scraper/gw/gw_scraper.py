@@ -277,6 +277,27 @@ def slots_for(section: dict, is_primary: bool, key: str) -> list[dict]:
     } for mt in section["meetings"]]
 
 
+def merge_same_time(slots: list[dict]) -> list[dict]:
+    """A lecture and a linked section that meet at the same day and time are one
+    class (usually a cross-listed course taught together). Keep one block: the
+    first (the lecture's) type, room and instructor, both section numbers, and
+    the other room if it differs."""
+    out: list[dict] = []
+    by_when: dict[tuple, dict] = {}
+    for slot in slots:
+        when = (slot["day"], slot["time"])
+        first = by_when.get(when)
+        if first is None:
+            by_when[when] = slot
+            out.append(slot)
+            continue
+        if slot["group"] not in first["group"].split("/"):
+            first["group"] = f'{first["group"]}/{slot["group"]}'
+        if slot["venue"] not in (first["venue"], "TBA") and slot["venue"] not in first["venue"].split(" / "):
+            first["venue"] = f'{first["venue"]} / {slot["venue"]}'
+    return out
+
+
 def convert(sections: list[dict]) -> tuple[dict, dict]:
     live = [s for s in sections if s["status"] != "CANCELLED"]
     linked_crns = {l["crn"] for s in live for l in s["linked"]}
@@ -309,7 +330,7 @@ def convert(sections: list[dict]) -> tuple[dict, dict]:
             slots = slots_for(s, True, key)
             for c in combo:
                 slots += slots_for(c, False, key)
-            course[key] = slots
+            course[key] = merge_same_time(slots)
     return dict(sorted(metadata.items())), dict(sorted(indexes.items()))
 
 

@@ -71,6 +71,12 @@ OSM_NAME_HINTS = {
     "SMTH": "academic center",
 }
 
+# Extra doors, by the side of the building they are on, for entrances that
+# neither OpenStreetMap nor GW's list records. Add to this as you find them.
+EXTRA_ENTRANCE_SIDES: dict[str, list[str]] = {
+    "MON": ["north"],  # onto Kogan Plaza, as well as G Street
+}
+
 # Venue text that is not a place.
 NOT_A_PLACE = re.compile(r"^(TBA|ON ?LINE|SEE DEPT|SEE INSTR|REMOTE|OFF CAMPUS|ARR)\b", re.I)
 
@@ -254,6 +260,8 @@ def load_osm(refresh: bool) -> dict[str, list[dict]]:
             has(n, "amenity", {"cafe", "restaurant", "fast_food", "library", "atm", "bank", "pharmacy", "food_court"})
             or has(n, "railway", {"station", "subway_entrance"}) or has(n, "highway", {"bus_stop"})
             or has(n, "leisure", {"fitness_centre", "sports_centre"}))],
+        "entrances": [n for n in nodes.values() if "entrance" in n["tags"] and in_box(n)
+                      and n["tags"].get("entrance") not in ("emergency", "no", "exit")],
         "areas": [w for w in ways.values() if in_box(w) and (
             has(w, "leisure", {"park", "pitch", "garden"}) or has(w, "landuse", {"grass"})
             or has(w, "amenity", {"parking"}))],
@@ -286,7 +294,17 @@ def parse_gw_list(page: str) -> dict[str, dict]:
                 lat, lon = float(m2.group(1)), float(m2.group(2))
             elif m:
                 lat, lon = float(m.group(1)), float(m.group(2))
-        out[code] = {"code": code, "name": html.unescape(name), "address": address, "lon": lon, "lat": lat}
+        # "Accessible entrance located on the south-east side of the building
+        # off of G Street": the sides of the building its doors are on.
+        notes = []
+        for sib in h3.find_next_siblings():
+            if sib.name == "h3":
+                break
+            notes.append(sib.get_text(" ", strip=True))
+        sides = re.findall(r"\b((?:north|south)(?:-(?:east|west))?|east|west)\b(?=[^.]*?\bsides?\b)",
+                           " ".join(notes).lower())
+        out[code] = {"code": code, "name": html.unescape(name), "address": address, "lon": lon, "lat": lat,
+                     "sides": sides}
     return out
 
 
@@ -408,7 +426,7 @@ def schedule_venues() -> Counter:
 
 def resolve(venue: str, codes: list[str]) -> str | None:
     """"SEH 1300 AND SEH 1400" -> "SEH"; None when no mapped building is named."""
-    for part in venue.split(" AND "):
+    for part in re.split(r" AND | / ", venue):
         part = part.strip()
         if not part or NOT_A_PLACE.match(part):
             continue
@@ -428,7 +446,9 @@ def build_graph(highways: list[dict]):
     adj: dict[int, list[tuple[int, float]]] = defaultdict(list)
     for w in highways:
         tags = w.get("tags", {})
-        if tags.get("highway") not in WALKABLE or tags.get("foot") == "no" or tags.get("access") == "private":
+        # Campus paths are often tagged private; students may use them, so only
+        # an explicit "no" keeps walkers out.
+        if tags.get("highway") not in WALKABLE or tags.get("foot") == "no" or tags.get("access") == "no":
             continue
         nodes, geom = w.get("nodes", []), w.get("geometry", [])
         if len(nodes) != len(geom):
@@ -439,6 +459,43 @@ def build_graph(highways: list[dict]):
             d = dist_ll(coords[a], coords[b])
             adj[a].append((b, d))
             adj[b].append((a, d))
+        # An open plaza (pedestrian area) can be walked straight across, not
+        # only around its edge: link edge points whose straight line stays inside.
+        if tags.get("area") == "yes" and nodes[0] == nodes[-1] and len(nodes) <= 120:
+            ring = [to_m(*coords[n]) for n in nodes[:-1]]
+            ids = nodes[:-1]
+            for i in range(len(ids)):
+                for j in range(i + 2, len(ids)):
+                    (x0, y0), (x1, y1) = ring[i], ring[j]
+                    if all(point_in(ring, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t) for t in (0.2, 0.4, 0.5, 0.6, 0.8)):
+                        d = math.dist(ring[i], ring[j])
+                        adj[ids[i]].append((ids[j], d))
+                        adj[ids[j]].append((ids[i], d))
+
+    # OpenStreetMap paths often stop a step short of the sidewalk they meet
+    # (Kogan Plaza's did), leaving them cut off. Join each path end to the
+    # nearest other path point within 10 m, as a walker would step across.
+    GAP = 10.0
+    pos = {n: to_m(*coords[n]) for n in adj}
+    grid: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for n, (x, y) in pos.items():
+        grid[(int(x // GAP), int(y // GAP))].append(n)
+    for n in [n for n in adj if len(adj[n]) == 1]:
+        x, y = pos[n]
+        near = {m for m, _ in adj[n]} | {n}
+        best, best_d = None, GAP
+        gx, gy = int(x // GAP), int(y // GAP)
+        for cx in (gx - 1, gx, gx + 1):
+            for cy in (gy - 1, gy, gy + 1):
+                for m in grid[(cx, cy)]:
+                    if m in near:
+                        continue
+                    d = math.dist((x, y), pos[m])
+                    if d < best_d:
+                        best, best_d = m, d
+        if best is not None:
+            adj[n].append((best, best_d))
+            adj[best].append((n, best_d))
     return coords, adj
 
 
@@ -655,32 +712,111 @@ def main() -> None:
     def snap(x: float, y: float) -> int:
         return min(nodes, key=lambda n: (node_m[n][0] - x) ** 2 + (node_m[n][1] - y) ** 2)
 
-    stops = {}
+    def nearest(x: float, y: float, limit: float) -> tuple[int, float] | None:
+        n = snap(x, y)
+        d = math.dist((x, y), node_m[n])
+        return (n, d) if d <= limit else None
+
+    DIRS = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0),
+            "north-east": (1, -1), "north-west": (-1, -1), "south-east": (1, 1), "south-west": (-1, 1)}
+    osm_entrances = [to_m(e["lon"], e["lat"]) for e in osm["entrances"]]
+
+    def entrances_for(code: str) -> list[tuple[float, float]]:
+        """Door points on a building's outline: tagged entrances, places where a
+        footpath meets the wall, and the sides GW's list names."""
+        rings = matched[code]["rings"]
+        outline = [p for r in rings for p in r]
+
+        def near_wall(x: float, y: float, tol: float) -> bool:
+            for r in rings:
+                for (ax, ay), (bx, by) in zip(r, r[1:] + r[:1]):
+                    dx, dy = bx - ax, by - ay
+                    t = 0 if dx == dy == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+                    if math.hypot(x - (ax + t * dx), y - (ay + t * dy)) <= tol:
+                        return True
+            return False
+
+        pts = [p for p in osm_entrances if near_wall(*p, 3.0)]
+        pts += [node_m[n] for n in nodes if len(adj[n]) == 1 and near_wall(*node_m[n], 4.0)]
+        cx, cy = centres[code]
+        # Any side that faces a street or path within 15 m likely has a door.
+        for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0)):
+            p = max(outline, key=lambda q: (q[0] - cx) * dx + (q[1] - cy) * dy)
+            if math.dist(p, node_m[snap(*p)]) <= 15:
+                pts.append(p)
+        for side in gw[code].get("sides", []) + EXTRA_ENTRANCE_SIDES.get(code, []):
+            dx, dy = DIRS[side]
+            pts.append(max(outline, key=lambda p: (p[0] - cx) * dx + (p[1] - cy) * dy))
+        if not pts:  # nothing known: a door on each side of the building
+            for dx, dy in DIRS.values():
+                if abs(dx) + abs(dy) == 1:
+                    pts.append(max(outline, key=lambda p: (p[0] - cx) * dx + (p[1] - cy) * dy))
+        # Drop near-duplicates.
+        out: list[tuple[float, float]] = []
+        for p in pts:
+            if all(math.dist(p, q) > 6 for q in out):
+                out.append(p)
+        return out
+
+    INSIDE_M = 15  # an allowance for the walk inside each building
+
+    stops, doors = {}, {}
     for code in matched:
         x, y = centres[code]
         lon, lat = to_lonlat(x, y)
-        stops[code] = (round(lon, 6), round(lat, 6), x, y, snap(x, y))
+        stops[code] = (round(lon, 6), round(lat, 6))
+        doors[code] = [(p, hit) for p in entrances_for(code) if (hit := nearest(*p, 45.0))]
+        if not doors[code]:
+            doors[code] = [((x, y), (snap(x, y), math.dist((x, y), node_m[snap(x, y)])))]
+    print(f"Entrances: {sum(len(d) for d in doors.values())} across {len(doors)} buildings "
+          f"(e.g. MON {len(doors.get('MON', []))}, SEH {len(doors.get('SEH', []))}, GELM {len(doors.get('GELM', []))})")
+
+    def multi_dijkstra(sources: list[tuple[int, float, int]]):
+        """Shortest distances from several start nodes, each with a head start."""
+        dist, prev, origin = {}, {}, {}
+        heap = []
+        for node, d0, k in sources:
+            if d0 < dist.get(node, math.inf):
+                dist[node], origin[node] = d0, k
+                heapq.heappush(heap, (d0, node))
+        while heap:
+            d, n = heapq.heappop(heap)
+            if d > dist[n]:
+                continue
+            for m, w in adj[n]:
+                nd = d + w
+                if nd < dist.get(m, math.inf):
+                    dist[m], prev[m], origin[m] = nd, n, origin[n]
+                    heapq.heappush(heap, (nd, m))
+        return dist, prev, origin
+
     walks = {}
     order = sorted(stops)
     for i, ca in enumerate(order):
-        lon_a, lat_a, xa, ya, na = stops[ca]
-        dist, prev = dijkstra(adj, na)
+        src = [(hit[0], hit[1], k) for k, (p, hit) in enumerate(doors[ca])]
+        dist, prev, origin = multi_dijkstra(src)
         for cb in order[i + 1:]:
-            lon_b, lat_b, xb, yb, nb = stops[cb]
-            if nb not in dist:
+            if doors[ca][0][1][0] == doors[cb][0][1][0] and ca != cb and matched[ca]["id"] == matched[cb]["id"]:
+                continue  # codes sharing one building
+            best = None
+            for p, (n, d_out) in doors[cb]:
+                if n in dist and (best is None or dist[n] + d_out < best[0]):
+                    best = (dist[n] + d_out, n, p)
+            if not best:
                 continue
+            total, nb, door_b = best
             path = [nb]
-            while path[-1] != na:
+            while path[-1] in prev:
                 path.append(prev[path[-1]])
             path.reverse()
-            pts_m = [(xa, ya)] + [node_m[n] for n in path] + [(xb, yb)]
-            metres = dist[nb] + math.dist((xa, ya), node_m[na]) + math.dist((xb, yb), node_m[nb])
-            pts_m = simplify(pts_m, 1.5)
+            door_a = doors[ca][origin[nb]][0]
+            pts_m = simplify([door_a] + [node_m[n] for n in path] + [door_b], 1.5)
+            metres = total + 2 * INSIDE_M
             pts = []
             for x, y in pts_m:
                 lon, lat = to_lonlat(x, y)
                 pts += [round(lon, 6), round(lat, 6)]
-            walks[f"{ll_key(lon_a, lat_a)}>{ll_key(lon_b, lat_b)}"] = {
+            walks[f"{ll_key(*stops[ca])}>{ll_key(*stops[cb])}"] = {
                 "metres": round(metres),
                 "seconds": round(metres / WALK_SPEED),
                 "pts": pts,
