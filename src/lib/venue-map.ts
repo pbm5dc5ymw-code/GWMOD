@@ -634,6 +634,8 @@ export interface Terrain {
   blocks?: number[][]
   /** Paved open spaces people walk across, e.g. Kogan Plaza. */
   plaza?: number[][]
+  /** Campus walkways: centrelines with a width in metres. */
+  walkways?: { w: number; pts: number[] }[]
   /** Names of open spaces (plazas, parks, lawns), at their centres. */
   labels?: { n: string; x: number; y: number }[]
 }

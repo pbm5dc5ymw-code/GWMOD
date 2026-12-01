@@ -99,8 +99,9 @@ OSM_NAME_HINTS = {
     "SMTH": "academic center",
 }
 
-# Foggy Bottom's walkways, plazas and cut-throughs, traced from the orange
-# areas on GW's own campus map (see walkways.json). They are drawn like
+# Foggy Bottom's walkways, plazas and cut-throughs, placed by hand from the
+# orange areas on GW's own campus map (see walkways.json): plazas as
+# rectangles, paths as straight centrelines with a width. They are drawn like
 # sidewalks and can be walked across in any direction.
 WALKWAYS_FILE = Path(__file__).resolve().parent / "walkways.json"
 WALKWAY_GRID_M = 1.5  # spacing of the walkable points laid over each area
@@ -512,27 +513,50 @@ def resolve(venue: str, codes: list[str]) -> str | None:
 # ---------------------------------------------------------------------------
 
 
+def seg_dist(x: float, y: float, a: tuple[float, float], b: tuple[float, float]) -> float:
+    (ax, ay), (bx, by) = a, b
+    dx, dy = bx - ax, by - ay
+    t = 0 if dx == dy == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(x - (ax + t * dx), y - (ay + t * dy))
+
+
 class Walkways:
-    """The traced walkway areas, in map metres, with a point-in test."""
+    """The hand-placed walkways in map metres: plazas (rings) and paths
+    (centrelines with a width)."""
 
     def __init__(self) -> None:
         data = json.loads(WALKWAYS_FILE.read_text(encoding="utf-8"))
-        self.areas = []
-        for a in data["areas"]:
-            outer = [to_m(lon, lat) for lon, lat in a["outer"]]
-            holes = [[to_m(lon, lat) for lon, lat in h] for h in a["holes"]]
-            xs, ys = [p[0] for p in outer], [p[1] for p in outer]
-            self.areas.append((outer, holes, (min(xs), min(ys), max(xs), max(ys))))
+        self.areas = [[to_m(lon, lat) for lon, lat in a["ring"]] for a in data["areas"]]
+        self.paths = [(p["width"], [to_m(lon, lat) for lon, lat in p["line"]]) for p in data["paths"]]
+        # City blocks whose walkways are all mapped here, kept 10 m in from the
+        # street centrelines so sidewalks stay out of them.
+        self.blocks = []
+        for b in data.get("blocks", []):
+            pts = [to_m(lon, lat) for lon, lat in b["ring"]]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            self.blocks.append((min(xs) + 10, min(ys) + 10, max(xs) - 10, max(ys) - 10))
+        self.boxes = []
+        for r in self.areas:
+            xs, ys = [p[0] for p in r], [p[1] for p in r]
+            self.boxes.append((min(xs), min(ys), max(xs), max(ys)))
+        for w, line in self.paths:
+            xs, ys = [p[0] for p in line], [p[1] for p in line]
+            self.boxes.append((min(xs) - w / 2, min(ys) - w / 2, max(xs) + w / 2, max(ys) + w / 2))
+
+    def in_mapped_block(self, x: float, y: float) -> bool:
+        return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in self.blocks)
 
     def contains(self, x: float, y: float) -> bool:
-        for outer, holes, (x0, y0, x1, y1) in self.areas:
-            if x0 <= x <= x1 and y0 <= y <= y1 and point_in(outer, x, y) \
-                    and not any(point_in(h, x, y) for h in holes):
+        for r in self.areas:
+            if point_in(r, x, y):
+                return True
+        for w, line in self.paths:
+            if any(seg_dist(x, y, a, b) <= w / 2 for a, b in zip(line, line[1:])):
                 return True
         return False
 
 
-def build_graph(highways: list[dict], walkways: Walkways | None = None):
+def build_graph(highways: list[dict], walkways: Walkways | None = None, blocked=None):
     coords: dict[int, tuple[float, float]] = {}
     adj: dict[int, list[tuple[int, float]]] = defaultdict(list)
     for w in highways:
@@ -571,10 +595,11 @@ def build_graph(highways: list[dict], walkways: Walkways | None = None):
         g = WALKWAY_GRID_M
         cell: dict[tuple[int, int], int] = {}
         next_id = -1
-        for outer, holes, (x0, y0, x1, y1) in walkways.areas:
+        for x0, y0, x1, y1 in walkways.boxes:
             for i in range(int(x0 // g), int(x1 // g) + 1):
                 for j in range(int(y0 // g), int(y1 // g) + 1):
-                    if (i, j) not in cell and walkways.contains((i + .5) * g, (j + .5) * g):
+                    x, y = (i + .5) * g, (j + .5) * g
+                    if (i, j) not in cell and walkways.contains(x, y) and not (blocked and blocked(x, y)):
                         cell[(i, j)] = next_id
                         coords[next_id] = to_lonlat((i + .5) * g, (j + .5) * g)
                         next_id -= 1
@@ -864,15 +889,16 @@ def main() -> None:
         if t.get("area") == "yes" and t.get("highway") in ("pedestrian", "footway"):
             for r in outer_rings(wy):
                 pts = simplify(r + r[:1], 1.0)
-                # Skip one the traced walkways already cover: the plaza layer
+                # Skip one the walkways cover or replace: the plaza layer
                 # fills even-odd, so an overlap would punch a hole.
-                if len(pts) >= 4 and not walkways.contains(*centre(r)):
+                if len(pts) >= 4 and not walkways.contains(*centre(r)) \
+                        and not walkways.in_mapped_block(*centre(r)):
                     terrain["plaza"].append(flat(pts[:-1]))
                     if t.get("name"):
                         label(t["name"], r)
-    for outer, holes, _ in walkways.areas:
-        for r in [outer] + holes:
-            terrain["plaza"].append(flat(r))
+    for r in walkways.areas:
+        terrain["plaza"].append(flat(r))
+    terrain["walkways"] = [{"w": w, "pts": flat(line)} for w, line in walkways.paths]
     for name, (lat, lon) in NAMED_PLAZAS.items():
         x, y = to_m(lon, lat)
         terrain["labels"].append({"n": name, "x": round(x, 1), "y": round(y, 1)})
@@ -902,12 +928,14 @@ def main() -> None:
                 if len(pts) >= 2:
                     terrain["roads"][cls].append(flat(pts))
                 continue
-            # The walkway areas already show where to walk: drop the OSM path
-            # lines that run across them, which only clutter the drawing.
+            # The walkways show where to walk: drop the OSM path lines that run
+            # across them or through a block whose walkways are all mapped,
+            # which only clutter the drawing. Routing still uses them.
             run: list[tuple[float, float]] = []
             for a, b in zip(pts, pts[1:]):
                 mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-                if walkways.contains(*mid) or (walkways.contains(*a) and walkways.contains(*b)):
+                if walkways.contains(*mid) or walkways.in_mapped_block(*mid) \
+                        or (walkways.contains(*a) and walkways.contains(*b)):
                     if len(run) >= 2:
                         terrain["roads"]["path"].append(flat(run))
                     run = []
@@ -918,7 +946,20 @@ def main() -> None:
                 terrain["roads"]["path"].append(flat(run))
 
     # --- walks ----------------------------------------------------------------
-    coords, adj = build_graph(osm["highways"], walkways)
+    # Walkway points never fall inside a building.
+    INDEX = 25.0
+    ring_index: dict[tuple[int, int], list] = defaultdict(list)
+    for sh in shapes:
+        for r in sh["rings"]:
+            xs, ys = [p[0] for p in r], [p[1] for p in r]
+            for i in range(int(min(xs) // INDEX), int(max(xs) // INDEX) + 1):
+                for j in range(int(min(ys) // INDEX), int(max(ys) // INDEX) + 1):
+                    ring_index[(i, j)].append(r)
+
+    def in_building(x: float, y: float) -> bool:
+        return any(point_in(r, x, y) for r in ring_index.get((int(x // INDEX), int(y // INDEX)), []))
+
+    coords, adj = build_graph(osm["highways"], walkways, in_building)
     main_part = walk_network(adj)
     nodes = [n for n in main_part]
     node_m = {n: to_m(*coords[n]) for n in nodes}

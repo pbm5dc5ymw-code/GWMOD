@@ -926,7 +926,18 @@ const CampusMap = ({
         minor: linesPath(terrain.roads.minor),
         path: linesPath(terrain.roads.path),
         blocks: ringsPath(terrain.blocks ?? []),
-        plaza: ringsPath(terrain.plaza ?? [])
+        plaza: ringsPath(terrain.plaza ?? []),
+        // One path per width, so each draws with a single stroke.
+        walkways: [...new Set((terrain.walkways ?? []).map((w) => w.w))].map(
+          (w) => ({
+            w,
+            d: linesPath(
+              (terrain.walkways ?? [])
+                .filter((x) => x.w === w)
+                .map((x) => x.pts)
+            )
+          })
+        )
       },
     [terrain]
   )
@@ -985,12 +996,6 @@ const CampusMap = ({
               fillRule="evenodd"
               className="fill-emerald-500/30 dark:fill-emerald-500/25"
             />
-            {/* Paved open spaces you can walk across, like Kogan Plaza. */}
-            <path
-              d={terrainPaths.plaza}
-              fillRule="evenodd"
-              className="fill-foreground/[0.13]"
-            />
             <path
               d={terrainPaths.water}
               fillRule="evenodd"
@@ -1011,6 +1016,23 @@ const CampusMap = ({
             <g fill="none" opacity={0.13} className="stroke-foreground">
               <path d={terrainPaths.minor} strokeWidth={5} />
               <path d={terrainPaths.major} strokeWidth={9} />
+              {/* Plazas and campus walkways, like Kogan Plaza, in the same
+                  sidewalk grey, square-cornered. */}
+              <path
+                d={terrainPaths.plaza}
+                fillRule="evenodd"
+                stroke="none"
+                className="fill-foreground"
+              />
+              {terrainPaths.walkways.map((w) => (
+                <path
+                  key={w.w}
+                  d={w.d}
+                  strokeWidth={w.w}
+                  strokeLinecap="square"
+                  strokeLinejoin="miter"
+                />
+              ))}
             </g>
             <path
               d={terrainPaths.path}
