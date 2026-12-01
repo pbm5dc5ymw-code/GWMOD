@@ -1072,12 +1072,13 @@ const CampusMap = ({
                           boxes
                           ? "fill-primary/60 stroke-white"
                           : "fill-primary/30 stroke-white"
-                        : "fill-primary/20 stroke-primary/60"
+                        : "fill-primary/35 stroke-primary"
                       : sat
                         ? boxes
                           ? HYBRID_FILL[hybridTone]
                           : "fill-transparent stroke-transparent"
-                        : "fill-foreground/[0.06] stroke-foreground/15",
+                        : // GW's own buildings, in GW blue so they stand out from the grey city blocks.
+                          "fill-primary/[0.14] stroke-primary/50",
                   ghost && "opacity-40"
                 )}>
                 <title>{b.name}</title>

@@ -22,5 +22,6 @@ To refresh:
 python scraper/gw/gw_scraper.py --terms 202603 202701
 python scraper/gw/gw_exams.py
 python scraper/gw/gw_venues.py   # campus map: rooms, places and walks
+                                 # (Foggy Bottom walkways come from scraper/gw/walkways.json)
 pnpm db:seed-local
 ```
