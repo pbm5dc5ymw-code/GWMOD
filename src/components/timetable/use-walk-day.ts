@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 
 import { latestSemester, latestYear } from "@/lib/semesters"
-import { loadVenueData, type VenueData } from "@/lib/venue-map"
+import { CAMPUS_GAP_M, loadVenueData, type VenueData } from "@/lib/venue-map"
 import { useTimetable } from "@/hooks/use-timetable"
 import { useTimetableIndexes } from "@/hooks/use-timetable-indexes"
 import type { Focus } from "@/components/map/campus-map"
@@ -53,8 +53,20 @@ export const useWalkDay = (enabled: boolean, selected?: string) => {
 
   const focus: Focus | null = useMemo(() => {
     if (!pins.length) return null
-    const xs = pins.map((p) => p.x)
-    const ys = pins.map((p) => p.y)
+    // Classes on two campuses (Foggy Bottom and Mount Vernon are ~4 km apart)
+    // would frame the empty gap between them: frame the campus with the most
+    // classes that day instead.
+    const groups: (typeof pins)[] = []
+    for (const p of pins) {
+      const g = groups.find((g) =>
+        g.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < CAMPUS_GAP_M)
+      )
+      if (g) g.push(p)
+      else groups.push([p])
+    }
+    const main = groups.reduce((a, b) => (b.length > a.length ? b : a))
+    const xs = main.map((p) => p.x)
+    const ys = main.map((p) => p.y)
     const pad = 80
     return {
       bounds: [

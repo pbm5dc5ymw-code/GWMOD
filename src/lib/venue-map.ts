@@ -54,8 +54,17 @@ export interface Landmark {
   y: number
 }
 
+export interface Campus {
+  id: string
+  name: string
+  /** [x0, y0, x1, y1] in map metres. */
+  bounds: [number, number, number, number]
+}
+
 export interface VenueData {
   size: { width: number; height: number }
+  /** Mapped campuses, the one the map opens on first. */
+  campuses?: Campus[]
   origin: { lon0: number; lat1: number; mPerLon: number; mPerLat: number }
   levels: { z: number; name: string }[]
   buildings: MapBuilding[]
@@ -89,6 +98,8 @@ export interface BuildingChunk {
 export interface WalkResult {
   metres: number
   seconds: number
+  /** Between campuses: take the Vern Express shuttle instead of walking. */
+  shuttle?: boolean
   /** One piece of the path per level; `pts` is flat [lon,lat,lon,lat,...]. */
   segments: { z: number; pts: number[] }[]
   /** Stairs/lift hops between consecutive segments. */
@@ -299,11 +310,24 @@ export const fetchWalk = (a: Place, b: Place) => {
   return p
 }
 
-/** Straight-line stand-in when the route service is unreachable. */
+/** Farther apart than this, two places are on different campuses. */
+export const CAMPUS_GAP_M = 1500
+/** The Vern Express between Foggy Bottom and Mount Vernon, with the wait. */
+export const SHUTTLE_MINUTES = 30
+
+/** Straight-line stand-in when no stored walk covers the trip. */
 export const estimateWalk = (
   a: Place & { x: number; y: number },
   b: Place & { x: number; y: number }
 ): WalkResult => {
+  if (Math.hypot(a.x - b.x, a.y - b.y) > CAMPUS_GAP_M)
+    return {
+      metres: 0,
+      seconds: SHUTTLE_MINUTES * 60,
+      segments: [],
+      changes: [],
+      shuttle: true
+    }
   const metres =
     Math.round(Math.hypot(a.x - b.x, a.y - b.y) * 1.35) +
     Math.abs(a.z - b.z) * 12

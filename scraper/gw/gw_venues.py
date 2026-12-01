@@ -49,15 +49,32 @@ API = ROOT / "src" / "data" / "api"
 USER_AGENT = "GWMods campus map (unofficial student project)"
 
 # Foggy Bottom, with room for the streets around it and the Flagg Building on 17th St.
-LAT0, LAT1 = 38.8925, 38.9045  # south, north
-LON0, LON1 = -77.0560, -77.0375  # west, east
+# The campuses on the map, each (south, west, north, east). Foggy Bottom first:
+# the map opens on it. Mount Vernon is about 4 km north-west, linked by the
+# Vern Express shuttle.
+CAMPUSES = {
+    "fb": ("Foggy Bottom", (38.8925, -77.0560, 38.9045, -77.0375)),
+    "mv": ("Mount Vernon", (38.9145, -77.0950, 38.9215, -77.0845)),
+}
+LAT0 = min(b[0] for _, b in CAMPUSES.values())  # south
+LAT1 = max(b[2] for _, b in CAMPUSES.values())  # north
+LON0 = min(b[1] for _, b in CAMPUSES.values())  # west
+LON1 = max(b[3] for _, b in CAMPUSES.values())  # east
 M_PER_LAT = 111_132.0
 M_PER_LON = 111_320.0 * math.cos(math.radians((LAT0 + LAT1) / 2))
 
 OSM_API = "https://api.openstreetmap.org/api/0.6/map"
-# Streets reach a little past the box, so walks along its edge still route.
-WIDE = (LAT0 - 0.001, LON0 - 0.0015, LAT1 + 0.001, LON1 + 0.0015)
-TILES = (4, 3)  # columns x rows: each tile stays well under the API's 50,000-node cap
+# Downloaded per campus, in tiles that stay well under the API's 50,000-node
+# cap; streets reach a little past each box so walks along its edge still
+# route. {campus: (cache file prefix, columns, rows)}.
+TILES = {"fb": ("osm_tile", 4, 3), "mv": ("osm_mv_tile", 2, 2)}
+
+
+def campus_of(lat: float, lon: float) -> str | None:
+    for cid, (_, (s, w, n, e)) in CAMPUSES.items():
+        if s <= lat <= n and w <= lon <= e:
+            return cid
+    return None
 
 # Buildings on the Foggy Bottom campus that classes use but GW's list leaves
 # out: {code: (name, street address)}. Empty while GW's list covers them all.
@@ -73,10 +90,10 @@ OSM_NAME_HINTS = {
 
 # Campus open spaces that OpenStreetMap only draws as paths, not as an area:
 # {name: (lat, lon, radius in metres)}, centred where their paths meet. The
-# plaza is drawn around its footpaths within the radius (none inside a
-# building) and labelled.
+# plaza is drawn as the rectangle (lined up with the streets) around its
+# footpaths within the radius that are not inside a building, and labelled.
 NAMED_PLAZAS = {
-    "Kogan Plaza": (38.89888, -77.04734, 34),
+    "Kogan Plaza": (38.89888, -77.04734, 28),
 }
 
 # Extra doors, by the side of the building they are on, for entrances that
@@ -248,15 +265,17 @@ def load_osm(refresh: bool) -> dict[str, list[dict]]:
     nodes: dict[int, dict] = {}
     ways: dict[int, dict] = {}
     rels: dict[int, dict] = {}
-    s0, w0, n0, e0 = WIDE
-    cols, rows = TILES
-    for i in range(cols):
-        for j in range(rows):
-            west = w0 + (e0 - w0) * i / cols
-            east = w0 + (e0 - w0) * (i + 1) / cols
-            south = s0 + (n0 - s0) * j / rows
-            north = s0 + (n0 - s0) * (j + 1) / rows
-            text = cached(f"osm_tile_{i}_{j}.osm", refresh, lambda a=(south, west, north, east): fetch_tile(*a))
+    tiles = []
+    for cid, (prefix, cols, rows) in TILES.items():
+        bs, bw, bn, be = CAMPUSES[cid][1]
+        s0, w0, n0, e0 = bs - 0.001, bw - 0.0015, bn + 0.001, be + 0.0015
+        for i in range(cols):
+            for j in range(rows):
+                tiles.append((f"{prefix}_{i}_{j}.osm",
+                              s0 + (n0 - s0) * j / rows, w0 + (e0 - w0) * i / cols,
+                              s0 + (n0 - s0) * (j + 1) / rows, w0 + (e0 - w0) * (i + 1) / cols))
+    for name, south, west, north, east in tiles:
+            text = cached(name, refresh, lambda a=(south, west, north, east): fetch_tile(*a))
             root = ET.fromstring(text)
             for el in root:
                 tags = {t.get("k"): t.get("v") for t in el.findall("tag")}
@@ -284,7 +303,7 @@ def load_osm(refresh: bool) -> dict[str, list[dict]]:
         pts = e.get("geometry") or [g for m in e.get("members", []) for g in m.get("geometry", [])]
         if e["type"] == "node":
             pts = [e]
-        return any(LAT0 <= p["lat"] <= LAT1 and LON0 <= p["lon"] <= LON1 for p in pts)
+        return any(campus_of(p["lat"], p["lon"]) for p in pts)
 
     def has(e: dict, key: str, values: set[str] | None = None) -> bool:
         v = e["tags"].get(key)
@@ -537,6 +556,26 @@ def build_graph(highways: list[dict]):
     return coords, adj
 
 
+def walk_network(adj, min_nodes: int = 300) -> set[int]:
+    """Every sizeable connected piece of the path network: one per campus.
+    Small islands (a lone path in a car park) are left out."""
+    seen, keep = set(), set()
+    for start in adj:
+        if start in seen:
+            continue
+        comp, stack = {start}, [start]
+        while stack:
+            n = stack.pop()
+            for m, _ in adj[n]:
+                if m not in comp:
+                    comp.add(m)
+                    stack.append(m)
+        seen |= comp
+        if len(comp) >= min_nodes:
+            keep |= comp
+    return keep
+
+
 def largest_component(adj) -> set[int]:
     seen, best = set(), set()
     for start in adj:
@@ -602,11 +641,14 @@ def main() -> None:
     osm = load_osm(a.refresh)
 
     matched, shapes, unmatched = match_buildings(gw, osm["buildings"])
-    # Foggy Bottom only: drop matches whose outline is outside the box.
-    w, h = to_m(LON1, LAT0)
-    matched = {c: s for c, s in matched.items()
-               if all(0 <= x <= w and 0 <= y <= h for r in s["rings"] for x, y in r)}
-    print(f"GW buildings: {len(gw)} listed, {len(matched)} on the Foggy Bottom map")
+    # Mapped campuses only: drop matches whose outline is outside every campus.
+    def campus_of_shape(sh: dict) -> str | None:
+        cs = {campus_of(*to_lonlat(x, y)[::-1]) for r in sh["rings"] for x, y in r}
+        return cs.pop() if len(cs) == 1 else None
+    matched = {c: s for c, s in matched.items() if campus_of_shape(s)}
+    campus_codes = Counter(campus_of_shape(s) for s in matched.values())
+    print(f"GW buildings: {len(gw)} listed, {len(matched)} on the map "
+          f"({', '.join(f'{CAMPUSES[c][0]} {n}' for c, n in campus_codes.items())})")
     off_map = sorted(c for c in gw if c not in matched)
     print(f"  not on the map (other campuses or no outline): {', '.join(off_map)}")
 
@@ -705,11 +747,26 @@ def main() -> None:
             landmarks.append({"id": sh["id"], "c": "hall", "n": sh["tags"]["name"], "b": None,
                               "z": 0, "x": round(x, 1), "y": round(y, 1)})
 
+    # Each campus's extent, for the map's campus switcher and first view.
+    campuses = []
+    for cid, (cname, _) in CAMPUSES.items():
+        xs, ys = [], []
+        for code, sh in matched.items():
+            if campus_of_shape(sh) == cid:
+                for r in sh["rings"]:
+                    xs += [p[0] for p in r]
+                    ys += [p[1] for p in r]
+        if xs:
+            campuses.append({"id": cid, "name": cname,
+                             "bounds": [round(min(xs) - 40), round(min(ys) - 40),
+                                        round(max(xs) + 40), round(max(ys) + 40)]})
+
     width, height = to_m(LON1, LAT0)
     data = {
         "size": {"width": round(width), "height": round(height)},
         "origin": {"lon0": LON0, "lat1": LAT1, "mPerLon": round(M_PER_LON, 3), "mPerLat": M_PER_LAT},
         "levels": [{"z": 0, "name": "Ground"}],
+        "campuses": campuses,
         "buildings": buildings,
         "venues": dict(sorted(venues.items())),
         "landmarks": landmarks,
@@ -746,7 +803,9 @@ def main() -> None:
                if math.dist(p := to_m(g["lon"], g["lat"]), (cx, cy)) <= radius
                and not any(point_in(r, *p) for r in building_rings)]
         if len(pts) >= 3:
-            ring = hull(pts, pad=4.0)
+            x0, x1 = min(p[0] for p in pts) - 2, max(p[0] for p in pts) + 2
+            y0, y1 = min(p[1] for p in pts) - 2, max(p[1] for p in pts) + 2
+            ring = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
             terrain["plaza"].append(flat(ring))
             label(name, ring)
     for e in osm["areas"]:
@@ -776,7 +835,7 @@ def main() -> None:
 
     # --- walks ----------------------------------------------------------------
     coords, adj = build_graph(osm["highways"])
-    main_part = largest_component(adj)
+    main_part = walk_network(adj)
     nodes = [n for n in main_part]
     node_m = {n: to_m(*coords[n]) for n in nodes}
 

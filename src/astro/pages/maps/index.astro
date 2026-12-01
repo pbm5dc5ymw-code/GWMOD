@@ -8,9 +8,9 @@ import BaseLayout from "@/astro/layouts/BaseLayout.astro"
 
 export const prerender = true
 
-const name = "GW Foggy Bottom Campus Map"
+const name = "GW Campus Map: Foggy Bottom and Mount Vernon"
 const description =
-  "Find the GW building for any class on your timetable, plus libraries, food and the Metro on the Foggy Bottom campus, with walking times between buildings."
+  "Find the GW building for any class on your timetable, plus libraries, food and the Metro on the Foggy Bottom and Mount Vernon campuses, with walking times between buildings."
 
 const CREDITS = [
   {
@@ -33,7 +33,7 @@ const CREDITS = [
   description={description}
   canonical="/maps"
   ogImage={`${siteConfig.url}/og/maps.png`}
-  ogImageAlt="GWMods map of the Foggy Bottom campus with GW buildings and walking routes">
+  ogImageAlt="GWMods map of GW's Foggy Bottom and Mount Vernon campuses with buildings and walking routes">
   <JsonLd data={campusMapJsonLd({ name, description, path: "/maps" })} />
   <MapsPageContent client:load />
 
@@ -62,10 +62,11 @@ const CREDITS = [
       }
     </dl>
     <p class="leading-relaxed">
-      Rooms are pinned to their building, not to a spot inside it. Only the
-      Foggy Bottom campus is mapped for now; classes at Mount Vernon, the
-      Virginia Science and Technology Campus or off campus show as not on the
-      map. Walking times are estimates along streets and paths. This map is
+      Rooms are pinned to their building, not to a spot inside it. The Foggy
+      Bottom and Mount Vernon campuses are mapped; classes at the Virginia
+      Science and Technology Campus or off campus show as not on the map.
+      Walking times are estimates along streets and paths; trips between Foggy
+      Bottom and Mount Vernon assume the Vern Express shuttle. This map is
       unofficial and not made by GW.
     </p>
   </footer>

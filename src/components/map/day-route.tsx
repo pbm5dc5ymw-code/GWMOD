@@ -276,7 +276,9 @@ export const LegRow = ({ a, b, leg }: { a: Stop; b: Stop; leg?: Leg }) => {
   else if (!leg) text = "Working out the walk..."
   else {
     status = leg.status
-    text = `${leg.walkMin} min walk · ${gap} min break`
+    text = leg.walk.shuttle
+      ? `Vern Express shuttle, allow ~${leg.walkMin} min · ${gap} min break`
+      : `${leg.walkMin} min walk · ${gap} min break`
     if (leg.status === "tight") text += " · too tight"
   }
   return (

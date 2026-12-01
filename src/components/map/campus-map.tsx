@@ -989,9 +989,7 @@ const CampusMap = ({
             <path
               d={terrainPaths.plaza}
               fillRule="evenodd"
-              strokeWidth={1}
-              vectorEffect="non-scaling-stroke"
-              className="fill-amber-200/50 stroke-amber-400/40 dark:fill-amber-200/[0.16] dark:stroke-amber-200/30"
+              className="fill-foreground/[0.13]"
             />
             <path
               d={terrainPaths.water}

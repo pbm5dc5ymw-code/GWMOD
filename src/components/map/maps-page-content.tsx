@@ -312,6 +312,8 @@ const MapsPageContent = () => {
   const [directions, setDirections] = useState(false)
   const [level, setLevel] = useState<number | null>(null)
   const [focus, setFocus] = useState<Focus | null>(null)
+  // The campus last picked in the switcher; the map opens on the first.
+  const [campus, setCampus] = useState("fb")
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [fromId, setFromId] = useState<string | null>(null)
   const [toId, setToId] = useState<string | null>(null)
@@ -362,9 +364,10 @@ const MapsPageContent = () => {
     if (key) setLevel(null)
   }
 
-  // First view: the part of campus where classes are, not the empty margins.
+  // First view: the first campus (Foggy Bottom), else where classes are.
   const initialBounds = useMemo<Focus["bounds"] | undefined>(() => {
     if (!data) return undefined
+    if (data.campuses?.length) return data.campuses[0].bounds
     const q = (a: number[], f: number) =>
       [...a].sort((x, y) => x - y)[Math.floor((a.length - 1) * f)]
     const v = Object.values(data.venues)
@@ -802,14 +805,32 @@ const MapsPageContent = () => {
   return (
     <div className="space-y-4">
       <Header
-        title="Foggy Bottom campus map"
+        title="Campus map"
         subtitle={
           <span className="hidden sm:inline">
-            Find any classroom from your timetable, a library, food or the
-            Metro, and get the walk there.
+            Find any classroom from your timetable, a library, food or the Metro
+            on the Foggy Bottom and Mount Vernon campuses.
           </span>
         }
       />
+
+      {data?.campuses && data.campuses.length > 1 && (
+        <div className="flex gap-2" role="group" aria-label="Campus">
+          {data.campuses.map((c) => (
+            <Button
+              key={c.id}
+              size="sm"
+              variant={campus === c.id ? "default" : "outline"}
+              aria-pressed={campus === c.id}
+              onClick={() => {
+                setCampus(c.id)
+                setFocus({ bounds: c.bounds, nonce: Date.now() })
+              }}>
+              {c.name}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <div
         ref={slotRef}
@@ -2043,6 +2064,12 @@ const Route = ({
   const minutes = Math.max(1, Math.ceil(walk.seconds / 60))
   type Step = { icon: "walk" | "stairs" | "lift"; text: string; meta?: string }
   const steps: Step[] = []
+  if (walk.shuttle)
+    steps.push({
+      icon: "walk",
+      text: "Take the Vern Express shuttle between Foggy Bottom and Mount Vernon",
+      meta: `~${minutes} min`
+    })
   walk.segments.forEach((s, i) => {
     const m = Math.max(polyMetres(data, s.pts), 5)
     const c = walk.changes[i]
@@ -2068,7 +2095,9 @@ const Route = ({
           </span>
         </p>
         <p className="text-muted-foreground text-sm tabular-nums">
-          {walk.metres} m{result.estimated && " · estimated"}
+          {walk.shuttle
+            ? "by Vern Express shuttle"
+            : `${walk.metres} m${result.estimated ? " · estimated" : ""}`}
         </p>
       </div>
 
