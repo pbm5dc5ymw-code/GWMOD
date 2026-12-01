@@ -54,8 +54,9 @@ export const useWalkDay = (enabled: boolean, selected?: string) => {
   const focus: Focus | null = useMemo(() => {
     if (!pins.length) return null
     // Classes on two campuses (Foggy Bottom and Mount Vernon are ~4 km apart)
-    // would frame the empty gap between them: frame the campus with the most
-    // classes that day instead.
+    // would frame the empty gap between them: frame Foggy Bottom (the first
+    // campus) when it has classes, else the campus with the most. Clicking a
+    // class elsewhere zooms to it in the panel.
     const groups: (typeof pins)[] = []
     for (const p of pins) {
       const g = groups.find((g) =>
@@ -64,7 +65,16 @@ export const useWalkDay = (enabled: boolean, selected?: string) => {
       if (g) g.push(p)
       else groups.push([p])
     }
-    const main = groups.reduce((a, b) => (b.length > a.length ? b : a))
+    const home = data?.campuses?.[0]?.bounds
+    const inHome = (g: typeof pins) =>
+      !!home &&
+      g.some(
+        (p) =>
+          p.x >= home[0] && p.x <= home[2] && p.y >= home[1] && p.y <= home[3]
+      )
+    const main =
+      groups.find(inHome) ??
+      groups.reduce((a, b) => (b.length > a.length ? b : a))
     const xs = main.map((p) => p.x)
     const ys = main.map((p) => p.y)
     const pad = 80
@@ -77,7 +87,7 @@ export const useWalkDay = (enabled: boolean, selected?: string) => {
       ],
       nonce: day * 1000 + pins.length
     }
-  }, [pins, day])
+  }, [pins, day, data])
 
   return {
     loading: !data || isLoading,

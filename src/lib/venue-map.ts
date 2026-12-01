@@ -70,6 +70,17 @@ export interface VenueData {
   buildings: MapBuilding[]
   venues: Record<string, MapVenue>
   landmarks: Landmark[]
+  /** Where the Vern Express stops on each campus. */
+  shuttle?: ShuttleStop[]
+}
+
+export interface ShuttleStop {
+  campus: string
+  name: string
+  lon: number
+  lat: number
+  x: number
+  y: number
 }
 
 export interface Room {
@@ -100,6 +111,11 @@ export interface WalkResult {
   seconds: number
   /** Between campuses: take the Vern Express shuttle instead of walking. */
   shuttle?: boolean
+  /**
+   * The campuses the shuttle leaves from and arrives at, when the walks to and
+   * from the stops are known: `segments` is then [to the stop, from the stop].
+   */
+  shuttleStops?: [string, string]
   /** One piece of the path per level; `pts` is flat [lon,lat,lon,lat,...]. */
   segments: { z: number; pts: number[] }[]
   /** Stairs/lift hops between consecutive segments. */
@@ -229,6 +245,7 @@ export const loadChunk = (id: number) => {
 /** The same walk the other way round: same time and distance, path reversed. */
 export const reverseWalk = (w: WalkResult): WalkResult => ({
   ...w,
+  shuttleStops: w.shuttleStops && [w.shuttleStops[1], w.shuttleStops[0]],
   segments: w.segments
     .map((s) => {
       const pts: number[] = []
@@ -250,20 +267,29 @@ interface StoredWalk {
 let walksPromise: Promise<{
   walks: Record<string, StoredWalk>
   stops: [number, number][]
+  shuttle: Map<string, { campus: string; walk: StoredWalk }>
 }> | null = null
 const loadWalks = () =>
   (walksPromise ??= import("@/data/venues/walks.json").then((m) => {
     const walks = m.default as unknown as Record<string, StoredWalk>
     const seen = new Set<string>()
     const stops: [number, number][] = []
+    // "shuttle:<campus>>building" walks run from a campus's Vern Express stop.
+    const shuttle = new Map<string, { campus: string; walk: StoredWalk }>()
+    for (const [key, walk] of Object.entries(walks)) {
+      if (!key.startsWith("shuttle:")) continue
+      const [from, to] = key.split(">")
+      shuttle.set(to, { campus: from.slice("shuttle:".length), walk })
+    }
     for (const key of Object.keys(walks))
-      for (const end of key.split(">"))
-        if (!seen.has(end)) {
-          seen.add(end)
-          const [lon, lat] = end.split(",").map(Number)
-          stops.push([lon, lat])
-        }
-    return { walks, stops }
+      if (!key.startsWith("shuttle:"))
+        for (const end of key.split(">"))
+          if (!seen.has(end)) {
+            seen.add(end)
+            const [lon, lat] = end.split(",").map(Number)
+            stops.push([lon, lat])
+          }
+    return { walks, stops, shuttle }
   }))
 
 /** The stored building point a place is at or next to (within ~40 m). */
@@ -295,10 +321,25 @@ export const fetchWalk = (a: Place, b: Place) => {
   let p = walkCache.get(key)
   if (!p) {
     p = loadWalks()
-      .then(({ walks, stops }) => {
+      .then(({ walks, stops, shuttle }) => {
         const from = stopFor(stops, a)
         const to = stopFor(stops, b)
         if (!from || !to || from === to) return null
+        const sa = shuttle.get(from)
+        const sb = shuttle.get(to)
+        if (sa && sb && sa.campus !== sb.campus) {
+          // Walk to this campus's stop, ride, walk on from the other's.
+          const toStop = reverseWalk(toWalk(sa.walk))
+          const fromStop = toWalk(sb.walk)
+          return {
+            metres: toStop.metres + fromStop.metres,
+            seconds: toStop.seconds + fromStop.seconds + SHUTTLE_MINUTES * 60,
+            shuttle: true,
+            shuttleStops: [sa.campus, sb.campus],
+            segments: [...toStop.segments, ...fromStop.segments],
+            changes: []
+          } satisfies WalkResult
+        }
         const there = walks[`${from}>${to}`]
         if (there) return toWalk(there)
         const back = walks[`${to}>${from}`]

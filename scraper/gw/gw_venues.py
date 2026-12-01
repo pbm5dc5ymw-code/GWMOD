@@ -56,6 +56,17 @@ CAMPUSES = {
     "fb": ("Foggy Bottom", (38.8925, -77.0560, 38.9045, -77.0375)),
     "mv": ("Mount Vernon", (38.9145, -77.0950, 38.9215, -77.0845)),
 }
+# Where the Vern Express picks up on each campus: a building and the side whose
+# street it stops on, or an OSM node by name.
+SHUTTLE_STOPS = {
+    "fb": ("side", ("TOMP", "west")),  # 23rd St NW, in front of Tompkins Hall
+    "mv": ("osm", "Mount Vernon Campus Express (VEX)"),
+}
+SHUTTLE_STOP_NAMES = {
+    "fb": "Vern Express stop (23rd St, Tompkins Hall)",
+    "mv": "Vern Express stop (Mount Vernon)",
+}
+SHUTTLE_LANDMARK = re.compile(r"vern express|campus express", re.I)
 LAT0 = min(b[0] for _, b in CAMPUSES.values())  # south
 LAT1 = max(b[2] for _, b in CAMPUSES.values())  # north
 LON0 = min(b[1] for _, b in CAMPUSES.values())  # west
@@ -952,6 +963,67 @@ def main() -> None:
                 "pts": pts,
             }
     print(f"Walks: {len(walks)} building pairs over {len(main_part)} path nodes")
+
+    # --- Vern Express stops ---------------------------------------------------
+    # Trips between campuses walk to the shuttle stop, ride, and walk on. Each
+    # campus's buildings get a stored walk from the stop, keyed "shuttle:<campus>>
+    # <building point>" so the site never mistakes a stop for a building.
+    def stop_point(cid: str) -> tuple[float, float]:
+        kind, ref = SHUTTLE_STOPS[cid]
+        if kind == "osm":
+            node = next(e for e in osm["pois"] if e.get("tags", {}).get("name") == ref)
+            return to_m(node["lon"], node["lat"])
+        code, side = ref
+        rings = matched[code]["rings"]
+        outline = [p for r in rings for p in r]
+        cx, cy = centres[code]
+        dx, dy = DIRS[side]
+        face = max((p[0] - cx) * dx + (p[1] - cy) * dy for p in outline)
+        # The kerb: about 10 m out from the middle of that face.
+        return cx + dx * (face + 10), cy + dy * (face + 10)
+
+    shuttle = []
+    for cid, (cname, _) in CAMPUSES.items():
+        if cid not in SHUTTLE_STOPS:
+            continue
+        sx, sy = stop_point(cid)
+        node = snap(sx, sy)
+        sx, sy = node_m[node]
+        slon, slat = to_lonlat(sx, sy)
+        shuttle.append({"campus": cid, "name": SHUTTLE_STOP_NAMES[cid],
+                        "lon": round(slon, 6), "lat": round(slat, 6), "x": round(sx, 1), "y": round(sy, 1)})
+        dist, prev, _ = multi_dijkstra([(node, 0.0, 0)])
+        n_walks = 0
+        for code in matched:
+            if campus_of_shape(matched[code]) != cid:
+                continue
+            best = None
+            for p, (n, d_out) in doors[code]:
+                if n in dist and (best is None or dist[n] + d_out < best[0]):
+                    best = (dist[n] + d_out, n, p)
+            if not best:
+                continue
+            total, nb, door = best
+            path = [nb]
+            while path[-1] in prev:
+                path.append(prev[path[-1]])
+            path.reverse()  # stop ... building
+            pts_m = simplify([node_m[n] for n in path] + [door], 1.5)
+            metres = total + INSIDE_M
+            pts = []
+            for x, y in pts_m:
+                lon, lat = to_lonlat(x, y)
+                pts += [round(lon, 6), round(lat, 6)]
+            walks[f"shuttle:{cid}>{ll_key(*stops[code])}"] = {
+                "metres": round(metres), "seconds": round(metres / WALK_SPEED), "pts": pts}
+            n_walks += 1
+        print(f"Shuttle stop {cid}: {SHUTTLE_STOP_NAMES[cid]} at ({sx:.0f}, {sy:.0f}), {n_walks} walks")
+    data["shuttle"] = shuttle
+    # One marker per stop, in place of OSM's own (often misplaced) stop nodes.
+    data["landmarks"] = [l for l in data["landmarks"] if not SHUTTLE_LANDMARK.search(l["n"])]
+    for st in shuttle:
+        data["landmarks"].append({"id": f"vex-{st['campus']}", "c": "transport", "n": st["name"],
+                                  "b": None, "z": 0, "x": st["x"], "y": st["y"]})
 
     OUT.mkdir(parents=True, exist_ok=True)
     for name, obj in (("venues.json", data), ("terrain.json", terrain), ("walks.json", walks)):

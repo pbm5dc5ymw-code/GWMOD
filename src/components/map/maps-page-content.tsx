@@ -32,6 +32,7 @@ import {
   CATEGORY_ALIASES,
   estimateWalk,
   fetchWalk,
+  SHUTTLE_MINUTES,
   HYBRID_TONES,
   levelLabel,
   levelShort,
@@ -2064,20 +2065,33 @@ const Route = ({
   const minutes = Math.max(1, Math.ceil(walk.seconds / 60))
   type Step = { icon: "walk" | "stairs" | "lift"; text: string; meta?: string }
   const steps: Step[] = []
-  if (walk.shuttle)
-    steps.push({
-      icon: "walk",
-      text: "Take the Vern Express shuttle between Foggy Bottom and Mount Vernon",
-      meta: `~${minutes} min`
-    })
+  const stop = (campus: string) =>
+    data.shuttle?.find((s) => s.campus === campus)
+  const ride = {
+    icon: "walk" as const,
+    text: walk.shuttleStops
+      ? `Ride the Vern Express to ${data.campuses?.find((c) => c.id === walk.shuttleStops?.[1])?.name ?? "the other campus"}`
+      : "Take the Vern Express shuttle between Foggy Bottom and Mount Vernon",
+    meta: `~${walk.shuttleStops ? SHUTTLE_MINUTES : minutes} min`
+  }
+  if (walk.shuttle && !walk.shuttleStops) steps.push(ride)
   walk.segments.forEach((s, i) => {
     const m = Math.max(polyMetres(data, s.pts), 5)
     const c = walk.changes[i]
+    const shuttleStop = walk.shuttleStops && stop(walk.shuttleStops[0])
     steps.push({
       icon: "walk",
-      text: s.z ? `Walk on ${levelLabel(data, s.z)}` : "Walk outside",
+      text:
+        walk.shuttleStops && i === 0
+          ? `Walk to the ${shuttleStop?.name ?? "Vern Express stop"}`
+          : walk.shuttleStops
+            ? "Walk from the stop"
+            : s.z
+              ? `Walk on ${levelLabel(data, s.z)}`
+              : "Walk outside",
       meta: `${m} m`
     })
+    if (walk.shuttleStops && i === 0) steps.push(ride)
     if (c)
       steps.push({
         icon: c.stairs ? "stairs" : "lift",
@@ -2096,7 +2110,7 @@ const Route = ({
         </p>
         <p className="text-muted-foreground text-sm tabular-nums">
           {walk.shuttle
-            ? "by Vern Express shuttle"
+            ? `by Vern Express shuttle${walk.shuttleStops ? ` · ${walk.metres} m walking` : ""}`
             : `${walk.metres} m${result.estimated ? " · estimated" : ""}`}
         </p>
       </div>
