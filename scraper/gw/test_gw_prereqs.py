@@ -23,6 +23,20 @@ def test_lists_and_semicolons():
         ["CSCI1012", "CSCI1111"], ["MATH1220", "MATH1231"]]
 
 
+def test_gw_bulletin_patterns():
+    # An either-or list, then a separate need after a comma.
+    assert parse_prerequisite("IAFF 1005 or PSC 1003 or PSC 1012W, IAFF 2101.") == [
+        ["IAFF1005", "PSC1003", "PSC1012W"], ["IAFF2101"]]
+    assert parse_prerequisite("IAFF 1005, or PSC 1003, or PSC 1012W.") == [
+        ["IAFF1005", "PSC1003", "PSC1012W"]]
+    # "; or" offers an alternative to the clause before it.
+    assert parse_prerequisite("MBAD 6211 and MBAD 6224; or IBUS 6101 and MBAD 6211.") == [
+        ["MBAD6211"], ["MBAD6224", "IBUS6101"]]
+    assert parse_prerequisite(
+        "IAFF 1005 or PSC 1003; ANTH 1002 or ANTH 1002W; or ANTH 1004 or ANTH 1004W.") == [
+        ["IAFF1005", "PSC1003"], ["ANTH1002", "ANTH1002W", "ANTH1004", "ANTH1004W"]]
+
+
 def test_bare_numbers_take_the_subject_before_them():
     assert expand_codes("CSCI 2113 or 2541W") == "CSCI 2113 or CSCI 2541W"
     assert parse_prerequisite("MATH 1231 or 1252.") == [["MATH1231", "MATH1252"]]
@@ -46,6 +60,14 @@ PAGE = """
  <p class="courseblockdesc">An introduction to the major.</p>
 </div>
 """
+
+
+def test_prerequisite_in_the_description_stops_at_its_sentence():
+    page = """<div class="courseblock"><p class="courseblocktitle"><strong>IAFF&#160;3201W. Topics. 3 Credits.</strong></p>
+    <p class="courseblockdesc">Topics vary. Prerequisites: <a>IAFF&#160;1005</a> or <a>PSC&#160;1003</a>. Includes a significant engagement in writing.</p></div>"""
+    found = parse_page(page)["IAFF3201W"]
+    assert found["prerequisiteText"] == "IAFF 1005 or PSC 1003."
+    assert found["prerequisite"] == [["IAFF1005", "PSC1003"]]
 
 
 def test_parses_a_bulletin_page():

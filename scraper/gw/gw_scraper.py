@@ -372,7 +372,9 @@ def main() -> None:
         code, stem = term_code(term)
         write_json(OUT / "metadata" / f"{stem}.json", metadata)
         write_json(OUT / "indexes" / f"{stem}.json", indexes)
-        write_json(OUT / "exams" / f"{stem}.json", {})
+        # Exams come from gw_exams.py; only start an empty file, never wipe one.
+        if not (OUT / "exams" / f"{stem}.json").exists():
+            write_json(OUT / "exams" / f"{stem}.json", {})
         n_opts = sum(len(v) for v in indexes.values())
         print(f"  -> {stem}: {len(metadata)} courses, {n_opts} options", flush=True)
         done.append((term, name))

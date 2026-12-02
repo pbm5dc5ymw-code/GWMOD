@@ -47,7 +47,9 @@ NOTE = re.compile(
 
 
 def clean(text: str) -> str:
-    return re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
+    text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
+    # get_text(" ") puts a space around every link: "CSCI 1111 ." and "( CSCI".
+    return re.sub(r"\(\s+", "(", re.sub(r"\s+([.,;:)])", r"\1", text))
 
 
 def expand_codes(text: str) -> str:
@@ -96,23 +98,58 @@ def split_top(text: str, sep: str) -> list[str]:
     return [p.strip(" ,.;") for p in parts if p.strip(" ,.;")]
 
 
-def parse_prerequisite(text: str) -> list[list[str]]:
-    """Course-code groups from a prerequisite sentence (see the module doc)."""
-    text = expand_codes(clean(text))
-    text = re.sub(r"\b(one|any) of\b", "", text, flags=re.I)
+def _and_groups(part: str) -> list[list[str]]:
+    """Groups for one clause with no alternatives across semicolons."""
     groups: list[list[str]] = []
-    for part in split_top(text, ";"):
-        # "A, B, or C" is one either-or list; "A, B, and C" is three needs.
-        needs = []
-        for p in split_top(part, " and "):
-            needs += [p] if " or " in p else split_top(p, ",")
-        for p in needs:
-            group = []
-            for code in codes_in(p):
+    for p in split_top(part, " and "):
+        segs = split_top(p, ",")
+        # "A, B, or C" is one either-or list; "A or B, C" and "A, B" list
+        # separate needs.
+        if len(segs) > 1 and re.match(r"or\b", segs[-1].strip(), re.I):
+            segs = [p]
+        for seg in segs:
+            group: list[str] = []
+            for code in codes_in(seg):
                 if code not in group:
                     group.append(code)
             if group and group not in groups:
                 groups.append(group)
+    return groups
+
+
+def parse_prerequisite(text: str) -> list[list[str]]:
+    """Course-code groups from a prerequisite sentence (see the module doc)."""
+    text = expand_codes(clean(text))
+    text = re.sub(r"\b(one|any) of\b", "", text, flags=re.I)
+    # Semicolon clauses are each needed, except one that starts with "or",
+    # which is an alternative to the clause before it.
+    clauses: list[list[str]] = []
+    for part in split_top(text, ";"):
+        alt = re.match(r"or\b\s*", part, re.I)
+        if alt and clauses:
+            clauses[-1].append(part[alt.end():])
+        else:
+            clauses.append([part])
+    groups: list[list[str]] = []
+    for alternatives in clauses:
+        options = [g for g in (_and_groups(a) for a in alternatives) if g]
+        if not options:
+            continue
+        if len(options) == 1:
+            merged = options[0]
+        else:
+            # (A and B) or (A and C) becomes A and (B or C): groups every
+            # alternative shares stay needed; the rest become one either-or.
+            common = [g for g in options[0] if all(g in o for o in options[1:])]
+            rest: list[str] = []
+            for o in options:
+                for g in o:
+                    if g not in common:
+                        rest += [c for c in g if c not in rest]
+            merged = common + ([rest] if rest else [])
+        for g in merged:
+            if g not in groups:
+                groups.append(g)
     return groups
 
 
@@ -121,7 +158,8 @@ def prerequisite_note(notes: str) -> str | None:
     m = re.search(r"Prerequisites?\s*:?(.*?)(?=" + NOTE.pattern + r"|$)", notes, re.I | re.S)
     if not m or m.group(0).lower().startswith("prerequisite or concurrent"):
         return None
-    return m.group(1).strip()
+    # The note ends with its sentence; descriptions often run on after it.
+    return re.split(r"\s*\.\s+(?=[A-Z])", m.group(1).strip(), maxsplit=1)[0].strip(" .") + "."
 
 
 def parse_page(page: str) -> dict[str, dict]:

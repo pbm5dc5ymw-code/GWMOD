@@ -1,0 +1,2234 @@
+{
+ "HIST1000": {
+  "description": "The Dean’s Seminars provide Columbian College first-year students focused scholarship on specific intellectual challenges. Topics vary by semester; see department for more details.",
+  "prerequisite": []
+ },
+ "HIST1001": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "HIST1011": {
+  "description": "Introduction to world history over the past half millennium, stressing themes of exchange and integration, and tracing the ways various peoples of the world became bound together in a common system.",
+  "prerequisite": []
+ },
+ "HIST1020": {
+  "description": "Exploration of critical periods of intellectual and cultural change in Western societies as influenced by and affecting women. Examination of images of women and of changing ideal types of femininity and masculinity. Aspects of law, religion, art, culture, work, and politics in relation to these topics. Same as WGSS 1020.",
+  "prerequisite": []
+ },
+ "HIST1021": {
+  "description": "Case studies from the 19th and 20th centuries are used to understand how historiographical, theoretical, and methodological debates within history and feminist and queer theory have changed the way historians “do” women’s, gender, and queer history. Same As: WGSS 1021.",
+  "prerequisite": []
+ },
+ "HIST1099": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST1110": {
+  "description": "Course examines more than 4,000 years of human history, and the processes, ideas, and events from ancient Mesopotamia to 1715 that formed European societies and culture, emphasizing primary sources and their interpretation.",
+  "prerequisite": []
+ },
+ "HIST1120": {
+  "description": "Introduction to the history of Europe from the early eighteenth century to the mid-twentieth century, emphasizing primary sources and their interpretation.",
+  "prerequisite": []
+ },
+ "HIST1120W": {
+  "description": "European history from the early eighteenth century to the present; mutual influence and impact between Europe and the rest of the world. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST1121": {
+  "description": "The ideas that made people fight, from the French Revolution to the worldwide uprisings of the 1960s and beyond. Key texts whose ideas of freedom and slavery, tradition and progress, state authority and revolutionary violence changed the world. The political, economic, and social contexts and effects of these texts.",
+  "prerequisite": []
+ },
+ "HIST1310": {
+  "description": "The political, social, economic, and cultural history of the United States from pre-Columbian America to 1877.",
+  "prerequisite": []
+ },
+ "HIST1311": {
+  "description": "The political, social, economic, and cultural history of the United States. Since 1877.",
+  "prerequisite": []
+ },
+ "HIST2000": {
+  "description": "The Sophomore Colloquia are small seminar-style courses limited to second-year students in Columbian College. These courses engage students deeply in a discipline, focus on a narrow issue of high interest and impact, and require independent research projects of the students. Topics vary by semester. Consult the schedule of classes for more details. Instructor's permission is required.",
+  "prerequisite": []
+ },
+ "HIST2001": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "HIST2005": {
+  "description": "Introduction to the analytical and writing expectations of the history major. Topics vary by semester. Consult the Schedule of Classes for more details. May be repeated for credit provided the topic differs. Same As: HIST 2005W.",
+  "prerequisite": []
+ },
+ "HIST2005W": {
+  "description": "Introduction to the analytical and writing expectations of the history major. Topics vary by semester. Consult the Schedule of Classes for more details. May be repeated for credit provided the topic differs. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: HIST 2005.",
+  "prerequisite": []
+ },
+ "HIST2006": {
+  "description": "How the Internet and electronic technology have transformed the ways in which historians conduct research, present their work, and record, store, organize, and disseminate their findings; computational tools for data analysis.",
+  "prerequisite": []
+ },
+ "HIST2010": {
+  "description": "How culture was important in the creation of the United States—in its origins as a colonial outpost and its expansion across the continent; in its hierarchies and expressions of power, especially as organized by race, class, ethnicity, or gender; in the creation of democracy and the valuing of free expression; and in the development of cities and the varied uses of the countryside. Same As: AMST 2010.",
+  "prerequisite": []
+ },
+ "HIST2011": {
+  "description": "The effects of culture in the shaping of the United States since 1876. The role of the mass media; effects of cultural conceptions on the physical landscape; changing ideas of race, ethnicity, gender, and sexuality; and the political meanings of cultural conflict. Transnational influences on U.S. culture and effects of U.S. culture abroad. Same as AMST 2011.",
+  "prerequisite": []
+ },
+ "HIST2015": {
+  "description": "How governments and international organizations relied on market mechanisms and expert planning to spur economic growth, while at the same time creating new problems; Industrial Revolution, imperialism, Great Depression, postwar welfare state, economic development, and recent financial crises.",
+  "prerequisite": []
+ },
+ "HIST2016": {
+  "description": "History of global inequality and how it relates to capitalism. Introduces students to modern economic history through the lens of inequality.",
+  "prerequisite": []
+ },
+ "HIST2020": {
+  "description": "Introduction to interdisciplinary methods of studying the contemporary city. Major problems of metropolitan life, past and present, analyzed by faculty and community leaders. Emphasis on experiential team projects. Same As: AMST 2020, AMST 2020W, HIST 2020W.",
+  "prerequisite": []
+ },
+ "HIST2020W": {
+  "description": "Introduction to interdisciplinary methods of studying the contemporary city. Major problems of metropolitan life, past and present, analyzed by faculty and community leaders. Emphasis on experiential team projects. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: AMST 2020, AMST 2020W, HIST 2020.",
+  "prerequisite": []
+ },
+ "HIST2021": {
+  "description": "Modern urban history in transnational context via comparison of influential national capitals from the age of revolutions through the urban renewal era. Topics include governance, protest, violence, memorials, architecture, and city planning.",
+  "prerequisite": []
+ },
+ "HIST2022": {
+  "description": "Style, form and type characteristics, technological developments, and urbanistic patterns as a means of interpreting historical meaning. Analysis of buildings as artifacts and signifiers of social, cultural, and economic tendencies. Same As: AMST 2520, CAH 2154.",
+  "prerequisite": []
+ },
+ "HIST2023": {
+  "description": "Stylistic properties, form and type characteristics, technological developments, and urbanistic patterns as a means of interpreting historic meaning. Analysis of buildings as artifacts and as signifiers of social, cultural, and economic tendencies. Same As: AMST 2521, CAH 2155.",
+  "prerequisite": []
+ },
+ "HIST2050": {
+  "description": "Introduction to the richness and diversity of Jewish civilization from antiquity to the present. Examination of evolving notions of \"who\" or \"what\" is Jewish. Key concepts including “chosenness,” community, peoplehood, diaspora, redemption, and Torah. How the boundaries of Jewishness have been formed, contested, and revised over time; how Jews managed to retain their identity throughout their millennial history of migration, dispersion, and persecution; what unites Jewish civilization; and whether a unified Jewish history over centuries and continents can be traced, as distinct from multiple “histories” of the Jews in the myriad times and places in which they lived. Emphasis on analysis of primary texts and cultural objects along with contextual understanding of Jews and Judaism.",
+  "prerequisite": []
+ },
+ "HIST2051": {
+  "description": "Thematic and theoretical survey of the history of antisemitism from the late antique period to the twentieth century.",
+  "prerequisite": []
+ },
+ "HIST2060": {
+  "description": "Survey of Jewish history from the seventeenth century to the present, focusing on Europe, America, and the Middle East. The myriad political, economic, and intellectual challenges of modernity to Jewish life and how Jews responded to these challenges through various religious and secular movements and with new concepts of identity and community.",
+  "prerequisite": []
+ },
+ "HIST2061": {
+  "description": "The history of the ghetto from the sixteenth century to the present. Case studies from Europe and the United States illustrate the different stages in the genealogy of the ghetto as a word, concept, metaphor, and place.",
+  "prerequisite": []
+ },
+ "HIST2105": {
+  "description": ".",
+  "prerequisite": []
+ },
+ "HIST2105W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2107W": {
+  "description": "Explore the discourse on love and interpersonal relationships in Arabic literature from pre-Islamic times to the modern era. All course materials are in English. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2112": {
+  "description": "A political and social survey of Bronze Age Minoan and Mycenaean civilizations, the Iron Age, Archaic Period, Classical Greece through Alexander the Great. (Same as CLAS 2112)",
+  "prerequisite": []
+ },
+ "HIST2113": {
+  "description": "Prehistoric Italy; rise and decline of the Roman Empire and Latin civilization; cultural, social, and political developments in the Greek world under Roman rule. Same As: CLAS 2113.",
+  "prerequisite": []
+ },
+ "HIST2114": {
+  "description": "The place of athletics and sports in ancient Greek civilization. Religious, political, and economic contexts of athletics. Issues of class, gender, nationalism, and ethnicity.",
+  "prerequisite": []
+ },
+ "HIST2115": {
+  "description": "The evolution of European society from the end of the Roman Empire to the Renaissance. The nature of political power, role of religion, place of gender, cultural production, and changing social structures.",
+  "prerequisite": []
+ },
+ "HIST2116": {
+  "description": "The meaning of faith in medieval and early modern Spain. How Muslims, Christians, and Jews encountered one another between 711 BC and 1609 AD.",
+  "prerequisite": []
+ },
+ "HIST2124": {
+  "description": "Exploration of primary source documents and works of professional historians to introduce important issues of nineteenth-century European history.",
+  "prerequisite": []
+ },
+ "HIST2125": {
+  "description": "Diplomatic, political, and cultural developments from the turn of the century to the present.",
+  "prerequisite": []
+ },
+ "HIST2131": {
+  "description": "Development of English civilization and its impact on Western culture.",
+  "prerequisite": []
+ },
+ "HIST2141": {
+  "description": "Breaks and continuities in the succession of regimes; the interplay between revolution and tradition; the weakened international position of France; Gaullism and the survival of France; European Unity.",
+  "prerequisite": []
+ },
+ "HIST2160": {
+  "description": "Political, social, and cultural development.",
+  "prerequisite": []
+ },
+ "HIST2180": {
+  "description": "Survey of Russian history from the rise of the Kievan confederation in the ninth century to the establishment of Imperial Russia as a European great power; political, socioeconomic, and cultural history of the East Slavs, especially the Russians.",
+  "prerequisite": []
+ },
+ "HIST2181": {
+  "description": "Survey of Russian and Soviet history from the reign of Alexander I to the Stalin era; contending forces of revolution, reform, and conservatism; diplomatic relations; economic development; and social change.",
+  "prerequisite": []
+ },
+ "HIST2301": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. See department for more details.",
+  "prerequisite": []
+ },
+ "HIST2305": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST2305W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2311": {
+  "description": "The period 1824-1950 as a crucial era in American history; popular impact of social and political changes caused by the growth of the market economy; emergence of two national political parties; and new reforms focused increasingly on slavery as the country's greatest problem.",
+  "prerequisite": []
+ },
+ "HIST2312": {
+  "description": "Examination of the political crises of the1850s to determine how and why the issue of slavery led to the American Civil War; the war's important battles, including how generals and common soldiers shaped outcomes; Reconstruction and the aftermath of the war, including how it shapes politics and race relations to the present day.",
+  "prerequisite": []
+ },
+ "HIST2313": {
+  "description": "A history of the trans-Mississippi West from first settlement by American Indians to the present; the pre-contact West, the coming of the Spanish, American settlement, the Indian Wars, women in the West, labor and racial conflict, and the West in the twentieth century.",
+  "prerequisite": []
+ },
+ "HIST2320": {
+  "description": "History and analysis of twentieth-century US media and culture, including the rise of consumer culture, film, and television. Racial, gendered, and national identities in the context of modernism, mass culture, and globalization. Same As: AMST 2320.",
+  "prerequisite": []
+ },
+ "HIST2321": {
+  "description": "A survey of modern U.S. history from the late nineteenth century to the end of WWII. Emphasis on politics, public policy, and culture. Basic readings include biography, autobiography, and contemporary novels.",
+  "prerequisite": []
+ },
+ "HIST2322": {
+  "description": "Political, social, diplomatic, and intellectual developments, with particular emphasis on the Cold War, “silent” ’50s, and disrupted ’60s.",
+  "prerequisite": []
+ },
+ "HIST2340": {
+  "description": "American foreign relations in the twentieth century.",
+  "prerequisite": []
+ },
+ "HIST2340W": {
+  "description": "American foreign relations in the twentieth century. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2341": {
+  "description": "The issues, controversies, and personalities that have played critical roles in the history of FBI foreign counterintelligence development.",
+  "prerequisite": []
+ },
+ "HIST2345": {
+  "description": "Ideas and actions of individuals and organizations in the United States that sought to prevent or mitigate armed conflict. Major turning points in the history of American peace movements.",
+  "prerequisite": []
+ },
+ "HIST2350": {
+  "description": "How religion and politics have influenced each other in the United States and how Americans have understood those influences. Religious violence; conflicts between faith and science; religious factors in racial and gender politics; and the separation of church and state. Same as AMST 2350.",
+  "prerequisite": []
+ },
+ "HIST2367": {
+  "description": "The study of the Jewish minority in America from colonial times to the present. Emphasis on the interaction between a powerful majority culture and that of protean minority people.",
+  "prerequisite": []
+ },
+ "HIST2370": {
+  "description": "Examines slavery in Native America, transatlantic slave trade, anti-slavery movement, manumission, economics of slavery, pro-slavery politics, effects of slavery on free population, daily lives of enslaved people, emancipation, and legacy of slavery.",
+  "prerequisite": []
+ },
+ "HIST2380": {
+  "description": "Examination of the changing social organization and meaning of sexual practices and desires in American culture, with particular attention to the relationship between sexuality and gendered racial and class identities and politics. Same As: AMST 2380, WGSS 2380.",
+  "prerequisite": []
+ },
+ "HIST2410": {
+  "description": "Survey of immigration policy and immigrants’ lives from the turn of the twentieth century to the present day. Same As: AMST 2410, AMST 2410W, HIST 2410W.",
+  "prerequisite": []
+ },
+ "HIST2410W": {
+  "description": "Survey of immigration policy and immigrants’ lives from the turn of the twentieth century to the present day. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: AMST 2410, AMST 2410W, HIST 2410.",
+  "prerequisite": []
+ },
+ "HIST2440": {
+  "description": "An interdisciplinary introduction to the ethnic, cultural, political, and architectural landscape of the American city. Urban theory, race and ethnicity, urban history, planning and architecture, city politics, and cultural representations of the city. Same as AMST 2440.",
+  "prerequisite": []
+ },
+ "HIST2440W": {
+  "description": "An interdisciplinary introduction to the ethnic, cultural, political, and architectural landscape of the American city. Urban theory, race and ethnicity, urban history, planning and architecture, city politics, and cultural representations of the city. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: AMST 2440.",
+  "prerequisite": []
+ },
+ "HIST2490": {
+  "description": "Cross-cultural or global perspective on the ideas, values, and modes of expression that have made American life distinctive. Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for details. Same As: AMST 2490.",
+  "prerequisite": []
+ },
+ "HIST2490W": {
+  "description": "Examination of the ideas, values, and modes of expression that have made American life distinctive, as revealed through a cross-cultural or global perspective. Topics vary by semester. May be repeated for credit provided the topic differs. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: AMST 2490W.",
+  "prerequisite": []
+ },
+ "HIST2505": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST2520": {
+  "description": "The role of Africa and Africans in the Atlantic world with emphasis on links between Africa, Europe, and the Americas.",
+  "prerequisite": []
+ },
+ "HIST2601": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "HIST2605": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST2605W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2610": {
+  "description": "The history of science and technology and their role in political and social life from the late nineteenth century to the present. Same As: AMST 2610, AMST 2610W, HIST 2610W.",
+  "prerequisite": []
+ },
+ "HIST2610W": {
+  "description": "The history of science and technology and their role in political and social life from the late nineteenth century to the present. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: AMST 2610, AMST 2610W, HIST 2610.",
+  "prerequisite": []
+ },
+ "HIST2630": {
+  "description": "An introduction to the history and culture of Korea from antiquity to the present.",
+  "prerequisite": []
+ },
+ "HIST2705": {
+  "description": ".",
+  "prerequisite": []
+ },
+ "HIST2705W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2710": {
+  "description": "U.S. cultural and political engagement with the rest of the world in the twentieth and twenty-first centuries. Global culture, transnational ideas and social movements, travel and tourism, and the impact of media. Same As: AMST 2710.",
+  "prerequisite": []
+ },
+ "HIST2730": {
+  "description": "Examination of Americans’ histories and memories of World War II. Same as AMST 2730.",
+  "prerequisite": []
+ },
+ "HIST2730W": {
+  "description": "Examination of Americans’ histories and memories of World War II. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. (Same as AMST 2730)",
+  "prerequisite": []
+ },
+ "HIST2803": {
+  "description": "Survey of Egyptian, Mesopotamian, Anatolian, West Semitic, and Iranian civilizations from the Neolithic period to Alexander’s conquest. Credit cannot be earned for this course and CLAS 2803.",
+  "prerequisite": []
+ },
+ "HIST2804": {
+  "description": "The history of ancient Israel from the Patriarchs through the Romans. Topics include historical, archeological, political, social, cultural, religious, diplomatic, military, economic, and intellectual events, movements, and relationships. Same as CLAS 2804.",
+  "prerequisite": []
+ },
+ "HIST2805": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST2805W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST2809": {
+  "description": "The history of the Ottoman, Safavid/Qajar, and Mughal Empires from their formation and expansion as effective military and bureaucratic states until the late nineteenth century.",
+  "prerequisite": []
+ },
+ "HIST2810": {
+  "description": "The evolving justifications for war in Islamic history; close readings of classical (Qur’an and hadith), medieval (fatwas, legal treatises), and contemporary sources (writings of ISIS, Bin Laden, and others).",
+  "prerequisite": []
+ },
+ "HIST2811": {
+  "description": "Political, social, and intellectual history of the Islamic world from the seventh to fifteenth centuries; cultural contexts of Southern Europe, North Africa, the Near East, Central Asia, South Asia, and across the Indian Ocean.",
+  "prerequisite": []
+ },
+ "HIST2812": {
+  "description": "Critical historical survey of the development of Jewish nationalist thought in general and Zionism in particular, from its genesis in the 1880s up until the establishment of the State of Israel in May 1948.",
+  "prerequisite": []
+ },
+ "HIST2815": {
+  "description": "The Arab-Israeli war (1948), Suez Crisis (1956), Six-Day war (1967), War of Attrition (1967-1970), Yom Kippur war (1973), and Lebanon war (1982), and the impact of such conflicts on Israeli intellectuals, Israeli society, and Israeli popular culture.",
+  "prerequisite": []
+ },
+ "HIST2850": {
+  "description": "Interrelated aspects of modernization, such as social and cultural issues, issues of power, and national identity, in Russia, Turkey, and Iran.",
+  "prerequisite": []
+ },
+ "HIST3001": {
+  "description": "May be repeated for credit provided the topic differs.",
+  "prerequisite": []
+ },
+ "HIST3001W": {
+  "description": "May be repeated for credit provided the topic differs. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Credit cannot be earned for this course and AMST 2490W.",
+  "prerequisite": []
+ },
+ "HIST3030": {
+  "description": "The causes, conduct, and consequences of conflict in the ancient, medieval, renaissance, and early modern world. Examination of the Anglo-Dutch and Anglo-French wars leading to the Seven Years’ War, American Revolution (including a “virtual staff ride\" of the Saratoga Campaign), French Revolution, and Napoleonic Wars.",
+  "prerequisite": []
+ },
+ "HIST3031": {
+  "description": "Causes, conduct, and consequences of conflict from the American Civil War through the Austro- and Franco-Prussian Wars, Spanish-American War, Sino- and Russo-Japanese Wars, World Wars I and II (including a “virtual staff ride” of the Normandy Campaign), Korea, Vietnam, and modern \"small wars\".",
+  "prerequisite": []
+ },
+ "HIST3033": {
+  "description": "Social and psychological dimensions of war and military service.",
+  "prerequisite": []
+ },
+ "HIST3035": {
+  "description": "The American role in the Indochina Wars, emphasizing the period 1961 to 1975, and from the perspectives of the Vietnamese, French, and Americans in Vietnam. Related intellectual and political developments in the United States; Cold War relationships with China and the Soviet Union.",
+  "prerequisite": []
+ },
+ "HIST3038": {
+  "description": "Causes, conduct, and consequences of war at sea from the Age of Reconnaissance and Conquest through the War of 1812 (including a “virtual staff ride” of the Battle of Trafalgar). Consideration of issues including technology, the impact of the environment, and theories of warfare associated with each period.",
+  "prerequisite": []
+ },
+ "HIST3039": {
+  "description": "Causes, conduct, and consequences of war at sea in the Civil War, counterinsurgency operations of so-called small wars, World Wars I and II, and the post-Cold War period. The transition from sail to steam, asymmetric warfare, and the role of sea power in modern geopolitics. Students participate in a virtual staff ride of the Battle of Leyte Gulf.",
+  "prerequisite": []
+ },
+ "HIST3044W": {
+  "description": "The causes, conduct, and consequences of warfare, considered through examination of the campaign in Normandy that began with the allied landings on D-Day. Assignments include researching and writing a biography of a member of the military who died in the campaign and presenting a eulogy at the soldier's graveside during a \"staff ride\" exploration of the battlefield conducted over spring break. The biography paper is submitted to and retained in the archives of the American Cemetery in Normandy. Permission of the Office for Study Abroad and interview with the instructor required prior to enrollment. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3045": {
+  "description": "Key events and themes of the Cold War, drawing on new evidence from U.S., Soviet, Chinese, German, East European, Vietnamese, Cuban, and other sources. Related historiographical controversies from multiple national perspectives. Why the Cold War began, why it lasted for 45 years, and why it ended.",
+  "prerequisite": []
+ },
+ "HIST3046": {
+  "description": "The evolution of the Cold War in Asia, Africa, and Latin America. Decolonization and the response of the Great Powers, the political economy of the Third World, and American and Soviet interventions.",
+  "prerequisite": []
+ },
+ "HIST3047": {
+  "description": "Seminar. Students prepare a research paper on selected topics in the history of the Cold War.",
+  "prerequisite": []
+ },
+ "HIST3047W": {
+  "description": "Seminar. Students prepare a research paper on selected topics in the history of the Cold War. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3050": {
+  "description": "Postwar experiences of Jewish populations in Europe, the US, and Israel as they sought to rebuild their lives after World War II and the Holocaust.",
+  "prerequisite": []
+ },
+ "HIST3061": {
+  "description": "The origins, causes, and significance of the Nazi attempt to destroy European Jewry, within the context of European and Jewish history. Related themes include the behavior of perpetrators, victims, and bystanders; literary responses; contemporary implications of the Holocaust for religion and politics.",
+  "prerequisite": []
+ },
+ "HIST3062": {
+  "description": "The Nuremberg trial and its legacy in subsequent international and hybrid tribunals. The need for judicial accountability for genocide, crimes against humanity, and war crimes.",
+  "prerequisite": []
+ },
+ "HIST3095": {
+  "description": "Study of history through internships in museums, libraries, the U.S. Congress, or other appropriate institutions and agencies. Prior approval of a departmental faculty member is required.",
+  "prerequisite": []
+ },
+ "HIST3097": {
+  "description": "Permission of instructor required.",
+  "prerequisite": []
+ },
+ "HIST3099": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3101": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3101W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3103": {
+  "description": "The “Century of Genius” and the Enlightenment; God, nature, man, and society, from Descartes to the French Revolution.",
+  "prerequisite": []
+ },
+ "HIST3104": {
+  "description": "Continuation of HIST 3103. Responses to the French Revolution and the Enlightenment; historicism, evolution; nihilism, psychoanalysis; communism; fascism; existentialism, structuralism, postmodernism, and neo-orthodoxy.",
+  "prerequisite": []
+ },
+ "HIST3104W": {
+  "description": "Continuation of HIST 3103. Responses to the French Revolution and the Enlightenment; historicism, evolution; nihilism, psychoanalysis; communism; fascism; existentialism, structuralism, postmodernism, and neo-orthodoxy. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3111": {
+  "description": "May be repeated for credit provided the topic differs. Same as CLAS 3111.",
+  "prerequisite": []
+ },
+ "HIST3116": {
+  "description": "Questions of identity surrounding the Romans and non-Romans who populated the ancient Mediterranean world in classical antiquity and whose culture is considered the cornerstone of Western civilization. (Same as CLAS 3116)",
+  "prerequisite": []
+ },
+ "HIST3117": {
+  "description": "Ancient primary sources reveal the complex personality and remarkable deeds of Alexander the Great (356-323 BCE); lasting effects of his conquests, the nature of his military success, and long-term impact on the varied people and lands of his empire. Prerequisites: CAH 3101 or HIST 2112.",
+  "prerequisite": [
+   [
+    "CAH3101",
+    "HIST2112"
+   ]
+  ]
+ },
+ "HIST3118": {
+  "description": "The evolution of European society from the end of the Roman Empire to the Renaissance. The nature of political power, role of religion, place of gender, cultural production, and changing social structures.",
+  "prerequisite": []
+ },
+ "HIST3119": {
+  "description": "Economic history of ancient Greece and Rome; environment and ecology of the Mediterranean region, trade and transport, the invention of coinage and monetization, taxation, food production, consumption, and slavery. (Same as CLAS 3119)",
+  "prerequisite": []
+ },
+ "HIST3126": {
+  "description": "An examination of the origins and development of the European Union.",
+  "prerequisite": []
+ },
+ "HIST3130": {
+  "description": "Development of English civilization and its impact on Western culture. To 1689.",
+  "prerequisite": []
+ },
+ "HIST3132": {
+  "description": "Aspects of the constitutional, social, intellectual, economic, and religious development of England, 1485-1603.",
+  "prerequisite": []
+ },
+ "HIST3132W": {
+  "description": "Aspects of the constitutional, social, intellectual, economic, and religious development of England, 1485 to 1603. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3134": {
+  "description": "The civil wars, Restoration, and Glorious Revolution. Political, religious, socioeconomic, and intellectual developments in England, 1603-1714.",
+  "prerequisite": []
+ },
+ "HIST3135": {
+  "description": "Major themes in nineteenth-century British history: industrialism, democratization, urbanization, imperial expansion, class and gender schisms.",
+  "prerequisite": []
+ },
+ "HIST3137": {
+  "description": "The British Empire from its rise in the seventeenth century to its demise in the twentieth century.",
+  "prerequisite": []
+ },
+ "HIST3139": {
+  "description": "Major themes of twentieth-century British history: industrial decline, imperialism and decolonization, the making of a welfare state, the cataclysm of global war, integration with Europe.",
+  "prerequisite": []
+ },
+ "HIST3139W": {
+  "description": "Major themes of twentieth-century British history: industrial decline, imperialism and decolonization, the making of a welfare state, the cataclysm of global war, integration with Europe. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3140": {
+  "description": "Old Regime: monarchy and social classes; the Church; the Enlightenment; the 1789 revolution; Napoleon.",
+  "prerequisite": []
+ },
+ "HIST3140W": {
+  "description": "Old Regime: monarchy and social classes; the Church; the Enlightenment; the 1789 revolution; Napoleon. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3145": {
+  "description": "Social, political, economic, and cultural history of the decade of revolution, 1789-1799. Attention to its structural consequences in France and in Europe at large.",
+  "prerequisite": []
+ },
+ "HIST3145W": {
+  "description": "Social, political, economic, and cultural history of the decade of revolution, 1789 to 1799. Attention to its structural consequences in France and in Europe at large. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3148": {
+  "description": "Walking the Camino de Santiago is a cultural phenomenon that has lasted over a thousand years. An important part of Spain's cultural and political history, the Camino has affected the structures that form Spain's political and institutional systems, society, economy, and ideology as well as artistic forms of expression. Students may earn their Pilgrim´s passport by walking the last 100 kilometers of the Camino after the formal classes have ended. Offered at GW Madrid Study Center.",
+  "prerequisite": []
+ },
+ "HIST3149": {
+  "description": "Familiarizes students with the important milestones of Spain's history. Discusses the regime of the 40-year dictatorship, concluding with the advent of democracy through an exemplary transition that has served as ab example to other nations. Offered only at GW Madrid Study Center.",
+  "prerequisite": []
+ },
+ "HIST3150": {
+  "description": "Major transformations of the period: from cultural pluralism to ethnic homogeneity, from medieval fragmentation to imperial expansion in Europe and America; from religious reform to Catholic Reformation, from global dominance to decline.",
+  "prerequisite": []
+ },
+ "HIST3168": {
+  "description": "Why was Germany divided after World War II? Why did it stay divided for 45 years? How was it reunited in 1990? This course examines developments in East and West Germany, relations between the two Germanys during the Cold War, their foreign policies, and how other countries treated them.",
+  "prerequisite": []
+ },
+ "HIST3173": {
+  "description": "History of the Habsburg monarchy in its East Central European context. Reformation and Counter-Reformation; conflict with the Ottoman Empire; great-power competition in Europe; response to the Enlightenment and the French Revolution; the rise of nationalism; and final dissolution in World War I.",
+  "prerequisite": []
+ },
+ "HIST3173W": {
+  "description": "History of the Habsburg monarchy in its East Central European context. Reformation and Counter-Reformation; conflict with the Ottoman Empire; great-power competition in Europe; response to the Enlightenment and the French Revolution; the rise of nationalism; and final dissolution in World War I. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3178": {
+  "description": "States of the Balkan peninsula—Slovenia, Croatia, Serbia and Montenegro, Bosnia, Albania, Macedonia, Greece, Bulgaria, and Romania—including developments since the decline of the Ottoman Empire and the emergence of Balkan nationalist movements, and continuing through the collapse of the Soviet bloc.",
+  "prerequisite": []
+ },
+ "HIST3180": {
+  "description": "Survey of Russian history from the rise of the Kievan confederation in the ninth century to the establishment of Imperial Russia as a European great power. Attention is given to the political, socioeconomic, and cultural history of the East Slavs, especially the Russians.",
+  "prerequisite": []
+ },
+ "HIST3181": {
+  "description": "Survey of Russian and Soviet history from the reign of Alexander I to the Stalin era. Attention is given to the contending forces of revolution, reform, and conservatism; diplomatic relations; economic development; and social change.",
+  "prerequisite": []
+ },
+ "HIST3301": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3301W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3302": {
+  "description": "An examination of prehistory, colonization, and the shifting dynamics among European Americans, African Americans, and Native Americans before 1764.",
+  "prerequisite": []
+ },
+ "HIST3303": {
+  "description": "The American revolutionary era from the movement for independence through the establishment of the new federal government under the Constitution. Emphasis on changes to the inhabitants of North America, including Native Americans, African Americans, and European Americans, as well as to the broader Atlantic world.",
+  "prerequisite": []
+ },
+ "HIST3304": {
+  "description": "George Washington’s life as soldier, politician, entrepreneur, slave holder, and national icon. Emphasis on the interpretation of original sources, including historical documents and the material culture of Washington’s Mount Vernon estate, with tours and lectures by curators and historians. Departmental permission is required for registration.",
+  "prerequisite": []
+ },
+ "HIST3311": {
+  "description": "Focus on 1824 to 1850 as a crucial era in American history. Popular impact of social and political changes caused by the growth of the market economy; emergence of two national political parties; and new reforms focused increasingly on slavery as the country's greatest problem. Same As: HIST 3311W.",
+  "prerequisite": []
+ },
+ "HIST3311W": {
+  "description": "Study of 1824 to 1850 as an era in American history marked by widespread change. Impact of social and political reforms caused by the growth of the market economy; emergence of two national political parties; and new reforms increasingly focused on slavery as America’s greatest problem. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: HIST 3311.",
+  "prerequisite": []
+ },
+ "HIST3322": {
+  "description": "Development of the modern American presidency from Theodore Roosevelt to Barack Obama. Examination of the lives of the presidents, revealing the intersection of personal and impersonal forces in the creation of modern politics and modern America.",
+  "prerequisite": []
+ },
+ "HIST3324": {
+  "description": "History of American urban life and culture from the colonial era to the present, focusing on transitions from pre-industrial to industrial and post-industrial forms. The social and spatial configuration of U.S. cities, and the urban politics of race, class, and gender. Same As: AMST 3324.",
+  "prerequisite": []
+ },
+ "HIST3332": {
+  "description": "Emphasis on American and Soviet strategy and foreign policy in the era of the Cold War. World War II to the Vietnam.",
+  "prerequisite": []
+ },
+ "HIST3333": {
+  "description": "Continuation of HIST 3332. Emphasis on American and Soviet strategy and foreign policy in the era of the Cold War. Vietnam to the “New World Order.”.",
+  "prerequisite": []
+ },
+ "HIST3334": {
+  "description": "Political, military, diplomatic, scientific, and cultural consequences of the advent of nuclear weapons. The development and uses of the atomic bomb during World War II and the course and legacy of the U.S.-Soviet nuclear arms race during the Cold War.",
+  "prerequisite": []
+ },
+ "HIST3351": {
+  "description": "Survey of American society and social change from the Civil War to the present. Gender, sexuality, race, ethnicity, and class perspectives. (Same as AMST 3351)",
+  "prerequisite": []
+ },
+ "HIST3352": {
+  "description": "History of women in the Americas and in the United States from trans-Atlantic encounters through the Civil War. (Same as HIST 3352, WGSS 3352)",
+  "prerequisite": []
+ },
+ "HIST3352W": {
+  "description": "History of women in the Americas and in the United States from trans-Atlantic encounters through the Civil War. (Same as HIST 3352, WGSS 3352) Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3353": {
+  "description": "Continuation of AMST 3352. History of women in the Americas and in the United States from trans-Atlantic encounters from 1877 to present. Same As: AMST 3353, WGSS 3353.",
+  "prerequisite": []
+ },
+ "HIST3356": {
+  "description": "Epidemics in American history.",
+  "prerequisite": []
+ },
+ "HIST3360": {
+  "description": "Major themes and concepts emerging from the early history of the African presence in the Americas and black experiences in the new nation of the United States. Focus on the emergence and evolution of the concept of race, the ways race evolved in concert with Atlantic slavery, and how race intersected with gender, economics, religion, and nationality. (Same as AMST 3360)",
+  "prerequisite": []
+ },
+ "HIST3361": {
+  "description": "The Black freedom movement, including gender politics, cultural expression, labor organizing, and radicalism in major eras of activism from emancipation and Reconstruction through the great migration, Black power, Black feminism, and civil rights. Same As: AMST 3361.",
+  "prerequisite": []
+ },
+ "HIST3362": {
+  "description": "The history of African American women’s labor, cultural expression, institution-building, activism, and strategies to combat oppression from the antebellum period through the late twentieth century; the intersection of race, gender, and class as it has shaped U.S. society, racism, the black freedom movement, and African American women’s experiences. (Same as AMST 3362, AMST 3362W, HIST 3362W, WGSS 3362, WGSS 3362W)",
+  "prerequisite": []
+ },
+ "HIST3362W": {
+  "description": "The history of African American women’s labor, cultural expression, institution-building, activism, and strategies to combat oppression from the antebellum period through the late twentieth century; the intersection of race, gender, and class as it has shaped U.S. society, racism, the black freedom movement, and African American women’s experiences. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same as AMST 3362W / WGSS 3362W.",
+  "prerequisite": []
+ },
+ "HIST3363": {
+  "description": "The experiences of African Americans as patients and health care providers; the history of the relationship between race, American medicine, and public health. Emphasis on the importance of understanding the historical roots of contemporary policy dilemmas such as racial and ethnic disparities in health and health care. Restricted to. Same As: AMST 4702W.",
+  "prerequisite": []
+ },
+ "HIST3366": {
+  "description": "Immigrant life in America from 1607 to the present. Focus on the urban immigrant experience from 1840 to 1924, the ironic persistence of nativism in a \"nation of immigrants,\" the origins of modern immigration law, and the similarities between today’s immigrants and those from the past. Students write research papers on an immigrant found in their family tree.",
+  "prerequisite": []
+ },
+ "HIST3366W": {
+  "description": "Immigrant life in America from 1607 to the present, focusing on the urban immigrant experience from 1840 to 1924, the ironic persistence of nativism in a \"nation of immigrants,\" the origins of modern immigration law, and the similarities between today’s immigrants and those from the past. Students write research papers on an immigrant found in their family tree. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Credit cannot be earned for this course and HIST 3366.",
+  "prerequisite": []
+ },
+ "HIST3367": {
+  "description": "The study of the Jewish minority in America from colonial times to the present. Emphasis on the interaction between a powerful majority culture and that of protean minority people.",
+  "prerequisite": []
+ },
+ "HIST3370": {
+  "description": "Examination of the text and interpretation of the document that is the foundation of the American government, with special attention to the changing character of race and gender as constitutional classes.",
+  "prerequisite": []
+ },
+ "HIST3501": {
+  "description": "A survey of African history from 1880 to the present.",
+  "prerequisite": []
+ },
+ "HIST3510": {
+  "description": "Survey of the history of the African continent with emphasis on the history of sub-Sahara Africa.",
+  "prerequisite": []
+ },
+ "HIST3520": {
+  "description": "The role of Africa and Africans in the Atlantic world with emphasis on links between Africa, Europe, and the Americas.",
+  "prerequisite": []
+ },
+ "HIST3530": {
+  "description": "African women from prehistory to the present, focusing on culture, the role of gender, and outside influences and their impact on women’s history. Same as WGSS 3530.",
+  "prerequisite": []
+ },
+ "HIST3530W": {
+  "description": "African women from prehistory to the present, focusing on culture, the role of gender, and outside influences and their impact on women’s history. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. (Same as HIST 3530, WGSS 3530, WGSS 3530W)",
+  "prerequisite": []
+ },
+ "HIST3540": {
+  "description": "A thematic survey of West African history, focusing on the diversity of African culture, West African kingdoms and empires, Islam, the trans-Saharan trade, African contact with Europe, slavery and the slave trade, and the colonization of Africa.",
+  "prerequisite": []
+ },
+ "HIST3601": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3610": {
+  "description": "Survey of Chinese social, political, cultural, and economic history from the tenth century to 1799.",
+  "prerequisite": []
+ },
+ "HIST3611": {
+  "description": "China since 1799, covering social, political, cultural, and economic history.",
+  "prerequisite": []
+ },
+ "HIST3614": {
+  "description": "Seminar. Students prepare a research paper on selected topics in the history of modern China.",
+  "prerequisite": []
+ },
+ "HIST3614W": {
+  "description": "Seminar. Students prepare a research paper on selected topics in the history of modern China. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST3615": {
+  "description": "Survey of the leadership, ideology, structure, and foreign and domestic policies of the Chinese Communist Party from its inception to the present.",
+  "prerequisite": []
+ },
+ "HIST3616": {
+  "description": "History of the Uyghur region, Xinjiang, from 900s to present. Islam, ritual, and historical consciousness from indigenous perspective. Era of Chinese dominance from 1759 to present. Uyghur society and culture in local and international context.",
+  "prerequisite": []
+ },
+ "HIST3621": {
+  "description": "Japan’s dramatic transformation from an isolated island country to Asia's only modern colonial empire, from unprecedented defeat to postwar \"economic miracle.\" Emphasis on historical, political, economic, and cultural trends.",
+  "prerequisite": []
+ },
+ "HIST3631": {
+  "description": "Modern Korean history from 1876 to contemporary society. Emphasis on colonialism, nationalism, the division of peninsula, the Cold War, and globalization.",
+  "prerequisite": []
+ },
+ "HIST3640": {
+  "description": "An examination of Vietnam and its neighbors from the pre-colonial period to the present.",
+  "prerequisite": []
+ },
+ "HIST3650": {
+  "description": "The South Asian subcontinent, including Afghanistan, Pakistan, India, and Bangladesh, since the mid-eighteenth century. The period of British rule, from the late eighteenth to the mid-twentieth century. The different trajectories of the independent nation-states of South Asia following decolonization.",
+  "prerequisite": []
+ },
+ "HIST3701": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3710": {
+  "description": "Colonial Latin America from conquest to independence. Analyzes how power, resistance, and cultural encounter shaped institutions and lives, examining gender, religion, race, and class through secondary and primary sources, art, and visual materials.",
+  "prerequisite": []
+ },
+ "HIST3711": {
+  "description": "Examines Latin America from Independence to the present day analyzes regional themes --including caudillos, state formation, revolution, democracy, human rights, gender, and race relations, alongside selected country studies.",
+  "prerequisite": []
+ },
+ "HIST3715": {
+  "description": "Advances and setbacks of democracy in Latin America over the past 200 years. Race, class, ethnicity, and gender in selected countries; history of Latin America within context of global history of democracy.",
+  "prerequisite": []
+ },
+ "HIST3720": {
+  "description": "History of Argentina from independence to the present day. State formation, Peronism, economic development, democratic breakdowns, guerrilla warfare, state terror and human rights policies, including women’s and LGBTQ rights.",
+  "prerequisite": []
+ },
+ "HIST3801": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST3810": {
+  "description": "Byzantine, Arab, Persian, and Islamic backgrounds; rise and decline of the Ottoman Empire; action of European powers in the area; Ottoman breakup into the Turkish Republic and other states.",
+  "prerequisite": []
+ },
+ "HIST3811": {
+  "description": "The state system established after World War I; effects of colonialism, the rise of nationalism, the Cold War, and the oil industry; modes of identification that accompanied these processes, including pan-Arabism and Islamism.",
+  "prerequisite": []
+ },
+ "HIST3812": {
+  "description": "Popular struggles for freedom, democracy, social, economic justice in Algeria, Egypt, Iran, Palestine/Israel, Lebanon, Syria, and Iraq. Colonial violence, decolonization; politics of petroleum; US intervention; the Cold War; political Islam.",
+  "prerequisite": []
+ },
+ "HIST3820": {
+  "description": "Survey of the history of Israel from the origins of Zionism to the present; Zionism as an ideology and movement in the pre-state period; the relationship between state and religion; the impact of 1948 and 1967; immigration, colonization, and Israeli society; the Arab-Israeli conflict; and Israel’s national identity as a Jewish and democratic state.",
+  "prerequisite": []
+ },
+ "HIST3820W": {
+  "description": "Survey of the history of Israel from the origins of Zionism to the present. Topics include Zionism as an ideology and movement in the pre-state period; the relationship between state and religion; the impact of 1948 and 1967; immigration, colonization, and Israeli society; the Arab-Israeli conflict; and Israel’s national identity as a Jewish and democratic state. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Credit cannot be earned for this course and HIST 3820.",
+  "prerequisite": []
+ },
+ "HIST3825": {
+  "description": "Intensive eading seminar surveying key debates and turning points in the history of the Zionist-Palestinian conflict. Approach strikes a balance between structure and agency in understanding the ways in which people make their own history, but not under conditions of their choosing.",
+  "prerequisite": []
+ },
+ "HIST3830": {
+  "description": "Modern Iraq’s Ottoman background; its incorporation into a world market dominated by Europe, British influence and preconceptions in the creation of Iraq, and the emergence and survival of the Ba’ath dictatorship. Reforms in economic, political, and educational spheres.",
+  "prerequisite": []
+ },
+ "HIST3840": {
+  "description": "Introduction to the political, cultural, religious, and social history of the region, including Afghanistan, Kazakhstan, Tajikistan, Turkmenistan, and Uzbekistan.",
+  "prerequisite": []
+ },
+ "HIST3850": {
+  "description": "Political, diplomatic, religious, and other developments in Iran from about 1800 to 1989.",
+  "prerequisite": []
+ },
+ "HIST4098": {
+  "description": "For history majors only. Preparation of a research paper using primary sources.",
+  "prerequisite": []
+ },
+ "HIST4098W": {
+  "description": "History majors identify an original research topic in an area of their interest and complete a major research paper based largely on primary sources. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement. Same As: HIST 4098.",
+  "prerequisite": []
+ },
+ "HIST4099": {
+  "description": "Required of and restricted to undergraduate honors candidates in history. Prior approval of the instructor is required.",
+  "prerequisite": []
+ },
+ "HIST4099W": {
+  "description": "Required of and restricted to undergraduate honors candidates in history. Prior approval of the instructor is required. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "HIST4135": {
+  "description": "The history of books and early modern culture. Use of the archive at the Folger Shakespeare Library. Students must obtain departmental approval in the preceding semester. Same as ENGL 4135 / FREN 4135.",
+  "prerequisite": []
+ },
+ "HIST5099": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6001": {
+  "description": "Open to doctoral and master’s students, and qualified undergraduates. Can be repeated for credit provided the topic differs. Credit cannot be earned for this course and AMST 6190 if on a similar topic.",
+  "prerequisite": []
+ },
+ "HIST6005": {
+  "description": "Historiography and historical method for graduate students. Readings and discussions on major trends in history; selections from classics of historical literature.",
+  "prerequisite": []
+ },
+ "HIST6007": {
+  "description": "Workshop-style course focused on developing research and writing skills at the graduate and professional levels. Identifying primary sources; evaluating secondary literature; composing engaging prose and arguments; editing and publication processes. Restricted to graduate students in history.",
+  "prerequisite": []
+ },
+ "HIST6011": {
+  "description": "The use of historical insights and methods in policymaking, with emphasis on domestic issues.",
+  "prerequisite": []
+ },
+ "HIST6012": {
+  "description": "Supervised participation in an office or agency concerned with the formulation of public policy; terms of the internship are arranged with the director of the history and public policy program. Restricted to students in the history and public policy program.",
+  "prerequisite": []
+ },
+ "HIST6030": {
+  "description": "The multiple interconnections among history, politics, and international affairs, including how policymakers use or misuse “lessons” of history and how countries attempt to deal with difficult aspects of their past. Specific cases may vary.",
+  "prerequisite": []
+ },
+ "HIST6031": {
+  "description": "Development of arrangements and institutions designed to manage the international economy since the nineteenth century, with a focus on the period since World War II.",
+  "prerequisite": []
+ },
+ "HIST6032": {
+  "description": "A study of the historical development of strategy and the relationship of military thought to national policy.",
+  "prerequisite": []
+ },
+ "HIST6040": {
+  "description": "Discussion, readings, and research in twentieth-century European and American military and naval history.",
+  "prerequisite": []
+ },
+ "HIST6041": {
+  "description": "The rich and varied literature of naval history, with emphasis on interactions among technology, nationalism, and domestic political/social developments in the late nineteenth and early twentieth century. The social history of navies is included.",
+  "prerequisite": []
+ },
+ "HIST6042": {
+  "description": "Examination of statecraft and the management of force before, during, and after World War II. Special attention to broad aspects of military policy and strategy and their interaction with international politics and diplomacy.",
+  "prerequisite": []
+ },
+ "HIST6050": {
+  "description": "Readings seminar in classic and recent theories of modernization, imperialism, and globalization.",
+  "prerequisite": []
+ },
+ "HIST6051": {
+  "description": "A reading and research course that relies heavily on documents from formerly closed communist archives and recently declassified Western materials. Various issues and events of the Cold War; old and new historiographical controversies. Students write a primary-source research paper to elucidate one of the many aspects of the Cold War about which new evidence is available.",
+  "prerequisite": []
+ },
+ "HIST6097": {
+  "description": "Written permission of instructor required. May be repeated for credit with permission.",
+  "prerequisite": []
+ },
+ "HIST6101": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6105": {
+  "description": "Topics in eighteenth- and nineteenth-century European thought, with an emphasis on France. Specific topic announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "HIST6120": {
+  "description": "Topics selected from Western European history of the fourteenth through seventeenth centuries.",
+  "prerequisite": []
+ },
+ "HIST6121": {
+  "description": ".",
+  "prerequisite": []
+ },
+ "HIST6122": {
+  "description": "Research or readings on selected topics.",
+  "prerequisite": []
+ },
+ "HIST6128": {
+  "description": "An introduction to some of the key debates and scholarship concerning European imperialism.",
+  "prerequisite": []
+ },
+ "HIST6130": {
+  "description": "Analysis of some current issues in early modern historiography; contextualization of recent works in the field; consideration of different methodologies and the types of evidence on which they rely or that they illuminate.",
+  "prerequisite": []
+ },
+ "HIST6133": {
+  "description": "Selected topics in the political, social, intellectual, and economic history of England. Focus upon one time period and special area of interest. May be taken for research credit with instructor’s approval.",
+  "prerequisite": []
+ },
+ "HIST6135": {
+  "description": "Research seminar. Major debates and schools of thought on the history of British imperialism.",
+  "prerequisite": []
+ },
+ "HIST6138": {
+  "description": "Topics announced in the Schedule of Classes. May be repeated for credit provided the topic differs. Consult the chair of the department before registration.",
+  "prerequisite": []
+ },
+ "HIST6139": {
+  "description": "Continuation of HIST 6138. Topics announced in the Schedule of Classes. May be repeated for credit provided the topic differs. Consult the chair of the department before registration.",
+  "prerequisite": []
+ },
+ "HIST6170": {
+  "description": "1772–1918.",
+  "prerequisite": []
+ },
+ "HIST6171": {
+  "description": "Continuation of HIST 6170. 1919–1945.",
+  "prerequisite": []
+ },
+ "HIST6180": {
+  "description": "Selected topics in the domestic history of modern Russia and Soviet Union. May be taken as a readings seminar or, with instructor’s approval, as a research seminar.",
+  "prerequisite": []
+ },
+ "HIST6181": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6185": {
+  "description": "Selected topics in the intellectual and cultural history of eighteenth to twentieth-century Russia and Soviet Union. May be taken as a readings seminar or, with permission of the instructor, as a research seminar. Permission of the instructor required prior to enrollment.",
+  "prerequisite": []
+ },
+ "HIST6188": {
+  "description": "Concepts and perceptions guiding Soviet and post-Soviet Russia's relations with the outside world. From the blockade and intervention, through years of isolation, World War II, the Cold War, to “peaceful coexistence.”.",
+  "prerequisite": []
+ },
+ "HIST6250": {
+  "description": "A graduate-level introduction to US immigration history and to the debates and developments that have animated the field. Restricted to graduate students. Same As: AMST 6250.",
+  "prerequisite": []
+ },
+ "HIST6301": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6302": {
+  "description": "The complex and turbulent world of colonial North America from the late sixteenth century to the late eighteenth century. Inter-cultural negotiations, Atlantic world connections, imperial conflict, gender construction, and race consciousness.",
+  "prerequisite": []
+ },
+ "HIST6303": {
+  "description": "The political and social conditions of the revolutionary era: the spiral of events that led to the American independence movement, the various meanings of the war to its participants, and the consequences of victory for the nation, its various subgroups, and other peoples of the colonial Atlantic world.",
+  "prerequisite": []
+ },
+ "HIST6304": {
+  "description": "North American Indian history from indigenous societies on the eve of first contact with Europeans until the conclusion of the Great Plains Wars of the late nineteenth century.",
+  "prerequisite": []
+ },
+ "HIST6310": {
+  "description": "Important trends in historical writing about nineteenth-century America.",
+  "prerequisite": []
+ },
+ "HIST6311": {
+  "description": "Consideration of how and why the issue of slavery led to the American Civil War. Conflict on the battlefield and the political and social impact of the war in both the North and the South. Examination of the Reconstruction period as a means of understanding how the conflict and its aftermath continue to shape American politics and race relations to the present.",
+  "prerequisite": []
+ },
+ "HIST6312": {
+  "description": "The role of legal norms and processes in developing patterns of slavery and race relations in the United States and other societies. Admission by permission of instructor. Same as SOC 6286 and LAW 6596.",
+  "prerequisite": []
+ },
+ "HIST6320": {
+  "description": "Research or readings, depending on students’ interests and curricular needs. Prerequisites: 6 credits of upper-level undergraduate American history courses.",
+  "prerequisite": []
+ },
+ "HIST6321": {
+  "description": "Continuation of HIST 6320. Research or readings, depending on students’ interests and curricular needs. Prerequisites: 6 credits of upper-level undergraduate American history courses.",
+  "prerequisite": []
+ },
+ "HIST6322": {
+  "description": "The history of American business institutions in manufacturing, distribution, transportation, and finance. Particular attention is given to the period since industrialization, with consideration of business institutions in their economic, legal, governmental, and social contexts. (Same as SMPP 6293)",
+  "prerequisite": []
+ },
+ "HIST6330": {
+  "description": "Readings, lectures, discussion on major developments in the conduct of American diplomacy from 1898 to 9/11.",
+  "prerequisite": []
+ },
+ "HIST6350": {
+  "description": "Consideration of C. Wright Mills, Daniel Bell, Abraham Maslow, Christopher Lasch, Paul Goodman, Martin Luther King, Jr., Barbara Ehrenreich, and other major social critics.",
+  "prerequisite": []
+ },
+ "HIST6360": {
+  "description": "The history of immigrant life in the United States; focus on the mass migration from Europe that began with the Irish Potato Famine of the 1840s and ended with the immigration restrictions of the 1920s that created the concept of the illegal immigrant.",
+  "prerequisite": []
+ },
+ "HIST6370": {
+  "description": "The legal history of the United States from the seventeenth century to the present. The course examines legal change within the broader context of political, social, and economic change. Permission of the instructor required prior to enrollment. (Same as LAW 6591)",
+  "prerequisite": []
+ },
+ "HIST6410": {
+  "description": "Studies in the cultural history of the United States, focusing on major historiographic debates and interventions. Examples of possible topics include cultural contact, the public sphere, and systems of religious and political belief. Same as AMST 6410.",
+  "prerequisite": []
+ },
+ "HIST6420": {
+  "description": "Interdisciplinary analysis of religious beliefs, practices, and representations in the United States, as well as intersections of the religious and the secular. Relationships of religion to race, gender, capitalism, science, mass media, and material culture. Same as AMST 6420.",
+  "prerequisite": []
+ },
+ "HIST6430": {
+  "description": "The changing social organization, cultural representation, and meaning of gender and sexuality in the United States, with emphasis on their relationship to race, class, region, nationality, empire, and globalization. Pre-colonial to 1877. (Same as HIST 6430, WGSS 6430)",
+  "prerequisite": []
+ },
+ "HIST6431": {
+  "description": "Continuation of HIST 6430. The changing social organization, cultural representation, and meaning of gender and sexuality in the United States, with emphasis on their relationship to race, class, region, nationality, empire, and globalization. 1877 to present. Same as AMST 6431 / WGSS 6431.",
+  "prerequisite": []
+ },
+ "HIST6435": {
+  "description": "Important works in American women’s history; evolution of the field in historiographical context. Same as AMST 6435 / WGSS 6435.",
+  "prerequisite": []
+ },
+ "HIST6450": {
+  "description": "Interdisciplinary analysis of the history of race and its changing political, social, and cultural meanings in the United States. Transnational racial formations, struggles for and against civil rights, multiracialism, and interracialism. Same as AMST 6450.",
+  "prerequisite": []
+ },
+ "HIST6455": {
+  "description": "The history of social movements in the United States, with emphasis on civil rights, feminism, conservatism, and labor in local, national, and transnational contexts; the historical rise and fall of these movements and their larger impact on American life. Same as AMST 6455.",
+  "prerequisite": []
+ },
+ "HIST6470": {
+  "description": "Interdisciplinary examination of the American city, including urban theory, history, planning, architecture, urban politics, and cultural representations of the city. Same as AMST 6470.",
+  "prerequisite": []
+ },
+ "HIST6475": {
+  "description": "History of American urban life and culture from the Colonial era to the present, focusing on the transitions from pre-industrial to industrial and post-industrial forms, the social and spatial configuration of U.S. cities, and the urban politics of race, class, and gender. Same as AMST 6475.",
+  "prerequisite": []
+ },
+ "HIST6480": {
+  "description": "Theoretical and practical dimensions of public history, as illustrated by recent controversies surrounding public exhibitions and debates on revisionist history as well as more traditional means of presenting the past in public forums. Same as AMST 6480.",
+  "prerequisite": []
+ },
+ "HIST6485": {
+  "description": "The changing nature of Jewish life, domestically and transnationally, from the 1950s through the present; how contemporary Jews, especially those in the United States, reckon with rupture, dissent, and freedom. Restricted to graduate students. Prerequisite: None. (Same as AMST 6190, JSTD 6001)",
+  "prerequisite": []
+ },
+ "HIST6495": {
+  "description": "The scope and purpose of the preservation movement in the United States, with focus on developments since the 1960s. Preservation theories, attitudes toward the past and toward design, the intent and impact of legislation, approaches to documentation, the concept of significance, and preservation as an instrument of change. Same as AMST 6495.",
+  "prerequisite": []
+ },
+ "HIST6496": {
+  "description": "Continuation of HIST 6495. The scope and purpose of the preservation movement in the United States, with focus on developments since the 1960s. Preservation theories, attitudes toward the past and toward design, the intent and impact of legislation, approaches to documentation, the concept of significance, and preservation as an instrument of change. Same as AMST 6496.",
+  "prerequisite": []
+ },
+ "HIST6501": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6502": {
+  "description": "Representations of Africa by non-Africans from the earliest contact to more recent encounters.",
+  "prerequisite": []
+ },
+ "HIST6503": {
+  "description": "Examines the modern global diaspora from the African continent throughout the Black world, exploring major themes, debates, approaches, archives in the canonical historiography, and creation of the interdisciplinary field of African Diaspora Studies. Restricted to graduate students.",
+  "prerequisite": []
+ },
+ "HIST6601": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6602": {
+  "description": "Violence has been a defining experience for many of the populations and polities of Asia over the past century and a half. Focusing on the themes of violence and historical memory, the course takes a comparative approach, looking at how these issues have played out in different arenas throughout East, Southeast, and South Asia.",
+  "prerequisite": []
+ },
+ "HIST6610": {
+  "description": "Selected topics in the history of modern China in the late imperial period, with a particular focus on the internal and external challenges to the last Chinese dynasty in the nineteenth century.",
+  "prerequisite": []
+ },
+ "HIST6611": {
+  "description": "Selected topics in the history of modern China from the 1911 Revolution to the Cultural Revolution.",
+  "prerequisite": []
+ },
+ "HIST6621": {
+  "description": "Selected topics in modern Japanese history from the Meiji Restoration of 1868 to the present. Research or readings depending on students' interests. Emphasis on how interpretations of the past are shaped by the present.",
+  "prerequisite": []
+ },
+ "HIST6625": {
+  "description": "History of modern Japan's overseas expansion and empire building. Focus on issues including colonial modernity, resistance and collaboration, and postwar legacies such as politics of memory and prospects of reconciliation.",
+  "prerequisite": []
+ },
+ "HIST6630": {
+  "description": "Intensive exploration of the history of Korea in modern times (1850–present). Korean identity and the challenges of foreign imperialism, industrialization, modernization, and globalization.",
+  "prerequisite": []
+ },
+ "HIST6641": {
+  "description": "The modern history of Southeast Asia from the 1800s to 1975. Colonialism, rise of postcolonial states, revolutions and persistence of the past.",
+  "prerequisite": []
+ },
+ "HIST6701": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6801": {
+  "description": "",
+  "prerequisite": []
+ },
+ "HIST6805": {
+  "description": "Draws on recent works that situate the social, economic, cultural, political, and environmental transformations that have swept the region over the past two centuries within broader global trends.",
+  "prerequisite": []
+ },
+ "HIST6811": {
+  "description": "Readings, discussion, and research in selected political, economic, social, cultural, and intellectual trends.",
+  "prerequisite": []
+ },
+ "HIST6821": {
+  "description": "An examination of the relationship of religion and religious symbols to social and political movements in the Islamic world.",
+  "prerequisite": []
+ },
+ "HIST6822": {
+  "description": "Different interpretations of nationalism and their applicability to nationalism in the Middle East.",
+  "prerequisite": []
+ },
+ "HIST6823": {
+  "description": "An exploration of the process of European and American expansion in the Middle East.",
+  "prerequisite": []
+ },
+ "HIST6824": {
+  "description": ".",
+  "prerequisite": []
+ },
+ "HIST6999": {
+  "description": "Development of a thesis project and accompanying research. Restricted to students in the MA in history program.",
+  "prerequisite": []
+ },
+ "HIST8998": {
+  "description": "May be repeated for credit. Restricted to doctoral candidates preparing for the general examination.",
+  "prerequisite": []
+ },
+ "HIST8999": {
+  "description": "May be repeated for credit. Restricted to doctoral candidates.",
+  "prerequisite": []
+ },
+ "IAFF1001": {
+  "description": "First-Year Experience assists students in developing their personal, academic, and career goals. Restricted to students in the Elliott School.",
+  "prerequisite": []
+ },
+ "IAFF1002": {
+  "description": "Transfer Student Experience assists students in their transition to GW. Students will create an academic plan, develop professional competencies and build community. Restricted to sophomores through seniors in the Elliott School.",
+  "prerequisite": []
+ },
+ "IAFF1005": {
+  "description": "Introduction to the field of international affairs; the challenge of promoting cooperation and order in a world in which competition, conflict, and disorder are common; interstate relations, intrastate conflicts, regional problems, and old and new global challenges. Credit cannot be earned for this course and PSC 1003.",
+  "prerequisite": []
+ },
+ "IAFF1099": {
+  "description": "",
+  "prerequisite": []
+ },
+ "IAFF2040": {
+  "description": "Topics announced in the Schedule of Classes. May be repeated for credit provided the topic differs. Primarily for Elliott School freshmen and sophomores.",
+  "prerequisite": []
+ },
+ "IAFF2090": {
+  "description": "An interdisciplinary course in Latin American studies designed to introduce undergraduates to the diverse, rich, and complex history, politics, economy, culture, and society of Latin America.",
+  "prerequisite": []
+ },
+ "IAFF2091": {
+  "description": "An interdisciplinary course offering a comprehensive and integrated introduction to the civilizations and present problems of East Asia.",
+  "prerequisite": []
+ },
+ "IAFF2092": {
+  "description": "A multidisciplinary introduction to the lands and cultures of the former Soviet Union and Central and Eastern Europe. The main emphasis is on history and politics, with attention also given to economics, trade, geography, military matters, literature, and the media.",
+  "prerequisite": []
+ },
+ "IAFF2093": {
+  "description": "Aspects of the environment, culture, and politics as they affect the present and anticipated future of Africa.",
+  "prerequisite": []
+ },
+ "IAFF2094": {
+  "description": "A multidisciplinary view of contemporary Europe, including the E.U. states, other states of Eastern Europe, and Turkey. The widening processes of political, judicial, economic, cultural, and security integration.",
+  "prerequisite": []
+ },
+ "IAFF2095": {
+  "description": "Multidisciplinary survey of social, cultural, political, historical, and religious issues in the Middle East with a concentration on the modern period.",
+  "prerequisite": []
+ },
+ "IAFF2101": {
+  "description": "Introduction to qualitative methods in international affairs. Conceptualizing research questions; methods including observation, interviews, and focus groups; ethical considerations and other challenges when conducting research.",
+  "prerequisite": []
+ },
+ "IAFF2102": {
+  "description": "Introduction to quantitative methods in international affairs. Conceptualizing research questions; methods including sampling, probability, and group comparisons; presenting and interpreting statistical results.",
+  "prerequisite": []
+ },
+ "IAFF2190": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "IAFF2190W": {
+  "description": "Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "IAFF2191": {
+  "description": "Variable topics offered as part of a study abroad program. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "IAFF2201W": {
+  "description": "An overview of the global status of women, focusing on the discrepancies between normative frameworks and policies developed to benefit women and their actual implementation. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "IAFF2202W": {
+  "description": "Major issues in U.S. relations with Asian countries since the end of the Cold War. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "IAFF2444": {
+  "description": "Overview of public international law. How public international law is established, implemented, interpreted, changed, and enforced; the legal structure underpinning international society; and the relationship between domestic and international law.",
+  "prerequisite": []
+ },
+ "IAFF3171": {
+  "description": "The institutions and ideas that shape U.S. foreign policy, including the U.S. Congress and administration, foreign embassies, international organizations, think tanks, interest groups, and media outlets. A separate section of the course covers issues of reporting on foreign policy issues. The program has special admission criteria.",
+  "prerequisite": []
+ },
+ "IAFF3172": {
+  "description": "Introduction to the field of conflict analysis and resolution. Analysis of conflicts and their resolutions; major theories and driving causes of conflict; barriers to and mechanisms for resolving conflict; and applications to real-world conflicts. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3177": {
+  "description": "The politics of economic policymaking in Latin America. Successes and failures with policymaking ideas, political reasons for adopting different development models, and political and economic obstacles to prosperity. Restricted to juniors and seniors. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W or PSC 2439; ECON 1011 and ECON 1012.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W",
+    "PSC2439"
+   ],
+   [
+    "ECON1011"
+   ],
+   [
+    "ECON1012"
+   ]
+  ]
+ },
+ "IAFF3179": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3180": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3180W": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3181": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: PSC 1003 or PSC 1012W or IAFF 1005.",
+  "prerequisite": [
+   [
+    "PSC1003",
+    "PSC1012W",
+    "IAFF1005"
+   ]
+  ]
+ },
+ "IAFF3182": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3183": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3184": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3185": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3186": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3186W": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3187": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3188": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3189": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3190": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3190W": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more details. Prerequisites: IAFF 1005, or PSC 1003, or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3191W": {
+  "description": "Theoretical frameworks for defining classical and contemporary examples of populism in Latin America and globally; analysis of paradigmatic cases of 20th and 21st century Latin American populism; integration of relevant theory and empirical findings. Recommended background: Latin America, upper-level political science/international affairs coursework, and writing experience.",
+  "prerequisite": []
+ },
+ "IAFF3192": {
+  "description": "For Elliott School students who have applied and been accepted to the ESIA Dean's Scholars Program. Students fine-tune their research questions, conduct the bulk of their research, draft abstracts, and outline their papers. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W, IAFF 2101.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ],
+   [
+    "IAFF2101"
+   ]
+  ]
+ },
+ "IAFF3194W": {
+  "description": "The complex governability challenges facing Latin America; discussion of the historical evolution of conflict and contestation through inquiry into patterns in state building, political violence, armed forces, insurgencies, and criminal gangs. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W. Recommended background: Upper-level Latin America-focused political science or international affairs coursework, and writing experience. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3195": {
+  "description": "Internships in public, private, and nonprofit organizations concerned with international affairs. Students must meet selection criteria, find a sponsoring faculty member, and receive approval from the Elliott School Office of Academic Advising and Student Services. May be repeated for up to 6 credits with permission.",
+  "prerequisite": []
+ },
+ "IAFF3196": {
+  "description": "Students leverage an internship in IA to enhance professional development, increase leadership capacities, and refine career focus. They must meet selection criteria, set goals, and receive approval from the course instructor to register.",
+  "prerequisite": []
+ },
+ "IAFF3197": {
+  "description": "Focuses on sharpening and deepening research skills as students develop a research design for their project, conduct a literature review, develop a data collection plan, and obtain necessary approvals prior to conducting research.",
+  "prerequisite": []
+ },
+ "IAFF3198": {
+  "description": "For juniors and seniors with a minimum grade-point average of 3.0. Students must find a sponsoring faculty member and receive approval from the Elliott School Office of Academic Advising and Student Services. May be repeated for credit with permission of the dean.",
+  "prerequisite": []
+ },
+ "IAFF3201W": {
+  "description": "Examination of major sources of growing Chinese power and influence; assessment of the Chinese government's domestic and foreign policies and practices and their international implications. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3202": {
+  "description": "An examination of the origins, evolution, current status, and future prospects of U.S. space policies and programs. Topics include civil, national security, commercial, and international space activities. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3203": {
+  "description": "Domestic and international space policy issues facing the US; technical, historical, and policy foundations for space programs and activities. International cooperation and competition in space across civil/national security and commercial sectors.",
+  "prerequisite": []
+ },
+ "IAFF3204": {
+  "description": "A global perspective on the past and present of spaceflight's impact on society. Civil, commercial, intelligence, and military space programs in regions around the world. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3205": {
+  "description": "The sources, construction, development, nature, uses, and misuses of public understanding and memory surrounding the Holocaust. Discussion of what the Holocaust teaches us about human behavior and political leadership, including its usable lessons. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3206": {
+  "description": "Key theories and approaches to the changing contours of global governance. Application of different theories to topics selected by the instructor. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3210W": {
+  "description": "The relationship between migration and international development as an established feature of social and economic life. Gender as a framework for analyzing elements of the migration-development nexus. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3302": {
+  "description": "Exploration of the origins of modern espionage with special emphasis on technical intelligence and the relationship between intelligence and national security policymaking. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3304": {
+  "description": "Conceptual, historical, legal, and ethical foundations of national intelligence and the organizational structures and functions of the US Intelligence Community (IC). Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W. Recommended background: This course is suitable for students with a general background in international affairs and some familiarity with international security and US national security.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3305": {
+  "description": "Students think critically about how global energy security influences geopolitical events and the international policies of countries, regions, and groups like the US, EU, Russia, China, BRICS, CIS, and OPEC+. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3352": {
+  "description": "Drawing on conceptual frameworks from conflict resolution theory practice, an in-depth overview of the Israeli-Palestinian conflict and of related peace and conflict resolution efforts at all levels, including state, civil society, and grassroots. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3356": {
+  "description": "How energy and related energy transition minerals are traded, priced, and transported. Risk mitigation strategies using energy derivatives- futures, options, and swaps are also covered. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3357": {
+  "description": "The infrastructure and operation of the power grid and electricity markets. Electric grid models, generation and transmission, costs, operation, and environmental aspects of power technologies are covered. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3402": {
+  "description": "Multidisciplinary approach to understanding oil and its impact on business, nation-states, conflict, and the global economy. Restricted to juniors and senior. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W, students should be familiar and comfortable with economics measures and concepts at the level of ECON 1011.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ],
+   [
+    "ECON1011"
+   ]
+  ]
+ },
+ "IAFF3501": {
+  "description": "Historical overview of theoretical approaches, policies, and practices associated with international development. Possible thematic foci include state-directed development approaches, environmentalist-influenced green development, or similar topics. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W; ANTH 1002 or ANTH 1002W; or ANTH 1004 or ANTH 1004W. Credit cannot be earned for this course and ANTH 3501.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ],
+   [
+    "ANTH1002",
+    "ANTH1002W",
+    "ANTH1004",
+    "ANTH1004W"
+   ]
+  ]
+ },
+ "IAFF3502": {
+  "description": "Introduction to basic tools of strategic management and qualitative research methods in international affairs; practical applications to real policies and programs set in Africa. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3513": {
+  "description": "Theoretical and empirical basis of human rights from a multi-disciplinary perspective. How rights have been conceptualized, envisioned, imagined, promoted, and asserted by philosophers, political scientists, anthropologists, and other scholars. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W; ANTH 1002 or ANTH 1002W; or ANTH 1004 or ANTH 1004W. Credit cannot be earned for this course and ANTH 3513.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ],
+   [
+    "ANTH1002",
+    "ANTH1002W",
+    "ANTH1004",
+    "ANTH1004W"
+   ]
+  ]
+ },
+ "IAFF3601": {
+  "description": "The decision making processes and actors involved with the design and implementation of international policy related to climate change, biodiversity conservation, and other pressing environmental challenges. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3608": {
+  "description": "The implementation of international and domestic energy and environmental policies. How regulations affect international affairs, the global economy, investments in energy infrastructure, and the environment. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3632": {
+  "description": "An interdisciplinary approach to examining the development of global policy approaches aimed at achieving gender equality and providing grounding in gender equality; the creation of legal and normative approaches to tackling inequality.",
+  "prerequisite": []
+ },
+ "IAFF3633": {
+  "description": "Survey of the key concepts and policy issues that connect contemporary gender issues and security problems, including the UN Security Council's Women, Peace and Security agenda; traditional security issues; and human security dangers. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3671": {
+  "description": "International space policy issues facing the United States and other space powers within the larger context of technological advances and a changing strategic environment. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3752W": {
+  "description": "Exploration of what equitable development means and how political, economic, and social factors hinder or facilitate the achievement of equitable development in Southeast Asia. Writing assignments align with careers in international affairs. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3753": {
+  "description": "Introduction to the region of South Asia and its importance in international affairs; focus on its characteristics as a distinctive and dynamic region that is still deeply divided and facing multiple internal and external conflicts. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3754": {
+  "description": "Historical background and assessment of major issues in US-China relations with a focus on contemporary relations. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3756": {
+  "description": "Introduction to the historical and contemporary state of Christianity and Islam in East Asia. Explores these two religions with critical issues of secularism and modernity, ethnicity and nation-state, and global politics. Same as: REL 3756 and EALL 3756.",
+  "prerequisite": []
+ },
+ "IAFF3757": {
+  "description": "Analyzes the historical, political, diplomatic, social, and cultural changes in North Korea from 1948 to present day. Same As: KOR 4190.",
+  "prerequisite": []
+ },
+ "IAFF3758": {
+  "description": "The different elements of China’s bilateral and multilateral roles in the world and the impact on international relations. The economic, technological, cultural, intellectual, diplomatic, and military instruments China uses in world affairs. Restricted to Juniors and seniors. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3852": {
+  "description": "Trends in democratic versus authoritarian regimes in Latin America; implications for the region and the world; conceptual tools to read and understand future developments in the region. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3853": {
+  "description": "The geopolitics and geoeconomics in Latin America. The use of economic means to promote geopolitical objectives and alter the influence of Latin American countries in the international arena. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3855": {
+  "description": "The history of Argentina from colonial times to the present day; the country’s political, social, economic, and cultural developments in regional and global contexts. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3857": {
+  "description": "Introduction to Latin American culture and media. Examines the ways in which film and video are used to address historical omissions and make room for marginalized voices and audiences. Particular emphasis on indigenous works. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3858": {
+  "description": "Close examination of Mexican history from Mexico's war for independence through current events in Mexican politics. Exploration of topics including migration, crime/violence, income inequality, trade, and globalization. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3861": {
+  "description": "The changing and complex interactions between racial and ethnic politics and hegemonic power in Latin America. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF3904": {
+  "description": "This intensive reading seminar explores popular struggles for freedom, democracy, social, and economic justice in the Middle East since the middle decades of the twentieth century. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF4191": {
+  "description": "Students produce research papers on topical themes in international affairs while receiving mentoring and peer support. Restricted to Juniors and seniors in the Elliott School with a minimum GPA of 3.4 at the time of registration. Prerequisites: IAFF 1005, or PSC 1003, or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF4191W": {
+  "description": "Students produce research papers on topical themes in international affairs while receiving mentoring and peer support. Restricted to juniors and seniors in the Elliott School with a minimum GPA of 3.4. Prerequisites: IAFF 1005 or PSC 1003 or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF4192": {
+  "description": "Students work together in teams to engage in applied research, project design, or semester-long simulations. Restricted to Juniors and seniors in the Elliott School with a minimum GPA of 3.4 at the time of registration. Prerequisites: IAFF 1005, or PSC 1003, or PSC 1012W.",
+  "prerequisite": [
+   [
+    "IAFF1005",
+    "PSC1003",
+    "PSC1012W"
+   ]
+  ]
+ },
+ "IAFF4193W": {
+  "description": "Final required course for students enrolled in the ESIA Dean's Scholars Program. In this 3-credit, Writing in the Disciplines (WID) course, students conduct extensive research, analysis and writing in completion of their final thesis paper. Includes a significant engagement in writing as a form of critical inquiry and scholarly expression to satisfy the WID requirement.",
+  "prerequisite": []
+ },
+ "IAFF4199": {
+  "description": "Students must meet selection criteria, find a sponsoring faculty member, and receive approval from the Elliott School Office of Academic Advising and Student Services. Restricted to seniors in the Elliott School.",
+  "prerequisite": []
+ },
+ "IAFF5099": {
+  "description": "",
+  "prerequisite": []
+ },
+ "IAFF6101": {
+  "description": "Political, economic, and social theories of international relations and their applications to practice.",
+  "prerequisite": []
+ },
+ "IAFF6102": {
+  "description": "An interdisciplinary and comparative approach to examination of policies targeted at achieving gender equality and of the costs of policies that are not gender-specific. Topics include poverty reduction, environmental sustainability, social justice, global and personal security, and prevention of and responses to extreme calamities and crises. How global gender policies are rationalized, adopted, implemented, and assessed. Focus on \"what works\" and why it works; gaps that remain in achieving global gender equality.",
+  "prerequisite": []
+ },
+ "IAFF6104": {
+  "description": "The fundamental underpinnings of international law, with a focus on public international law, the international legal order, and the law’s applicability to international issues. Specialized topics ranging from environmental law to the law of war. Restricted to graduate students.",
+  "prerequisite": []
+ },
+ "IAFF6106": {
+  "description": "The technology and politics associated with nuclear weapons. Strategy and deterrence, force planning and operations, and the prospect of nuclear terrorism.",
+  "prerequisite": []
+ },
+ "IAFF6107": {
+  "description": "Fundamental principles of nuclear materials, including the origins of radiation, manufacture and detection of nuclear materials, nuclear weapons and power issues, and medical uses and environmental issues related to nuclear materials.",
+  "prerequisite": []
+ },
+ "IAFF6108": {
+  "description": "The changing scope and nature of international development and the challenges currently facing development agencies; how the mixed results of investment in development has brought methods and concepts into question and how agencies are responding to this challenge.",
+  "prerequisite": []
+ },
+ "IAFF6110": {
+  "description": "Evaluates foreign policy decisions made over the past six decades to determine whether policymakers successfully orchestrated instruments of statecraft and the degree to which policymakers considered second-order consequences.",
+  "prerequisite": []
+ },
+ "IAFF6111": {
+  "description": "The powerful and complex gender dimensions of military and nonmilitary security challenges and how they affect policy responses.",
+  "prerequisite": []
+ },
+ "IAFF6112": {
+  "description": "The roles of international organizations, such as the UN and regional organizations, in the international peace and security arena.",
+  "prerequisite": []
+ },
+ "IAFF6113": {
+  "description": "Ethical issues surrounding foreign assistance policies and programs.",
+  "prerequisite": []
+ },
+ "IAFF6116": {
+  "description": "Explores a theoretical and practical examination of women’s rights and gender equality as critical concepts for understanding the prevention of war, building sustainable peace, achieving inclusive security, and transitional justice.",
+  "prerequisite": []
+ },
+ "IAFF6117": {
+  "description": "Prepares students to choose appropriate data and tools, apply qualitative & quantitative techniques, critique research, and clearly communicate local realities through primary research and secondary analyses in international development.",
+  "prerequisite": []
+ },
+ "IAFF6118": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6121": {
+  "description": "Introduction to the concepts and methods of international development. Prerequisite: students in the MA in international development studies program.",
+  "prerequisite": []
+ },
+ "IAFF6122": {
+  "description": "An overview of economic development in developing countries; key challenges of economic growth, poverty alleviation, and development.",
+  "prerequisite": []
+ },
+ "IAFF6136": {
+  "description": "Theoretical approaches to gender and development and debates over how to promote gender equity and rights across the gender spectrum. Key issues in gender and development and the range of actors who are involved in promoting gender equality. General patterns, lessons with broader applications, and challenges and differences within and between societies.",
+  "prerequisite": []
+ },
+ "IAFF6137": {
+  "description": "Students work in teams to find a suitable client and negotiate a project, with detailed terms of reference and a work plan to be carried out in the spring semester. Restricted to students in the MA in international development studies program.",
+  "prerequisite": []
+ },
+ "IAFF6138": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6139": {
+  "description": "A project-oriented development course abroad, designed to synthesize the skills and knowledge that students have acquired in their graduate study. Restricted to students in the MA in international development studies program.",
+  "prerequisite": []
+ },
+ "IAFF6141": {
+  "description": "Introduction to the study of international science and technology policy; focus on policy issues that arise from interactions between scientific and technological developments and government activity.",
+  "prerequisite": []
+ },
+ "IAFF6142": {
+  "description": "Examination of the relationship between invention (inception), innovation (first application), and dissemination (diffusion) of technological knowledge; focus on the technological environment prevailing in the major developed market economies.",
+  "prerequisite": []
+ },
+ "IAFF6143": {
+  "description": "The use of science by policy decision makers; the affects of policy on science and technology; issues of risk, uncertainty, regulation, democratization, and politics in science and technology policy.",
+  "prerequisite": []
+ },
+ "IAFF6145": {
+  "description": "Origins, evolution, current status, and future prospects of U.S. space policies and programs. U.S. civilian, military, and national security space programs and space activities of the U.S. private sector.",
+  "prerequisite": []
+ },
+ "IAFF6146": {
+  "description": "The underlying principles of international space law, with emphasis on issues of particular concern as the uses of space increase for exploration, commerce, and security.",
+  "prerequisite": []
+ },
+ "IAFF6148": {
+  "description": "Historic and current factors and emerging trends shaping the development and implementation of U.S. national security space policy and strategy, including the global security environment, domestic politics, and technology.",
+  "prerequisite": []
+ },
+ "IAFF6151": {
+  "description": "Examination of public policies designed to protect the human and physical environment; focus on the ways science and technology can simultaneously create new environmental problems and contribute to their mitigation and prevention.",
+  "prerequisite": []
+ },
+ "IAFF6152": {
+  "description": "Energy and its implications for the environment, the economy, and global security; the theory and practice of policymaking in conventional and post-fossil energy at the national and international level.",
+  "prerequisite": []
+ },
+ "IAFF6153": {
+  "description": "The contributions of science and technology to U.S. security in military, intelligence, and homeland security activities.",
+  "prerequisite": []
+ },
+ "IAFF6157": {
+  "description": "First course in a two-semester sequence. Second-year students in the MA in international science and technology policy program work in groups on a project addressing a policy problem or issue in international affairs. Restricted to students in the international science and technology policy program.",
+  "prerequisite": []
+ },
+ "IAFF6158": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6159": {
+  "description": "A seminar designed to synthesize the skills and knowledge acquired in graduate study. Open only to MA candidates in science and technology policy.",
+  "prerequisite": []
+ },
+ "IAFF6160": {
+  "description": "Examination of how national security policy is formulated and translated into a defense budget, program priorities, and force structure.",
+  "prerequisite": []
+ },
+ "IAFF6161": {
+  "description": "Survey of the field of international security studies; overview of key concepts, theories, and approaches; inter-state, intra-state, and transnational security problems and the interrelated nature of these categories; analysis of security topics such as great-power relations, arms racing and arms control, crisis management, civil wars, terrorism, and gender, combined with a review of regional developments; non-military issues that have major security implications, including poverty, health, population movements, energy consumption, and climate change; the role of international organizations in promoting international security, and prospects for the future. Restricted to students in the MA in security policy studies program.",
+  "prerequisite": []
+ },
+ "IAFF6162": {
+  "description": "Key components of security policy and the decision making behind them. Restricted to students in the MA in security policy studies program.",
+  "prerequisite": []
+ },
+ "IAFF6163": {
+  "description": "Overview of security concerns that transcend state borders, including terrorism, drug trafficking, organized crime, weapons proliferation, migration, and environmental degradation.",
+  "prerequisite": []
+ },
+ "IAFF6164": {
+  "description": "The relationship between conflict, environmental degradation, and natural resources, including how the environment, climate change, and natural resources influence national security. Theoretical security concepts and use of multidisciplinary academic literature to consider how environmental security can be integrated into future U.S. defense and foreign policy strategies and decisions.",
+  "prerequisite": []
+ },
+ "IAFF6165": {
+  "description": "The institutional structure of the intelligence community; the intelligence production cycle, including tasking, collection, analysis, covert action, and counterintelligence; and relations between the intelligence and policy communities.",
+  "prerequisite": []
+ },
+ "IAFF6167": {
+  "description": "Analysis of the development of national security policy and analytic techniques to derive a defense program and force structure from it. Special attention to general-purpose forces.",
+  "prerequisite": []
+ },
+ "IAFF6169": {
+  "description": "The central missions of a homeland security agency: domestic security, emergency preparedness, technology policy, timely intelligence, counterintelligence, and preemptive actions. How the U.S. has dealt historically with internal security matters; contemporary approaches to security problems.",
+  "prerequisite": []
+ },
+ "IAFF6171": {
+  "description": "Interstate disputes, contemporary civil wars, complex political emergencies, and other forms of organized violence.",
+  "prerequisite": []
+ },
+ "IAFF6173": {
+  "description": "Consideration of the relationship between security and development reflecting the growing interest from the security field in issues that have traditionally been the purview of development, and vice versa.",
+  "prerequisite": []
+ },
+ "IAFF6180": {
+  "description": "The historical and contemporary factors shaping the causes, dynamics, and outcomes of civil wars. Using case studies and data, students assess conflict processes, external interventions, and pathways to war termination.",
+  "prerequisite": []
+ },
+ "IAFF6181": {
+  "description": "Military organizations, military technology, and military operations in the land, sea, and air domains. Specific focus on developing tools to analyze historical and hypothetical military operations.",
+  "prerequisite": []
+ },
+ "IAFF6186": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6189": {
+  "description": "A project-oriented course, designed to synthesize the skills and knowledge that students have acquired in their graduate study. Prerequisite: students in the MA in security policy studies program.",
+  "prerequisite": []
+ },
+ "IAFF6191": {
+  "description": "Basic concepts and methods used in financial reporting to understand content, context, and related processes. Income statement, balance sheet, and statement of cash flows. Detailed accounting procedures, calculations, and choices. Same As: ACCY 6101, MBAD 6211.",
+  "prerequisite": []
+ },
+ "IAFF6193": {
+  "description": "Financial management examined through financial analyses, fund sources, investing, capital planning/budgeting, dividend policy, and working capital management. Money and capital markets, primary and secondary markets, and cash and futures markets. Prerequisites: MBAD 6211 and MBAD 6224; or IBUS 6101 and MBAD 6211. Same As: MBAD 6235. Credit cannot be earned for this course and BADM 3501.",
+  "prerequisite": [
+   [
+    "MBAD6211"
+   ],
+   [
+    "MBAD6224",
+    "IBUS6101"
+   ]
+  ]
+ },
+ "IAFF6198": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. Consult the Schedule of Classes for more information.",
+  "prerequisite": []
+ },
+ "IAFF6199": {
+  "description": "Culminating experience for students in the master of arts or science in international economic policy programs. Students apply knowledge and skills acquired in the program to a complex, real-world policy challenge. Restricted to graduate students in the MA or MS in international economic policy programs.",
+  "prerequisite": []
+ },
+ "IAFF6208": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6209": {
+  "description": "A project-oriented course, designed to synthesize the skills and knowledge that students have acquired in their graduate study. Restricted to students in the MA in global communication program.",
+  "prerequisite": []
+ },
+ "IAFF6211": {
+  "description": "Major issues in international affairs confronting policymakers in the United States and around the world; the evolving nature of international leadership; how diverse actors exercise power in the international realm. Restricted to MIPP degree candidates.",
+  "prerequisite": []
+ },
+ "IAFF6212": {
+  "description": "The evolving nature of international leadership in the twenty-first century; lateral leadership for managing expert, networked teams to address complex problems requiring adaptation and learning; strategic thinking and team leadership skills. Restricted to students in the MIPP program.",
+  "prerequisite": []
+ },
+ "IAFF6213": {
+  "description": "Practical application of lateral leadership skills to researching and designing an individual leadership project addressing a critical issue in the student’s professional field; qualitative research methods, program design and evaluation, coalition building, proposal writing, and oral presentation skills. Restricted to students in the MIPP program. Prerequisites: IAFF 6212.",
+  "prerequisite": [
+   [
+    "IAFF6212"
+   ]
+  ]
+ },
+ "IAFF6216": {
+  "description": "Application of common analytic tools to evaluate contemporary issues and concrete policy problems related to globalization, trade, and technology.",
+  "prerequisite": []
+ },
+ "IAFF6222": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. See school for more details.",
+  "prerequisite": []
+ },
+ "IAFF6302": {
+  "description": "The social, political, and economic development in Taiwan since World War II; Taiwan’s foreign affairs.",
+  "prerequisite": []
+ },
+ "IAFF6305": {
+  "description": "The nature of challenges and opportunities facing the South Asia region and the U.S. policy response. The rise of India as a global actor; relations between India and Pakistan; political transformation in the countries of the region, including Nepal and Sri Lanka.",
+  "prerequisite": []
+ },
+ "IAFF6308": {
+  "description": "The foreign policy choices of South Asian countries and the domestic and international linkages that drive these decisions; the different patterns of state-society relationships and identity formations which determine a country’s external alliances and partnerships; the changing nature of the Asian balance of power and roles of key Asian actors.",
+  "prerequisite": []
+ },
+ "IAFF6318": {
+  "description": "Topics announced in Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6321": {
+  "description": "Survey of current research on Europe and Eurasia. Research paper required. Restricted to students in the MA in European and Eurasian studies program or with permission of the instructor.",
+  "prerequisite": []
+ },
+ "IAFF6338": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6339": {
+  "description": "Survey of current research on Europe and Eurasia. Research paper required. Restricted to students in the MA in European and Eurasian studies program or with permission of the instructor.",
+  "prerequisite": []
+ },
+ "IAFF6341": {
+  "description": "Multidisciplinary foundation course for the Latin American and hemispheric studies program.",
+  "prerequisite": []
+ },
+ "IAFF6342": {
+  "description": "A historical, comparative, and contemporary picture of drug trafficking in the Americas and the anti-narcotics policies to combat this trade.",
+  "prerequisite": []
+ },
+ "IAFF6357": {
+  "description": "First in a two-course sequence with IAFF 6359. Planning and preparation to undertake field-based research related to a specific problem or issue of interest to a sponsoring organization. Restricted to students in the MA in Latin American and hemispheric studies program.",
+  "prerequisite": []
+ },
+ "IAFF6358": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6359": {
+  "description": "Second in a two-course sequence with IAFF 6357. A project-oriented course, designed to apply the skills and synthesize the knowledge that students have acquired in their graduate study. Restricted to students in the MA in Latin American and hemispheric studies program.",
+  "prerequisite": []
+ },
+ "IAFF6361": {
+  "description": "Multidisciplinary foundation course for the Middle East studies program. Introduction to key issues.",
+  "prerequisite": []
+ },
+ "IAFF6362": {
+  "description": "The nature, elements, and future of security in the Middle East region. Various analytical frameworks are examined to consider the interplay of national interests, ideology, and regionalism. Issues in regional security.",
+  "prerequisite": []
+ },
+ "IAFF6363": {
+  "description": "Current political economy of the Middle East, including an overview of Islamic economic concepts and political organizations.",
+  "prerequisite": []
+ },
+ "IAFF6364": {
+  "description": "Comparative overview, both historical and current, of religious and social trends in the Middle East.",
+  "prerequisite": []
+ },
+ "IAFF6377": {
+  "description": "First in a two-course sequence with IAFF 6379. Second-year students in the MA in the Middle East studies program work in groups on a project addressing a policy problem or issue in international affairs. Restricted to students in the MA in Middle East studies program.",
+  "prerequisite": []
+ },
+ "IAFF6378": {
+  "description": "Topics announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6379": {
+  "description": "Second in a two-course sequence with IAFF 6377. A project-oriented course, designed to synthesize the skills and knowledge that students have acquired in their graduate study. Restricted to students in the MA in Middle East studies program.",
+  "prerequisite": []
+ },
+ "IAFF6381": {
+  "description": "Introduction to the broad historical and contemporary forces that have shaped and continue to affect Africa. Key concepts, theories, and analytic approaches that help deepen understanding of the region. Important challenges, as well as opportunities and innovations, shaping the region's future.",
+  "prerequisite": []
+ },
+ "IAFF6385": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. See the Schedule of Classes for more information.",
+  "prerequisite": []
+ },
+ "IAFF6501": {
+  "description": "Overview of quantitative measurement, data summary, statistical inference, and elementary modeling such as linear regression.",
+  "prerequisite": []
+ },
+ "IAFF6502": {
+  "description": "Short courses offered in the first half of a semester. Focus on developing specialized skills for international affairs professionals. For specific course topics consult the schedule of classes.",
+  "prerequisite": []
+ },
+ "IAFF6503": {
+  "description": "Short courses offered in the second half of a semester. Focus on developing specialized skills for international affairs professionals. Consult the Schedule of Classes for specific topics.",
+  "prerequisite": []
+ },
+ "IAFF6504": {
+  "description": "Short courses designed to develop professional language skills for international affairs students. Specific languages announced in the Schedule of Classes.",
+  "prerequisite": []
+ },
+ "IAFF6505": {
+  "description": "Topics vary by semester. May be repeated for credit provided the topic differs. See Schedule of Classes for more details.",
+  "prerequisite": []
+ },
+ "IAFF6515": {
+  "description": "Internship and research paper involving experience at an international organization or with international issues. Restricted to MA candidates in the Elliott School.",
+  "prerequisite": []
+ },
+ "IAFF6516": {
+  "description": "Restricted to MA candidates in the Elliott School. Prerequisites: Written permission of the instructor.",
+  "prerequisite": []
+ },
+ "IAFF6517": {
+  "description": "",
+  "prerequisite": []
+ },
+ "IAFF6521": {
+  "description": "The institutions and ideas that shape U.S. foreign policy, including the U.S. Congress and administration, foreign embassies, international organizations, think tanks, interest groups, and media outlets. A separate section of the course covers issues of reporting on foreign policy issues.",
+  "prerequisite": []
+ },
+ "IAFF6550": {
+  "description": "Discussion of modes of collaboration between policy analysts and data scientists for data-informed policy development; communication of policy scenarios based on data visualizations and models; use of data-driven tools to evaluate policy success. Restricted to students in the data analytics for policy professionals program.",
+  "prerequisite": []
+ },
+ "IAFF6552": {
+  "description": "Fundamentals of the R programming language; discussion of how statistical analyses can be used to benefit strategic policy thinking and expert-level decision making. Restricted to students in the data analytics for policy professionals program.",
+  "prerequisite": []
+ },
+ "IAFF6553": {
+  "description": "Visualizing data using Tidyverse and R; communicating social science data with customized figures; gaining familiarity with a variety of data representation types. Restricted to Students in the data analytics for policy professionals program.",
+  "prerequisite": []
+ },
+ "IAFF6554": {
+  "description": "Introduction to the processes of geospatial analysis and map making. Restricted to Students in the data analytics for policy professionals program.",
+  "prerequisite": []
+ },
+ "IAFF6556": {
+  "description": "Using Quarto to create data-rich reports. Developing coding, data visualization, and data presentation skills. Using Quarto to integrate text with code and publish work in multiple formats. Restricted to students in the data analytics for policy professionals program.",
+  "prerequisite": []
+ },
+ "IAFF6898": {
+  "description": "First part of two-semester sequence that addresses a concrete policy problem or issue in international affairs. In small teams, students refine the policy question of the capstone project, develop a research strategy, select appropriate research methods, and begin research. Continued in IAFF 6899.",
+  "prerequisite": []
+ },
+ "IAFF6899": {
+  "description": "Second part of a two-semester sequence. Completion of the capstone sequence by conduct of the group's research, completion of the capstone report, and oral presentation of research findings and recommendations. Prerequisite: IAFF 6898.",
+  "prerequisite": [
+   [
+    "IAFF6898"
+   ]
+  ]
+ },
+ "IAFF6998": {
+  "description": "Restricted to MA candidates in the Elliott School who have selected the thesis option.",
+  "prerequisite": []
+ },
+ "IAFF6999": {
+  "description": "Open to Elliott School MA candidates who have selected the thesis option.",
+  "prerequisite": []
+ }
+}
