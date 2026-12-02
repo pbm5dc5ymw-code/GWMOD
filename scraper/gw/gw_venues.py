@@ -106,6 +106,10 @@ OSM_NAME_HINTS = {
 WALKWAYS_FILE = Path(__file__).resolve().parent / "walkways.json"
 WALKWAY_GRID_M = 1.5  # spacing of the walkable points laid over each area
 
+# OpenStreetMap names not shown on the map: Veterans Memorial Park is drawn as
+# part of Kogan Plaza's green.
+HIDDEN_LABELS = {"Veterans Memorial Park"}
+
 # Open spaces OpenStreetMap does not name as an area: {name: (lat, lon)}.
 NAMED_PLAZAS = {
     "Kogan Plaza": (38.89888, -77.04734),
@@ -527,6 +531,7 @@ class Walkways:
     def __init__(self) -> None:
         data = json.loads(WALKWAYS_FILE.read_text(encoding="utf-8"))
         self.areas = [[to_m(lon, lat) for lon, lat in a["ring"]] for a in data["areas"]]
+        self.lawns = [[to_m(lon, lat) for lon, lat in a["ring"]] for a in data.get("lawns", [])]
         self.paths = [(p["width"], [to_m(lon, lat) for lon, lat in p["line"]]) for p in data["paths"]]
         # City blocks whose walkways are all mapped here, kept 10 m in from the
         # street centrelines so sidewalks stay out of them.
@@ -872,6 +877,19 @@ def main() -> None:
     }
 
     # --- terrain (background) ----------------------------------------------
+    # Buildings, for keeping walkway points and lawns out of them.
+    INDEX = 25.0
+    ring_index: dict[tuple[int, int], list] = defaultdict(list)
+    for sh in shapes:
+        for r in sh["rings"]:
+            xs, ys = [p[0] for p in r], [p[1] for p in r]
+            for i in range(int(min(xs) // INDEX), int(max(xs) // INDEX) + 1):
+                for j in range(int(min(ys) // INDEX), int(max(ys) // INDEX) + 1):
+                    ring_index[(i, j)].append(r)
+
+    def in_building(x: float, y: float) -> bool:
+        return any(point_in(r, x, y) for r in ring_index.get((int(x // INDEX), int(y // INDEX)), []))
+
     walkways = Walkways()
     terrain = {"green": [], "pitch": [], "water": [], "streams": [],
                "roads": {"major": [], "minor": [], "path": []}, "blocks": [],
@@ -879,7 +897,7 @@ def main() -> None:
 
     def label(name: str, ring: list[tuple[float, float]]) -> None:
         x, y = centre(ring)
-        if 0 <= x <= to_m(LON1, LAT0)[0] and 0 <= y <= to_m(LON1, LAT0)[1]:
+        if name not in HIDDEN_LABELS and 0 <= x <= to_m(LON1, LAT0)[0] and 0 <= y <= to_m(LON1, LAT0)[1]:
             terrain["labels"].append({"n": name, "x": round(x, 1), "y": round(y, 1)})
 
     # Paved open spaces people walk across: OSM pedestrian areas, and the
@@ -913,6 +931,55 @@ def main() -> None:
                     terrain[layer].append(flat(pts[:-1]))
                     if tags.get("name") and layer == "green" and len(r) >= 4:
                         label(tags["name"], r)
+    # Lawns from the walkways file, as rectangles of 0.5 m rows less the
+    # buildings. OSM greens that touch a lawn join it, so the two never
+    # overlap (the green layer fills even-odd) or leave a seam between them.
+    STEP = 0.5
+    for ring in walkways.lawns:
+        lx, ly = [p[0] for p in ring], [p[1] for p in ring]
+        joined, kept = [], []
+        for g in terrain["green"]:
+            gx, gy = g[0::2], g[1::2]
+            touches = min(gx) <= max(lx) and max(gx) >= min(lx) and min(gy) <= max(ly) and max(gy) >= min(ly)
+            if touches and any(point_in(ring, x, y) for x, y in zip(gx, gy)) or (
+                    touches and any(point_in(list(zip(gx, gy)), x, y) for x, y in ring)):
+                joined.append(list(zip(gx, gy)))
+            else:
+                kept.append(g)
+        terrain["green"] = kept
+        cover = [ring] + joined
+        xs = [p[0] for r in cover for p in r]
+        ys = [p[1] for r in cover for p in r]
+
+        def open_ground(x: float, y: float) -> bool:
+            return any(point_in(r, x, y) for r in cover) and not in_building(x, y)
+
+        rows: list[tuple[float, list[tuple[float, float]]]] = []
+        y = min(ys)
+        while y < max(ys):
+            runs, start, x = [], None, min(xs)
+            while x <= max(xs):
+                inside = open_ground(x + STEP / 2, y + STEP / 2)
+                if inside and start is None:
+                    start = x
+                if not inside and start is not None:
+                    runs.append((start, x))
+                    start = None
+                x += STEP
+            if start is not None:
+                runs.append((start, x))
+            rows.append((y, runs))
+            y += STEP
+        # Stack rows whose runs match into taller rectangles.
+        open_rects: dict[tuple[float, float], float] = {}
+        for y, runs in rows + [(max(ys) + STEP, [])]:
+            for run in list(open_rects):
+                if run not in runs:
+                    y0 = open_rects.pop(run)
+                    terrain["green"].append(flat([(run[0], y0), (run[1], y0), (run[1], y), (run[0], y)]))
+            for run in runs:
+                open_rects.setdefault(run, y)
+
     for s in shapes:
         if s["id"] in building_ids:
             continue
@@ -946,19 +1013,6 @@ def main() -> None:
                 terrain["roads"]["path"].append(flat(run))
 
     # --- walks ----------------------------------------------------------------
-    # Walkway points never fall inside a building.
-    INDEX = 25.0
-    ring_index: dict[tuple[int, int], list] = defaultdict(list)
-    for sh in shapes:
-        for r in sh["rings"]:
-            xs, ys = [p[0] for p in r], [p[1] for p in r]
-            for i in range(int(min(xs) // INDEX), int(max(xs) // INDEX) + 1):
-                for j in range(int(min(ys) // INDEX), int(max(ys) // INDEX) + 1):
-                    ring_index[(i, j)].append(r)
-
-    def in_building(x: float, y: float) -> bool:
-        return any(point_in(r, x, y) for r in ring_index.get((int(x // INDEX), int(y // INDEX)), []))
-
     coords, adj = build_graph(osm["highways"], walkways, in_building)
     main_part = walk_network(adj)
     nodes = [n for n in main_part]
