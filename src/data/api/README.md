@@ -4,7 +4,9 @@ GW course data, produced by [`scraper/gw/gw_scraper.py`](../../../scraper/gw/gw_
 from GW's public Schedule of Classes (https://my.gwu.edu/mod/pws/).
 
 - `semesters.json`: terms with data, newest first
-- `metadata/{term}.json`: course code, title, credits
+- `metadata/{term}.json`: course code, title, credits, and where the Bulletin
+  has them a description and `prerequisite` groups (every group is needed, any
+  one course in a group will do) from [`scraper/gw/gw_prereqs.py`](../../../scraper/gw/gw_prereqs.py)
 - `indexes/{term}.json`: options per course. An option is one lecture section
   plus one of each linked section (lab, discussion), keyed by CRNs joined with `-`
 - `exams/{term}.json`: final exams from [`scraper/gw/gw_exams.py`](../../../scraper/gw/gw_exams.py)
@@ -21,6 +23,8 @@ To refresh:
 ```bash
 python scraper/gw/gw_scraper.py --terms 202603 202701
 python scraper/gw/gw_exams.py
+python scraper/gw/gw_prereqs.py  # descriptions and prerequisites, from Bulletin pages
+                                 # saved by hand into scraper/gw/bulletin/ (see the script)
 python scraper/gw/gw_venues.py   # campus map: rooms, places and walks
                                  # (Foggy Bottom walkways come from scraper/gw/walkways.json)
 pnpm db:seed-local

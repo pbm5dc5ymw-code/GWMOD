@@ -29,16 +29,26 @@ export function renderModuleValue(
   knownCodes?: ReadonlySet<string>
 ) {
   if (key === "prerequisite" && Array.isArray(value)) {
-    const allCodes = (value as string[][]).flat()
-    const unique = Array.from(new Set(allCodes))
-    return unique.map((item, idx) => (
-      <span key={item}>
-        {MODULE_CODE_RE.test(item) && (!knownCodes || knownCodes.has(item)) ? (
-          <TextLink href={`/mods/${item}`}>{item}</TextLink>
-        ) : (
-          item
-        )}
-        {idx < unique.length - 1 && ", "}
+    // Every group is needed; any one item in a group will do:
+    // "CSCI1111 and (MATH1231 or MATH1221)".
+    const groups = value as string[][]
+    const item = (code: string) =>
+      MODULE_CODE_RE.test(code) && (!knownCodes || knownCodes.has(code)) ? (
+        <TextLink href={`/mods/${code}`}>{code}</TextLink>
+      ) : (
+        code
+      )
+    return groups.map((group, gi) => (
+      <span key={group.join("|")}>
+        {gi > 0 && " and "}
+        {group.length > 1 && groups.length > 1 && "("}
+        {group.map((code, ci) => (
+          <span key={code}>
+            {ci > 0 && " or "}
+            {item(code)}
+          </span>
+        ))}
+        {group.length > 1 && groups.length > 1 && ")"}
       </span>
     ))
   }

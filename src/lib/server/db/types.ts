@@ -53,4 +53,9 @@ export interface DbPrerequisiteNode {
   title: string
   requires: string[]
   requiredBy: string[]
+  /**
+   * `requires` as groups: every group is needed, any one code in a group will
+   * do. Absent where the source has no grouping.
+   */
+  groups?: string[][]
 }

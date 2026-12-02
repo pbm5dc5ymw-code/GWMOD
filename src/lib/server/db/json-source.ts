@@ -382,16 +382,21 @@ export function getSemesterExamsData(
  * either direction are omitted.
  */
 export function getPrerequisiteGraph(): Record<string, DbPrerequisiteNode> {
-  const info = new Map<string, { title: string; requires: Set<string> }>()
+  const info = new Map<
+    string,
+    { title: string; requires: Set<string>; groups: string[][] }
+  >()
   for (const [code, sems] of moduleSemestersIndex()) {
     const raw = readMetadata(sems[0].sem)[code]
     if (!raw) continue
     const requires = new Set<string>()
+    const groups: string[][] = []
     for (const group of raw.prerequisite ?? []) {
-      for (const item of group)
-        if (MODULE_CODE_RE.test(item)) requires.add(item)
+      const codes = group.filter((item) => MODULE_CODE_RE.test(item))
+      codes.forEach((c) => requires.add(c))
+      if (codes.length) groups.push(codes)
     }
-    info.set(code, { title: raw.title, requires })
+    info.set(code, { title: raw.title, requires, groups })
   }
 
   const requiredBy = new Map<string, Set<string>>()
@@ -404,13 +409,14 @@ export function getPrerequisiteGraph(): Record<string, DbPrerequisiteNode> {
 
   const graph: Record<string, DbPrerequisiteNode> = {}
   for (const code of Array.from(info.keys()).sort()) {
-    const { title, requires } = info.get(code)!
+    const { title, requires, groups } = info.get(code)!
     const by = requiredBy.get(code) ?? new Set<string>()
     if (requires.size > 0 || by.size > 0) {
       graph[code] = {
         title,
         requires: Array.from(requires).sort(),
-        requiredBy: Array.from(by).sort()
+        requiredBy: Array.from(by).sort(),
+        ...(groups.length ? { groups } : {})
       }
     }
   }

@@ -1,3 +1,4 @@
 *.json
 !venue_overrides.json
 !gw/walkways.json
+!gw/bulletin.json

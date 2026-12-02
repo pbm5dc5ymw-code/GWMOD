@@ -40,6 +40,8 @@ import time
 from pathlib import Path
 
 import requests
+
+import gw_prereqs
 from bs4 import BeautifulSoup
 
 BASE = "https://my.gwu.edu/mod/pws/"
@@ -374,6 +376,11 @@ def main() -> None:
         n_opts = sum(len(v) for v in indexes.values())
         print(f"  -> {stem}: {len(metadata)} courses, {n_opts} options", flush=True)
         done.append((term, name))
+
+    # Descriptions and prerequisites from the Bulletin (gw_prereqs.py), which
+    # the Schedule of Classes does not carry.
+    if gw_prereqs.OUT.exists():
+        gw_prereqs.merge_into_metadata(json.loads(gw_prereqs.OUT.read_text(encoding="utf-8")))
 
     # semesters.json lists every term that has data on disk, newest first.
     have = {p.stem for p in (OUT / "indexes").glob("*.json")}
