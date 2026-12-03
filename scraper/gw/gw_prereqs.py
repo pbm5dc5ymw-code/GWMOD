@@ -158,7 +158,9 @@ def parse_prerequisite(text: str) -> list[list[str]]:
 
 def prerequisite_note(notes: str) -> str | None:
     """The prerequisite sentence from a course's notes, if any."""
-    m = re.search(r"Prerequisites?\s*:?(.*?)(?=" + NOTE.pattern + r"|$)", notes, re.I | re.S)
+    # GW writes the note "Prerequisite(s): ..." with a colon; without one the
+    # word is prose, often pointing the other way ("is a prerequisite for X").
+    m = re.search(r"Prerequisites?\s*:(.*?)(?=" + NOTE.pattern + r"|$)", notes, re.I | re.S)
     if not m or m.group(0).lower().startswith("prerequisite or concurrent"):
         return None
     # The note ends with its sentence; descriptions often run on after it.
@@ -201,23 +203,44 @@ HEADING = re.compile(
 DEPT_HEADING = re.compile(r"\s+[A-Z][A-Za-z,&'’ -]{2,80} \([A-Z]{2,4}\)\s*$")
 
 
+# Where a course list gives way to other text that can trail its last course.
+TRAILER = re.compile(
+    r"\s+(?:(?:Distinguished |University |Associate |Assistant |Adjunct |Visiting )*"
+    r"(?:Professors?|Lecturers?|Instructors?)(?: of [A-Z][a-z]+)*(?: Emerit[ia])?:|"
+    r"Code Title Credits|Courses A-Z Index|Explanation of Course Numbers|"
+    r"Faculty\b|Chair:|Director:|COURSES\b|Visit (?:the )?program website|"
+    r"The George Washington University Bulletin \d{4}-\d{4}).*$")
+
+
 def parse_text(text: str) -> dict[str, dict]:
     """Courses from the Bulletin's PDF, as text (pdftotext)."""
-    lines = [line.strip() for line in text.replace("\f", "\n").splitlines()]
-    # Running headers and footers repeat on every page; page numbers stand alone.
-    seen = Counter(line for line in lines if line)
-    kept = [line for line in lines
-            if line and seen[line] < 25 and not re.fullmatch(r"\d{1,4}", line)]
+    pages = [[line.strip() for line in page.splitlines() if line.strip()]
+             for page in text.split("\f")]
+    # Running headers and footers repeat at the top and bottom of many pages.
+    # Only those edges are checked: a line such as a common prerequisite can
+    # repeat dozens of times in the body. "Credits." lands on an edge when a
+    # course heading wraps, so it is kept.
+    edges = Counter(line for page in pages for line in page[:2] + page[-2:])
+    kept = []
+    for page in pages:
+        for i, line in enumerate(page):
+            at_edge = i < 2 or i >= len(page) - 2
+            if re.fullmatch(r"\d{1,4}", line):
+                continue
+            if at_edge and edges[line] >= 25 and not re.search(r"Credits?\.$", line):
+                continue
+            kept.append(line)
     flat = clean(" ".join(kept))
     out: dict[str, dict] = {}
     heads = list(HEADING.finditer(flat))
     for i, m in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(flat)
-        body = DEPT_HEADING.sub("", flat[m.end():end][:3000]).strip()
+        body = flat[m.end():end][:2000]
+        body = DEPT_HEADING.sub("", TRAILER.sub("", body)).strip()
         code = f"{m.group(1)}{m.group(2)}"
-        # A course can be listed twice (a department page and the course list);
-        # keep the fuller entry.
-        if code in out and len(out[code]["description"]) >= len(body):
+        # A course is often listed twice (a school's pages and Courses A-Z).
+        # The copy with more text has picked up whatever followed it.
+        if code in out and len(out[code]["description"]) <= len(body):
             continue
         prereq_text = prerequisite_note(body)
         out[code] = {
@@ -257,8 +280,9 @@ def merge_into_metadata(bulletin: dict[str, dict]) -> int:
 
 def main() -> None:
     bulletin = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    pages = sorted(p for p in SAVED.glob("*") if p.suffix.lower() in (".htm", ".html", ".pdf")) \
-        if SAVED.exists() else []
+    # PDFs first, so a department's saved web page (cleaner text) wins.
+    pages = sorted((p for p in SAVED.glob("*") if p.suffix.lower() in (".htm", ".html", ".pdf")),
+                   key=lambda p: (p.suffix.lower() != ".pdf", p.name)) if SAVED.exists() else []
     for page in pages:
         found = read_saved(page)
         print(f"{page.name}: {len(found)} courses, "

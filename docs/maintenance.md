@@ -18,7 +18,7 @@ GW publishes prerequisites only in the University Bulletin (https://bulletin.gwu
 3. Run `python3 scraper/gw/gw_prereqs.py`. It parses every saved page, adds the results to `scraper/gw/bulletin.json` (committed, so the saved pages need not be kept) and merges descriptions and prerequisite groups into `src/data/api/metadata/*.json`. It prints prerequisite sentences it could not turn into course codes; GW's wording still shows in the course's description.
 4. Reload D1 as in [scraper/README.md § Maintenance](../scraper/README.md#maintenance), then commit `scraper/gw/bulletin.json` and the metadata.
 
-`gw_scraper.py` re-applies `bulletin.json` whenever it rewrites the metadata, so a new semester's scrape keeps the prerequisites. Departments added so far: IAFF, HIST.
+`gw_scraper.py` re-applies `bulletin.json` whenever it rewrites the metadata, so a new semester's scrape keeps the prerequisites. All departments come from the 2026-2027 Bulletin PDF (saved from the Bulletin's print options); IAFF and HIST also from their saved pages, which take priority.
 
 ## When fonts change
 

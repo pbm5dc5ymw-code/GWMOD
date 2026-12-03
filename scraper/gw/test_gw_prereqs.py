@@ -80,15 +80,16 @@ def test_parses_a_bulletin_page():
 
 def test_parses_the_bulletin_pdf_text():
     header = "The George Washington University Bulletin 2026-2027"
-    text = "\n".join([header, "12", "Computer Science (CSCI)",
+    text = "\n".join([header, "12", "Computer Science (CSCI)", "Prerequisite: ECON 1011.",
         "CSCI 1111. Introduction to Software Development. 3",
         "Credits.", "Programming in Java. Restricted to SEAS students.",
         "\f" + header, "13",
         "CSCI 1112. Algorithms and Data Structures. 3 Credits.",
         "Basic data structures. Prerequisites: CSCI 1111 or",
         "CSCI 1011.", "Economics (ECON)",
-        "ECON 2101. Intermediate Micro. 1-3 Credits.", "Prices. Prerequisite: ECON 1011."]
-        + [header] * 30)
+        "ECON 2101. Intermediate Micro. 1-3 Credits.", "Prices. Prerequisite: ECON 1011.",
+        "Professors: A. Smith, B. Jones"]
+        + ["\f" + header + "\nPrerequisite: ECON 1011.\n" + "x" for _ in range(30)])
     found = parse_text(text)
     assert set(found) == {"CSCI1111", "CSCI1112", "ECON2101"}
     assert found["CSCI1111"]["prerequisite"] == []
@@ -96,3 +97,10 @@ def test_parses_the_bulletin_pdf_text():
     assert found["CSCI1112"]["prerequisite"] == [["CSCI1111", "CSCI1011"]]
     assert "Economics" not in found["CSCI1112"]["description"]
     assert found["ECON2101"]["prerequisite"] == [["ECON1011"]]
+    assert found["ECON2101"]["description"] == "Prices. Prerequisite: ECON 1011."
+
+
+def test_prerequisite_needs_the_colon():
+    page = """<div class="courseblock"><p class="courseblocktitle"><strong>PSYC&#160;2011. Intro. 3 Credits.</strong></p>
+    <p class="courseblockdesc">This course is a prerequisite for PSYC 3125.</p></div>"""
+    assert parse_page(page)["PSYC2011"]["prerequisite"] == []
