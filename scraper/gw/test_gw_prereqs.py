@@ -1,6 +1,6 @@
 """Run: python -m pytest scraper/gw/test_gw_prereqs.py"""
 
-from gw_prereqs import expand_codes, parse_page, parse_prerequisite
+from gw_prereqs import expand_codes, parse_page, parse_prerequisite, parse_text
 
 
 def test_single_and_and():
@@ -76,3 +76,23 @@ def test_parses_a_bulletin_page():
     assert found["CSCI1112"]["description"].startswith("Basic data structures")
     assert "Restricted to students" in found["CSCI1112"]["description"]
     assert found["CSCI1010"]["prerequisite"] == []
+
+
+def test_parses_the_bulletin_pdf_text():
+    header = "The George Washington University Bulletin 2026-2027"
+    text = "\n".join([header, "12", "Computer Science (CSCI)",
+        "CSCI 1111. Introduction to Software Development. 3",
+        "Credits.", "Programming in Java. Restricted to SEAS students.",
+        "\f" + header, "13",
+        "CSCI 1112. Algorithms and Data Structures. 3 Credits.",
+        "Basic data structures. Prerequisites: CSCI 1111 or",
+        "CSCI 1011.", "Economics (ECON)",
+        "ECON 2101. Intermediate Micro. 1-3 Credits.", "Prices. Prerequisite: ECON 1011."]
+        + [header] * 30)
+    found = parse_text(text)
+    assert set(found) == {"CSCI1111", "CSCI1112", "ECON2101"}
+    assert found["CSCI1111"]["prerequisite"] == []
+    assert found["CSCI1111"]["description"] == "Programming in Java. Restricted to SEAS students."
+    assert found["CSCI1112"]["prerequisite"] == [["CSCI1111", "CSCI1011"]]
+    assert "Economics" not in found["CSCI1112"]["description"]
+    assert found["ECON2101"]["prerequisite"] == [["ECON1011"]]

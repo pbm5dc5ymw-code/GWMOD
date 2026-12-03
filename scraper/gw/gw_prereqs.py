@@ -4,7 +4,8 @@ Course descriptions and prerequisites from GW's University Bulletin.
 The Bulletin (https://bulletin.gwu.edu/courses/) sits behind a bot check that
 only lets browsers in, so this does not download anything. Open a department's
 course page in a browser, save it as a web page (HTML), and put the file in
-scraper/gw/bulletin/ (one file per department, any name). Then:
+scraper/gw/bulletin/ (one file per department, any name), or put the
+Bulletin's whole-catalog PDF there. Then:
 
     python scraper/gw/gw_prereqs.py            # parse saved pages, update metadata
 
@@ -27,7 +28,9 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -188,6 +191,51 @@ def parse_page(page: str) -> dict[str, dict]:
     return out
 
 
+# A course heading in the Bulletin's PDF: "CSCI 1112. Algorithms and Data
+# Structures. 3 Credits." (credits can be a range: "1-3 Credits").
+HEADING = re.compile(
+    r"\b([A-Z]{2,4}) (\d{4}[A-Z]?)\. ((?:(?![A-Z]{2,4} \d{4}[A-Z]?\.).){2,200}?)\. "
+    r"(\d+(?:\.\d+)?(?: ?(?:-|to|or) ?\d+(?:\.\d+)?)?) Credits?\.")
+# The next department's heading, e.g. "Computer Science (CSCI)", which can trail
+# the last course before it.
+DEPT_HEADING = re.compile(r"\s+[A-Z][A-Za-z,&'’ -]{2,80} \([A-Z]{2,4}\)\s*$")
+
+
+def parse_text(text: str) -> dict[str, dict]:
+    """Courses from the Bulletin's PDF, as text (pdftotext)."""
+    lines = [line.strip() for line in text.replace("\f", "\n").splitlines()]
+    # Running headers and footers repeat on every page; page numbers stand alone.
+    seen = Counter(line for line in lines if line)
+    kept = [line for line in lines
+            if line and seen[line] < 25 and not re.fullmatch(r"\d{1,4}", line)]
+    flat = clean(" ".join(kept))
+    out: dict[str, dict] = {}
+    heads = list(HEADING.finditer(flat))
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(flat)
+        body = DEPT_HEADING.sub("", flat[m.end():end][:3000]).strip()
+        code = f"{m.group(1)}{m.group(2)}"
+        # A course can be listed twice (a department page and the course list);
+        # keep the fuller entry.
+        if code in out and len(out[code]["description"]) >= len(body):
+            continue
+        prereq_text = prerequisite_note(body)
+        out[code] = {
+            "description": body,
+            "prerequisite": parse_prerequisite(prereq_text) if prereq_text else [],
+            "prerequisiteText": prereq_text,
+        }
+    return out
+
+
+def read_saved(path: Path) -> dict[str, dict]:
+    if path.suffix.lower() == ".pdf":
+        text = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"],
+                              check=True, capture_output=True, text=True).stdout
+        return parse_text(text)
+    return parse_page(path.read_text(encoding="utf-8", errors="replace"))
+
+
 def merge_into_metadata(bulletin: dict[str, dict]) -> int:
     changed = 0
     for path in sorted(METADATA.glob("*.json")):
@@ -209,9 +257,10 @@ def merge_into_metadata(bulletin: dict[str, dict]) -> int:
 
 def main() -> None:
     bulletin = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    pages = sorted(SAVED.glob("*.htm*")) if SAVED.exists() else []
+    pages = sorted(p for p in SAVED.glob("*") if p.suffix.lower() in (".htm", ".html", ".pdf")) \
+        if SAVED.exists() else []
     for page in pages:
-        found = parse_page(page.read_text(encoding="utf-8", errors="replace"))
+        found = read_saved(page)
         print(f"{page.name}: {len(found)} courses, "
               f"{sum(1 for f in found.values() if f['prerequisite'])} with prerequisites")
         for code, f in found.items():
