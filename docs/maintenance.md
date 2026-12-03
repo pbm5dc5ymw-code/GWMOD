@@ -9,6 +9,17 @@ Manual tasks at the start of each semester.
 1. **Scrape and publish the data.** See [scraper/README.md § Maintenance](../scraper/README.md#maintenance): run the pipeline, publish to D1 and `src/data/api`, add the exam timetable once released.
 2. **Refresh the academic calendar** once a year, when GW confirms the next academic year's calendar (usually in February). `python3 scraper/academic_calendar.py --upsync`, then commit `src/data/api/calendar.json`. It reads the semester calendar PDF and feeds the `/calendar` page, the `/calendar.ics` feed and the timetable's `.ics` export. Subscribers get the new year the next time their calendar app refreshes the feed. See [scraper/README.md § Academic calendar](../scraper/README.md#academic-calendar).
 
+## Prerequisites and course descriptions
+
+GW publishes prerequisites only in the University Bulletin (https://bulletin.gwu.edu/courses/), which sits behind a bot check that lets only browsers in. They are added one department at a time, by hand:
+
+1. Open the department's course page in a browser (for example https://bulletin.gwu.edu/courses/csci/) and save it as a web page (HTML).
+2. Put the file in `scraper/gw/bulletin/` (gitignored; any file name).
+3. Run `python3 scraper/gw/gw_prereqs.py`. It parses every saved page, adds the results to `scraper/gw/bulletin.json` (committed, so the saved pages need not be kept) and merges descriptions and prerequisite groups into `src/data/api/metadata/*.json`. It prints prerequisite sentences it could not turn into course codes; GW's wording still shows in the course's description.
+4. Reload D1 as in [scraper/README.md § Maintenance](../scraper/README.md#maintenance), then commit `scraper/gw/bulletin.json` and the metadata.
+
+`gw_scraper.py` re-applies `bulletin.json` whenever it rewrites the metadata, so a new semester's scrape keeps the prerequisites. Departments added so far: IAFF, HIST.
+
 ## When fonts change
 
 The web fonts are committed subsets, rebuilt by hand with `python3 scripts/fonts/subset-fonts.py`. Rerun it when a new character shows up on most pages, when a weight or font feature is added, or when the source fonts are replaced; see [fonts.md § When to rerun](fonts.md#when-to-rerun).
