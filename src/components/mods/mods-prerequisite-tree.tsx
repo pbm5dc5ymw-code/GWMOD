@@ -16,6 +16,8 @@ interface Props {
   moduleCode: string
   /** The reachable part of the graph, from `prerequisiteSubgraph`. */
   tree: Record<string, TreeNode>
+  /** Just the two trees, for a dialog that has its own title. */
+  bare?: boolean
 }
 
 /**
@@ -208,30 +210,38 @@ const Side = ({
  * course in a tree opens its own branches in place, so a student can follow a
  * path several courses deep without leaving the page.
  */
-export default function ModsPrerequisiteTree({ moduleCode, tree }: Props) {
+export default function ModsPrerequisiteTree({
+  moduleCode,
+  tree,
+  bare = false
+}: Props) {
   if (!tree[moduleCode]) return null
+  const trees = (
+    <div className="grid gap-8 sm:grid-cols-2">
+      <Side
+        title="Required first"
+        empty="No prerequisites"
+        dir="needs"
+        moduleCode={moduleCode}
+        tree={tree}
+      />
+      <Side
+        title="Unlocks"
+        empty="No courses list this one as a prerequisite"
+        dir="unlocks"
+        moduleCode={moduleCode}
+        tree={tree}
+      />
+    </div>
+  )
+  if (bare) return <div className="bg-muted rounded-2xl p-5">{trees}</div>
   return (
     <div className="bg-muted rounded-2xl p-5">
       <SectionHeading className="mb-1">Prerequisite tree</SectionHeading>
       <p className="text-muted-foreground mb-5 text-sm">
         Open the arrow next to a course to see its own branches.
       </p>
-      <div className="grid gap-8 sm:grid-cols-2">
-        <Side
-          title="Required first"
-          empty="No prerequisites"
-          dir="needs"
-          moduleCode={moduleCode}
-          tree={tree}
-        />
-        <Side
-          title="Unlocks"
-          empty="No courses list this one as a prerequisite"
-          dir="unlocks"
-          moduleCode={moduleCode}
-          tree={tree}
-        />
-      </div>
+      {trees}
     </div>
   )
 }

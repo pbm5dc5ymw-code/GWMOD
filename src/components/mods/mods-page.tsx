@@ -23,6 +23,7 @@ import Header, { SectionHeading } from "@/components/header"
 import ModsAddToTimetableButton from "@/components/mods/mods-add-to-timetable-button"
 import ModsEmptyCard from "@/components/mods/mods-empty-card"
 import ModsFavouriteButton from "@/components/mods/mods-favourite-button"
+import ModsPrerequisiteButton from "@/components/mods/mods-prerequisite-button"
 import { ModsFilterChips } from "@/components/mods/mods-filter-chips"
 import {
   ModsFilterButton,
@@ -64,7 +65,6 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
 
   const year = latestYear
   const semester = latestSemester
-  const nextYear = parseInt(year) + 1
   const { modules: allModules, isLoading } = useAllModules()
   const { modsViewMode, modsGroupBy, updateSettings } = useSettings()
   const { favouriteModules } = useFavourites()
@@ -188,7 +188,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
 
   const hasMore = displayCount < filteredModules.length
   const moduleCountLabel = `${formatCount(filteredModules.length)} ${
-    filteredModules.length === 1 ? "module" : "modules"
+    filteredModules.length === 1 ? "course" : "courses"
   }`
 
   useEffect(() => {
@@ -342,11 +342,12 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
         <p className="text-muted-foreground text-center text-sm">
           <TextLink
             variant="muted"
-            href="https://wis.ntu.edu.sg/webexe/owa/aus_subj_cont.main"
+            href="https://my.gwu.edu/mod/pws/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1">
-            Course data from GW, AY{year}/{nextYear}
+            Course data from GW&apos;s Schedule of Classes,{" "}
+            {termLabel(year, semester)}
             <ExternalLinkIcon />
           </TextLink>
         </p>
@@ -409,6 +410,19 @@ function ModuleResults({
     )
   }
 
+  function prerequisiteBtn(m: AllModule) {
+    return (
+      <ModsPrerequisiteButton
+        moduleKey={m.code}
+        title={m.title}
+        className={cn(
+          controlOnCard,
+          "size-8 rounded-full motion-safe:enabled:active:scale-[0.96]"
+        )}
+      />
+    )
+  }
+
   function renderModules(modules: AllModule[], footer?: React.ReactNode) {
     return viewMode === "cards" ? (
       <div className="space-y-3">
@@ -421,6 +435,7 @@ function ModuleResults({
               searchTerm={searchTerm}
               timetableButton={timetableBtn(m)}
               favouriteButton={favouriteBtn(m)}
+              prerequisiteButton={prerequisiteBtn(m)}
             />
           ))}
         </div>
@@ -436,6 +451,7 @@ function ModuleResults({
               searchTerm={searchTerm}
               timetableButton={timetableBtn(m)}
               favouriteButton={favouriteBtn(m)}
+              prerequisiteButton={prerequisiteBtn(m)}
             />
           </div>
         ))}

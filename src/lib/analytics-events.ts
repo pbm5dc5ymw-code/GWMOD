@@ -73,6 +73,7 @@ export const ANALYTICS_EVENTS = [
   "module_viewed",
   "nav_menu_clicked",
   "prerequisite_clicked",
+  "prerequisite_tree_opened",
   "remark_scope_toggled",
   "screenshot_controls_hidden",
   "semester_status_opened",

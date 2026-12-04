@@ -28,8 +28,9 @@ const baseOpts = {
 }
 
 describe("getGroupKey / getGroupLabel", () => {
-  it("groups by level using the 3rd character of the code", () => {
+  it("groups by level using the first digit of the course number", () => {
     expect(getGroupKey(mod({ code: "CZ2001" }), "level")).toBe("2")
+    expect(getGroupKey(mod({ code: "CSCI6212" }), "level")).toBe("6")
     expect(getGroupLabel("2", "level")).toBe("Level 2")
   })
 
@@ -128,6 +129,7 @@ describe("filterModules", () => {
     const codes = (o: Partial<typeof baseOpts>) =>
       filterModules(modules, { ...baseOpts, ...o }).map((m) => m.code)
     expect(codes({ moduleLevel: "2,3" })).toEqual(["CZ2001", "EE3001"])
+    expect(codes({ searchTerm: "cz 2001" })).toEqual(["CZ2001"])
     expect(codes({ moduleType: "CORE,GLOAD" })).toEqual(["CZ2001", "ME4001"])
     expect(codes({ moduleFaculty: "EEE,ME" })).toEqual(["EE3001", "ME4001"])
   })

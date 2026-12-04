@@ -3,7 +3,7 @@ import type { DbExam, DbModule } from "@/lib/server/db/types"
 import { cn } from "@/lib/utils"
 import { cardVariants } from "@/components/ui/card"
 import { TextLink } from "@/components/ui/text-link"
-import { formatExamTime } from "@/lib/format"
+import { formatCredits, formatExamTime } from "@/lib/format"
 
 interface Props {
   module: DbModule
@@ -65,7 +65,7 @@ const ModsInfoTable = ({ module, exam, knownCodes }: Props) => (
     <dl className={cn(cardVariants(), "space-y-3 p-5 text-sm")}>
       <div className={ROW_CLASS}>
         <dt className="text-muted-foreground">Credits</dt>
-        <dd>{module.au} credits</dd>
+        <dd>{formatCredits(module.au)}</dd>
       </div>
 
       {FIELDS.map(({ key, label }) => {

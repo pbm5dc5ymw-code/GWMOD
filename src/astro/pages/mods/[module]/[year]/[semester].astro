@@ -1,5 +1,5 @@
 ---
-import { formatExamTime } from "@/lib/format"
+import { formatCredits, formatExamTime } from "@/lib/format"
 import { termLabel } from "@/lib/semesters"
 import { TriangleAlert } from "lucide-react"
 
@@ -127,7 +127,7 @@ const crumbs = [
         <tbody>
           <tr>
             <td>Credits</td>
-            <td>{moduleData.au} credits</td>
+            <td>{formatCredits(moduleData.au)}</td>
           </tr>
 
           {

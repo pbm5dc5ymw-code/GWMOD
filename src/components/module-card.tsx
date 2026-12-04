@@ -1,3 +1,4 @@
+import { formatCredits } from "@/lib/format"
 import type { AllModule } from "@/types/mods"
 import { MODULE_CATEGORY } from "@/lib/module-constants"
 import { getModuleUrl, getModuleVersionUrl } from "@/lib/module-url"
@@ -52,6 +53,11 @@ interface ModuleCardDetailProps {
   searchTerm?: string
   timetableButton?: React.ReactNode
   favouriteButton?: React.ReactNode
+  /**
+   * Opens the course's prerequisite tree; renders nothing for courses without
+   * one.
+   */
+  prerequisiteButton?: React.ReactNode
 }
 
 function getHref(moduleData: AllModule, code: string) {
@@ -77,7 +83,8 @@ export const ModuleCardDetail = ({
   moduleData,
   searchTerm = "",
   timetableButton,
-  favouriteButton
+  favouriteButton,
+  prerequisiteButton
 }: ModuleCardDetailProps) => {
   const isCurrentSemester = moduleData.isCurrentSemester !== false
   const categories = moduleData.categories ?? []
@@ -91,13 +98,16 @@ export const ModuleCardDetail = ({
       )}>
       <a
         href={getHref(moduleData, code)}
-        className="flex min-w-0 flex-1 flex-col pr-20 after:absolute after:inset-0 after:rounded-2xl">
+        className={cn(
+          "flex min-w-0 flex-1 flex-col after:absolute after:inset-0 after:rounded-2xl",
+          prerequisiteButton ? "pr-28" : "pr-20"
+        )}>
         <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
           <span className="shrink-0 font-mono">
             {highlightText(code, searchTerm)}
           </span>
           {moduleData.au && (
-            <span className="shrink-0">· {moduleData.au} credits</span>
+            <span className="shrink-0">· {formatCredits(moduleData.au)}</span>
           )}
           {faculty && <span className="truncate">· {faculty}</span>}
         </div>
@@ -125,6 +135,7 @@ export const ModuleCardDetail = ({
 
       {/* Quiet icon actions above the full-card link; labelled via title/aria */}
       <div className="absolute top-3 right-3 z-10 flex gap-1.5">
+        {prerequisiteButton}
         {timetableButton}
         {favouriteButton}
       </div>
@@ -146,7 +157,8 @@ export const ModuleListRow = ({
   moduleData,
   searchTerm = "",
   timetableButton,
-  favouriteButton
+  favouriteButton,
+  prerequisiteButton
 }: ModuleCardDetailProps) => {
   const isCurrentSemester = moduleData.isCurrentSemester !== false
   const categories = moduleData.categories ?? []
@@ -186,7 +198,7 @@ export const ModuleListRow = ({
         </div>
 
         <span className="text-muted-foreground hidden shrink-0 text-xs sm:block">
-          {moduleData.au && `${moduleData.au} credits`}
+          {moduleData.au && formatCredits(moduleData.au)}
         </span>
 
         <span className="text-muted-foreground hidden w-10 shrink-0 text-right text-xs sm:block">
@@ -195,8 +207,9 @@ export const ModuleListRow = ({
       </a>
 
       {/* Right: separate icon buttons */}
-      {(timetableButton || favouriteButton) && (
+      {(timetableButton || favouriteButton || prerequisiteButton) && (
         <div className="flex shrink-0 items-center gap-1.5 pr-3">
+          {prerequisiteButton}
           {timetableButton}
           {favouriteButton}
         </div>

@@ -172,3 +172,7 @@ export const formatDisplayDateShort = (
  */
 export const compareCodePoints = (a: string, b: string): number =>
   a < b ? -1 : a > b ? 1 : 0
+
+/** "3 credits", "1 credit", "1-3 credits". */
+export const formatCredits = (au: string | number) =>
+  `${au} ${Number(au) === 1 ? "credit" : "credits"}`

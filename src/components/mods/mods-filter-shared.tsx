@@ -40,7 +40,7 @@ export interface Option {
   label: string
 }
 
-export const LEVEL_OPTIONS: Option[] = ["1", "2", "3", "4", "5", "6", "7"].map(
+export const LEVEL_OPTIONS: Option[] = ["1", "2", "3", "4", "6", "8"].map(
   (l) => ({ value: l, label: `${l}000 level` })
 )
 

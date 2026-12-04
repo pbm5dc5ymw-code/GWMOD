@@ -313,7 +313,7 @@ export const courseJsonLd = ({
     provider: {
       "@type": "CollegeOrUniversity",
       name: "George Washington University",
-      sameAs: "https://www.ntu.edu.sg"
+      sameAs: "https://www.gwu.edu"
     }
   }
 }

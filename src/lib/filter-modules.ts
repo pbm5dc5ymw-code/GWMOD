@@ -13,10 +13,16 @@ export const TYPE_PRIORITY: ModuleType[] = [
   "CORE"
 ]
 
+/**
+ * A course's level: the first digit of its number (CSCI2113 is 2, i.e. 2000
+ * level).
+ */
+export const courseLevel = (code: string) => code.match(/\d/)?.[0] ?? "?"
+
 export function getGroupKey(module: AllModule, groupBy: ModsGroupBy): string {
   switch (groupBy) {
     case "level":
-      return module.code.slice(2, 3)
+      return courseLevel(module.code)
     case "au":
       return module.au ?? "?"
     case "faculty":
@@ -117,7 +123,7 @@ export function filterModules(
 
   const levels = parseFilterList(opts.moduleLevel)
   if (levels.length > 0) {
-    filtered = filtered.filter((m) => levels.includes(m.code.slice(2, 3)))
+    filtered = filtered.filter((m) => levels.includes(courseLevel(m.code)))
   }
 
   if (opts.allowedDays && opts.allowedDays.length > 0 && opts.indexes) {
@@ -152,20 +158,19 @@ export function filterModules(
   }
 
   if (opts.searchTerm) {
-    const q = opts.searchTerm.toLowerCase()
+    const q = opts.searchTerm.toLowerCase().trim()
+    // Codes are stored without a space ("CSCI2113"); GW writes "CSCI 2113".
+    const qCode = q.replace(/\s+/g, "")
+    const codeHit = (m: AllModule) => m.code.toLowerCase().includes(qCode)
     if (CODE_QUERY_RE.test(q)) {
-      const codeMatches = filtered.filter((m) =>
-        m.code.toLowerCase().includes(q)
-      )
+      const codeMatches = filtered.filter(codeHit)
       const titleMatches = filtered.filter(
-        (m) =>
-          !m.code.toLowerCase().includes(q) && m.title.toLowerCase().includes(q)
+        (m) => !codeHit(m) && m.title.toLowerCase().includes(q)
       )
       filtered = [...codeMatches, ...titleMatches]
     } else {
       filtered = filtered.filter(
-        (m) =>
-          m.title.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)
+        (m) => m.title.toLowerCase().includes(q) || codeHit(m)
       )
     }
   }
