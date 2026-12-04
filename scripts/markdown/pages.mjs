@@ -182,13 +182,6 @@ const pages = new Map([
       "cgpa-planner",
       "Enter your CGPA and completed and remaining letter-graded academic units, or import a transcript. Pick an honours class to see the average grade you need."
     )
-  ],
-  [
-    "/tools/fgo-optimiser",
-    gradeTool(
-      "fgo-optimiser",
-      "Import your transcript or Degree Audit, choose the applicable Flexible Grading Option quota, and run Auto-optimise. Review the selected courses and projected CGPA before applying through GW."
-    )
   ]
 ])
 

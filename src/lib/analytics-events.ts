@@ -29,18 +29,6 @@ export const ANALYTICS_EVENTS = [
   "exams_grouped",
   "exams_searched",
   "feedback_submitted",
-  "fgo_extra_used_set",
-  "fgo_list_copied",
-  "fgo_module_toggled",
-  "fgo_optimised",
-  "fgo_picks_cleared",
-  "fgo_quota_changed",
-  "fgo_sample_loaded",
-  "fgo_transcript_changed",
-  "fgo_transcript_link_clicked",
-  "fgo_transcript_loaded",
-  "fgo_type_toggled",
-  "fgo_upload_failed",
   "generation_result_navigated",
   "index_picker_toggled",
   "landing_link_clicked",
@@ -115,7 +103,7 @@ export const ANALYTICS_EVENTS = [
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number]
 
 // The part after a prefix, for helpers that add one, e.g.
-// EventSuffix<"fgo_"> is "optimised" | "list_copied" | ...
+// EventSuffix<"walk_route_"> is "day_changed" | "opened" | ...
 export type EventSuffix<P extends string> = AnalyticsEvent extends infer E
   ? E extends `${P}${infer S}`
     ? S

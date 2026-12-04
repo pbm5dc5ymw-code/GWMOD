@@ -66,7 +66,6 @@
 **Tools** (run in your browser; transcripts are not uploaded)
 
 - CGPA planner: the average grade needed for each honours class, from a manual entry or an uploaded transcript
-- FGO optimiser: which modules to Flexible-Grade for the highest CGPA, accounting for earlier FGO and S/U use
 - Timetable wallpaper maker
 
 **For developers and AI assistants**
@@ -103,14 +102,14 @@ Open [http://localhost:4321](http://localhost:4321). Re-run `pnpm db:seed-local`
 
 Useful commands:
 
-| Command             | What it does                     |
-| ------------------- | -------------------------------- |
-| `pnpm dev`          | Start the dev server             |
-| `pnpm lint`         | oxlint, `astro check`, and `tsc` |
-| `pnpm format:check` | Prettier check                   |
-| `pnpm test`         | Unit tests (Vitest)              |
-| `pnpm test:e2e`     | End-to-end tests (Playwright)    |
-| `pnpm build`        | Production build                 |
+| Command              | What it does                         |
+| -------------------- | ------------------------------------ |
+| `pnpm dev`           | Start the dev server                 |
+| `pnpm lint`          | oxlint, `astro check`, and `tsc`     |
+| `pnpm format:check`  | Prettier check                       |
+| `pnpm test`          | Unit tests (Vitest)                  |
+| `pnpm test:e2e`      | End-to-end tests (Playwright)        |
+| `pnpm build`         | Production build                     |
 | `pnpm preview:build` | Build and serve locally on port 8787 |
 
 ## Project structure

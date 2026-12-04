@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest"
 
 import {
-  cgpa,
   NoGradedModulesError,
   NotATranscriptError,
-  optimise,
   parseDegreeAuditLines,
   parseTranscriptLines,
-  quotaUsage,
   transcriptDiagnostics,
   transcriptErrorProps,
   TranscriptReadError
@@ -225,73 +222,6 @@ describe("parseDegreeAuditLines", () => {
       status: "fgo",
       au: 3
     })
-  })
-})
-
-describe("optimise", () => {
-  const { mods } = parseTranscriptLines(LINES)
-  const ids = (codes: string[]) =>
-    new Set(mods.filter((m) => codes.includes(m.code)).map((m) => m.id))
-
-  it("picks every module below the average, never touches locked modules", () => {
-    const bde = new Set(mods.map((m) => m.id))
-    const pick = optimise(mods, { quota: 24, bde })
-    expect(pick).toEqual(ids(["SC4003", "SC3020", "SC2000", "CC0007"]))
-    expect(pick.has(mods.find((m) => m.code === "SC4079")!.id)).toBe(false)
-    expect(cgpa(mods, pick)).toBeGreaterThan(cgpa(mods))
-  })
-
-  it("respects the core sub-cap when nothing is a BDE", () => {
-    // 3 AU already FGO'd as core, so only 9 AU of core headroom remain.
-    const pick = optimise(mods, { quota: 24, bde: new Set() })
-    const au = [...pick].reduce(
-      (s, id) => s + mods.find((m) => m.id === id)!.au,
-      0
-    )
-    expect(au).toBeLessThanOrEqual(9)
-  })
-
-  it("matches brute force on a tight quota", () => {
-    const bde = new Set<string>()
-    const quota = 6 // 3 used, so 3 AU free: exactly one module
-    const pick = optimise(mods, { quota, bde })
-    const best = Math.max(
-      ...mods
-        .filter((m) => m.status === "graded" && !m.locked)
-        .map((m) => cgpa(mods, new Set([m.id])))
-    )
-    expect(cgpa(mods, pick)).toBeCloseTo(best, 10)
-  })
-})
-
-describe("earlier FGO use", () => {
-  const { mods } = parseTranscriptLines(LINES)
-  const none = new Set<string>()
-
-  it("counts Pass modules and hidden No Record AU in the quota", () => {
-    expect(quotaUsage(mods, none, none)).toEqual({ total: 3, core: 3 })
-    expect(quotaUsage(mods, none, none, { core: 6, bde: 3 })).toEqual({
-      total: 12,
-      core: 9
-    })
-  })
-
-  it("leaves no room when the hidden AU fill the quota", () => {
-    const pick = optimise(mods, {
-      quota: 24,
-      bde: new Set(mods.map((m) => m.id)),
-      extra: { core: 0, bde: 21 }
-    })
-    expect(pick.size).toBe(0)
-  })
-
-  it("keeps the core cap tight when hidden core AU use it up", () => {
-    const pick = optimise(mods, {
-      quota: 24,
-      bde: none,
-      extra: { core: 9, bde: 0 }
-    })
-    expect(pick.size).toBe(0)
   })
 })
 
