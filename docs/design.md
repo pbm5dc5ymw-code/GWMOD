@@ -62,14 +62,14 @@ No in-between shades (`text-foreground/70`). Text on a tint is black or the tint
 
 Surfaces are fixed tokens:
 
-| Token                                                            | Use                                                                                                       |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `background`                                                     | The page                                                                                                  |
-| `muted`                                                          | Cards, inline code, chips                                                                                 |
-| `accent`                                                         | Hover and pressed                                                                                         |
-| `card` / `popover`                                               | Things that float: dialogs, menus, popovers                                                               |
-| `primary-subtle`                                                 | Blue callouts, active and selected items, general-education attribute tags (WID, oral communication, ...) |
-| `success`, `warning`, `destructive` (each with a `-subtle` fill) | Status: alerts, changelog tags, API status                                                                |
+| Token                                                            | Use                                                                                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `background`                                                     | The page                                                                                                      |
+| `muted`                                                          | Cards, inline code, chips                                                                                     |
+| `accent`                                                         | Hover and pressed                                                                                             |
+| `card` / `popover`                                               | Things that float: dialogs, menus, popovers                                                                   |
+| `primary-subtle`                                                 | Blue callouts, active and selected items, requirement tags for GW-wide, G-PAC and Elliott School requirements |
+| `success`, `warning`, `destructive` (each with a `-subtle` fill) | Status: alerts, changelog tags, API status                                                                    |
 
 - The academic calendar (`/calendar`) colours days by meaning, using `WEEK_FILL` and the constants beside it in `components/calendar/calendar-months.tsx`. An ordinary teaching day is a plain `background` chip on the month card, so the days that differ stand out: recess `warning-subtle` with `warning` text, revision and exams `destructive-subtle` with `destructive` text, a holiday `success-subtle` with `success` text (green, as Google Calendar marks holidays). Days outside the semester have no chip. A day only partly affected has a `success` bar under its number, a key event a `primary` bar, and today is a solid `foreground` circle. Recess, exam and holiday cells use an inset ring in their category colour. The Dates to know card uses the same colours as the grid.
 - No opacity tints (`bg-muted/50`, `bg-primary/10`). The exceptions are see-through glass (navbar, docs bar, the floating "On this page" button, dialog backdrop), `Skeleton`'s translucent `bg-foreground/10`, and the darker hover of solid buttons (`hover:bg-primary/90`).

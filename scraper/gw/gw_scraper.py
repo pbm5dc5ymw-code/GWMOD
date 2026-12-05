@@ -237,14 +237,24 @@ def parse_row(tr) -> dict | None:
     }
 
 
+# Every attribute code seen, with GW's schedule description of it.
+ATTRIBUTES: dict[str, str] = {}
+
+
 def parse_attributes(tr) -> list[str]:
-    """A section's course attributes, e.g. ["GenEd:OralCommunication"]. GW
-    lists each as "CODE: Description"; retired ones say INACTIVE."""
+    """A section's course attribute codes, e.g. ["CAH", "CCOM"]. GW lists each
+    as "CODE: Description" (CAH: GenEd:CritThinkingHumanities); retired ones
+    say INACTIVE. Descriptions are collected in ATTRIBUTES."""
     out = []
     for row in tr.select("table tr"):
         cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
-        if len(cells) >= 2 and cells[1] and "INACTIVE" not in cells[1].upper():
-            out.append(re.sub(r"\s+", " ", cells[1]))
+        if len(cells) < 2:
+            continue
+        code = cells[0].rstrip(": ").strip()
+        desc = re.sub(r"\s+", " ", cells[1])
+        if code and desc and "INACTIVE" not in desc.upper():
+            ATTRIBUTES[code] = desc
+            out.append(code)
     return out
 
 
@@ -410,6 +420,14 @@ def main() -> None:
     # the Schedule of Classes does not carry.
     if gw_prereqs.OUT.exists():
         gw_prereqs.merge_into_metadata(json.loads(gw_prereqs.OUT.read_text(encoding="utf-8")))
+
+    # Attribute codes and their schedule descriptions, for labels.
+    if ATTRIBUTES:
+        known = json.loads((OUT / "attributes.json").read_text(encoding="utf-8")) \
+            if (OUT / "attributes.json").exists() else {}
+        known.update(ATTRIBUTES)
+        (OUT / "attributes.json").write_text(
+            json.dumps(dict(sorted(known.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     # semesters.json lists every term that has data on disk, newest first.
     have = {p.stem for p in (OUT / "indexes").glob("*.json")}
