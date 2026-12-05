@@ -13,7 +13,9 @@ import {
 
 describe("absoluteUrl", () => {
   it("prefixes site-relative paths and leaves absolute URLs alone", () => {
-    expect(absoluteUrl("/classes")).toBe("https://gwmod.gwmods.workers.dev/classes")
+    expect(absoluteUrl("/classes")).toBe(
+      "https://gwmod.gwmods.workers.dev/classes"
+    )
     expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x")
   })
 })

@@ -1,16 +1,17 @@
 /**
  * Module URL strategy (modules.spec.ts)
  *
- * Tests: the current-versus-past module split, that /classes/CODE shows the latest
- * offered semester, latest-semester and older-semester canonicals, the h1,
- * Course JSON-LD on current modules with descriptions, and the sitemap policy
- * for module URLs. Why: modules move between prerendered and on-demand every
- * semester, and the URL, status and canonical of /classes/CODE must not change
- * when they do. How: derives the expected result from the module data, then
- * requests a sample of URLs without following redirects. The per-page checks
- * for /classes/CODE itself (200, indexable, self-canonical) live in pages.spec.
- * Needs: `pnpm build`, a running server and a seeded local D1. Sample:
- * SEO_SAMPLE modules per group for the canonical checks, 5 to 15 for the rest.
+ * Tests: the current-versus-past module split, that /classes/CODE shows the
+ * latest offered semester, latest-semester and older-semester canonicals, the
+ * h1, Course JSON-LD on current modules with descriptions, and the sitemap
+ * policy for module URLs. Why: modules move between prerendered and on-demand
+ * every semester, and the URL, status and canonical of /classes/CODE must not
+ * change when they do. How: derives the expected result from the module data,
+ * then requests a sample of URLs without following redirects. The per-page
+ * checks for /classes/CODE itself (200, indexable, self-canonical) live in
+ * pages.spec. Needs: `pnpm build`, a running server and a seeded local D1.
+ * Sample: SEO_SAMPLE modules per group for the canonical checks, 5 to 15 for
+ * the rest.
  */
 
 import { expect, test } from "@playwright/test"
@@ -113,7 +114,9 @@ test.describe("module URL strategy", () => {
     request
   }) => {
     const hasCourse = async (code: string) =>
-      /"@type":"Course"/.test(await (await request.get(`/classes/${code}`)).text())
+      /"@type":"Course"/.test(
+        await (await request.get(`/classes/${code}`)).text()
+      )
     for (const [group, modules, expected] of [
       [
         "current-described",

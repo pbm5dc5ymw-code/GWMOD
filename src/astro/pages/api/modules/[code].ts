@@ -29,8 +29,8 @@ const reply = (body: unknown, status: number, extra: HeadersInit = {}) =>
   })
 
 /**
- * One module as JSON: the record behind /classes/CODE, documented in the developer
- * docs. Read-only, no personal data.
+ * One module as JSON: the record behind /classes/CODE, documented in the
+ * developer docs. Read-only, no personal data.
  *
  * Public and built on by third parties, and a cold request costs about a dozen
  * D1 queries, so it is hardened: one canonical URL per module (uppercase code,

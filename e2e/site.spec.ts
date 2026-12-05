@@ -155,7 +155,9 @@ test.describe("redirects", () => {
   }) => {
     const res = await request.get("/classes/", { maxRedirects: 0 })
     if (res.status() === 200) {
-      expect(await res.text()).toContain(`rel="canonical" href="${SITE}/classes"`)
+      expect(await res.text()).toContain(
+        `rel="canonical" href="${SITE}/classes"`
+      )
     } else {
       // 307 is what Cloudflare's asset layer sends for the slash variant.
       expect([301, 307, 308]).toContain(res.status())
