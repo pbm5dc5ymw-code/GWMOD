@@ -37,12 +37,12 @@ const TermsContent = () => {
         <SectionHeading>Not affiliated with GW</SectionHeading>
 
         <p>
-          GWCourses is an independent project. It is not affiliated with, endorsed
-          by or operated by George Washington University. Course data comes from
-          public GW sources and may be late, incomplete or wrong. Always confirm
-          class sections, timings, venues, exam details and graduation
-          requirements with official GW systems before you register or rely on
-          them.
+          GWCourses is an independent project. It is not affiliated with,
+          endorsed by or operated by George Washington University. Course data
+          comes from public GW sources and may be late, incomplete or wrong.
+          Always confirm class sections, timings, venues, exam details and
+          graduation requirements with official GW systems before you register
+          or rely on them.
         </p>
       </section>
 

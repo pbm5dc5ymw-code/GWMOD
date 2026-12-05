@@ -509,7 +509,9 @@ const ConfigSummary = () => {
 
   const lockedCount = lockedModules.filter((m) => moduleKeys.includes(m)).length
   if (lockedCount > 0) {
-    chips.push(`Locked: ${lockedCount} ${lockedCount !== 1 ? "classes" : "class"}`)
+    chips.push(
+      `Locked: ${lockedCount} ${lockedCount !== 1 ? "classes" : "class"}`
+    )
   }
 
   if (customCourses.length > 0) {

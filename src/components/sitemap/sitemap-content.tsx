@@ -39,7 +39,8 @@ const CORE_LINKS = [
   {
     label: "FAQ",
     href: "/faq",
-    description: "Quick answers about using GWCourses and how your data is stored"
+    description:
+      "Quick answers about using GWCourses and how your data is stored"
   }
 ]
 

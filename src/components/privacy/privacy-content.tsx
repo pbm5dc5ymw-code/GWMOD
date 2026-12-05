@@ -197,8 +197,8 @@ const PrivacyContent = () => {
           You control the data on your device and can delete it by clearing this
           site&apos;s data in your browser. Depending on where you live, you may
           have rights to access, correct or delete personal data we hold about
-          you, such as a feedback email. Because GWCourses has no accounts, we hold
-          very little. To make a request, open a{" "}
+          you, such as a feedback email. Because GWCourses has no accounts, we
+          hold very little. To make a request, open a{" "}
           <TextLink
             href={issues}
             rel="external nofollow noopener"
