@@ -58,7 +58,7 @@ export default function GithubStars({ repoUrl }: { repoUrl: string }) {
     <div>
       <a
         href={repoUrl}
-        aria-label="View GWMods on GitHub and give it a star"
+        aria-label="View GWCourses on GitHub and give it a star"
         className={cn(
           buttonVariants(),
           "dark:bg-foreground dark:text-background dark:hover:bg-foreground/90"

@@ -70,9 +70,9 @@ export const getReleaseSlug = ({ title, date }: ChangelogRelease) => {
 
 const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
   {
-    title: "GWMods launches",
+    title: "GWCourses launches",
     date: "30 Nov 2026",
-    note: "GWMods is adapted from NTUMods, an open-source planner for NTU students by Dallas Ng. Earlier entries in this changelog belonged to NTUMods and were removed.",
+    note: "GWCourses is adapted from NTUMods, an open-source planner for NTU students by Dallas Ng. Earlier entries in this changelog belonged to NTUMods and were removed.",
     items: [
       {
         category: "Data",

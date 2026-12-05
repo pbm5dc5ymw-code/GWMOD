@@ -1,12 +1,12 @@
 export const siteConfig = {
   url: "https://gwmod.gwmods.workers.dev",
-  name: "GWMods",
+  name: "GWCourses",
   ogImage: "https://gwmod.gwmods.workers.dev/og-image.png",
   ogImageAlt:
-    "GWMods: build your GW timetable in minutes, shown with a weekly class schedule",
+    "GWCourses: build your GW timetable in minutes, shown with a weekly class schedule",
   metatags: {
     default: {
-      title: "GW Timetable Planner and Course Finder | GWMods",
+      title: "GW Timetable Planner and Course Finder | GWCourses",
       desc: "Plan GW timetables, compare sections and check final exam times. Free, unofficial, and no login needed. Share and export your schedule.",
       keywords: [
         "GW",
@@ -23,7 +23,7 @@ export const siteConfig = {
       ],
       authors: [
         {
-          name: "GWMods contributors",
+          name: "GWCourses contributors",
           url: "https://github.com/pbm5dc5ymw-code/GWMOD"
         }
       ]
@@ -34,7 +34,7 @@ export const siteConfig = {
     },
     share: {
       title: "Shared GW Timetable",
-      desc: "Open a shared GW timetable, review the courses and class times, then copy it into your own GWMods planner to edit."
+      desc: "Open a shared GW timetable, review the courses and class times, then copy it into your own GWCourses planner to edit."
     },
     mods: {
       title: "GW Courses, Courses & Sections",
@@ -46,11 +46,11 @@ export const siteConfig = {
     },
     privacy: {
       title: "Privacy Policy",
-      desc: "How GWMods handles your data: timetables stay in your browser, no analytics or tracking cookies, and short-lived server logs at our host."
+      desc: "How GWCourses handles your data: timetables stay in your browser, no analytics or tracking cookies, and short-lived server logs at our host."
     },
     terms: {
       title: "Terms of Use",
-      desc: "The terms for using GWMods: a free, unofficial GW planning tool, with no warranty, and not affiliated with George Washington University."
+      desc: "The terms for using GWCourses: a free, unofficial GW planning tool, with no warranty, and not affiliated with George Washington University."
     },
     calendar: {
       title: "GW Academic Calendar: Teaching Weeks, Recess and Holidays",
@@ -58,31 +58,31 @@ export const siteConfig = {
     },
     changelog: {
       title: "Changelog",
-      desc: "See recent GWMods updates, including timetable planning improvements, course browser changes, article guides, data refreshes, and export fixes."
+      desc: "See recent GWCourses updates, including timetable planning improvements, course browser changes, article guides, data refreshes, and export fixes."
     },
     articles: {
       title: "GW Course Planning Guides",
-      desc: "Read GWMods guides on planning GW courses, choosing BDEs, understanding Common Core courses, balancing workload, and preparing for GWeb."
+      desc: "Read GWCourses guides on planning GW courses, choosing BDEs, understanding Common Core courses, balancing workload, and preparing for GWeb."
     },
     developers: {
-      title: "GWMods API for Developers",
+      title: "GWCourses API for Developers",
       desc: "Free public API and open data for GW courses, class sections and exam timetables. No key needed. Built for student projects."
     },
     developersApi: {
-      title: "GWMods REST API and Open Data",
+      title: "GWCourses REST API and Open Data",
       desc: "Free public course API and open JSON files for GW courses, class sections and exam timetables. No key needed, with an OpenAPI file."
     },
     sitemap: {
       title: "Sitemap",
-      desc: "Browse every major GWMods page, planning guide, and GW course detail page from one organized sitemap."
+      desc: "Browse every major GWCourses page, planning guide, and GW course detail page from one organized sitemap."
     },
     debug: {
       title: "Reset Data",
-      desc: "Inspect and reset local GWMods timetable data when your planner, settings, or saved courses behave unexpectedly after an update."
+      desc: "Inspect and reset local GWCourses timetable data when your planner, settings, or saved courses behave unexpectedly after an update."
     },
     feedback: {
       title: "Feedback",
-      desc: "Share feedback, report issues, or suggest improvements for GWMods. This project is maintained by one person and all input is appreciated."
+      desc: "Share feedback, report issues, or suggest improvements for GWCourses. This project is maintained by one person and all input is appreciated."
     },
     studentLinks: {
       title: "GW Student Links",

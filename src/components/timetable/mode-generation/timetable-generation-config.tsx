@@ -503,13 +503,13 @@ const ConfigSummary = () => {
   ).filter((types) => types.length > 0).length
   if (collisionIgnoreCount > 0) {
     chips.push(
-      `Collisions allowed: ${collisionIgnoreCount} mod${collisionIgnoreCount !== 1 ? "s" : ""}`
+      `Collisions allowed: ${collisionIgnoreCount} ${collisionIgnoreCount !== 1 ? "classes" : "class"}`
     )
   }
 
   const lockedCount = lockedModules.filter((m) => moduleKeys.includes(m)).length
   if (lockedCount > 0) {
-    chips.push(`Locked: ${lockedCount} mod${lockedCount !== 1 ? "s" : ""}`)
+    chips.push(`Locked: ${lockedCount} ${lockedCount !== 1 ? "classes" : "class"}`)
   }
 
   if (customCourses.length > 0) {

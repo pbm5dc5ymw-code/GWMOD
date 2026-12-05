@@ -45,7 +45,7 @@ INDEXES = ROOT / "src" / "data" / "api" / "indexes"
 ENDPOINT = "https://www.ratemyprofessors.com/graphql"
 # The site's own requests carry this fixed, public header.
 HEADERS = {"Authorization": "Basic dGVzdDp0ZXN0", "Content-Type": "application/json",
-           "User-Agent": "GWMods course planner (unofficial student project)"}
+           "User-Agent": "GWCourses course planner (unofficial student project)"}
 SCHOOL_ID = "U2Nob29sLTM1Mw=="  # George Washington University, Washington DC (legacy id 353)
 SCHOOL_LEGACY_ID = 353
 QUERY = """query T($q: TeacherSearchQuery!, $first: Int, $after: String) {

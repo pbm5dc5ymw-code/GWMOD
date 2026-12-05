@@ -1,4 +1,4 @@
-<h1 align="center">GW Mods (working name)</h1>
+<h1 align="center">GWCourses</h1>
 
 <p align="center">
   An unofficial course and timetable planner for George Washington University students.<br />
@@ -22,7 +22,7 @@
   <a href="https://github.com/pbm5dc5ymw-code/GWMOD/issues/new/choose">Request a feature</a>
 </p>
 
-![GWMods banner](/public/og-image.png)
+![GWCourses banner](/public/og-image.png)
 
 **Quick links**
 

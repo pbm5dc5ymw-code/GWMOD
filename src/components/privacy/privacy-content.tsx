@@ -19,9 +19,9 @@ const PrivacyContent = () => {
       </div>
 
       <p className="text-sm">
-        This Privacy Policy describes how GWMods (&quot;we&quot;,
+        This Privacy Policy describes how GWCourses (&quot;we&quot;,
         &quot;us&quot;, or &quot;our&quot;) handles information when you use{" "}
-        {host} (the &quot;Service&quot;). GWMods is a free, unofficial,
+        {host} (the &quot;Service&quot;). GWCourses is a free, unofficial,
         open-source course and timetable planner for George Washington
         University students. It is not run by or affiliated with George
         Washington University. We do not require an account, we do not sell your
@@ -66,7 +66,7 @@ const PrivacyContent = () => {
         </SectionHeading>
 
         <p>
-          GWMods does not currently run any analytics. The code can support
+          GWCourses does not currently run any analytics. The code can support
           Google Analytics or PostHog, but neither is turned on. If we ever turn
           one on, we will update this policy first, and the site will ask for
           your permission before any analytics run. Nothing runs until you
@@ -78,7 +78,7 @@ const PrivacyContent = () => {
         </SectionHeading>
 
         <p>
-          GWMods is hosted on Cloudflare. When your browser requests a page,
+          GWCourses is hosted on Cloudflare. When your browser requests a page,
           Cloudflare processes the request and keeps logs that can include your
           IP address, the page requested, the time, your browser&apos;s user
           agent and your approximate location. We use these logs only to keep
@@ -134,7 +134,7 @@ const PrivacyContent = () => {
           When the feedback form is enabled and you submit it, we receive your
           message, your email address if you choose to give one, and your
           timetables and settings only if you turn on &quot;Include my timetable
-          data&quot;. The submission is sent as an email to the GWMods
+          data&quot;. The submission is sent as an email to the GWCourses
           maintainer through Resend, an email delivery service, and is not
           stored in a database. We use it only to read and act on your feedback.
           You can also report problems publicly through{" "}
@@ -152,7 +152,7 @@ const PrivacyContent = () => {
         <SectionHeading>Cookies</SectionHeading>
 
         <p>
-          GWMods does not set cookies. Cloudflare may set strictly necessary
+          GWCourses does not set cookies. Cloudflare may set strictly necessary
           cookies to protect the site from bots and abuse. Your saved plans and
           settings use localStorage, not cookies.
         </p>
@@ -197,7 +197,7 @@ const PrivacyContent = () => {
           You control the data on your device and can delete it by clearing this
           site&apos;s data in your browser. Depending on where you live, you may
           have rights to access, correct or delete personal data we hold about
-          you, such as a feedback email. Because GWMods has no accounts, we hold
+          you, such as a feedback email. Because GWCourses has no accounts, we hold
           very little. To make a request, open a{" "}
           <TextLink
             href={issues}

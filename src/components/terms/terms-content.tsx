@@ -16,7 +16,7 @@ const TermsContent = () => {
       </div>
 
       <p className="text-sm">
-        By using GWMods (&quot;we&quot;, &quot;us&quot;) at{" "}
+        By using GWCourses (&quot;we&quot;, &quot;us&quot;) at{" "}
         {new URL(siteConfig.url).host} (the &quot;Service&quot;), you agree to
         these terms. If you do not agree, please do not use the Service.
       </p>
@@ -25,7 +25,7 @@ const TermsContent = () => {
         <SectionHeading>Using the service</SectionHeading>
 
         <p>
-          GWMods is a free, open-source tool for planning GW timetables and
+          GWCourses is a free, open-source tool for planning GW timetables and
           browsing course, section and exam data. You may use it for personal,
           non-commercial planning. Do not misuse it: do not attempt to disrupt
           it, overload it, scrape it beyond the documented public API and open
@@ -37,7 +37,7 @@ const TermsContent = () => {
         <SectionHeading>Not affiliated with GW</SectionHeading>
 
         <p>
-          GWMods is an independent project. It is not affiliated with, endorsed
+          GWCourses is an independent project. It is not affiliated with, endorsed
           by or operated by George Washington University. Course data comes from
           public GW sources and may be late, incomplete or wrong. Always confirm
           class sections, timings, venues, exam details and graduation
@@ -91,7 +91,7 @@ const TermsContent = () => {
             rel="noopener noreferrer">
             GitHub
           </TextLink>{" "}
-          under the MIT licence. GWMods is adapted from{" "}
+          under the MIT licence. GWCourses is adapted from{" "}
           <TextLink
             href="https://github.com/Dallas-Ng/ntu-mods"
             target="_blank"

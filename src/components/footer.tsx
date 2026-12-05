@@ -93,7 +93,7 @@ const Footer = () => {
         <p className="text-muted-foreground">
           {/* Server-rendered, so the year is fixed per request. */}
           {/* oxlint-disable-next-line react/purity */}
-          &copy; {new Date().getFullYear()} GWMods.com. Not affiliated with
+          &copy; {new Date().getFullYear()} GWCourses.com. Not affiliated with
           George Washington University.
         </p>
         <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-2">

@@ -83,7 +83,7 @@ const TimetableShareDialog = ({
       })
       navigator
         .share({
-          title: "Look at my timetable from GWMods",
+          title: "Look at my timetable from GWCourses",
           text: "You can use this to plan your courses too!",
           url: link
         })

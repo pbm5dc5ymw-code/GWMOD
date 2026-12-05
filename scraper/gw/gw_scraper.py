@@ -48,7 +48,7 @@ BASE = "https://my.gwu.edu/mod/pws/"
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(__file__).resolve().parent / "cache"
 OUT = ROOT / "src" / "data" / "api"
-USER_AGENT = "GWMods course planner (unofficial, student project)"
+USER_AGENT = "GWCourses course planner (unofficial, student project)"
 DELAY_S = 0.5
 
 CAMPUSES = {

@@ -31,7 +31,7 @@ interface FaqConfig {
 const REPO_URL = siteConfig.links.repo
 
 const FAQ_GROUPS = [
-  { id: "about", title: "About GWMods" },
+  { id: "about", title: "About GWCourses" },
   { id: "planning", title: "Planning your timetable" },
   { id: "your-data", title: "Your data and privacy" },
   { id: "open-source-and-contributing", title: "Open source and contributing" }
@@ -39,18 +39,18 @@ const FAQ_GROUPS = [
 
 const FAQ_CONFIG: FaqConfig[] = [
   {
-    id: "what-is-ntu-mods",
+    id: "what-is-gwcourses",
     group: "about",
-    question: "What is GWMods?",
+    question: "What is GWCourses?",
     answer:
-      "GWMods is a timetable planner and course browser for George Washington University (GW) students. It lets you browse courses, compare sections, and plan your schedule, without needing to log into GWeb."
+      "GWCourses is a timetable planner and course browser for George Washington University (GW) students. It lets you browse courses, compare sections, and plan your schedule, without needing to log into GWeb."
   },
   {
     id: "ntu-affiliation",
     group: "about",
-    question: "Is GWMods affiliated with GW?",
+    question: "Is GWCourses affiliated with GW?",
     answer:
-      "No. GWMods is an independent project and is not affiliated with, endorsed by, or connected to George Washington University. Course and timetable data is sourced from GW's publicly accessible systems."
+      "No. GWCourses is an independent project and is not affiliated with, endorsed by, or connected to George Washington University. Course and timetable data is sourced from GW's publicly accessible systems."
   },
   {
     id: "current-semester",
@@ -71,7 +71,7 @@ const FAQ_CONFIG: FaqConfig[] = [
     group: "about",
     question: "Can you show live vacancies for sections?",
     answer:
-      "No. Vacancy data is not publicly available from GW's systems. Use GWMods to figure out which sections fit your schedule, then check GWeb for real-time availability when registration opens."
+      "No. Vacancy data is not publicly available from GW's systems. Use GWCourses to figure out which sections fit your schedule, then check GWeb for real-time availability when registration opens."
   },
   {
     id: "plan-timetable",
@@ -96,7 +96,7 @@ const FAQ_CONFIG: FaqConfig[] = [
       "A section is a specific class group for a course. It has a fixed set of timeslots and venues for lectures, tutorials, and labs. Different sections cover the same course content but meet at different times. You pick one section per course when registering in GWeb."
   },
   {
-    id: "browse-modules",
+    id: "browse-classes",
     group: "planning",
     question: "How do I browse courses?",
     answer: (
@@ -150,7 +150,7 @@ const FAQ_CONFIG: FaqConfig[] = [
   {
     id: "open-source",
     group: "open-source-and-contributing",
-    question: "Is GWMods open source?",
+    question: "Is GWCourses open source?",
     answer: (
       <>
         Yes. The code is released under the MIT licence and lives on{" "}

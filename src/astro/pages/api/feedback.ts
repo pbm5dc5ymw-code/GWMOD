@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
     body: JSON.stringify({
       from: FEEDBACK_FROM ?? "feedback@gwmods.com",
       to: FEEDBACK_TO,
-      subject: "New Feedback on GWMods",
+      subject: "New Feedback on GWCourses",
       text: emailLines.join("\n")
     }),
     signal: AbortSignal.timeout(15_000)

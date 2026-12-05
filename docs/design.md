@@ -1,6 +1,6 @@
 # Design rules
 
-Part of [GWMods](../README.md). Read this before changing anything visible. Every rule here was applied across the site; breaking one brings back an inconsistency someone already fixed. If a rule does not fit your case, change the rule here in the same change and say why, rather than working around it in one file.
+Part of [GWCourses](../README.md). Read this before changing anything visible. Every rule here was applied across the site; breaking one brings back an inconsistency someone already fixed. If a rule does not fit your case, change the rule here in the same change and say why, rather than working around it in one file.
 
 Exempt everywhere unless a rule says otherwise: the timetable grid (and its miniature previews in settings and on `/tools`), the campus map (including the map guide's copies of map controls), the landing page's illustrations and display headings, and brand logos in `brand-icons.tsx`. They have fixed space or their own interaction model.
 

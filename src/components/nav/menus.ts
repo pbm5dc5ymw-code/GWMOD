@@ -81,7 +81,7 @@ export const NAV_MENUS: Record<string, Menu> = {
   },
   "/developers": {
     kind: "list",
-    title: "Build with GWMods",
+    title: "Build with GWCourses",
     items: [
       {
         label: "REST API",

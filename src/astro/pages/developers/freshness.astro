@@ -1,5 +1,6 @@
 ---
 import { getLastDataUpdate } from "@/lib/server/data-updates"
+import { termLabel } from "@/lib/semesters"
 import {
   getCurrentYearExamSemesters,
   getLatestSemester,
@@ -16,11 +17,9 @@ const facts = await getSiteFacts()
 const { year, semester } = await getLatestSemester()
 const sem = `${year}_${semester}`
 const n = (value: number) => value.toLocaleString("en-US")
-const termName = (s: string) =>
-  s === "S" || s === "T" ? "Special Term" : `Semester ${s}`
 
-// Exams of the newest academic year with any, so Semester 1 stays listed
-// while it is still being sat after Semester 2 is out.
+// Exams of the newest academic year with any, so the fall term stays listed
+// while its exams are still being sat after the spring term is out.
 const examSemesters = await Promise.all(
   (await getCurrentYearExamSemesters()).map(async (s) => ({
     ...s,
@@ -41,14 +40,14 @@ const updatedLabel = updated
 
 const snapshot: [string, string, string][] = [
   [
-    "Modules",
+    "Classes",
     `${facts.semesterLabel} (\`${sem}\`)`,
-    `${n(facts.modules)} offered, out of ${n(facts.uniqueModuleCodes)} codes on record since AY2014 Semester 1`
+    `${n(facts.modules)} offered, out of ${n(facts.uniqueModuleCodes)} codes on record`
   ],
   ["Class sections", `${facts.semesterLabel} (\`${sem}\`)`, n(facts.indexes)],
   ...examSemesters.map((e): [string, string, string] => [
     "Exams",
-    `AY${e.year} ${termName(e.semester)} (\`${e.file}\`)`,
+    `${termLabel(e.year, e.semester)} (\`${e.file}\`)`,
     n(e.count)
   ])
 ]
@@ -74,8 +73,8 @@ const delivery = [
 ---
 
 <DevDocsLayout
-  title="GWMods data freshness"
-  description="Where the GWMods data comes from, how often it is refreshed, how long it is cached, and what it does not cover."
+  title="GWCourses data freshness"
+  description="Where the GWCourses data comes from, how often it is refreshed, how long it is cached, and what it does not cover."
   path="/developers/freshness"
   eyebrow="Build with the data"
   heading="Data freshness"
@@ -121,8 +120,7 @@ const delivery = [
       </table>
     </div>
     <p>
-      Older semesters stay available: class sections and exams go back to AY2014
-      Semester 1, one file per semester.
+      Older semesters stay available, one file per semester.
     </p>
 
     <h2 id="recent">
@@ -145,7 +143,7 @@ const delivery = [
     </h2>
     <p>
       Everything is taken from GW's public course content, class schedule and
-      exam timetable pages. GWMods is not affiliated with GW, and the data is
+      exam timetable pages. GWCourses is not affiliated with GW, and the data is
       not official. When it disagrees with GWeb, GWeb is right.
     </p>
 

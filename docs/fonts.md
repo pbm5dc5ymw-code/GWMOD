@@ -1,6 +1,6 @@
 # Fonts
 
-Part of [GWMods](../README.md). Read this before adding a weight, a font feature or a typeface, and before touching `src/assets/fonts/`.
+Part of [GWCourses](../README.md). Read this before adding a weight, a font feature or a typeface, and before touching `src/assets/fonts/`.
 
 The site has two web fonts: Inter (everything) and Patrick Hand (article thumbnails only). Each is committed as two small files made by a script you run by hand. Nothing about fonts runs in `pnpm build`.
 

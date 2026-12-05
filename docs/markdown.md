@@ -24,7 +24,7 @@ URLs and code samples are preserved as authored.
 
 HTML pages advertise their Markdown companion with a `rel="alternate"`
 link. Markdown frontmatter describes the canonical HTML URL and points to
-GWMods' site search. It uses an article's
+GWCourses' site search. It uses an article's
 published or modified date or a source-backed sitemap date for
 `last_updated`. A missing source date is represented as `null`.
 

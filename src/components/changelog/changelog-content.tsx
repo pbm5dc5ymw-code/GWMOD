@@ -216,7 +216,7 @@ const ChangelogContent = () => {
           <div className="space-y-5">
             <Header
               title="Changelog"
-              subtitle="A simple record of recent GWMods updates, fixes, and new features."
+              subtitle="A simple record of recent GWCourses updates, fixes, and new features."
             />
 
             <ChangelogFilters

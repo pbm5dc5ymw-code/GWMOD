@@ -91,7 +91,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "GWMods public API",
+      title: "GWCourses public API",
       version: "1.0.0",
       summary: "Open, read-only GW course, class section and exam data.",
       description:
@@ -99,13 +99,13 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
     },
     servers: [{ url: siteConfig.url }],
     tags: [
-      { name: "Modules", description: "One course as JSON." },
+      { name: "Classes", description: "One class as JSON." },
       { name: "Open data", description: "Whole-dataset JSON files." }
     ],
     paths: {
       "/api/modules/{code}": {
         get: {
-          tags: ["Modules"],
+          tags: ["Classes"],
           operationId: "getModule",
           "x-last-updated": UPDATED,
           summary: "Get one course",

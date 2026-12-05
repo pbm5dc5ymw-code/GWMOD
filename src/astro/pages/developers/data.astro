@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from "@/config/site"
 import { dataCatalogJsonLd } from "@/lib/json-ld"
+import { termLabel } from "@/lib/semesters"
 import { getLatestExamSemester, getLatestSemester } from "@/lib/server/db/repo"
 import { TextLink } from "@/components/ui/text-link"
 import { Code } from "@/components/developers/code"
@@ -13,7 +14,7 @@ const files = [
   ["/api/modules/{code}", "One course, in full.", "A single object."],
   [
     "/data/api/modules.json",
-    "Every course since AY2014, one summary row each, with its latest offering.",
+    "Every course on record, one summary row each, with its latest offering.",
     "An object with a list called modules."
   ],
   [
@@ -34,15 +35,15 @@ const files = [
 ]
 
 const path = "/developers/data"
-const title = "GWMods data reference"
+const title = "GWCourses data reference"
 const description =
-  "What the GWMods data files contain: file layout, semester codes, how courses, class sections and exams join, and what each field means."
+  "What the GWCourses data files contain: file layout, semester codes, how courses, class sections and exams join, and what each field means."
 const [classes, exams] = await Promise.all([
   getLatestSemester(),
   getLatestExamSemester()
 ])
 const academicTerm = ({ year, semester }: { year: string; semester: string }) =>
-  `AY${year} ${semester === "S" || semester === "T" ? "Special Term" : `Semester ${semester}`}`
+  termLabel(year, semester)
 
 const catalogue = [
   {
@@ -177,7 +178,9 @@ const sample = {
       <li>
         A semester is written <code>year_semester</code>, such as <code
           >2026_2</code
-        >. The year is the academic year, so <code>2026</code> is AY2026/27.
+        >. The year is the academic year that starts that fall, so <code
+          >2026_1</code
+        > is Fall 2026 and <code>2026_2</code> is Spring 2027.
       </li>
       <li>
         The semester is <code>1</code>, <code>2</code>

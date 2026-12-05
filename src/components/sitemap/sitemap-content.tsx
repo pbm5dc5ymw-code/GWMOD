@@ -11,7 +11,7 @@ const CORE_LINKS = [
   {
     label: "Home",
     href: "/",
-    description: "Overview of GWMods: timetable, courses, exams, and guides"
+    description: "Overview of GWCourses: timetable, courses, exams, and guides"
   },
   {
     label: "Timetable",
@@ -39,7 +39,7 @@ const CORE_LINKS = [
   {
     label: "FAQ",
     href: "/faq",
-    description: "Quick answers about using GWMods and how your data is stored"
+    description: "Quick answers about using GWCourses and how your data is stored"
   }
 ]
 
@@ -47,17 +47,17 @@ const TOOL_LINKS = [
   {
     label: "Changelog",
     href: "/changelog",
-    description: "Recent updates and improvements to GWMods"
+    description: "Recent updates and improvements to GWCourses"
   },
   {
     label: "Privacy",
     href: "/privacy",
-    description: "How GWMods handles your data and what stays on your device"
+    description: "How GWCourses handles your data and what stays on your device"
   },
   {
     label: "Terms",
     href: "/terms",
-    description: "The terms for using GWMods"
+    description: "The terms for using GWCourses"
   },
   {
     label: "Developers",
@@ -127,7 +127,7 @@ const SitemapContent = async () => {
     <Container size="md" className="space-y-8">
       <Header
         title="Sitemap"
-        subtitle="Everything on GWMods, organized in one place. Explore the tools and course pages below."
+        subtitle="Everything on GWCourses, organized in one place. Explore the tools and course pages below."
       />
 
       <section className="space-y-4">

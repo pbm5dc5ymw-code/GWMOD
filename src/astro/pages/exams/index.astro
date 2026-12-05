@@ -86,17 +86,17 @@ const facts = parts.map((p) => ({
 
 <BaseLayout
   title={`GW Exam Schedule ${label}`}
-  description={`Browse ${total} GW exams for ${label}. Search by module code or name, and check exam dates, times, and durations.`}
+  description={`Browse ${total} GW exams for ${label}. Search by class code or name, and check exam dates, times, and durations.`}
   canonical="/exams"
   ogImage={`${siteConfig.url}/og/exams.png`}
-  ogImageAlt="GWMods exam schedule listing GW exam dates and times for SC modules"
+  ogImageAlt="GWCourses exam schedule listing GW exam dates and times for each class"
   size="md"
   containerClassName="space-y-8">
   <JsonLd
     data={total > 0
       ? datasetJsonLd({
           name: `GW Exam Schedule ${label}`,
-          description: `${total} GW exams for ${label}, with module codes, names, dates, times and durations.`,
+          description: `${total} GW exams for ${label}, with class codes, names, dates, times and durations.`,
           path: "/exams",
           source,
           downloads

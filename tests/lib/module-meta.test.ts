@@ -9,7 +9,7 @@ const mod = (over: Partial<DbModule>) =>
 describe("buildModuleMeta", () => {
   it("titles with code, name and credits", () => {
     expect(buildModuleMeta("AAA08A", mod({})).title).toBe(
-      "AAA08A Art As Commodity (3 credits) | GWMods"
+      "AAA08A Art As Commodity (3 credits) | GWCourses"
     )
   })
 

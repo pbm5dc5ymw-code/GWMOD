@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(__file__).resolve().parent / "cache"
 OUT = ROOT / "src" / "data" / "venues"
 API = ROOT / "src" / "data" / "api"
-USER_AGENT = "GWMods campus map (unofficial student project)"
+USER_AGENT = "GWCourses campus map (unofficial student project)"
 
 # Foggy Bottom, with room for the streets around it and the Flagg Building on 17th St.
 # The campuses on the map, each (south, west, north, east). Foggy Bottom first:

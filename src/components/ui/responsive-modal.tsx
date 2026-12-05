@@ -39,7 +39,7 @@ interface Props {
 
 /**
  * A dialog on desktop and a drawer on phones. The drawer is a nested one,
- * because on a phone these are always opened from inside the "Add mods" drawer:
+ * because on a phone these are always opened from inside the "Add classes" drawer:
  * a plain drawer would fight it for the drag gesture.
  */
 export const ResponsiveModal = ({

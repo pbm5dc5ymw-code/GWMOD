@@ -59,7 +59,7 @@ type TimetablePalette = {
 export const TIMETABLE_STYLE_PRESETS = {
   classic: {
     label: "Classic",
-    description: "The familiar GWMods class-type mapping.",
+    description: "The familiar GWCourses class-type mapping.",
     opacity: "0.20",
     opacityHover: "0.28",
     colors: {

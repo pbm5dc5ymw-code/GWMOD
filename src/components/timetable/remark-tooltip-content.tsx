@@ -20,7 +20,7 @@ export const RemarkTooltipContent = ({ moduleRemark, indexRemark }: Props) => (
             REMARK_SCOPE_DOT_CLASS.module
           )}
         />
-        <span className="font-semibold">Module: </span>
+        <span className="font-semibold">All sections: </span>
         {moduleRemark}
       </p>
     )}
@@ -32,7 +32,7 @@ export const RemarkTooltipContent = ({ moduleRemark, indexRemark }: Props) => (
             REMARK_SCOPE_DOT_CLASS.index
           )}
         />
-        <span className="font-semibold">Index: </span>
+        <span className="font-semibold">This section: </span>
         {indexRemark}
       </p>
     )}

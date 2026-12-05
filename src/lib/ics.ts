@@ -99,8 +99,8 @@ const contentLine = (name: string, value: string) =>
 export const createIcs = (
   events: IcsEvent[],
   {
-    prodId = "-//GWMods//Timetable export//EN",
-    name = "GWMods timetable",
+    prodId = "-//GWCourses//Timetable export//EN",
+    name = "GWCourses timetable",
     refresh,
     stamp = new Date()
   }: {

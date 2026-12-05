@@ -12,7 +12,7 @@ export function buildModuleMeta(code: string, moduleData: DbModule) {
     : `${code} ${moduleData.title} is a ${moduleData.au} credits GW course. See section schedules, class times, exams, venues and prerequisites.`
 
   return {
-    title: `${code} ${moduleData.title} (${moduleData.au} credits) | GWMods`,
+    title: `${code} ${moduleData.title} (${moduleData.au} credits) | GWCourses`,
     description
   }
 }
