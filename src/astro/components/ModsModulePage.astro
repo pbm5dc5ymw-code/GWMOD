@@ -3,7 +3,9 @@ import { academicYearLabel, termLabel } from "@/lib/semesters"
 import { generateTimetableMatrix } from "@/lib/generate-timetable-matrix"
 import { breadcrumbListJsonLd, courseJsonLd } from "@/lib/json-ld"
 import { getModuleVersionUrl } from "@/lib/module-url"
+import { courseInstructors, type RmpRating } from "@/lib/instructors"
 import { prerequisiteSubgraph } from "@/lib/prerequisite-tree"
+import rmp from "@/data/rmp/ratings.json"
 import type {
   DbExam,
   DbModule,
@@ -20,6 +22,7 @@ import ModsFavouriteButton from "@/components/mods/mods-favourite-button"
 import ModsHeader from "@/components/mods/mods-header"
 import ModsIndexTable from "@/components/mods/mods-index-table"
 import ModsInfoTable from "@/components/mods/mods-info-table"
+import ModsInstructors from "@/components/mods/mods-instructors"
 import ModsPrerequisiteTree from "@/components/mods/mods-prerequisite-tree"
 import ModsViewTracker from "@/components/mods/mods-view-tracker"
 import ModsWorkloadTable from "@/components/mods/mods-workload-table"
@@ -71,6 +74,12 @@ const prereqTree =
   prereqNode && prereqGraph[moduleKey]
     ? prerequisiteSubgraph(moduleKey, prereqGraph)
     : null
+
+// Rate My Professors scores for this course's instructors (scraper/gw/gw_rmp.py).
+const instructors = courseInstructors(
+  indexes,
+  rmp.instructors as Record<string, RmpRating>
+)
 
 const { TABLE_MATRIX, TABLE_MAX_DAY_COLUMNS } = generateTimetableMatrix(
   Object.fromEntries(
@@ -186,6 +195,12 @@ const jsonLd = [
         moduleCode={moduleKey}
         tree={prereqTree}
       />
+    )
+  }
+
+  {
+    instructors.length > 0 && (
+      <ModsInstructors instructors={instructors} fetched={rmp.fetched} />
     )
   }
 

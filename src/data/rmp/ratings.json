@@ -1,0 +1,8628 @@
+{
+ "fetched": "2026-12-05",
+ "school": 353,
+ "instructors": {
+  "Abeledo, H": {
+   "id": 1205849,
+   "name": "Hernan Abeledo",
+   "dept": "Engineering",
+   "r": 3.6,
+   "d": 2.6,
+   "n": 14,
+   "w": 64
+  },
+  "Abels, T": {
+   "id": 3085495,
+   "name": "Taylor Abels",
+   "dept": "Philosophy",
+   "r": 4.3,
+   "d": 2.3,
+   "n": 6,
+   "w": 86
+  },
+  "Abuirqeba, H": {
+   "id": 2904073,
+   "name": "Haedar Abuirqeba",
+   "dept": "Psychology",
+   "r": 3.5,
+   "d": 3.2,
+   "n": 57,
+   "w": 69
+  },
+  "Achrol, R": {
+   "id": 682085,
+   "name": "Ravi Achrol",
+   "dept": "Marketing",
+   "r": 2.6,
+   "d": 2.7,
+   "n": 35,
+   "w": 33
+  },
+  "Aday, S": {
+   "id": 623202,
+   "name": "Sean Aday",
+   "dept": "Journalism",
+   "r": 4.1,
+   "d": 3,
+   "n": 146,
+   "w": 92
+  },
+  "Afanasev, A": {
+   "id": 2137618,
+   "name": "Andrei Afanasev",
+   "dept": "Physics",
+   "r": 4,
+   "d": 2.7,
+   "n": 4,
+   "w": 100
+  },
+  "Agbelusi, O": {
+   "id": 3009282,
+   "name": "Oluseyi Agbelusi",
+   "dept": "Anthropology",
+   "r": 5,
+   "d": 2,
+   "n": 4,
+   "w": 100
+  },
+  "Agca, S": {
+   "id": 114518,
+   "name": "Senay Agca",
+   "dept": "Business",
+   "r": 2.6,
+   "d": 3.1,
+   "n": 21,
+   "w": 17
+  },
+  "Agnew, H": {
+   "id": 68173,
+   "name": "Hugh Agnew",
+   "dept": "History",
+   "r": 4.1,
+   "d": 2.5,
+   "n": 160,
+   "w": 86
+  },
+  "Aguinis, H": {
+   "id": 2492454,
+   "name": "Herman Aguinis",
+   "dept": "Marketing",
+   "r": 1,
+   "d": 1,
+   "n": 1,
+   "w": 0
+  },
+  "Ahmad, A": {
+   "id": 1794633,
+   "name": "Attiya Ahmad",
+   "dept": "Anthropology",
+   "r": 3.9,
+   "d": 3,
+   "n": 25,
+   "w": 77
+  },
+  "Ahmadi, S": {
+   "id": 392289,
+   "name": "Shahrokh Ahmadi",
+   "dept": "Engineering",
+   "r": 4.5,
+   "d": 1.8,
+   "n": 44,
+   "w": 94
+  },
+  "Ahmadi-Montecalvo, H": {
+   "id": 2948686,
+   "name": "Halima Ahmadi-Montecalvo",
+   "dept": "Public Health",
+   "r": 3.8,
+   "d": 2.2,
+   "n": 11,
+   "w": 73
+  },
+  "Akpang, C": {
+   "id": 2980028,
+   "name": "Clement Akpang",
+   "dept": "Art History",
+   "r": 4.6,
+   "d": 2.4,
+   "n": 8,
+   "w": 88
+  },
+  "Alekseyev, M": {
+   "id": 2898999,
+   "name": "Max Alekseyev",
+   "dept": "Mathematics",
+   "r": 2.3,
+   "d": 3,
+   "n": 3,
+   "w": 0
+  },
+  "Ali, S": {
+   "id": 2592470,
+   "name": "Syed Ali",
+   "dept": "Anthropology",
+   "r": 1,
+   "d": 3,
+   "n": 2,
+   "w": 0
+  },
+  "Allen, C": {
+   "id": 3117081,
+   "name": "Carter Allen",
+   "dept": "Philosophy",
+   "r": 2.6,
+   "d": 2.4,
+   "n": 7,
+   "w": 43
+  },
+  "Alonso-Gortari, P": {
+   "id": 1102531,
+   "name": "Paula Alonso-Gortari",
+   "dept": "History",
+   "r": 3.6,
+   "d": 3.2,
+   "n": 28,
+   "w": 75
+  },
+  "Amini, S": {
+   "id": 1706465,
+   "name": "Saeid Amini",
+   "dept": "Statistics",
+   "r": 2,
+   "d": 3.9,
+   "n": 69,
+   "w": 10
+  },
+  "Anaye, H": {
+   "id": 2324609,
+   "name": "Hadia Anaye",
+   "dept": "French",
+   "r": 4.9,
+   "d": 2.7,
+   "n": 25,
+   "w": 100
+  },
+  "Anderson, C": {
+   "id": 1126065,
+   "name": "Catherine Anderson",
+   "dept": "Fine Arts",
+   "r": 3.5,
+   "d": 4.2,
+   "n": 9,
+   "w": 60
+  },
+  "Anderson, H": {
+   "id": 2948796,
+   "name": "Harald Anderson",
+   "dept": "Marketing",
+   "r": 5,
+   "d": 2,
+   "n": 6,
+   "w": 100
+  },
+  "Anderson, N": {
+   "id": 2287317,
+   "name": "Nicole Anderson",
+   "dept": "Business",
+   "r": 4,
+   "d": 2,
+   "n": 4,
+   "w": 75
+  },
+  "Andonovski, N": {
+   "id": 2327058,
+   "name": "Nikola Andonovski",
+   "dept": "Philosophy",
+   "r": 4,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Andrade, E": {
+   "id": 1896879,
+   "name": "Elizabeth Andrade",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 2.5,
+   "n": 13,
+   "w": 100
+  },
+  "Andrews, J": {
+   "id": 3060984,
+   "name": "Jillian Andrews",
+   "dept": "Marketing",
+   "r": 5,
+   "d": 1.2,
+   "n": 10,
+   "w": 100
+  },
+  "Anker, E": {
+   "id": 1191787,
+   "name": "Elizabeth Anker",
+   "dept": "American Studies",
+   "r": 4.1,
+   "d": 2.7,
+   "n": 116,
+   "w": 79
+  },
+  "Antenangeli, L": {
+   "id": 2585814,
+   "name": "Leonardo Antenangeli",
+   "dept": "International Affairs",
+   "r": 1,
+   "d": 2.5,
+   "n": 2,
+   "w": 0
+  },
+  "Apanasovich, T": {
+   "id": 2185828,
+   "name": "Tatiyana Apanasovich",
+   "dept": "Statistics",
+   "r": 1.9,
+   "d": 3.6,
+   "n": 52,
+   "w": 22
+  },
+  "Appel, G": {
+   "id": 3145139,
+   "name": "Gli Appel",
+   "dept": "Marketing",
+   "r": 1,
+   "d": 3,
+   "n": 1,
+   "w": 0
+  },
+  "Archer, A": {
+   "id": 2140195,
+   "name": "Adrian Archer",
+   "dept": "Philosophy",
+   "r": 2.6,
+   "d": 3.2,
+   "n": 13,
+   "w": 38
+  },
+  "Arnesen, E": {
+   "id": 1432819,
+   "name": "Eric Arnesen",
+   "dept": "History",
+   "r": 3.5,
+   "d": 3,
+   "n": 11,
+   "w": 43
+  },
+  "Arora, A": {
+   "id": 1974455,
+   "name": "Amrinder Arora",
+   "dept": "Computer Science",
+   "r": 3.6,
+   "d": 3.4,
+   "n": 24,
+   "w": 42
+  },
+  "Arrington, C": {
+   "id": 1823999,
+   "name": "Celeste Arrington",
+   "dept": "Political Science",
+   "r": 4.6,
+   "d": 3.2,
+   "n": 19,
+   "w": 93
+  },
+  "Art, A": {
+   "id": 2762186,
+   "name": "Andrew Art",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 1.8,
+   "n": 26,
+   "w": 96
+  },
+  "Aryoubi, H": {
+   "id": 2959032,
+   "name": "Hogai Aryoubi",
+   "dept": "International Affairs",
+   "r": 4.5,
+   "d": 2.4,
+   "n": 14,
+   "w": 87
+  },
+  "Asgary, R": {
+   "id": 2647282,
+   "name": "Ramin Asgary",
+   "dept": "Public Health",
+   "r": 3.8,
+   "d": 2.4,
+   "n": 9,
+   "w": 67
+  },
+  "Ashizawa, K": {
+   "id": 2488443,
+   "name": "Kuniko Ashizawa",
+   "dept": "Political Science",
+   "r": 3,
+   "d": 3.2,
+   "n": 5,
+   "w": 60
+  },
+  "Ashley, D": {
+   "id": 900947,
+   "name": "David Ashley",
+   "dept": "Marketing",
+   "r": 4.2,
+   "d": 3.5,
+   "n": 17,
+   "w": 90
+  },
+  "Ashworth, S": {
+   "id": 2526153,
+   "name": "Samuel Ashworth",
+   "dept": "English",
+   "r": 3.7,
+   "d": 1.9,
+   "n": 14,
+   "w": 64
+  },
+  "Aslani, A": {
+   "id": 2394345,
+   "name": "Amir Aslani",
+   "dept": "Engineering",
+   "r": 3.7,
+   "d": 4.4,
+   "n": 22,
+   "w": 68
+  },
+  "Atia, M": {
+   "id": 1221281,
+   "name": "Mona Atia",
+   "dept": "Geography",
+   "r": 4.3,
+   "d": 2.8,
+   "n": 20,
+   "w": 100
+  },
+  "Aviv, A": {
+   "id": 2570564,
+   "name": "Adam Aviv",
+   "dept": "Computer Science",
+   "r": 2.5,
+   "d": 3.7,
+   "n": 12,
+   "w": 42
+  },
+  "Aviv, E": {
+   "id": 1280656,
+   "name": "Eyal Aviv",
+   "dept": "Religion",
+   "r": 4.3,
+   "d": 3,
+   "n": 35,
+   "w": 100
+  },
+  "Awl, A": {
+   "id": 2594373,
+   "name": "Abdi Awl",
+   "dept": "Business",
+   "r": 4.9,
+   "d": 1.4,
+   "n": 17,
+   "w": 100
+  },
+  "Axelson, S": {
+   "id": 1645214,
+   "name": "Sarah Axelson",
+   "dept": "Health Science",
+   "r": 4.8,
+   "d": 1.9,
+   "n": 17,
+   "w": 100
+  },
+  "Ayyagari, M": {
+   "id": 829389,
+   "name": "Meghana Ayyagari",
+   "dept": "International Business",
+   "r": 3.3,
+   "d": 4,
+   "n": 30,
+   "w": 36
+  },
+  "Azodi, S": {
+   "id": 2829164,
+   "name": "Sina Azodi",
+   "dept": "International Affairs",
+   "r": 4.9,
+   "d": 2.8,
+   "n": 25,
+   "w": 100
+  },
+  "Azpurua, J": {
+   "id": 3055458,
+   "name": "Jorge Azpurua",
+   "dept": "Biochemistry",
+   "r": 4.5,
+   "d": 3.3,
+   "n": 6,
+   "w": 100
+  },
+  "Badie, S": {
+   "id": 1328444,
+   "name": "Sameh Badie",
+   "dept": "Civil & Environ Engineering",
+   "r": 4.4,
+   "d": 3.3,
+   "n": 23,
+   "w": 100
+  },
+  "Bagchi, P": {
+   "id": 112915,
+   "name": "Prabir Bagchi",
+   "dept": "Business",
+   "r": 2.7,
+   "d": 3.9,
+   "n": 16,
+   "w": 0
+  },
+  "Baggott, S": {
+   "id": 2937386,
+   "name": "Sean Baggott",
+   "dept": "Management",
+   "r": 5,
+   "d": 5,
+   "n": 1,
+   "w": 100
+  },
+  "Baginski, F": {
+   "id": 626081,
+   "name": "Frank Baginski",
+   "dept": "Mathematics",
+   "r": 2.2,
+   "d": 3.7,
+   "n": 76,
+   "w": 52
+  },
+  "Bahador, B": {
+   "id": 2245064,
+   "name": "Babak Bahador",
+   "dept": "Communication",
+   "r": 4.3,
+   "d": 2.8,
+   "n": 4,
+   "w": 100
+  },
+  "Bailard, C": {
+   "id": 1322776,
+   "name": "Catie Bailard",
+   "dept": "Public Affairs",
+   "r": 2.7,
+   "d": 3.2,
+   "n": 9,
+   "w": 33
+  },
+  "Bailey, J": {
+   "id": 844813,
+   "name": "James Bailey",
+   "dept": "Management",
+   "r": 3.9,
+   "d": 3.3,
+   "n": 48,
+   "w": 80
+  },
+  "Baird, S": {
+   "id": 2217141,
+   "name": "Sarah Baird",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Balaji, S": {
+   "id": 171324,
+   "name": "Srinivasan Balaji",
+   "dept": "Statistics",
+   "r": 2.8,
+   "d": 2.7,
+   "n": 192,
+   "w": 34
+  },
+  "Ball, K": {
+   "id": 2483581,
+   "name": "Kristin Ball",
+   "dept": "Communication",
+   "r": 3.7,
+   "d": 3.7,
+   "n": 3,
+   "w": 67
+  },
+  "Balla, S": {
+   "id": 634072,
+   "name": "Steven Balla",
+   "dept": "Political Science",
+   "r": 4.2,
+   "d": 2.8,
+   "n": 46,
+   "w": 68
+  },
+  "Bamford, H": {
+   "id": 2014565,
+   "name": "Heather Bamford",
+   "dept": "Spanish",
+   "r": 4.4,
+   "d": 3,
+   "n": 17,
+   "w": 100
+  },
+  "Bannout, S": {
+   "id": 2449270,
+   "name": "Samir Bannout",
+   "dept": "Engineering",
+   "r": 2.5,
+   "d": 3.4,
+   "n": 8,
+   "w": 25
+  },
+  "Baptista, A": {
+   "id": 580504,
+   "name": "Alexandre Baptista",
+   "dept": "Finance",
+   "r": 4.6,
+   "d": 3.7,
+   "n": 34,
+   "w": 81
+  },
+  "Barakati, A": {
+   "id": 3038261,
+   "name": "Amir Barakati",
+   "dept": "Engineering",
+   "r": 4.7,
+   "d": 3,
+   "n": 6,
+   "w": 100
+  },
+  "Barba, L": {
+   "id": 2509441,
+   "name": "Lorena Barba",
+   "dept": "Mechanical Engineering",
+   "r": 1.5,
+   "d": 4.1,
+   "n": 42,
+   "w": 12
+  },
+  "Barberio, M": {
+   "id": 2271735,
+   "name": "Matthew Barberio",
+   "dept": "Exercise  Sport Science",
+   "r": 4.1,
+   "d": 2.1,
+   "n": 7,
+   "w": 100
+  },
+  "Barker, K": {
+   "id": 1308923,
+   "name": "Katharine Barker",
+   "dept": "Anthropology",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": null
+  },
+  "Barlow, J": {
+   "id": 2446488,
+   "name": "Jameta Barlow",
+   "dept": "Writing",
+   "r": 2.7,
+   "d": 3.6,
+   "n": 38,
+   "w": 41
+  },
+  "Barnett, M": {
+   "id": 1938065,
+   "name": "Michael Barnett",
+   "dept": "International Affairs",
+   "r": 2.8,
+   "d": 3.9,
+   "n": 65,
+   "w": 36
+  },
+  "Barrett, L": {
+   "id": 2655673,
+   "name": "Laura Barrett",
+   "dept": "Speech & Hearing Sciences",
+   "r": 4.7,
+   "d": 1.6,
+   "n": 10,
+   "w": 100
+  },
+  "Barron, M": {
+   "id": 1859949,
+   "name": "Mary Barron",
+   "dept": "Exercise & Sport Science",
+   "r": 2.3,
+   "d": 3.5,
+   "n": 37,
+   "w": 40
+  },
+  "Bartels, B": {
+   "id": 1456843,
+   "name": "Brandon Bartels",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 3.1,
+   "n": 29,
+   "w": 71
+  },
+  "Bartels, N": {
+   "id": 2450769,
+   "name": "Nicole Bartels",
+   "dept": "Political Science",
+   "r": 4.7,
+   "d": 2.4,
+   "n": 64,
+   "w": 89
+  },
+  "Basu, R": {
+   "id": 2573627,
+   "name": "Riddha Basu",
+   "dept": "Accountancy",
+   "r": 4.3,
+   "d": 3.2,
+   "n": 17,
+   "w": 82
+  },
+  "Bateman, A": {
+   "id": 2876261,
+   "name": "Aaron Bateman",
+   "dept": "International Affairs",
+   "r": 4.2,
+   "d": 3.6,
+   "n": 11,
+   "w": 83
+  },
+  "Bauer, K": {
+   "id": 2997099,
+   "name": "Kelly Bauer",
+   "dept": "Political Science",
+   "r": 4.1,
+   "d": 3.3,
+   "n": 8,
+   "w": 78
+  },
+  "Beckman, T": {
+   "id": 2690999,
+   "name": "Tonya Beckman",
+   "dept": "Theatre & Dance",
+   "r": 4.3,
+   "d": 2,
+   "n": 3,
+   "w": 100
+  },
+  "Beekman, J": {
+   "id": 2321152,
+   "name": "Janine Beekman",
+   "dept": "Psychology",
+   "r": 4,
+   "d": 2.6,
+   "n": 37,
+   "w": 84
+  },
+  "Beldio, P": {
+   "id": 2775182,
+   "name": "Patrick Beldio",
+   "dept": "Religion",
+   "r": 3,
+   "d": 3.5,
+   "n": 2,
+   "w": 33
+  },
+  "Belenky, M": {
+   "id": 293094,
+   "name": "Masha Belenky",
+   "dept": "French",
+   "r": 3.6,
+   "d": 3.1,
+   "n": 28,
+   "w": 62
+  },
+  "Bell, J": {
+   "id": 1573999,
+   "name": "Joshua A. Bell",
+   "dept": "Anthropology",
+   "r": 4.8,
+   "d": 4,
+   "n": 2,
+   "w": null
+  },
+  "Bellaachia, A": {
+   "id": 350171,
+   "name": "Abdelghani Bellaachia",
+   "dept": "Computer Science",
+   "r": 2.1,
+   "d": 3.9,
+   "n": 36,
+   "w": 33
+  },
+  "Benbassat, D": {
+   "id": 1188303,
+   "name": "Danny Benbassat",
+   "dept": "Psychology",
+   "r": 3.8,
+   "d": 2.6,
+   "n": 89,
+   "w": 63
+  },
+  "Benbow, M": {
+   "id": 3103284,
+   "name": "Mark Benbow",
+   "dept": "History",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": null
+  },
+  "Bennett, Y": {
+   "id": 2580217,
+   "name": "Yan Bennett",
+   "dept": "International Affairs",
+   "r": 3.5,
+   "d": 2.2,
+   "n": 10,
+   "w": 55
+  },
+  "Bernat, D": {
+   "id": 3154480,
+   "name": "Debra Bernat",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Bertolet, J": {
+   "id": 1122742,
+   "name": "Jennifer Bertolet",
+   "dept": "History",
+   "r": 3.9,
+   "d": 2.8,
+   "n": 91,
+   "w": 64
+  },
+  "Bertone, A": {
+   "id": 1630482,
+   "name": "Andrea Bertone",
+   "dept": "International Studies",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Betz, A": {
+   "id": 2749146,
+   "name": "Aaron Betz",
+   "dept": "Economics",
+   "r": 4.3,
+   "d": 4,
+   "n": 4,
+   "w": 75
+  },
+  "Beveridge, S": {
+   "id": 1028670,
+   "name": "Scott Beveridge",
+   "dept": "Education",
+   "r": 4.6,
+   "d": 3,
+   "n": 6,
+   "w": 100
+  },
+  "Bhargava, V": {
+   "id": 2762821,
+   "name": "Vikram Bhargava",
+   "dept": "Business",
+   "r": 4.7,
+   "d": 3.9,
+   "n": 9,
+   "w": 90
+  },
+  "Bhatia, R": {
+   "id": 1426527,
+   "name": "Romi Bhatia",
+   "dept": "International Business",
+   "r": 3.3,
+   "d": 3.5,
+   "n": 2,
+   "w": 100
+  },
+  "Bieda, C": {
+   "id": 2320421,
+   "name": "Casey Bieda",
+   "dept": "Writing",
+   "r": 4.8,
+   "d": 1.9,
+   "n": 11,
+   "w": 100
+  },
+  "Binder, S": {
+   "id": 437350,
+   "name": "Sarah Binder",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 3.8,
+   "n": 37,
+   "w": 79
+  },
+  "Bingenheimer, J": {
+   "id": 2313702,
+   "name": "Jeffrey Bingenheimer",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 3.7,
+   "n": 3,
+   "w": 100
+  },
+  "Binkley, P": {
+   "id": 3053170,
+   "name": "Paul Binkley",
+   "dept": "Writing",
+   "r": 5,
+   "d": 1,
+   "n": 3,
+   "w": 100
+  },
+  "Black, J": {
+   "id": 2149452,
+   "name": "Jessica Black",
+   "dept": "Health Science",
+   "r": 4,
+   "d": 2.3,
+   "n": 3,
+   "w": 100
+  },
+  "Blanks, K": {
+   "id": 3077776,
+   "name": "Kevin Blanks",
+   "dept": "English",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Blecher, J": {
+   "id": 2659905,
+   "name": "Joel Blecher",
+   "dept": "History",
+   "r": 4,
+   "d": 1.9,
+   "n": 9,
+   "w": 89
+  },
+  "Blomster, J": {
+   "id": 587846,
+   "name": "Jeffrey Blomster",
+   "dept": "Anthropology",
+   "r": 3.2,
+   "d": 4.1,
+   "n": 28,
+   "w": 43
+  },
+  "Bocchino, J": {
+   "id": 2004755,
+   "name": "Joseph Bocchino",
+   "dept": "Health Science",
+   "r": 4.8,
+   "d": 1,
+   "n": 3,
+   "w": 100
+  },
+  "Boci, K": {
+   "id": 3061150,
+   "name": "Kreda Boci",
+   "dept": "Public Health",
+   "r": 3.5,
+   "d": 1.5,
+   "n": 4,
+   "w": 50
+  },
+  "Bock, E": {
+   "id": 2863373,
+   "name": "Emily Bock",
+   "dept": "American Studies",
+   "r": 4.9,
+   "d": 3.6,
+   "n": 9,
+   "w": 100
+  },
+  "Boettcher, A": {
+   "id": 2782012,
+   "name": "Andrew Boettcher",
+   "dept": "Business",
+   "r": 1.8,
+   "d": 4.5,
+   "n": 4,
+   "w": 25
+  },
+  "Bonin, J": {
+   "id": 328646,
+   "name": "Joseph Bonin",
+   "dept": "Mathematics",
+   "r": 3,
+   "d": 4,
+   "n": 126,
+   "w": 56
+  },
+  "Borrazzo, J": {
+   "id": 1245256,
+   "name": "John Borrazzo",
+   "dept": "Public Health",
+   "r": 2.8,
+   "d": 2.1,
+   "n": 8,
+   "w": null
+  },
+  "Bose, S": {
+   "id": 238089,
+   "name": "Sudip Bose",
+   "dept": "Statistics",
+   "r": 2.3,
+   "d": 3,
+   "n": 153,
+   "w": 34
+  },
+  "Boucoyannis, D": {
+   "id": 2607930,
+   "name": "Deborah Boucoyannis",
+   "dept": "Political Science",
+   "r": 3.9,
+   "d": 3.7,
+   "n": 92,
+   "w": 69
+  },
+  "Boyce, D": {
+   "id": 782852,
+   "name": "Doug Boyce",
+   "dept": "Music",
+   "r": 3.7,
+   "d": 3.4,
+   "n": 21,
+   "w": 69
+  },
+  "Boyce, W": {
+   "id": 2927948,
+   "name": "William Boyce",
+   "dept": "Religion",
+   "r": 5,
+   "d": 2.7,
+   "n": 10,
+   "w": 100
+  },
+  "Boyse, M": {
+   "id": 2898294,
+   "name": "Matt Boyse",
+   "dept": "Political Science",
+   "r": 3.1,
+   "d": 3.6,
+   "n": 10,
+   "w": 45
+  },
+  "Bradley, B": {
+   "id": 2338023,
+   "name": "Brenda Bradley",
+   "dept": "Anthropology",
+   "r": 3.8,
+   "d": 3.1,
+   "n": 64,
+   "w": 71
+  },
+  "Bradley, M": {
+   "id": 112913,
+   "name": "Mike Bradley",
+   "dept": "Economics",
+   "r": 4.3,
+   "d": 3.5,
+   "n": 63,
+   "w": 75
+  },
+  "Brady, S": {
+   "id": 2413757,
+   "name": "Steven Brady",
+   "dept": "History",
+   "r": 4.7,
+   "d": 2.4,
+   "n": 46,
+   "w": 96
+  },
+  "Brainard, L": {
+   "id": 2445678,
+   "name": "Lori Brainard",
+   "dept": "Public Affairs",
+   "r": 2,
+   "d": 4.5,
+   "n": 2,
+   "w": 0
+  },
+  "Brantley, J": {
+   "id": 2998364,
+   "name": "Jill Brantley",
+   "dept": "Sociology",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Brazinsky, G": {
+   "id": 225485,
+   "name": "Gregg Brazinsky",
+   "dept": "History",
+   "r": 4.1,
+   "d": 3.1,
+   "n": 102,
+   "w": 90
+  },
+  "Brenner, N": {
+   "id": 414172,
+   "name": "Norman Brenner",
+   "dept": "Computer Science",
+   "r": 4,
+   "d": 1.8,
+   "n": 37,
+   "w": 50
+  },
+  "Bridge, D": {
+   "id": 532720,
+   "name": "Diane Bridge",
+   "dept": "Business",
+   "r": 5,
+   "d": 1.6,
+   "n": 10,
+   "w": 100
+  },
+  "Bright, C": {
+   "id": 2491211,
+   "name": "Christopher Bright",
+   "dept": "International Affairs",
+   "r": 4.5,
+   "d": 3.5,
+   "n": 2,
+   "w": 100
+  },
+  "Brioche, R": {
+   "id": 2844015,
+   "name": "Rudy Brioche",
+   "dept": "Public Affairs",
+   "r": 2.7,
+   "d": 3.7,
+   "n": 10,
+   "w": 40
+  },
+  "Britt, C": {
+   "id": 487317,
+   "name": "Christopher Britt",
+   "dept": "Spanish",
+   "r": 4.1,
+   "d": 3.6,
+   "n": 31,
+   "w": 92
+  },
+  "Brochu, K": {
+   "id": 2696839,
+   "name": "Kayla Brochu",
+   "dept": "International Affairs",
+   "r": 3.8,
+   "d": 3.1,
+   "n": 8,
+   "w": 75
+  },
+  "Bronner, B": {
+   "id": 2642510,
+   "name": "Ben Bronner",
+   "dept": "Business",
+   "r": 3.1,
+   "d": 3.4,
+   "n": 40,
+   "w": 51
+  },
+  "Brooks, A": {
+   "id": 731691,
+   "name": "Alison Brooks",
+   "dept": "Anthropology",
+   "r": 2.7,
+   "d": 3.6,
+   "n": 43,
+   "w": 25
+  },
+  "Brown, D": {
+   "id": 2952042,
+   "name": "David Brown",
+   "dept": "Marketing",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Brumbaugh, M": {
+   "id": 3160785,
+   "name": "Madison Brumbaugh",
+   "dept": "Speech & Hearing Sciences",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Brunsman, D": {
+   "id": 1754938,
+   "name": "Denver Brunsman",
+   "dept": "History",
+   "r": 4.7,
+   "d": 2.7,
+   "n": 66,
+   "w": 92
+  },
+  "Bulusu, K": {
+   "id": 2437352,
+   "name": "Kartik Bulusu",
+   "dept": "Mech. & Aerospace Engineering",
+   "r": 4.4,
+   "d": 2.2,
+   "n": 24,
+   "w": 92
+  },
+  "Buntman, F": {
+   "id": 340593,
+   "name": "Fran Buntman",
+   "dept": "Sociology",
+   "r": 3.3,
+   "d": 2.9,
+   "n": 152,
+   "w": 48
+  },
+  "Burgat, C": {
+   "id": 2702568,
+   "name": "Casey Burgat",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Burke, T": {
+   "id": 500387,
+   "name": "Taylor Burke",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 2.6,
+   "n": 12,
+   "w": 80
+  },
+  "Burnett, S": {
+   "id": 3117210,
+   "name": "Sarah Burnett",
+   "dept": "Computer Science",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 13,
+   "w": 50
+  },
+  "Burns, W": {
+   "id": 901244,
+   "name": "William Burns",
+   "dept": "History",
+   "r": 3.8,
+   "d": 2.8,
+   "n": 121,
+   "w": 74
+  },
+  "Bustamante, C": {
+   "id": 2657338,
+   "name": "Carlos Bustamante",
+   "dept": "Sociology",
+   "r": 3.9,
+   "d": 3.4,
+   "n": 8,
+   "w": 75
+  },
+  "Butler, J": {
+   "id": 2519172,
+   "name": "Janice Butler",
+   "dept": "Political Science",
+   "r": 4,
+   "d": 3.2,
+   "n": 49,
+   "w": 76
+  },
+  "Buzinkai, D": {
+   "id": 2897739,
+   "name": "Donald Buzinkai",
+   "dept": "Accounting",
+   "r": 4,
+   "d": 4,
+   "n": 30,
+   "w": 67
+  },
+  "Byrnes, M": {
+   "id": 587609,
+   "name": "Maria Byrnes",
+   "dept": "Portuguese",
+   "r": 4,
+   "d": 2.4,
+   "n": 11,
+   "w": null
+  },
+  "Byun, J": {
+   "id": 2590414,
+   "name": "Juman Byun",
+   "dept": "Computer Science",
+   "r": 3,
+   "d": 2.5,
+   "n": 2,
+   "w": 50
+  },
+  "Cahill, A": {
+   "id": 2264470,
+   "name": "Abigail Cahill",
+   "dept": "Education",
+   "r": 2,
+   "d": 5,
+   "n": 1,
+   "w": 0
+  },
+  "Cahill, C": {
+   "id": 540492,
+   "name": "Christopher Cahill",
+   "dept": "Chemistry",
+   "r": 3.7,
+   "d": 3.9,
+   "n": 99,
+   "w": 64
+  },
+  "Calabrese, S": {
+   "id": 1479748,
+   "name": "Sarah Calabrese",
+   "dept": "Psychology",
+   "r": 3.3,
+   "d": 2.5,
+   "n": 62,
+   "w": 59
+  },
+  "Campbell, E": {
+   "id": 3099978,
+   "name": "Emma Campbell",
+   "dept": "French",
+   "r": 2.7,
+   "d": 3.3,
+   "n": 3,
+   "w": 75
+  },
+  "Canales, R": {
+   "id": 2795007,
+   "name": "Robert Canales",
+   "dept": "Public Health",
+   "r": 4.4,
+   "d": 2.8,
+   "n": 9,
+   "w": 80
+  },
+  "Canalichio, R": {
+   "id": 2868482,
+   "name": "Rachel Canalichio",
+   "dept": "Biology",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 50
+  },
+  "Capanna, R": {
+   "id": 2877728,
+   "name": "Roberto Capanna",
+   "dept": "Mechanical Engineering",
+   "r": 2.8,
+   "d": 3.4,
+   "n": 5,
+   "w": 40
+  },
+  "Cardman, E": {
+   "id": 2640582,
+   "name": "Erin Cardman",
+   "dept": "Speech amp Hearing Sciences",
+   "r": 5,
+   "d": 2.5,
+   "n": 6,
+   "w": 100
+  },
+  "Carlisle, E": {
+   "id": 3079591,
+   "name": "Elizabeth Carlisle",
+   "dept": "Sociology",
+   "r": 3,
+   "d": 3.9,
+   "n": 8,
+   "w": 44
+  },
+  "Carr, R": {
+   "id": 104411,
+   "name": "Rebecca Carr",
+   "dept": "Philosophy",
+   "r": 3.5,
+   "d": 4.1,
+   "n": 56,
+   "w": 76
+  },
+  "Carrigan, C": {
+   "id": 2208127,
+   "name": "Christopher Carrigan",
+   "dept": "Public Affairs",
+   "r": 5,
+   "d": 3.5,
+   "n": 4,
+   "w": 100
+  },
+  "Carrillo, P": {
+   "id": 955552,
+   "name": "Paul Carrillo",
+   "dept": "Economics",
+   "r": 3.3,
+   "d": 3.7,
+   "n": 47,
+   "w": 48
+  },
+  "Cartwright-Smith, L": {
+   "id": 2488600,
+   "name": "Lara Cartwright-Smith",
+   "dept": "Public Health",
+   "r": 3.4,
+   "d": 3.6,
+   "n": 5,
+   "w": 60
+  },
+  "Casey, C": {
+   "id": 2822874,
+   "name": "Caroline Casey",
+   "dept": "Fine Arts",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Chaaban, N": {
+   "id": 2298336,
+   "name": "Nader Chaaban",
+   "dept": "Communication",
+   "r": 3.4,
+   "d": 2.8,
+   "n": 39,
+   "w": 54
+  },
+  "Chacko, E": {
+   "id": 59358,
+   "name": "Elizabeth Chacko",
+   "dept": "Geography",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 45,
+   "w": 65
+  },
+  "Chandarana, S": {
+   "id": 2990561,
+   "name": "Shikha Chandarana",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 1.9,
+   "n": 24,
+   "w": 100
+  },
+  "Chao, C": {
+   "id": 1082973,
+   "name": "Chan Chao",
+   "dept": "Fine Arts",
+   "r": 4.2,
+   "d": 3.1,
+   "n": 12,
+   "w": 80
+  },
+  "Chapman, E": {
+   "id": 1576150,
+   "name": "Erin Chapman",
+   "dept": "History",
+   "r": 3,
+   "d": 2.8,
+   "n": 11,
+   "w": 67
+  },
+  "Chasdi, R": {
+   "id": 2448624,
+   "name": "Richard Chasdi",
+   "dept": "Political Science",
+   "r": 3.3,
+   "d": 3.5,
+   "n": 48,
+   "w": 43
+  },
+  "Chaves, J": {
+   "id": 141170,
+   "name": "Jonathan Chaves",
+   "dept": "Chinese",
+   "r": 4.2,
+   "d": 2.8,
+   "n": 40,
+   "w": 75
+  },
+  "Chavez, S": {
+   "id": 1967442,
+   "name": "Stephen Chavez",
+   "dept": "Exercise  Sport Science",
+   "r": 2.5,
+   "d": 3.2,
+   "n": 15,
+   "w": 22
+  },
+  "Cheers, I": {
+   "id": 1845556,
+   "name": "Imani Cheers",
+   "dept": "Journalism",
+   "r": 3.7,
+   "d": 3,
+   "n": 30,
+   "w": 57
+  },
+  "Chen, C": {
+   "id": 2950130,
+   "name": "Candice Chen",
+   "dept": "Public Health",
+   "r": 4,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Chen, L": {
+   "id": 1576455,
+   "name": "Liana Chen",
+   "dept": "Chinese",
+   "r": 4.3,
+   "d": 2.4,
+   "n": 19,
+   "w": 91
+  },
+  "Chen, X": {
+   "id": 1518553,
+   "name": "Xiaoning Chen",
+   "dept": "Chinese",
+   "r": 4.7,
+   "d": 1.9,
+   "n": 11,
+   "w": null
+  },
+  "Chernicoff, W": {
+   "id": 2296019,
+   "name": "William Chernicoff",
+   "dept": "Engineering",
+   "r": 2,
+   "d": 4.8,
+   "n": 4,
+   "w": 25
+  },
+  "Cheung, N": {
+   "id": 2017138,
+   "name": "Natalie Cheung",
+   "dept": "Fine Arts",
+   "r": 1.6,
+   "d": 4.4,
+   "n": 8,
+   "w": 12
+  },
+  "Chiswick, B": {
+   "id": 1963317,
+   "name": "Barry Chiswick",
+   "dept": "Economics",
+   "r": 3.2,
+   "d": 3.3,
+   "n": 10,
+   "w": 64
+  },
+  "Choate, T": {
+   "id": 2724752,
+   "name": "Thomas Choate",
+   "dept": "Business",
+   "r": 4.3,
+   "d": 2.7,
+   "n": 21,
+   "w": 77
+  },
+  "Choi, H": {
+   "id": 1056189,
+   "name": "Hyeong-Ah Choi",
+   "dept": "Computer Science",
+   "r": 2.8,
+   "d": 4.4,
+   "n": 18,
+   "w": 36
+  },
+  "Choi, J": {
+   "id": 1915091,
+   "name": "Jaehwa Choi",
+   "dept": "Education",
+   "r": 1,
+   "d": 4,
+   "n": 2,
+   "w": 0
+  },
+  "Choi, M": {
+   "id": 2337156,
+   "name": "Mary Choi",
+   "dept": "Statistics",
+   "r": 2.4,
+   "d": 3.1,
+   "n": 9,
+   "w": 33
+  },
+  "Cholakis, K": {
+   "id": 3145907,
+   "name": "Karen Cholakis",
+   "dept": "Business",
+   "r": 5,
+   "d": 1,
+   "n": 1,
+   "w": 100
+  },
+  "Chomsky, D": {
+   "id": 3165151,
+   "name": "Daniel Chomsky",
+   "dept": "Sociology",
+   "r": 2,
+   "d": 4,
+   "n": 2,
+   "w": 0
+  },
+  "Christov, T": {
+   "id": 1635835,
+   "name": "Theo Christov",
+   "dept": "Honors",
+   "r": 2.1,
+   "d": 4.3,
+   "n": 70,
+   "w": 17
+  },
+  "Chu, P": {
+   "id": 611658,
+   "name": "Patricia Chu",
+   "dept": "English",
+   "r": 2.9,
+   "d": 2.9,
+   "n": 29,
+   "w": 27
+  },
+  "Chung, S": {
+   "id": 2899002,
+   "name": "Sunghun Chung",
+   "dept": "Information Technology",
+   "r": 3.3,
+   "d": 2.9,
+   "n": 12,
+   "w": 50
+  },
+  "Clark, J": {
+   "id": 952841,
+   "name": "James Clark",
+   "dept": "Biology",
+   "r": 3,
+   "d": 3.5,
+   "n": 8,
+   "w": 50
+  },
+  "Clarke, J": {
+   "id": 3027586,
+   "name": "julia clarke",
+   "dept": "Nursing",
+   "r": 1,
+   "d": 5,
+   "n": 1,
+   "w": 0
+  },
+  "Claros, J": {
+   "id": 1993919,
+   "name": "Joan Claros",
+   "dept": "Public Health",
+   "r": 4.7,
+   "d": 3.3,
+   "n": 85,
+   "w": 99
+  },
+  "Cleary, C": {
+   "id": 2795335,
+   "name": "Colin Cleary",
+   "dept": "Political Science",
+   "r": 2.7,
+   "d": 3.6,
+   "n": 27,
+   "w": 52
+  },
+  "Clement, B": {
+   "id": 1582776,
+   "name": "Bell Julian Clement",
+   "dept": "American Studies",
+   "r": 3.6,
+   "d": 3.6,
+   "n": 39,
+   "w": 56
+  },
+  "Click, R": {
+   "id": 521678,
+   "name": "Reid Click",
+   "dept": "Finance",
+   "r": 4.4,
+   "d": 3.4,
+   "n": 39,
+   "w": 78
+  },
+  "Cline, E": {
+   "id": 183830,
+   "name": "Eric Cline",
+   "dept": "Anthropology",
+   "r": 4.7,
+   "d": 2.2,
+   "n": 166,
+   "w": 97
+  },
+  "Cobb, M": {
+   "id": 3012111,
+   "name": "Michael Cobb",
+   "dept": "Computer Science",
+   "r": 4.5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Cohen-Cole, J": {
+   "id": 2032356,
+   "name": "Jamie Cohen-Cole",
+   "dept": "American Studies",
+   "r": 3.1,
+   "d": 3.1,
+   "n": 35,
+   "w": 43
+  },
+  "Coleman, M": {
+   "id": 1766411,
+   "name": "Michael Coleman",
+   "dept": "Mathematics",
+   "r": 3.9,
+   "d": 4.4,
+   "n": 28,
+   "w": 75
+  },
+  "Collins, C": {
+   "id": 1806106,
+   "name": "Catherine Collins",
+   "dept": "Political Science",
+   "r": 1.5,
+   "d": 3.3,
+   "n": 14,
+   "w": 0
+  },
+  "Connell, J": {
+   "id": 2307688,
+   "name": "Joe Connell",
+   "dept": "Music",
+   "r": 5,
+   "d": 1,
+   "n": 3,
+   "w": 100
+  },
+  "Cook, A": {
+   "id": 2851099,
+   "name": "Andrea Cook",
+   "dept": "Chemistry",
+   "r": 3.4,
+   "d": 4.2,
+   "n": 29,
+   "w": 63
+  },
+  "Cooper, J": {
+   "id": 2764275,
+   "name": "Jon Cooper",
+   "dept": "Sociology",
+   "r": 1.5,
+   "d": 3,
+   "n": 4,
+   "w": 0
+  },
+  "Cooperman, A": {
+   "id": 2868483,
+   "name": "Alicia Cooperman",
+   "dept": "Political Science",
+   "r": 3.2,
+   "d": 3.2,
+   "n": 21,
+   "w": 55
+  },
+  "Cornwell, B": {
+   "id": 2831251,
+   "name": "Brian Cornwell",
+   "dept": "Psychology",
+   "r": 2.7,
+   "d": 3.8,
+   "n": 37,
+   "w": 37
+  },
+  "Corr, P": {
+   "id": 2876525,
+   "name": "Patrick Corr",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 1.3,
+   "n": 9,
+   "w": 100
+  },
+  "Crandall, K": {
+   "id": 2763857,
+   "name": "Keith Crandall",
+   "dept": "Biology",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Creppell, I": {
+   "id": 394988,
+   "name": "Ingrid Creppell",
+   "dept": "Political Science",
+   "r": 3.8,
+   "d": 3.5,
+   "n": 20,
+   "w": 67
+  },
+  "Croatti, M": {
+   "id": 173284,
+   "name": "Mark Croatti",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 3.1,
+   "n": 371,
+   "w": 75
+  },
+  "Cuellar, M": {
+   "id": 2188917,
+   "name": "Manuel Cuellar",
+   "dept": "Spanish",
+   "r": 4.6,
+   "d": 3,
+   "n": 16,
+   "w": 88
+  },
+  "Cullen, D": {
+   "id": 2143772,
+   "name": "Declan Cullen",
+   "dept": "Geography",
+   "r": 4.8,
+   "d": 2.3,
+   "n": 52,
+   "w": 98
+  },
+  "Dada, O": {
+   "id": 3105966,
+   "name": "Olabajo Dada",
+   "dept": "English",
+   "r": 4,
+   "d": 1,
+   "n": 4,
+   "w": 60
+  },
+  "Daiya, K": {
+   "id": 539657,
+   "name": "Kavita Daiya",
+   "dept": "English",
+   "r": 4.3,
+   "d": 2.9,
+   "n": 22,
+   "w": 91
+  },
+  "Dallek, M": {
+   "id": 3002777,
+   "name": "Matthew Dallek",
+   "dept": "American Studies",
+   "r": 5,
+   "d": 1,
+   "n": 2,
+   "w": 100
+  },
+  "Danger, K": {
+   "id": 2559735,
+   "name": "Kenneth Danger",
+   "dept": "Economics",
+   "r": 3.4,
+   "d": 2.6,
+   "n": 7,
+   "w": 57
+  },
+  "Daqqa, H": {
+   "id": 2865245,
+   "name": "Hanan Daqqa",
+   "dept": "Writing",
+   "r": 4.1,
+   "d": 2.1,
+   "n": 21,
+   "w": 77
+  },
+  "David, A": {
+   "id": 3105360,
+   "name": "Allene David",
+   "dept": "Business",
+   "r": 1.5,
+   "d": 2.5,
+   "n": 4,
+   "w": 25
+  },
+  "Davidson, C": {
+   "id": 2856978,
+   "name": "Charles Davidson",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Davidson, L": {
+   "id": 2892663,
+   "name": "Leslie Davidson",
+   "dept": "Medicine",
+   "r": 4.9,
+   "d": 2.3,
+   "n": 7,
+   "w": 75
+  },
+  "Davis, B": {
+   "id": 1653774,
+   "name": "Brian Davis",
+   "dept": "Fine Arts",
+   "r": 1,
+   "d": 3.5,
+   "n": 2,
+   "w": 0
+  },
+  "Davis, H": {
+   "id": 163902,
+   "name": "Herbert Davis",
+   "dept": "Business",
+   "r": 2.4,
+   "d": 2.4,
+   "n": 52,
+   "w": 0
+  },
+  "Dawes, K": {
+   "id": 2466376,
+   "name": "Katherine Dawes",
+   "dept": "Public Affairs",
+   "r": 1.7,
+   "d": 3.3,
+   "n": 3,
+   "w": 0
+  },
+  "DeGrazia, D": {
+   "id": 771634,
+   "name": "David Degrazia",
+   "dept": "Philosophy",
+   "r": 4.7,
+   "d": 3.1,
+   "n": 22,
+   "w": 88
+  },
+  "DeSilva, J": {
+   "id": 2920574,
+   "name": "Joshua DeSilva",
+   "dept": "Psychology",
+   "r": 1,
+   "d": 2,
+   "n": 1,
+   "w": 0
+  },
+  "DeSimone, A": {
+   "id": 3052621,
+   "name": "Alyssa DeSimone",
+   "dept": "Engineering",
+   "r": 4.9,
+   "d": 2.8,
+   "n": 11,
+   "w": 100
+  },
+  "Dean, A": {
+   "id": 2294621,
+   "name": "Adam Dean",
+   "dept": "Political Science",
+   "r": 4,
+   "d": 2.8,
+   "n": 88,
+   "w": 80
+  },
+  "Deason, J": {
+   "id": 1283545,
+   "name": "Jonathan Deason",
+   "dept": "Engineering",
+   "r": 4.9,
+   "d": 2.5,
+   "n": 6,
+   "w": 100
+  },
+  "Debass, T": {
+   "id": 2951283,
+   "name": "Thomas Debass",
+   "dept": "Business",
+   "r": 4.9,
+   "d": 2.7,
+   "n": 14,
+   "w": 100
+  },
+  "Debebe, G": {
+   "id": 1138631,
+   "name": "Gelaye Debebe",
+   "dept": "Organizational Studies",
+   "r": 2.3,
+   "d": 2.9,
+   "n": 16,
+   "w": 36
+  },
+  "Dehghanian, P": {
+   "id": 2509442,
+   "name": "Payman Dehghanian",
+   "dept": "Engineering",
+   "r": 4.7,
+   "d": 3,
+   "n": 3,
+   "w": 67
+  },
+  "Dent, A": {
+   "id": 734668,
+   "name": "Alex Dent",
+   "dept": "Anthropology",
+   "r": 4.5,
+   "d": 3,
+   "n": 124,
+   "w": 88
+  },
+  "Dhuga, K": {
+   "id": 325324,
+   "name": "Kalvir Dhuga",
+   "dept": "Astronomy",
+   "r": 2,
+   "d": 3.9,
+   "n": 105,
+   "w": 10
+  },
+  "DiNardo, R": {
+   "id": 2894741,
+   "name": "Robert DiNardo",
+   "dept": "International Affairs",
+   "r": 3.5,
+   "d": 2.5,
+   "n": 2,
+   "w": 50
+  },
+  "DiPietro, L": {
+   "id": 1476149,
+   "name": "Loretta Dipietro",
+   "dept": "Exercise & Sport Science",
+   "r": 4.8,
+   "d": 2,
+   "n": 4,
+   "w": 100
+  },
+  "Dickson, B": {
+   "id": 953767,
+   "name": "Bruce Dickson",
+   "dept": "Political Science",
+   "r": 4.1,
+   "d": 2.7,
+   "n": 76,
+   "w": 81
+  },
+  "Didion, D": {
+   "id": 1224063,
+   "name": "Dale Didion",
+   "dept": "Public Affairs",
+   "r": 4.5,
+   "d": 3,
+   "n": 1,
+   "w": null
+  },
+  "Dimri, M": {
+   "id": 2770274,
+   "name": "Manjari Dimri",
+   "dept": "Biochemistry",
+   "r": 5,
+   "d": 3.7,
+   "n": 3,
+   "w": 100
+  },
+  "Ding, J": {
+   "id": 2870850,
+   "name": "Jeffrey Ding",
+   "dept": "Political Science",
+   "r": 4.9,
+   "d": 2.4,
+   "n": 7,
+   "w": 100
+  },
+  "Do, T": {
+   "id": 2391165,
+   "name": "Theresa Do",
+   "dept": "Public Health",
+   "r": 1,
+   "d": 4,
+   "n": 1,
+   "w": 0
+  },
+  "Dodge, T": {
+   "id": 374870,
+   "name": "Tonya Dodge",
+   "dept": "Psychology",
+   "r": 3.8,
+   "d": 3.6,
+   "n": 65,
+   "w": 69
+  },
+  "Doering, M": {
+   "id": 2761634,
+   "name": "Michael Doering",
+   "dept": "Physics",
+   "r": 3,
+   "d": 5,
+   "n": 1,
+   "w": 50
+  },
+  "Dokania, P": {
+   "id": 2832327,
+   "name": "Prerna Dokania",
+   "dept": "Economics",
+   "r": 3.7,
+   "d": 3.3,
+   "n": 3,
+   "w": 75
+  },
+  "Donahue, A": {
+   "id": 3048221,
+   "name": "Alex Donahue",
+   "dept": "Interior Design",
+   "r": 4.1,
+   "d": 2.7,
+   "n": 9,
+   "w": 78
+  },
+  "Dong, H": {
+   "id": 1356303,
+   "name": "Hongyuan Dong",
+   "dept": "Chinese",
+   "r": 4.4,
+   "d": 3.5,
+   "n": 12,
+   "w": 100
+  },
+  "Dopkins, S": {
+   "id": 383247,
+   "name": "Stephen Dopkins",
+   "dept": "Psychology",
+   "r": 2.9,
+   "d": 2.9,
+   "n": 103,
+   "w": 60
+  },
+  "Dorer, J": {
+   "id": 5136088,
+   "name": "Joe Dorer",
+   "dept": "Psychology",
+   "r": 4.6,
+   "d": 1,
+   "n": 5,
+   "w": 100
+  },
+  "Dorn, M": {
+   "id": 2254267,
+   "name": "Melanie-Joy Dorn",
+   "dept": "Speech  Hearing Sciences",
+   "r": 3.7,
+   "d": 2.5,
+   "n": 29,
+   "w": 70
+  },
+  "Douglas, C": {
+   "id": 2752264,
+   "name": "Cathy Douglas",
+   "dept": "Business",
+   "r": 5,
+   "d": 1.8,
+   "n": 5,
+   "w": 100
+  },
+  "Dowd, C": {
+   "id": 1113844,
+   "name": "Cynthia Dowd",
+   "dept": "Chemistry",
+   "r": 3.4,
+   "d": 4,
+   "n": 46,
+   "w": 58
+  },
+  "Downes, A": {
+   "id": 1854038,
+   "name": "Alexander Downes",
+   "dept": "Political Science",
+   "r": 4,
+   "d": 3.3,
+   "n": 78,
+   "w": 80
+  },
+  "Doyle, M": {
+   "id": 1059070,
+   "name": "Michael C. Doyle",
+   "dept": "Journalism",
+   "r": 4.5,
+   "d": 2.8,
+   "n": 22,
+   "w": 92
+  },
+  "Draganova, A": {
+   "id": 1746279,
+   "name": "Anrieta Draganova",
+   "dept": "Mathematics",
+   "r": 3,
+   "d": 2.9,
+   "n": 90,
+   "w": 37
+  },
+  "Drake, B": {
+   "id": 3062528,
+   "name": "Brendan Drake",
+   "dept": "Theatre & Dance",
+   "r": 3,
+   "d": 2.5,
+   "n": 2,
+   "w": 50
+  },
+  "Duan, W": {
+   "id": 1025041,
+   "name": "Wenjing Duan",
+   "dept": "Business",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 14,
+   "w": 100
+  },
+  "Dubnov, A": {
+   "id": 2787111,
+   "name": "Arie Dubnov",
+   "dept": "History",
+   "r": 4.5,
+   "d": 3.5,
+   "n": 2,
+   "w": 100
+  },
+  "Dugan, H": {
+   "id": 764753,
+   "name": "Holly Dugan",
+   "dept": "English",
+   "r": 4.5,
+   "d": 2.5,
+   "n": 41,
+   "w": 100
+  },
+  "Dumbadze, A": {
+   "id": 840074,
+   "name": "Alexander Dumbadze",
+   "dept": "Art History",
+   "r": 4,
+   "d": 3.1,
+   "n": 21,
+   "w": 85
+  },
+  "Duncan, M": {
+   "id": 2904412,
+   "name": "Morgan Duncan",
+   "dept": "Fine Arts",
+   "r": 5,
+   "d": 1,
+   "n": 1,
+   "w": 100
+  },
+  "Dunn, E": {
+   "id": 1848294,
+   "name": "Eric Dunn",
+   "dept": "Mathematics",
+   "r": 2.8,
+   "d": 4.1,
+   "n": 77,
+   "w": 32
+  },
+  "Dunne, C": {
+   "id": 2651647,
+   "name": "Charles Dunne",
+   "dept": "International Affairs",
+   "r": 3.1,
+   "d": 3.3,
+   "n": 8,
+   "w": 38
+  },
+  "Edwards, S": {
+   "id": 1831611,
+   "name": "Scott Edwards",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2.7,
+   "n": 3,
+   "w": 100
+  },
+  "Efremova, T": {
+   "id": 3054613,
+   "name": "Tatiana Efremova",
+   "dept": "Foreign Languages",
+   "r": 4.3,
+   "d": 3,
+   "n": 6,
+   "w": 83
+  },
+  "Eglitis, D": {
+   "id": 953786,
+   "name": "Daina Stukuls Eglitis",
+   "dept": "Sociology",
+   "r": 4.5,
+   "d": 2.6,
+   "n": 45,
+   "w": 81
+  },
+  "Eich, M": {
+   "id": 2323663,
+   "name": "Matt Eich",
+   "dept": "Fine Arts",
+   "r": 4.6,
+   "d": 3.7,
+   "n": 7,
+   "w": 86
+  },
+  "Eisen, R": {
+   "id": 408996,
+   "name": "Robert Eisen",
+   "dept": "Religion",
+   "r": 4.4,
+   "d": 2.7,
+   "n": 50,
+   "w": 89
+  },
+  "El-Ghazawi, T": {
+   "id": 2718177,
+   "name": "Tarek El-Ghazawi",
+   "dept": "Engineering",
+   "r": 1,
+   "d": 2.6,
+   "n": 5,
+   "w": 0
+  },
+  "El-Hefnawy, D": {
+   "id": 2446613,
+   "name": "Dina El-Hefnawy",
+   "dept": "Arabic",
+   "r": 4.9,
+   "d": 3.1,
+   "n": 14,
+   "w": 100
+  },
+  "Elmi, A": {
+   "id": 2528724,
+   "name": "Angelo Elmi",
+   "dept": "Public Health",
+   "r": 4,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Engel, L": {
+   "id": 2028436,
+   "name": "Laura Engel",
+   "dept": "Education",
+   "r": 5,
+   "d": 4,
+   "n": 1,
+   "w": null
+  },
+  "Enriquez, J": {
+   "id": 2730331,
+   "name": "Joey Enriquez",
+   "dept": "Fine Arts",
+   "r": 4.7,
+   "d": 2.8,
+   "n": 6,
+   "w": 83
+  },
+  "Eom, K": {
+   "id": 1244503,
+   "name": "Kie Eom",
+   "dept": "Engineering",
+   "r": 2.3,
+   "d": 2.1,
+   "n": 10,
+   "w": 33
+  },
+  "Erradi, S": {
+   "id": 415960,
+   "name": "Saidaa Erradi",
+   "dept": "French",
+   "r": 4.3,
+   "d": 1.9,
+   "n": 45,
+   "w": 88
+  },
+  "Eshgi, M": {
+   "id": 2757880,
+   "name": "Maher Eshgi",
+   "dept": "Speech & Hearing Sciences",
+   "r": 3,
+   "d": 2.9,
+   "n": 12,
+   "w": 50
+  },
+  "Esseesy, M": {
+   "id": 520585,
+   "name": "Mohssen Esseesy",
+   "dept": "Classics",
+   "r": 4.7,
+   "d": 3,
+   "n": 21,
+   "w": 100
+  },
+  "Evans, C": {
+   "id": 2901738,
+   "name": "Craig Evans",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 2.9,
+   "n": 77,
+   "w": 100
+  },
+  "Falchetti, D": {
+   "id": 2846172,
+   "name": "Denise Falchetti",
+   "dept": "Management",
+   "r": 4.5,
+   "d": 2,
+   "n": 4,
+   "w": 100
+  },
+  "Farhadi, L": {
+   "id": 2592650,
+   "name": "Leila Farhadi",
+   "dept": "Civil & Environ Engineering",
+   "r": 3.3,
+   "d": 3.5,
+   "n": 4,
+   "w": 50
+  },
+  "Farooq, M": {
+   "id": 2911837,
+   "name": "Mehreen Farooq",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 2,
+   "w": 100
+  },
+  "Farrish, K": {
+   "id": 3059376,
+   "name": "Kelly Farrish",
+   "dept": "Human Services",
+   "r": 5,
+   "d": 1.5,
+   "n": 2,
+   "w": 100
+  },
+  "Feigenbaum, H": {
+   "id": 833280,
+   "name": "Harvey Feigenbaum",
+   "dept": "Political Science",
+   "r": 3.5,
+   "d": 3,
+   "n": 56,
+   "w": 57
+  },
+  "Feldman, I": {
+   "id": 1076585,
+   "name": "Ilana Feldman",
+   "dept": "Anthropology",
+   "r": 2.9,
+   "d": 3.1,
+   "n": 21,
+   "w": 31
+  },
+  "Fennell, T": {
+   "id": 2922221,
+   "name": "Torrance Fennell",
+   "dept": "Management",
+   "r": 4,
+   "d": 2.2,
+   "n": 6,
+   "w": 100
+  },
+  "Ferdosi, H": {
+   "id": 2503212,
+   "name": "Hamid Ferdosi",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Fernandez, R": {
+   "id": 1787548,
+   "name": "Rolando Fernandez",
+   "dept": "Computer Science",
+   "r": 3.9,
+   "d": 2.5,
+   "n": 26,
+   "w": 62
+  },
+  "Ferreira, J": {
+   "id": 2186664,
+   "name": "Johan Ferreira",
+   "dept": "Marketing",
+   "r": 4.9,
+   "d": 3.7,
+   "n": 34,
+   "w": 97
+  },
+  "Firmani, M": {
+   "id": 2752392,
+   "name": "Marcia Firmani",
+   "dept": "Biomedical Laboratory Sciences",
+   "r": 1.3,
+   "d": 1.7,
+   "n": 3,
+   "w": 0
+  },
+  "Fisher, S": {
+   "id": 2429031,
+   "name": "Sophia Fisher",
+   "dept": "Geography",
+   "r": 3.8,
+   "d": 2.3,
+   "n": 6,
+   "w": 57
+  },
+  "Fletcher, W": {
+   "id": 1258301,
+   "name": "Wade Fletcher",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 2.2,
+   "n": 88,
+   "w": 98
+  },
+  "Flynn, K": {
+   "id": 3093102,
+   "name": "Kevin Flynn",
+   "dept": "Sociology",
+   "r": 4.7,
+   "d": 2.7,
+   "n": 7,
+   "w": 100
+  },
+  "Foroozan, F": {
+   "id": 1022525,
+   "name": "Farshad Foroozan",
+   "dept": "Mathematics",
+   "r": 4.4,
+   "d": 2.6,
+   "n": 188,
+   "w": 83
+  },
+  "Forrest, B": {
+   "id": 2901950,
+   "name": "Brady Forrest",
+   "dept": "English",
+   "r": 1.5,
+   "d": 4.3,
+   "n": 4,
+   "w": 0
+  },
+  "Foster, I": {
+   "id": 1343454,
+   "name": "Irene Foster",
+   "dept": "Economics",
+   "r": 4.4,
+   "d": 3.1,
+   "n": 365,
+   "w": 88
+  },
+  "Francis, R": {
+   "id": 1572387,
+   "name": "Royce Francis",
+   "dept": "Engineering",
+   "r": 3,
+   "d": 3.8,
+   "n": 29,
+   "w": 64
+  },
+  "Francois, E": {
+   "id": 2903950,
+   "name": "Emma Francois",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 2.2,
+   "n": 18,
+   "w": 100
+  },
+  "Frawley, M": {
+   "id": 467101,
+   "name": "Maria Frawley",
+   "dept": "English",
+   "r": 4.6,
+   "d": 2.6,
+   "n": 22,
+   "w": 90
+  },
+  "Frehywot, S": {
+   "id": 2159122,
+   "name": "Seble Frehywot",
+   "dept": "Public Health",
+   "r": 4,
+   "d": 2.7,
+   "n": 28,
+   "w": 79
+  },
+  "Frey, K": {
+   "id": 426670,
+   "name": "Kathy Korman Frey",
+   "dept": "Management",
+   "r": 4.9,
+   "d": 3.1,
+   "n": 65,
+   "w": 100
+  },
+  "Friedland, E": {
+   "id": 1190534,
+   "name": "Elise Friedland",
+   "dept": "Classics",
+   "r": 4.3,
+   "d": 3.8,
+   "n": 33,
+   "w": 70
+  },
+  "Friedman, A": {
+   "id": 1070384,
+   "name": "Adina Friedman",
+   "dept": "International Politics",
+   "r": 2.3,
+   "d": 2.7,
+   "n": 6,
+   "w": 100
+  },
+  "Friend, M": {
+   "id": 486289,
+   "name": "Michelle Friend",
+   "dept": "Philosophy",
+   "r": 4,
+   "d": 2.9,
+   "n": 40,
+   "w": 75
+  },
+  "Gale, T": {
+   "id": 2098030,
+   "name": "Terrie Gale",
+   "dept": "Sociology",
+   "r": 4.2,
+   "d": 2.7,
+   "n": 19,
+   "w": 83
+  },
+  "Gamber, C": {
+   "id": 290246,
+   "name": "Cayo Gamber",
+   "dept": "Writing",
+   "r": 3.5,
+   "d": 3.4,
+   "n": 107,
+   "w": 77
+  },
+  "Gamble, V": {
+   "id": 1251303,
+   "name": "Vanessa Gamble",
+   "dept": "History",
+   "r": 3.1,
+   "d": 4.4,
+   "n": 23,
+   "w": 43
+  },
+  "Gamble-Payne, K": {
+   "id": 1778857,
+   "name": "Kimberly Gamble-Payne",
+   "dept": "Public Health",
+   "r": 2.7,
+   "d": 2.2,
+   "n": 12,
+   "w": 75
+  },
+  "Ganiban, J": {
+   "id": 888480,
+   "name": "Jody Ganiban",
+   "dept": "Psychology",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 13,
+   "w": 100
+  },
+  "Ganjoo, R": {
+   "id": 2465955,
+   "name": "rohini ganjoo",
+   "dept": "Biology",
+   "r": 1,
+   "d": 4,
+   "n": 1,
+   "w": 0
+  },
+  "Gardner, T": {
+   "id": 2964671,
+   "name": "Todd Gardner",
+   "dept": "Geography",
+   "r": 4.7,
+   "d": 3,
+   "n": 3,
+   "w": 67
+  },
+  "Garrett, A": {
+   "id": 2704187,
+   "name": "Andrew Garrett",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 1.8,
+   "n": 18,
+   "w": 100
+  },
+  "Garris, C": {
+   "id": 282228,
+   "name": "Charles Garris",
+   "dept": "Mech. & Aerospace Engineering",
+   "r": 2.7,
+   "d": 4,
+   "n": 3,
+   "w": 100
+  },
+  "Gartin, J": {
+   "id": 2905176,
+   "name": "Joseph Gartin",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2,
+   "n": 3,
+   "w": 100
+  },
+  "Garvey Wilson, A": {
+   "id": 2891461,
+   "name": "Abigail Garvey-Wilson",
+   "dept": "Public Health",
+   "r": 3.5,
+   "d": 3.2,
+   "n": 6,
+   "w": 67
+  },
+  "Gatewood, B": {
+   "id": 2737490,
+   "name": "Britany Gatewood",
+   "dept": "Sociology",
+   "r": 3.4,
+   "d": 2.4,
+   "n": 23,
+   "w": 52
+  },
+  "Gedan, K": {
+   "id": 2658930,
+   "name": "Keryn Gedan",
+   "dept": "Biology",
+   "r": 4.6,
+   "d": 3,
+   "n": 5,
+   "w": 100
+  },
+  "Gee, C": {
+   "id": 25227,
+   "name": "Christina Gee",
+   "dept": "Psychology",
+   "r": 3.9,
+   "d": 2.7,
+   "n": 31,
+   "w": 83
+  },
+  "Ghaedi, M": {
+   "id": 2845531,
+   "name": "Mohammad Ghaedi",
+   "dept": "Political Science",
+   "r": 4.8,
+   "d": 1.8,
+   "n": 39,
+   "w": 100
+  },
+  "Ghavami, K": {
+   "id": 2752650,
+   "name": "Kamran Ghavami",
+   "dept": "Civil & Environ Engineering",
+   "r": 4,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Gledhill, J": {
+   "id": 2974052,
+   "name": "James Gledhill",
+   "dept": "Philosophy",
+   "r": 4.7,
+   "d": 2.3,
+   "n": 3,
+   "w": 100
+  },
+  "Goff, M": {
+   "id": 1420730,
+   "name": "Michael Goff",
+   "dept": "Political Science",
+   "r": 3.4,
+   "d": 2.9,
+   "n": 73,
+   "w": 54
+  },
+  "Goldenberg, C": {
+   "id": 1983288,
+   "name": "Carola Goldenberg",
+   "dept": "Spanish",
+   "r": 4.7,
+   "d": 3.6,
+   "n": 29,
+   "w": 96
+  },
+  "Goldstein, M": {
+   "id": 1286821,
+   "name": "Melissa Goldstein",
+   "dept": "Research",
+   "r": 1,
+   "d": 5,
+   "n": 2,
+   "w": 0
+  },
+  "Gonglewski, M": {
+   "id": 290349,
+   "name": "Margaret Gonglewski",
+   "dept": "German",
+   "r": 4.9,
+   "d": 2.3,
+   "n": 27,
+   "w": 100
+  },
+  "Goodman, F": {
+   "id": 2857258,
+   "name": "Fallon Goodman",
+   "dept": "Psychology",
+   "r": 5,
+   "d": 2.3,
+   "n": 7,
+   "w": 100
+  },
+  "Gore, A": {
+   "id": 1484598,
+   "name": "Angela Gore",
+   "dept": "Accountancy",
+   "r": 3,
+   "d": 3.2,
+   "n": 5,
+   "w": 50
+  },
+  "Goss, D": {
+   "id": 2932356,
+   "name": "Desmond Goss",
+   "dept": "Sociology",
+   "r": 3.9,
+   "d": 3.8,
+   "n": 17,
+   "w": 67
+  },
+  "Grady, C": {
+   "id": 2903145,
+   "name": "Caitlyn Grady",
+   "dept": "Engineering",
+   "r": 4.5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Graham, S": {
+   "id": 2435167,
+   "name": "Shirley Graham",
+   "dept": "Women & Politics",
+   "r": 4.2,
+   "d": 3.2,
+   "n": 6,
+   "w": 86
+  },
+  "Gralla, E": {
+   "id": 1879581,
+   "name": "Erica Gralla",
+   "dept": "Engineering",
+   "r": 3.5,
+   "d": 3.7,
+   "n": 6,
+   "w": 100
+  },
+  "Gray, E": {
+   "id": 2291481,
+   "name": "Elizabeth Gray",
+   "dept": "Public Health",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 32,
+   "w": 78
+  },
+  "Gray, G": {
+   "id": 3099534,
+   "name": "Gordon Gray",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Grayfer, L": {
+   "id": 2121985,
+   "name": "Leon Grayfer",
+   "dept": "Biology",
+   "r": 3,
+   "d": 3.8,
+   "n": 38,
+   "w": 53
+  },
+  "Greiff, J": {
+   "id": 2534118,
+   "name": "Jacquelyn Greiff",
+   "dept": "International Affairs",
+   "r": 4.9,
+   "d": 2.2,
+   "n": 10,
+   "w": 100
+  },
+  "Greiff, T": {
+   "id": 2004318,
+   "name": "Tobias Greiff",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 3,
+   "w": 100
+  },
+  "Gretes, A": {
+   "id": 2496424,
+   "name": "Andrew Gretes",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 3,
+   "n": 28,
+   "w": 89
+  },
+  "Grinker, R": {
+   "id": 225992,
+   "name": "Roy Richard Grinker",
+   "dept": "Anthropology",
+   "r": 3.8,
+   "d": 2.6,
+   "n": 134,
+   "w": 67
+  },
+  "Grooms, J": {
+   "id": 2035873,
+   "name": "Jonathon Grooms",
+   "dept": "Education",
+   "r": 4.8,
+   "d": 1.8,
+   "n": 10,
+   "w": 100
+  },
+  "Gross, K": {
+   "id": 419303,
+   "name": "Kimberly Gross",
+   "dept": "Public Affairs",
+   "r": 3.9,
+   "d": 3.4,
+   "n": 8,
+   "w": 100
+  },
+  "Grynaviski, E": {
+   "id": 1529718,
+   "name": "Eric Grynaviski",
+   "dept": "Political Science",
+   "r": 4.3,
+   "d": 3.1,
+   "n": 31,
+   "w": 95
+  },
+  "Guglielmo, T": {
+   "id": 983209,
+   "name": "Thomas Guglielmo",
+   "dept": "American Studies",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 29,
+   "w": 94
+  },
+  "Guiriec, S": {
+   "id": 2261310,
+   "name": "Sylvain Guiriec",
+   "dept": "Physics",
+   "r": 4.7,
+   "d": 2.4,
+   "n": 13,
+   "w": 92
+  },
+  "Haberzettl, H": {
+   "id": 1165265,
+   "name": "Helmut Haberzettl",
+   "dept": "Physics",
+   "r": 3.1,
+   "d": 2.7,
+   "n": 7,
+   "w": 67
+  },
+  "Hackett, J": {
+   "id": 2751320,
+   "name": "Jacqueline Hackett",
+   "dept": "Human Services",
+   "r": 4.7,
+   "d": 2.6,
+   "n": 21,
+   "w": 91
+  },
+  "Hahn, J": {
+   "id": 2225846,
+   "name": "James Hahn",
+   "dept": "Computer Science",
+   "r": 5,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Hale, H": {
+   "id": 846603,
+   "name": "Henry Hale",
+   "dept": "Political Science",
+   "r": 4.9,
+   "d": 3.5,
+   "n": 10,
+   "w": 100
+  },
+  "Hall, J": {
+   "id": 2256092,
+   "name": "Johnston Hall",
+   "dept": "Business",
+   "r": 4.3,
+   "d": 2.9,
+   "n": 12,
+   "w": 83
+  },
+  "Hamburger, A": {
+   "id": 1868266,
+   "name": "Aaron Hamburger",
+   "dept": "English",
+   "r": 4.6,
+   "d": 2.4,
+   "n": 18,
+   "w": 92
+  },
+  "Hamdar, S": {
+   "id": 1701669,
+   "name": "Samer Hamdar",
+   "dept": "Engineering",
+   "r": 1.5,
+   "d": 4.4,
+   "n": 10,
+   "w": 17
+  },
+  "Hamilton, M": {
+   "id": 5130024,
+   "name": "Matthew Hamilton",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 2.8,
+   "n": 5,
+   "w": 100
+  },
+  "Hancock, A": {
+   "id": 850059,
+   "name": "Adrienne Hancock",
+   "dept": "Speech & Hearing Sciences",
+   "r": 4.5,
+   "d": 1.8,
+   "n": 13,
+   "w": null
+  },
+  "Handorf, W": {
+   "id": 841429,
+   "name": "William Handorf",
+   "dept": "Finance",
+   "r": 4.1,
+   "d": 3.6,
+   "n": 43,
+   "w": 76
+  },
+  "Hankinson, M": {
+   "id": 2645729,
+   "name": "Michael Hankinson",
+   "dept": "Political Science",
+   "r": 4.4,
+   "d": 2.6,
+   "n": 25,
+   "w": 88
+  },
+  "Hansch, S": {
+   "id": 3071907,
+   "name": "Steven Hansch",
+   "dept": "Public Health",
+   "r": 1,
+   "d": 5,
+   "n": 2,
+   "w": 0
+  },
+  "Harizanov, V": {
+   "id": 905493,
+   "name": "Valentina Harizanov",
+   "dept": "Mathematics",
+   "r": 3.7,
+   "d": 3,
+   "n": 61,
+   "w": 70
+  },
+  "Harris, S": {
+   "id": 1383710,
+   "name": "Sam Harris",
+   "dept": "Arabic",
+   "r": 4.3,
+   "d": 3.6,
+   "n": 5,
+   "w": 0
+  },
+  "Harrison, H": {
+   "id": 744219,
+   "name": "Hope Harrison",
+   "dept": "History",
+   "r": 3.1,
+   "d": 3.8,
+   "n": 30,
+   "w": 40
+  },
+  "Harrison, L": {
+   "id": 2583105,
+   "name": "Lakeisha Harrison",
+   "dept": "International Affairs",
+   "r": 2.7,
+   "d": 4.3,
+   "n": 9,
+   "w": 44
+  },
+  "Hartman, V": {
+   "id": 2760187,
+   "name": "Virgina Hartman",
+   "dept": "Creative Writing",
+   "r": 3.2,
+   "d": 3.3,
+   "n": 10,
+   "w": 50
+  },
+  "Harvey, B": {
+   "id": 3083986,
+   "name": "Ben Harvey",
+   "dept": "Theatre & Dance",
+   "r": 5,
+   "d": 3.2,
+   "n": 5,
+   "w": 100
+  },
+  "Hassan, S": {
+   "id": 385939,
+   "name": "Salah Hassan",
+   "dept": "Marketing",
+   "r": 3.5,
+   "d": 3.4,
+   "n": 72,
+   "w": 61
+  },
+  "Hawdon, J": {
+   "id": 799817,
+   "name": "John Hawdon",
+   "dept": "Microbiology",
+   "r": 4.6,
+   "d": 4.1,
+   "n": 94,
+   "w": 93
+  },
+  "Hayes, C": {
+   "id": 297681,
+   "name": "Carol Hayes",
+   "dept": "Writing",
+   "r": 4.5,
+   "d": 3.4,
+   "n": 63,
+   "w": 90
+  },
+  "Hayes, D": {
+   "id": 1816621,
+   "name": "Danny Hayes",
+   "dept": "Political Science",
+   "r": 4.5,
+   "d": 2.8,
+   "n": 118,
+   "w": 88
+  },
+  "Heap, C": {
+   "id": 903938,
+   "name": "Chad Heap",
+   "dept": "American Studies",
+   "r": 3.3,
+   "d": 3.6,
+   "n": 27,
+   "w": 57
+  },
+  "Helm, A": {
+   "id": 1007375,
+   "name": "Anna Helm",
+   "dept": "International Business",
+   "r": 2.5,
+   "d": 3.8,
+   "n": 60,
+   "w": 39
+  },
+  "Helveston, J": {
+   "id": 2541392,
+   "name": "John Helveston",
+   "dept": "Engineering",
+   "r": 5,
+   "d": 3.1,
+   "n": 12,
+   "w": 100
+  },
+  "Heminger, C": {
+   "id": 2388273,
+   "name": "Christina Heminger",
+   "dept": "Public Health",
+   "r": 2,
+   "d": 4.3,
+   "n": 4,
+   "w": 25
+  },
+  "Henderson, B": {
+   "id": 1234168,
+   "name": "Brian Henderson",
+   "dept": "Finance",
+   "r": 3.6,
+   "d": 3.9,
+   "n": 31,
+   "w": 60
+  },
+  "Henrici, J": {
+   "id": 3005067,
+   "name": "Jane Henrici",
+   "dept": "International Affairs",
+   "r": 4.6,
+   "d": 3,
+   "n": 7,
+   "w": 86
+  },
+  "Henry, T": {
+   "id": 1318153,
+   "name": "Tamara Henry",
+   "dept": "Health Science",
+   "r": 3.8,
+   "d": 2,
+   "n": 55,
+   "w": 64
+  },
+  "Henson, M": {
+   "id": 2547839,
+   "name": "Maren Henson",
+   "dept": "Fine Arts",
+   "r": 4.1,
+   "d": 1.8,
+   "n": 11,
+   "w": 73
+  },
+  "Heras, N": {
+   "id": 2750978,
+   "name": "Nicholas Heras",
+   "dept": "Political Science",
+   "r": 3.5,
+   "d": 2,
+   "n": 39,
+   "w": 62
+  },
+  "Hershberg, J": {
+   "id": 403810,
+   "name": "James Hershberg",
+   "dept": "History",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 87,
+   "w": 41
+  },
+  "Hiebert, H": {
+   "id": 2047376,
+   "name": "Heidi Hiebert",
+   "dept": "International Affairs",
+   "r": 4.1,
+   "d": 2.9,
+   "n": 36,
+   "w": 68
+  },
+  "Hijazi, N": {
+   "id": 2866730,
+   "name": "Nabila Hijazi",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 2.5,
+   "n": 38,
+   "w": 100
+  },
+  "Hill, N": {
+   "id": 1592856,
+   "name": "Nora Hill",
+   "dept": "Business",
+   "r": 3.5,
+   "d": 3.3,
+   "n": 3,
+   "w": 50
+  },
+  "Hinton, R": {
+   "id": 2411647,
+   "name": "Richard Hinton",
+   "dept": "Geography",
+   "r": 4.3,
+   "d": 3.3,
+   "n": 16,
+   "w": 81
+  },
+  "Hobson, J": {
+   "id": 1602766,
+   "name": "Julius Hobson",
+   "dept": "Political Science",
+   "r": 2.5,
+   "d": 5,
+   "n": 1,
+   "w": null
+  },
+  "Hoffman, H": {
+   "id": 892310,
+   "name": "Heather Hoffman",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 3.6,
+   "n": 9,
+   "w": 100
+  },
+  "Holland, E": {
+   "id": 2902802,
+   "name": "Emily Holland",
+   "dept": "English",
+   "r": 5,
+   "d": 1.7,
+   "n": 7,
+   "w": 100
+  },
+  "Hollibaugh Baker, M": {
+   "id": 2866711,
+   "name": "Meghan Hollibaugh Baker",
+   "dept": "Education",
+   "r": 5,
+   "d": 1.3,
+   "n": 7,
+   "w": 100
+  },
+  "Holliday, D": {
+   "id": 3154884,
+   "name": "Derek Holliday",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 3,
+   "n": 8,
+   "w": 100
+  },
+  "Holloway, W": {
+   "id": 2997499,
+   "name": "Wes Holloway",
+   "dept": "Fine Arts",
+   "r": 5,
+   "d": 1,
+   "n": 1,
+   "w": 100
+  },
+  "Hopkins, B": {
+   "id": 1337934,
+   "name": "Benjamin Hopkins",
+   "dept": "History",
+   "r": 3.7,
+   "d": 3.7,
+   "n": 108,
+   "w": 69
+  },
+  "Hopkins, J": {
+   "id": 2587026,
+   "name": "Jennifer Hopkins",
+   "dept": "Theatre amp Dance",
+   "r": 3.5,
+   "d": 3.5,
+   "n": 15,
+   "w": 67
+  },
+  "Hormiga, G": {
+   "id": 2653303,
+   "name": "Gustavo Hormiga",
+   "dept": "Biology",
+   "r": 3.7,
+   "d": 2.3,
+   "n": 3,
+   "w": 67
+  },
+  "Horton, K": {
+   "id": 2149435,
+   "name": "Katie Horton",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Hovander, E": {
+   "id": 1797783,
+   "name": "Elisa Hovander",
+   "dept": "Economics",
+   "r": 2.6,
+   "d": 3.8,
+   "n": 35,
+   "w": 30
+  },
+  "Howard, A": {
+   "id": 649445,
+   "name": "Adam Howard",
+   "dept": "History",
+   "r": 3.8,
+   "d": 3.1,
+   "n": 26,
+   "w": 40
+  },
+  "Hsy, J": {
+   "id": 1076121,
+   "name": "Jonathan Hsy",
+   "dept": "English",
+   "r": 4.6,
+   "d": 2.4,
+   "n": 18,
+   "w": 89
+  },
+  "Hu, F": {
+   "id": 2239364,
+   "name": "Feifang Hu",
+   "dept": "Statistics",
+   "r": 1,
+   "d": 4,
+   "n": 2,
+   "w": 0
+  },
+  "Hu, Y": {
+   "id": 1556730,
+   "name": "Yeyao HU",
+   "dept": "Mathematics",
+   "r": 1.5,
+   "d": 4,
+   "n": 1,
+   "w": null
+  },
+  "Huebner, L": {
+   "id": 1346122,
+   "name": "Lee Huebner",
+   "dept": "Journalism",
+   "r": 3.9,
+   "d": 2.2,
+   "n": 26,
+   "w": 68
+  },
+  "Hundal, S": {
+   "id": 2879125,
+   "name": "Savreen Hundal",
+   "dept": "Communication",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 9,
+   "w": 70
+  },
+  "Hunt, J": {
+   "id": 2555514,
+   "name": "James Hunt",
+   "dept": "Statistics",
+   "r": 3.6,
+   "d": 3.3,
+   "n": 36,
+   "w": 51
+  },
+  "Hurley, B": {
+   "id": 2640180,
+   "name": "Brendan Hurley",
+   "dept": "Geography",
+   "r": 4.4,
+   "d": 1.9,
+   "n": 14,
+   "w": 87
+  },
+  "Hurst, S": {
+   "id": 2449300,
+   "name": "Sarah-Kay Hurst",
+   "dept": "French",
+   "r": 4.9,
+   "d": 2.8,
+   "n": 35,
+   "w": 97
+  },
+  "Hwang, M": {
+   "id": 1395438,
+   "name": "Min Hwang",
+   "dept": "Finance",
+   "r": 3.4,
+   "d": 3.5,
+   "n": 36,
+   "w": 64
+  },
+  "Hyde, A": {
+   "id": 3127157,
+   "name": "Andrew Hyde",
+   "dept": "Political Science",
+   "r": 4.5,
+   "d": 3,
+   "n": 2,
+   "w": 100
+  },
+  "Ingraham, L": {
+   "id": 1298610,
+   "name": "Loring Ingraham",
+   "dept": "Psychology",
+   "r": 4.7,
+   "d": 2.4,
+   "n": 5,
+   "w": 100
+  },
+  "Ishizawa, H": {
+   "id": 1219165,
+   "name": "Hiromi Ishizawa",
+   "dept": "Sociology",
+   "r": 3,
+   "d": 3,
+   "n": 19,
+   "w": 80
+  },
+  "Itani, F": {
+   "id": 2328699,
+   "name": "Faysal Itani",
+   "dept": "Political Science",
+   "r": 4.3,
+   "d": 3.8,
+   "n": 28,
+   "w": 75
+  },
+  "Ivy, N": {
+   "id": 2428505,
+   "name": "Nicole Ivy",
+   "dept": "American Studies",
+   "r": 3.2,
+   "d": 1.7,
+   "n": 34,
+   "w": 53
+  },
+  "Jabbour, G": {
+   "id": 444155,
+   "name": "George Jabbour",
+   "dept": "Finance",
+   "r": 3.5,
+   "d": 3.7,
+   "n": 15,
+   "w": 100
+  },
+  "Jackson, K": {
+   "id": 2980097,
+   "name": "Kamille Jackson",
+   "dept": "Fine Arts",
+   "r": 5,
+   "d": 2.7,
+   "n": 3,
+   "w": 100
+  },
+  "Jacobs, D": {
+   "id": 325491,
+   "name": "Daniel Jacobs",
+   "dept": "Political Science",
+   "r": 3.3,
+   "d": 3.3,
+   "n": 27,
+   "w": null
+  },
+  "Jafari, A": {
+   "id": 2657810,
+   "name": "Amir Hossein Jafari",
+   "dept": "Information Technology",
+   "r": 3.5,
+   "d": 5,
+   "n": 4,
+   "w": 80
+  },
+  "Jafari, R": {
+   "id": 2910605,
+   "name": "Reza Jafari",
+   "dept": "Engineering",
+   "r": 2.7,
+   "d": 5,
+   "n": 3,
+   "w": 33
+  },
+  "James, J": {
+   "id": 557230,
+   "name": "Jennifer James",
+   "dept": "English",
+   "r": 3.6,
+   "d": 3.5,
+   "n": 44,
+   "w": 88
+  },
+  "Janzen, K": {
+   "id": 2902251,
+   "name": "Kristi Janzen",
+   "dept": "Writing",
+   "r": 4.1,
+   "d": 2.1,
+   "n": 16,
+   "w": 81
+  },
+  "Jaqua, D": {
+   "id": 2630753,
+   "name": "Daniel Jaqua",
+   "dept": "Economics",
+   "r": 2.4,
+   "d": 4.2,
+   "n": 67,
+   "w": 31
+  },
+  "Jedwab, R": {
+   "id": 2049938,
+   "name": "Remi Jedwab",
+   "dept": "Economics",
+   "r": 3.9,
+   "d": 3.2,
+   "n": 6,
+   "w": 60
+  },
+  "Jeremic, A": {
+   "id": 1050010,
+   "name": "Aleksandar Jeremic",
+   "dept": "Biology",
+   "r": 3.7,
+   "d": 2.8,
+   "n": 28,
+   "w": 78
+  },
+  "Jermano, J": {
+   "id": 593753,
+   "name": "Jill Jermano",
+   "dept": "Political Science",
+   "r": 3.9,
+   "d": 3.9,
+   "n": 14,
+   "w": 100
+  },
+  "Jha, N": {
+   "id": 2221690,
+   "name": "Naveen Jha",
+   "dept": "Physics",
+   "r": 3,
+   "d": 3.9,
+   "n": 58,
+   "w": 54
+  },
+  "Jin, F": {
+   "id": 2757544,
+   "name": "Fang Jin",
+   "dept": "Statistics",
+   "r": 2.1,
+   "d": 2.9,
+   "n": 7,
+   "w": 14
+  },
+  "Johannesdottir, S": {
+   "id": 2765328,
+   "name": "Sigridur Johannesdottir",
+   "dept": "Theatre amp Dance",
+   "r": 4,
+   "d": 1.2,
+   "n": 6,
+   "w": 83
+  },
+  "Johnson, K": {
+   "id": 1578347,
+   "name": "Kurt Johnson",
+   "dept": "Biology",
+   "r": 4.3,
+   "d": 3.2,
+   "n": 6,
+   "w": 100
+  },
+  "Johnson, N": {
+   "id": 2759339,
+   "name": "Neil Johnson",
+   "dept": "Physics",
+   "r": 4,
+   "d": 3.3,
+   "n": 3,
+   "w": 33
+  },
+  "Johnson, R": {
+   "id": 1602485,
+   "name": "Rick Johnson",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 4.5,
+   "n": 2,
+   "w": null
+  },
+  "Johnson, T": {
+   "id": 3033757,
+   "name": "Trig Johnson",
+   "dept": "Philosophy",
+   "r": 3.5,
+   "d": 3.2,
+   "n": 45,
+   "w": 63
+  },
+  "Johnson, W": {
+   "id": 2131632,
+   "name": "Wayne Johnson",
+   "dept": "Business",
+   "r": 2.6,
+   "d": 1.9,
+   "n": 16,
+   "w": 53
+  },
+  "Johnston, S": {
+   "id": 405693,
+   "name": "Susan Johnston",
+   "dept": "Anthropology",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 71,
+   "w": 82
+  },
+  "Joja, I": {
+   "id": 2791129,
+   "name": "Iulia Joja",
+   "dept": "Political Science",
+   "r": 4.7,
+   "d": 2.8,
+   "n": 13,
+   "w": 100
+  },
+  "Jordan, C": {
+   "id": 1962731,
+   "name": "Carly Jordan",
+   "dept": "Biology",
+   "r": 3.7,
+   "d": 3.7,
+   "n": 37,
+   "w": 71
+  },
+  "Joseph, J": {
+   "id": 1377583,
+   "name": "Jeffrey Joseph",
+   "dept": "Business",
+   "r": 4.2,
+   "d": 1.7,
+   "n": 10,
+   "w": 83
+  },
+  "Joshi, S": {
+   "id": 352861,
+   "name": "Sumit Joshi",
+   "dept": "Economics",
+   "r": 4.8,
+   "d": 2.9,
+   "n": 54,
+   "w": 89
+  },
+  "Jostova, G": {
+   "id": 496044,
+   "name": "Gergana Jostova",
+   "dept": "Business",
+   "r": 4.9,
+   "d": 2.4,
+   "n": 39,
+   "w": 100
+  },
+  "Joubin, A": {
+   "id": 2244712,
+   "name": "Alexa Joubin",
+   "dept": "English",
+   "r": 4.1,
+   "d": 1.7,
+   "n": 19,
+   "w": 75
+  },
+  "Jurkiewicz, A": {
+   "id": 2464589,
+   "name": "Adam Jurkiewicz",
+   "dept": "Philosophy",
+   "r": 4.5,
+   "d": 2.4,
+   "n": 38,
+   "w": 85
+  },
+  "Jurkovic, E": {
+   "id": 2895346,
+   "name": "Edi Jurkovic",
+   "dept": "International Affairs",
+   "r": 4.4,
+   "d": 1.4,
+   "n": 9,
+   "w": 90
+  },
+  "Kafafian, M": {
+   "id": 3129133,
+   "name": "Matthew Kafafian",
+   "dept": "Sociology",
+   "r": 4.7,
+   "d": 2,
+   "n": 3,
+   "w": 100
+  },
+  "Kahlenberg, R": {
+   "id": 2693915,
+   "name": "Richard Kahlenberg",
+   "dept": "Sociology",
+   "r": 5,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Kaisler, S": {
+   "id": 1561211,
+   "name": "Stephen Kaisler",
+   "dept": "Computer Science",
+   "r": 1.3,
+   "d": 4.2,
+   "n": 9,
+   "w": 0
+  },
+  "Kajikawa, L": {
+   "id": 2594848,
+   "name": "Loren Kajikawa",
+   "dept": "Music",
+   "r": 5,
+   "d": 1.7,
+   "n": 9,
+   "w": 100
+  },
+  "Kaltman, A": {
+   "id": 2065612,
+   "name": "Al Kaltman",
+   "dept": "Political Science",
+   "r": 3.6,
+   "d": 1.8,
+   "n": 8,
+   "w": 67
+  },
+  "Kaminsky, G": {
+   "id": 2391313,
+   "name": "Graciela Kaminsky",
+   "dept": "Economics",
+   "r": 1.8,
+   "d": 4.4,
+   "n": 5,
+   "w": 20
+  },
+  "Kang, X": {
+   "id": 1518798,
+   "name": "Xiaofei Kang",
+   "dept": "Religion",
+   "r": 4.3,
+   "d": 3.4,
+   "n": 25,
+   "w": 61
+  },
+  "Kanter, J": {
+   "id": 1102018,
+   "name": "Jodi Kanter",
+   "dept": "Theatre & Dance",
+   "r": 2.4,
+   "d": 3,
+   "n": 29,
+   "w": 35
+  },
+  "Kao, L": {
+   "id": 2650728,
+   "name": "Lien-Yung (Nyima) Kao",
+   "dept": "Mathematics",
+   "r": 2.9,
+   "d": 3.3,
+   "n": 27,
+   "w": 46
+  },
+  "Kaplan, S": {
+   "id": 1517023,
+   "name": "Stephen Kaplan",
+   "dept": "Political Science",
+   "r": 4.6,
+   "d": 3.1,
+   "n": 39,
+   "w": 86
+  },
+  "Karam, J": {
+   "id": 2504361,
+   "name": "Joyce Karam",
+   "dept": "Political Science",
+   "r": 4.6,
+   "d": 3.6,
+   "n": 38,
+   "w": 87
+  },
+  "Kargaltsev, O": {
+   "id": 1836071,
+   "name": "Oleg Kargaltsev",
+   "dept": "Astronomy",
+   "r": 3.7,
+   "d": 2.9,
+   "n": 12,
+   "w": 71
+  },
+  "Karpf, D": {
+   "id": 2061313,
+   "name": "David Karpf",
+   "dept": "Communication",
+   "r": 5,
+   "d": 2.8,
+   "n": 4,
+   "w": 100
+  },
+  "Kasle, J": {
+   "id": 1423628,
+   "name": "Jill Kasle",
+   "dept": "International Politics",
+   "r": 3.4,
+   "d": 3.3,
+   "n": 126,
+   "w": 57
+  },
+  "Kassekert, A": {
+   "id": 2749145,
+   "name": "Anthony Kassekert",
+   "dept": "Economics",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 5,
+   "w": 60
+  },
+  "Kay, M": {
+   "id": 3149591,
+   "name": "Matthew Kay",
+   "dept": "Engineering",
+   "r": 5,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Kayhan, A": {
+   "id": 2344130,
+   "name": "Ayla Kayhan",
+   "dept": "Finance",
+   "r": 2.2,
+   "d": 3.7,
+   "n": 20,
+   "w": 24
+  },
+  "Keeley, M": {
+   "id": 1446448,
+   "name": "Melissa Keeley",
+   "dept": "Geography",
+   "r": 3.2,
+   "d": 3.3,
+   "n": 18,
+   "w": 36
+  },
+  "Keen, A": {
+   "id": 3047084,
+   "name": "Alexandra Keen",
+   "dept": "Athletics",
+   "r": 5,
+   "d": 1,
+   "n": 1,
+   "w": 100
+  },
+  "Kelso, M": {
+   "id": 1784305,
+   "name": "Michelle Kelso",
+   "dept": "Human Services",
+   "r": 3.8,
+   "d": 2.9,
+   "n": 15,
+   "w": 70
+  },
+  "Ken, I": {
+   "id": 2651177,
+   "name": "Ivy Ken",
+   "dept": "Women's Studies",
+   "r": 4.5,
+   "d": 2.4,
+   "n": 11,
+   "w": 91
+  },
+  "Kennedy, R": {
+   "id": 307636,
+   "name": "R. Emmet Kennedy",
+   "dept": "History",
+   "r": 3,
+   "d": 4,
+   "n": 20,
+   "w": null
+  },
+  "Kerr, J": {
+   "id": 2930474,
+   "name": "James Kerr",
+   "dept": "Geology",
+   "r": 3,
+   "d": 3,
+   "n": 45,
+   "w": 41
+  },
+  "Kettunen, J": {
+   "id": 2644997,
+   "name": "Janne Kettunen",
+   "dept": "Business",
+   "r": 3.2,
+   "d": 4.4,
+   "n": 5,
+   "w": 50
+  },
+  "Khamooshi, H": {
+   "id": 889828,
+   "name": "Homayoun Khamooshi",
+   "dept": "Management",
+   "r": 2.4,
+   "d": 3.2,
+   "n": 20,
+   "w": 0
+  },
+  "Khan, A": {
+   "id": 2852532,
+   "name": "Arina Khan",
+   "dept": "Geology",
+   "r": 3.8,
+   "d": 2.5,
+   "n": 25,
+   "w": 77
+  },
+  "Khan, G": {
+   "id": 2689056,
+   "name": "Ghada Khan",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Khavari, N": {
+   "id": 2236514,
+   "name": "Nazanin Khavari",
+   "dept": "French",
+   "r": 4.2,
+   "d": 2.9,
+   "n": 53,
+   "w": 81
+  },
+  "Kiamie, C": {
+   "id": 764690,
+   "name": "Charles Kiamie",
+   "dept": "Political Science",
+   "r": 4.4,
+   "d": 2.9,
+   "n": 36,
+   "w": 79
+  },
+  "Kim, M": {
+   "id": 3005976,
+   "name": "Min Kim",
+   "dept": "International Affairs",
+   "r": 3.7,
+   "d": 3.3,
+   "n": 3,
+   "w": 67
+  },
+  "Kim, T": {
+   "id": 1980181,
+   "name": "Timothy Kim",
+   "dept": "Computer Science",
+   "r": 3,
+   "d": 3,
+   "n": 2,
+   "w": 0
+  },
+  "Kintisch, E": {
+   "id": 3088552,
+   "name": "Eli Kintisch",
+   "dept": "Journalism",
+   "r": 4.3,
+   "d": 2.3,
+   "n": 3,
+   "w": 100
+  },
+  "Kirilov, D": {
+   "id": 1748952,
+   "name": "Dimiter Kirilov",
+   "dept": "Philosophy",
+   "r": 3.7,
+   "d": 2.6,
+   "n": 47,
+   "w": 63
+  },
+  "Kirwin, M": {
+   "id": 2749607,
+   "name": "Matthew Kirwin",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "Klemek, C": {
+   "id": 917746,
+   "name": "Christopher Klemek",
+   "dept": "History",
+   "r": 2.8,
+   "d": 3.6,
+   "n": 49,
+   "w": 48
+  },
+  "Klopper, J": {
+   "id": 2977439,
+   "name": "Juan Klopper",
+   "dept": "Public Health",
+   "r": 4,
+   "d": 1.8,
+   "n": 17,
+   "w": 76
+  },
+  "Ko, I": {
+   "id": 2592309,
+   "name": "Insung Ko",
+   "dept": "Korean",
+   "r": 4.6,
+   "d": 3.2,
+   "n": 19,
+   "w": 89
+  },
+  "Koch, U": {
+   "id": 2845536,
+   "name": "Ulrich Koch",
+   "dept": "Health Science",
+   "r": 4.5,
+   "d": 1.5,
+   "n": 4,
+   "w": 100
+  },
+  "Kojm, C": {
+   "id": 1059164,
+   "name": "Christopher Kojm",
+   "dept": "International Politics",
+   "r": 4.2,
+   "d": 3.4,
+   "n": 11,
+   "w": 67
+  },
+  "Korman, C": {
+   "id": 610422,
+   "name": "Can Korman",
+   "dept": "Engineering",
+   "r": 2.4,
+   "d": 4.6,
+   "n": 26,
+   "w": 27
+  },
+  "Kostal, J": {
+   "id": 2125402,
+   "name": "Jakub Kostal",
+   "dept": "Chemistry",
+   "r": 2.9,
+   "d": 4.6,
+   "n": 14,
+   "w": 31
+  },
+  "Kravitz, D": {
+   "id": 1861026,
+   "name": "Dwight Kravitz",
+   "dept": "Psychology",
+   "r": 4,
+   "d": 3.4,
+   "n": 41,
+   "w": 69
+  },
+  "Kuhlkin, A": {
+   "id": 2714173,
+   "name": "Ann Kuhlkin",
+   "dept": "Accountancy",
+   "r": 2.2,
+   "d": 4.2,
+   "n": 11,
+   "w": 25
+  },
+  "Kuipers, J": {
+   "id": 336439,
+   "name": "Joel Kuipers",
+   "dept": "Anthropology",
+   "r": 3.8,
+   "d": 2.6,
+   "n": 23,
+   "w": 40
+  },
+  "Kuka, E": {
+   "id": 2641808,
+   "name": "Elira Kuka",
+   "dept": "Economics",
+   "r": 2.6,
+   "d": 3.9,
+   "n": 12,
+   "w": 25
+  },
+  "Kulathunga, A": {
+   "id": 2990968,
+   "name": "Anoma Kulathunga",
+   "dept": "Business",
+   "r": 3,
+   "d": 2.6,
+   "n": 16,
+   "w": 50
+  },
+  "Kulp, S": {
+   "id": 1164175,
+   "name": "Susan Kulp",
+   "dept": "Accounting",
+   "r": 3.9,
+   "d": 4.1,
+   "n": 18,
+   "w": 55
+  },
+  "Kung, B": {
+   "id": 1672194,
+   "name": "Bethany Kung",
+   "dept": "Physics",
+   "r": 4.3,
+   "d": 4,
+   "n": 46,
+   "w": 73
+  },
+  "Kuntz, C": {
+   "id": 2877240,
+   "name": "Carol Kuntz",
+   "dept": "International Affairs",
+   "r": 2,
+   "d": 3,
+   "n": 1,
+   "w": 0
+  },
+  "Kuradusenge-McLeod, C": {
+   "id": 2655450,
+   "name": "Claudine Kuradusenge Mcleod",
+   "dept": "International Affairs",
+   "r": 3.4,
+   "d": 2.9,
+   "n": 8,
+   "w": 62
+  },
+  "Kuykendall, K": {
+   "id": 2047785,
+   "name": "Kahlil Kuykendall",
+   "dept": "Health Science",
+   "r": 3.9,
+   "d": 2.8,
+   "n": 36,
+   "w": 69
+  },
+  "LaPuma, P": {
+   "id": 1729434,
+   "name": "Peter Lapuma",
+   "dept": "Environmental Science",
+   "r": 4.8,
+   "d": 2.4,
+   "n": 23,
+   "w": 100
+  },
+  "Lagadec, E": {
+   "id": 1664651,
+   "name": "Erwan Lagadec",
+   "dept": "International Affairs",
+   "r": 2.9,
+   "d": 3.8,
+   "n": 35,
+   "w": 27
+  },
+  "Lai, Y": {
+   "id": 560315,
+   "name": "Yinglei Lai",
+   "dept": "Statistics",
+   "r": 3.6,
+   "d": 2.1,
+   "n": 35,
+   "w": 75
+  },
+  "Lake, R": {
+   "id": 1928957,
+   "name": "Rodney Lake",
+   "dept": "Finance",
+   "r": 3.1,
+   "d": 2.5,
+   "n": 10,
+   "w": 44
+  },
+  "Lal, R": {
+   "id": 2470863,
+   "name": "Rollie Lal",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Lambert, S": {
+   "id": 452637,
+   "name": "Sharon Lambert",
+   "dept": "Psychology",
+   "r": 3.5,
+   "d": 3.7,
+   "n": 11,
+   "w": 60
+  },
+  "Lan, T": {
+   "id": 1610621,
+   "name": "Tian Lan",
+   "dept": "Engineering",
+   "r": 3.3,
+   "d": 2.2,
+   "n": 6,
+   "w": 50
+  },
+  "Lancaster, M": {
+   "id": 1446209,
+   "name": "Morris Lancaster",
+   "dept": "Computer Science",
+   "r": 1.6,
+   "d": 4,
+   "n": 8,
+   "w": 0
+  },
+  "Lancaster, S": {
+   "id": 1896796,
+   "name": "Scott Lancaster",
+   "dept": "Accountancy",
+   "r": 4.6,
+   "d": 3.2,
+   "n": 50,
+   "w": 95
+  },
+  "Landon, J": {
+   "id": 1055641,
+   "name": "Joshua Landon",
+   "dept": "Statistics",
+   "r": 4.1,
+   "d": 2.9,
+   "n": 73,
+   "w": 87
+  },
+  "Lanthier, R": {
+   "id": 2586773,
+   "name": "Richard Lanthier",
+   "dept": "Counseling",
+   "r": 4,
+   "d": 1,
+   "n": 1,
+   "w": 100
+  },
+  "Largess, W": {
+   "id": 1301739,
+   "name": "William Largess",
+   "dept": "Theatre & Dance",
+   "r": 4.8,
+   "d": 1.7,
+   "n": 32,
+   "w": 100
+  },
+  "Laruelle, M": {
+   "id": 2203900,
+   "name": "Marlene Laruelle",
+   "dept": "International Affairs",
+   "r": 4.7,
+   "d": 2.7,
+   "n": 3,
+   "w": 100
+  },
+  "Latif, F": {
+   "id": 2449834,
+   "name": "Farah Latif",
+   "dept": "Communication",
+   "r": 5,
+   "d": 1,
+   "n": 1,
+   "w": 50
+  },
+  "Lawrence, E": {
+   "id": 531934,
+   "name": "Eric Lawrence",
+   "dept": "Political Science",
+   "r": 4,
+   "d": 2.9,
+   "n": 43,
+   "w": 86
+  },
+  "Lazarus, E": {
+   "id": 1970655,
+   "name": "Edward Lazarus",
+   "dept": "International Affairs",
+   "r": 4.9,
+   "d": 2.8,
+   "n": 18,
+   "w": 94
+  },
+  "Le, H": {
+   "id": 335994,
+   "name": "Huynh-Nhu Le",
+   "dept": "Psychology",
+   "r": 2.9,
+   "d": 3.9,
+   "n": 43,
+   "w": 33
+  },
+  "LeBlanc, S": {
+   "id": 2360750,
+   "name": "Saniya LeBlanc",
+   "dept": "Mech. & Aerospace Engineering",
+   "r": 3.4,
+   "d": 4,
+   "n": 5,
+   "w": 60
+  },
+  "Lebovic, J": {
+   "id": 578270,
+   "name": "James Lebovic",
+   "dept": "Political Science",
+   "r": 4.1,
+   "d": 2.6,
+   "n": 45,
+   "w": 85
+  },
+  "Ledford, J": {
+   "id": 3129109,
+   "name": "Jessica Ledford",
+   "dept": "Communication",
+   "r": 5,
+   "d": 1,
+   "n": 3,
+   "w": 100
+  },
+  "Lee, F": {
+   "id": 117694,
+   "name": "Frank Lee",
+   "dept": "Physics",
+   "r": 3.4,
+   "d": 3.6,
+   "n": 56,
+   "w": 71
+  },
+  "Lee, N": {
+   "id": 2074078,
+   "name": "Nicole Lee",
+   "dept": "Writing",
+   "r": 5,
+   "d": 1.2,
+   "n": 6,
+   "w": 100
+  },
+  "Lee, S": {
+   "id": 995583,
+   "name": "Sam Lee",
+   "dept": "Statistics",
+   "r": 4.3,
+   "d": 3,
+   "n": 2,
+   "w": null
+  },
+  "Lee, T": {
+   "id": 2030330,
+   "name": "Taeyoung Lee",
+   "dept": "Mech.  Aerospace Engineering",
+   "r": 2.3,
+   "d": 3,
+   "n": 3,
+   "w": 50
+  },
+  "Leftwich, M": {
+   "id": 1723767,
+   "name": "Megan Leftwich",
+   "dept": "Engineering",
+   "r": 3.5,
+   "d": 3.9,
+   "n": 11,
+   "w": 75
+  },
+  "Leipziger, D": {
+   "id": 1909830,
+   "name": "Danny Leipziger",
+   "dept": "Business",
+   "r": 3.3,
+   "d": 4,
+   "n": 8,
+   "w": 38
+  },
+  "Lejeune, M": {
+   "id": 1219713,
+   "name": "Miguel Lejeune",
+   "dept": "Business",
+   "r": 4.5,
+   "d": 3.7,
+   "n": 29,
+   "w": 94
+  },
+  "Leng, Y": {
+   "id": 1739157,
+   "name": "Yongsheng Leng",
+   "dept": "Engineering",
+   "r": 2,
+   "d": 4.3,
+   "n": 13,
+   "w": 27
+  },
+  "Leon, J": {
+   "id": 523515,
+   "name": "Jean Claude Leon",
+   "dept": "Economics",
+   "r": 3.3,
+   "d": 2.7,
+   "n": 26,
+   "w": 43
+  },
+  "Levers, K": {
+   "id": 2434819,
+   "name": "Kyle Levers",
+   "dept": "Exercise amp Sport Science",
+   "r": 3.2,
+   "d": 4,
+   "n": 13,
+   "w": 46
+  },
+  "Levitt, K": {
+   "id": 3009912,
+   "name": "Kimberly Levitt",
+   "dept": "Public Health",
+   "r": 4.6,
+   "d": 2.3,
+   "n": 12,
+   "w": 83
+  },
+  "Levy, S": {
+   "id": 1034481,
+   "name": "Stuart Levy",
+   "dept": "Tourism Studies",
+   "r": 2.9,
+   "d": 2.9,
+   "n": 33,
+   "w": 52
+  },
+  "Levy-Gires, N": {
+   "id": 2147699,
+   "name": "Noelle Levy-Gires",
+   "dept": "French",
+   "r": 4.6,
+   "d": 3.1,
+   "n": 28,
+   "w": 93
+  },
+  "Lewis, S": {
+   "id": 2428636,
+   "name": "Scott Lewis",
+   "dept": "Business",
+   "r": 2.8,
+   "d": 2.8,
+   "n": 6,
+   "w": 50
+  },
+  "Lewter, R": {
+   "id": 2971713,
+   "name": "Roblyn Lewter",
+   "dept": "Psychology",
+   "r": 4,
+   "d": 2,
+   "n": 100,
+   "w": 78
+  },
+  "Leyva, T": {
+   "id": 2380536,
+   "name": "Tania Leyva",
+   "dept": "Spanish",
+   "r": 4.2,
+   "d": 3.1,
+   "n": 27,
+   "w": 75
+  },
+  "Li, N": {
+   "id": 2871838,
+   "name": "Nicholas Li",
+   "dept": "Economics",
+   "r": 3.4,
+   "d": 4.1,
+   "n": 10,
+   "w": 70
+  },
+  "Li, T": {
+   "id": 1774604,
+   "name": "Tianshu LI",
+   "dept": "Engineering",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 8,
+   "w": 83
+  },
+  "Li, Z": {
+   "id": 1384758,
+   "name": "Zhaohai LI",
+   "dept": "Statistics",
+   "r": 2,
+   "d": 3.5,
+   "n": 18,
+   "w": 12
+  },
+  "Liang, H": {
+   "id": 2235905,
+   "name": "Hua Liang",
+   "dept": "Statistics",
+   "r": 1.3,
+   "d": 4.7,
+   "n": 31,
+   "w": 12
+  },
+  "Lipinski, L": {
+   "id": 2073311,
+   "name": "Lisa Lipinski",
+   "dept": "Art History",
+   "r": 2.3,
+   "d": 3.6,
+   "n": 42,
+   "w": 29
+  },
+  "Liu, M": {
+   "id": 1859568,
+   "name": "Meina Liu",
+   "dept": "Communication",
+   "r": 2.5,
+   "d": 2.8,
+   "n": 6,
+   "w": 60
+  },
+  "Livingston, S": {
+   "id": 542362,
+   "name": "Steven Livingston",
+   "dept": "Public Affairs",
+   "r": 3.5,
+   "d": 3.8,
+   "n": 49,
+   "w": 57
+  },
+  "Loar, T": {
+   "id": 2580521,
+   "name": "Theresa Loar",
+   "dept": "International Affairs",
+   "r": 3.8,
+   "d": 1,
+   "n": 6,
+   "w": 67
+  },
+  "Loge, P": {
+   "id": 381200,
+   "name": "Peter Loge",
+   "dept": "Public Affairs",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 22,
+   "w": 100
+  },
+  "Lopez, D": {
+   "id": 3043498,
+   "name": "Douglas Lopez",
+   "dept": "Spanish",
+   "r": 5,
+   "d": 1.9,
+   "n": 14,
+   "w": 100
+  },
+  "Lopez, K": {
+   "id": 3136413,
+   "name": "Kevin Lopez",
+   "dept": "Sociology",
+   "r": 4,
+   "d": 1.3,
+   "n": 6,
+   "w": 86
+  },
+  "Lopez-Monti, R": {
+   "id": 2738455,
+   "name": "Rafael Lopez-Monti",
+   "dept": "Economics",
+   "r": 1.5,
+   "d": 3.1,
+   "n": 10,
+   "w": 30
+  },
+  "Lora, K": {
+   "id": 2875805,
+   "name": "Karina Lora",
+   "dept": "Public Health",
+   "r": 3.2,
+   "d": 2.8,
+   "n": 6,
+   "w": 57
+  },
+  "Lorente, C": {
+   "id": 1324648,
+   "name": "Carolyn Lorente",
+   "dept": "Counseling",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Louri, A": {
+   "id": 2456312,
+   "name": "Ahmed Louri",
+   "dept": "Engineering",
+   "r": 1,
+   "d": 4.3,
+   "n": 3,
+   "w": 0
+  },
+  "Lu, L": {
+   "id": 2368572,
+   "name": "Lucian Lu",
+   "dept": "Communication",
+   "r": 2.1,
+   "d": 3.6,
+   "n": 8,
+   "w": 12
+  },
+  "Lu, Y": {
+   "id": 2346254,
+   "name": "Yixin Lu",
+   "dept": "Information Technology",
+   "r": 4.6,
+   "d": 2.6,
+   "n": 5,
+   "w": 100
+  },
+  "Lubkemann, S": {
+   "id": 899048,
+   "name": "Stephen Lubkemann",
+   "dept": "Anthropology",
+   "r": 3.9,
+   "d": 3,
+   "n": 43,
+   "w": 79
+  },
+  "Luna, R": {
+   "id": 650827,
+   "name": "Ronald Luna",
+   "dept": "International Politics",
+   "r": 3.9,
+   "d": 2.3,
+   "n": 16,
+   "w": 100
+  },
+  "Lupu, Y": {
+   "id": 1866953,
+   "name": "Yonatan Lupu",
+   "dept": "Political Science",
+   "r": 4.3,
+   "d": 3.3,
+   "n": 138,
+   "w": 90
+  },
+  "Luthra, A": {
+   "id": 2681184,
+   "name": "Aman Luthra",
+   "dept": "Geography",
+   "r": 3.8,
+   "d": 3.7,
+   "n": 42,
+   "w": 60
+  },
+  "Luxenberg, S": {
+   "id": 2758654,
+   "name": "Samuel Luxenberg",
+   "dept": "Statistics",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Lynch, D": {
+   "id": 3151818,
+   "name": "Devin Lynch",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 2,
+   "w": 100
+  },
+  "Lynch, M": {
+   "id": 1464259,
+   "name": "Marc Lynch",
+   "dept": "International Studies",
+   "r": 4.8,
+   "d": 3.6,
+   "n": 14,
+   "w": 100
+  },
+  "Lynch, R": {
+   "id": 2717101,
+   "name": "Racheal Lynch",
+   "dept": "English",
+   "r": 4,
+   "d": 2.4,
+   "n": 5,
+   "w": 80
+  },
+  "MacTaggart, P": {
+   "id": 1739069,
+   "name": "Patricia MacTaggart",
+   "dept": "Public Health",
+   "r": 4.7,
+   "d": 2.3,
+   "n": 3,
+   "w": 50
+  },
+  "Mack, L": {
+   "id": 2956397,
+   "name": "Linda Jean Mack",
+   "dept": "Human Services",
+   "r": 5,
+   "d": 2,
+   "n": 8,
+   "w": 100
+  },
+  "Mackay, D": {
+   "id": 2396981,
+   "name": "Daniel MacKay",
+   "dept": "Economics",
+   "r": 3.4,
+   "d": 3.4,
+   "n": 252,
+   "w": 64
+  },
+  "Maddox, L": {
+   "id": 1049962,
+   "name": "Lynda Maddox",
+   "dept": "Business",
+   "r": 2.6,
+   "d": 3.7,
+   "n": 14,
+   "w": 22
+  },
+  "Mahmoud, H": {
+   "id": 327172,
+   "name": "Hosam Mahmoud",
+   "dept": "Statistics",
+   "r": 3.8,
+   "d": 3.7,
+   "n": 32,
+   "w": 61
+  },
+  "Mahshie, J": {
+   "id": 2420302,
+   "name": "James Mahshie",
+   "dept": "Speech & Hearing Sciences",
+   "r": 3,
+   "d": 4.5,
+   "n": 2,
+   "w": 50
+  },
+  "Maisano, F": {
+   "id": 2197933,
+   "name": "Frank Maisano",
+   "dept": "Journalism",
+   "r": 4.2,
+   "d": 1.4,
+   "n": 11,
+   "w": 83
+  },
+  "Majumdar, R": {
+   "id": 3155571,
+   "name": "Rajeshwari Majumdar",
+   "dept": "Political Science",
+   "r": 4,
+   "d": 2,
+   "n": 4,
+   "w": 80
+  },
+  "Malfitano, M": {
+   "id": 2012054,
+   "name": "Mimi Malfitano",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 1,
+   "n": 21,
+   "w": 100
+  },
+  "Maling, A": {
+   "id": 2790487,
+   "name": "Andree Maling",
+   "dept": "Psychology",
+   "r": 4.7,
+   "d": 1.8,
+   "n": 43,
+   "w": 91
+  },
+  "Malone-France, D": {
+   "id": 753268,
+   "name": "Derek Malone-France",
+   "dept": "Writing",
+   "r": 4.8,
+   "d": 3,
+   "n": 70,
+   "w": 96
+  },
+  "Maltzman, F": {
+   "id": 141741,
+   "name": "Forrest Maltzman",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 3.5,
+   "n": 192,
+   "w": 78
+  },
+  "Mangcu, X": {
+   "id": 2463022,
+   "name": "Xolela Mangcu",
+   "dept": "Sociology",
+   "r": 2.8,
+   "d": 2.5,
+   "n": 74,
+   "w": 45
+  },
+  "Mann, M": {
+   "id": 2019692,
+   "name": "Michael Mann",
+   "dept": "Geography",
+   "r": 4.9,
+   "d": 3.3,
+   "n": 6,
+   "w": 100
+  },
+  "Mansi, F": {
+   "id": 3132165,
+   "name": "Flavio Mansi",
+   "dept": "International Business",
+   "r": 3,
+   "d": 1.7,
+   "n": 3,
+   "w": 0
+  },
+  "Mantler, G": {
+   "id": 1914975,
+   "name": "Gordon Mantler",
+   "dept": "Writing",
+   "r": 4.8,
+   "d": 3,
+   "n": 26,
+   "w": 100
+  },
+  "Manubay, J": {
+   "id": 2556976,
+   "name": "John Manubay",
+   "dept": "Biology",
+   "r": 3,
+   "d": 4,
+   "n": 115,
+   "w": 53
+  },
+  "Manzari, M": {
+   "id": 486067,
+   "name": "Majid Manzari",
+   "dept": "Engineering",
+   "r": 2.6,
+   "d": 4.6,
+   "n": 11,
+   "w": 40
+  },
+  "March, R": {
+   "id": 2185868,
+   "name": "Richard March",
+   "dept": "Education",
+   "r": 5,
+   "d": 3,
+   "n": 5,
+   "w": 100
+  },
+  "Marcum, M": {
+   "id": 3065145,
+   "name": "Megan Marcum",
+   "dept": "Exercise & Sport Science",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Marguerre, B": {
+   "id": 2224891,
+   "name": "Beatrix Marguerre",
+   "dept": "German",
+   "r": 3.7,
+   "d": 2.5,
+   "n": 17,
+   "w": 61
+  },
+  "Markoski, K": {
+   "id": 2588505,
+   "name": "Katherine Markoski",
+   "dept": "Art History",
+   "r": 4.4,
+   "d": 2.4,
+   "n": 34,
+   "w": 91
+  },
+  "Martinez, M": {
+   "id": 2296286,
+   "name": "Marcos Martínez",
+   "dept": "English",
+   "r": 4.3,
+   "d": 1.8,
+   "n": 18,
+   "w": 83
+  },
+  "Masselink, L": {
+   "id": 2377444,
+   "name": "Leah Masselink",
+   "dept": "Public Health",
+   "r": 4.7,
+   "d": 3,
+   "n": 3,
+   "w": 100
+  },
+  "Massiah, M": {
+   "id": 1613908,
+   "name": "Michael Massiah",
+   "dept": "Chemistry",
+   "r": 2.2,
+   "d": 3.9,
+   "n": 34,
+   "w": 14
+  },
+  "Matheny, L": {
+   "id": 2607712,
+   "name": "Lynn Matheny",
+   "dept": "Art History",
+   "r": 4.3,
+   "d": 2.4,
+   "n": 12,
+   "w": 83
+  },
+  "Matta, M": {
+   "id": 496070,
+   "name": "Marie Matta",
+   "dept": "Business",
+   "r": 4.2,
+   "d": 3.4,
+   "n": 180,
+   "w": 73
+  },
+  "Matthiesen, S": {
+   "id": 2333270,
+   "name": "Sara Matthiesen",
+   "dept": "Women's Studies",
+   "r": 4.8,
+   "d": 2.3,
+   "n": 18,
+   "w": 94
+  },
+  "Matus, S": {
+   "id": 3010414,
+   "name": "Seleni Matus",
+   "dept": "Tourism Studies",
+   "r": 2,
+   "d": 3.6,
+   "n": 5,
+   "w": 40
+  },
+  "Maurer, N": {
+   "id": 2083708,
+   "name": "Noel Maurer",
+   "dept": "International Business",
+   "r": 2.4,
+   "d": 3.3,
+   "n": 52,
+   "w": 33
+  },
+  "Mayo, N": {
+   "id": 3094409,
+   "name": "Nicki Mayo",
+   "dept": "Journalism",
+   "r": 5,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "McAlister, M": {
+   "id": 526107,
+   "name": "Melani McAlister",
+   "dept": "American Studies",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 37,
+   "w": 95
+  },
+  "McCarthy, E": {
+   "id": 2440278,
+   "name": "Eli McCarthy",
+   "dept": "Religion",
+   "r": 3.2,
+   "d": 2.4,
+   "n": 16,
+   "w": 59
+  },
+  "McCarthy, M": {
+   "id": 2243008,
+   "name": "Michael McCarthy",
+   "dept": "International Affairs",
+   "r": 2.7,
+   "d": 3.9,
+   "n": 13,
+   "w": 38
+  },
+  "McCaughey, J": {
+   "id": 1651747,
+   "name": "Jessica McCaughey",
+   "dept": "Writing",
+   "r": 4.3,
+   "d": 2.7,
+   "n": 53,
+   "w": 90
+  },
+  "McClellan, J": {
+   "id": 3119907,
+   "name": "Jimmy McClellan",
+   "dept": "Business",
+   "r": 3,
+   "d": 2.5,
+   "n": 2,
+   "w": 50
+  },
+  "McClintock, C": {
+   "id": 65849,
+   "name": "Cynthia McClintock",
+   "dept": "International Politics",
+   "r": 4,
+   "d": 3.5,
+   "n": 46,
+   "w": 77
+  },
+  "McDonald, J": {
+   "id": 3002118,
+   "name": "Joseph McDonald",
+   "dept": "Communication",
+   "r": 4.5,
+   "d": 2.6,
+   "n": 8,
+   "w": 89
+  },
+  "McDonnell, K": {
+   "id": 2488598,
+   "name": "Karen McDonnell",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "McGrath, D": {
+   "id": 2260275,
+   "name": "Dennis McGrath",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 2.9,
+   "n": 33,
+   "w": 62
+  },
+  "McHale, S": {
+   "id": 840309,
+   "name": "Shawn McHale",
+   "dept": "History",
+   "r": 3.3,
+   "d": 3,
+   "n": 27,
+   "w": 56
+  },
+  "McHugh, P": {
+   "id": 326158,
+   "name": "Patrick McHugh",
+   "dept": "Management",
+   "r": 2.1,
+   "d": 4.4,
+   "n": 174,
+   "w": 19
+  },
+  "McMaster, J": {
+   "id": 3005926,
+   "name": "James McMaster",
+   "dept": "English",
+   "r": 4.3,
+   "d": 2,
+   "n": 6,
+   "w": 83
+  },
+  "McRuer, R": {
+   "id": 131036,
+   "name": "Robert McRuer",
+   "dept": "English",
+   "r": 4.5,
+   "d": 3.2,
+   "n": 31,
+   "w": 93
+  },
+  "Medlej, M": {
+   "id": 2241441,
+   "name": "Maroun Medlej",
+   "dept": "Economics",
+   "r": 3.7,
+   "d": 3,
+   "n": 62,
+   "w": 65
+  },
+  "Meerzaman, D": {
+   "id": 683349,
+   "name": "Daoud Meerzaman",
+   "dept": "Biology",
+   "r": 4.9,
+   "d": 3,
+   "n": 278,
+   "w": 98
+  },
+  "Meisel, J": {
+   "id": 2683629,
+   "name": "Joseph Meisel",
+   "dept": "Chemistry",
+   "r": 2,
+   "d": 5,
+   "n": 3,
+   "w": 33
+  },
+  "Melidosian, A": {
+   "id": 3065451,
+   "name": "Angela Melidosian",
+   "dept": "Environmental Science",
+   "r": 4,
+   "d": 2.2,
+   "n": 25,
+   "w": 73
+  },
+  "Mendenhall, A": {
+   "id": 2539797,
+   "name": "Anya Mendenhall",
+   "dept": "Computer Science",
+   "r": 4.6,
+   "d": 1.7,
+   "n": 11,
+   "w": 100
+  },
+  "Merrill, P": {
+   "id": 3129588,
+   "name": "Patrick Merrill",
+   "dept": "Music",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Metz, R": {
+   "id": 3008126,
+   "name": "Rachel Metz",
+   "dept": "Political Science",
+   "r": 3.4,
+   "d": 3.9,
+   "n": 7,
+   "w": 62
+  },
+  "Milicevic, M": {
+   "id": 2994890,
+   "name": "Maja Milicevic",
+   "dept": "French",
+   "r": 5,
+   "d": 2.2,
+   "n": 6,
+   "w": 100
+  },
+  "Miller, E": {
+   "id": 1554777,
+   "name": "Emily Miller",
+   "dept": "English",
+   "r": 5,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "Milne, M": {
+   "id": 879365,
+   "name": "Melissa Milne",
+   "dept": "Political Science",
+   "r": 3.5,
+   "d": 3.7,
+   "n": 28,
+   "w": 47
+  },
+  "Mingrone, A": {
+   "id": 3067260,
+   "name": "Alessia Mingrone",
+   "dept": "Foreign Languages & Literature",
+   "r": 5,
+   "d": 2.6,
+   "n": 7,
+   "w": 100
+  },
+  "Misati, E": {
+   "id": 2829691,
+   "name": "Everlyne Misati",
+   "dept": "Business",
+   "r": 3.4,
+   "d": 2.9,
+   "n": 8,
+   "w": 67
+  },
+  "Mitchell, D": {
+   "id": 1945623,
+   "name": "David Mitchell",
+   "dept": "English",
+   "r": 4,
+   "d": 3,
+   "n": 21,
+   "w": 79
+  },
+  "Mitchell, M": {
+   "id": 1690475,
+   "name": "Michelle Mitchell",
+   "dept": "Exercise & Sport Science",
+   "r": 2.5,
+   "d": 2.7,
+   "n": 10,
+   "w": 44
+  },
+  "Modarres, R": {
+   "id": 221553,
+   "name": "Reza Modarres",
+   "dept": "Statistics",
+   "r": 2.6,
+   "d": 3.4,
+   "n": 53,
+   "w": 25
+  },
+  "Moersen, L": {
+   "id": 447874,
+   "name": "Leo Moersen",
+   "dept": "Accounting",
+   "r": 4.8,
+   "d": 2.9,
+   "n": 44,
+   "w": 89
+  },
+  "Mohan, S": {
+   "id": 2912763,
+   "name": "Sibin Mohan",
+   "dept": "Computer Science",
+   "r": 2.1,
+   "d": 3.9,
+   "n": 9,
+   "w": 30
+  },
+  "Molock, S": {
+   "id": 891087,
+   "name": "Sherry Molock",
+   "dept": "Psychology",
+   "r": 3.6,
+   "d": 3.8,
+   "n": 51,
+   "w": 52
+  },
+  "Montague, E": {
+   "id": 1444167,
+   "name": "Eugene Montague",
+   "dept": "Music",
+   "r": 3.8,
+   "d": 2.3,
+   "n": 16,
+   "w": 67
+  },
+  "Moon, K": {
+   "id": 2618588,
+   "name": "Keehea Moon",
+   "dept": "Accountancy",
+   "r": 2.8,
+   "d": 4.3,
+   "n": 53,
+   "w": 49
+  },
+  "Moore, M": {
+   "id": 440906,
+   "name": "Michael Moore",
+   "dept": "Economics",
+   "r": 4.6,
+   "d": 3.6,
+   "n": 30,
+   "w": 90
+  },
+  "Moore, P": {
+   "id": 384451,
+   "name": "Philip Moore",
+   "dept": "Psychology",
+   "r": 3.1,
+   "d": 3.3,
+   "n": 53,
+   "w": 72
+  },
+  "Moore, T": {
+   "id": 1818317,
+   "name": "Timothy Moore",
+   "dept": "Economics",
+   "r": 4.1,
+   "d": 2.3,
+   "n": 4,
+   "w": null
+  },
+  "Morgan, K": {
+   "id": 416894,
+   "name": "Kimberly Morgan",
+   "dept": "Political Science",
+   "r": 4.2,
+   "d": 3,
+   "n": 197,
+   "w": 82
+  },
+  "Morris, D": {
+   "id": 364861,
+   "name": "David Morris",
+   "dept": "Biology",
+   "r": 4.1,
+   "d": 3,
+   "n": 46,
+   "w": 100
+  },
+  "Morton, J": {
+   "id": 2982893,
+   "name": "Janiece Morton",
+   "dept": "Business",
+   "r": 4.7,
+   "d": 1.7,
+   "n": 3,
+   "w": 75
+  },
+  "Moses, M": {
+   "id": 24699,
+   "name": "Michael Moses",
+   "dept": "Mathematics",
+   "r": 3,
+   "d": 3.5,
+   "n": 344,
+   "w": 40
+  },
+  "Moskowitz, I": {
+   "id": 1752445,
+   "name": "Illa Moskowitz",
+   "dept": "Physics",
+   "r": 2.7,
+   "d": 4.1,
+   "n": 83,
+   "w": 49
+  },
+  "Mosley, K": {
+   "id": 3092591,
+   "name": "Karen Mosley",
+   "dept": "Human Services",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Muhuri, P": {
+   "id": 2229435,
+   "name": "Pradip Muhuri",
+   "dept": "Statistics",
+   "r": 3.4,
+   "d": 4.3,
+   "n": 11,
+   "w": 45
+  },
+  "Mullen, M": {
+   "id": 491679,
+   "name": "Mark Mullen",
+   "dept": "Writing",
+   "r": 3,
+   "d": 4.3,
+   "n": 136,
+   "w": 41
+  },
+  "Murphy, D": {
+   "id": 1611632,
+   "name": "Dawn Murphy",
+   "dept": "Political Science",
+   "r": 3.6,
+   "d": 3,
+   "n": 4,
+   "w": null
+  },
+  "Murphy, J": {
+   "id": 2514181,
+   "name": "Johnathan Murphy",
+   "dept": "Biology",
+   "r": 2,
+   "d": 2,
+   "n": 1,
+   "w": 0
+  },
+  "Murphy, T": {
+   "id": 331214,
+   "name": "Teresa Murphy",
+   "dept": "American Studies",
+   "r": 3.3,
+   "d": 3.6,
+   "n": 38,
+   "w": 0
+  },
+  "Murray, C": {
+   "id": 1629760,
+   "name": "Carson Murray",
+   "dept": "Anthropology",
+   "r": 4.5,
+   "d": 2.8,
+   "n": 26,
+   "w": 79
+  },
+  "Musumeci, M": {
+   "id": 2891460,
+   "name": "Marybeth Musumeci",
+   "dept": "Public Health",
+   "r": 4.1,
+   "d": 3.2,
+   "n": 20,
+   "w": 67
+  },
+  "Mykyta, L": {
+   "id": 2680927,
+   "name": "Laryssa Mykyta",
+   "dept": "Sociology",
+   "r": 3.2,
+   "d": 3.5,
+   "n": 12,
+   "w": 62
+  },
+  "Mylonas, C": {
+   "id": 1427415,
+   "name": "Charalampos (Harris) Mylonas",
+   "dept": "Political Science",
+   "r": 4.7,
+   "d": 2.1,
+   "n": 41,
+   "w": 90
+  },
+  "Narins, M": {
+   "id": 2894494,
+   "name": "Mitchell Narins",
+   "dept": "Engineering",
+   "r": 1.2,
+   "d": 2.2,
+   "n": 5,
+   "w": 0
+  },
+  "Natif, M": {
+   "id": 1949731,
+   "name": "Mika Natif",
+   "dept": "Art History",
+   "r": 3.6,
+   "d": 3.4,
+   "n": 40,
+   "w": 57
+  },
+  "Nechushtai, E": {
+   "id": 2629632,
+   "name": "Efrat Nechushtai",
+   "dept": "Journalism",
+   "r": 4.3,
+   "d": 1.7,
+   "n": 25,
+   "w": 88
+  },
+  "Neirotti, L": {
+   "id": 1396923,
+   "name": "Lisa Neirotti",
+   "dept": "Sports Management",
+   "r": 1.4,
+   "d": 4.4,
+   "n": 5,
+   "w": 0
+  },
+  "Nelson, K": {
+   "id": 2947256,
+   "name": "Kelsey Nelson",
+   "dept": "Journalism",
+   "r": 2.7,
+   "d": 1.7,
+   "n": 3,
+   "w": 33
+  },
+  "Nicolas, E": {
+   "id": 3013467,
+   "name": "Elyse Nicolas",
+   "dept": "Computer Science",
+   "r": 1.4,
+   "d": 4.4,
+   "n": 7,
+   "w": 14
+  },
+  "Nie, J": {
+   "id": 3149357,
+   "name": "Jing Nie",
+   "dept": "Chinese",
+   "r": 5,
+   "d": 3.5,
+   "n": 6,
+   "w": 100
+  },
+  "Nilsson, M": {
+   "id": 2900146,
+   "name": "Michael Nilsson",
+   "dept": "Journalism",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 4,
+   "w": 75
+  },
+  "Norland, S": {
+   "id": 562601,
+   "name": "Susan Norland",
+   "dept": "German",
+   "r": 3.9,
+   "d": 2.3,
+   "n": 44,
+   "w": 60
+  },
+  "Nunnaley, C": {
+   "id": 5050930,
+   "name": "Connor Nunnaley",
+   "dept": "Accounting",
+   "r": 5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "O'Donnell, M": {
+   "id": 1094411,
+   "name": "Michael O'Donnell",
+   "dept": "Speech & Hearing Sciences",
+   "r": 4.9,
+   "d": 1.9,
+   "n": 38,
+   "w": 96
+  },
+  "O'Halloran, D": {
+   "id": 1803684,
+   "name": "Damien O'Halloran",
+   "dept": "Biology",
+   "r": 4.9,
+   "d": 2.6,
+   "n": 38,
+   "w": 93
+  },
+  "Oakley, C": {
+   "id": 2632444,
+   "name": "Cathryn Oakley",
+   "dept": "Women's Studies",
+   "r": 2.3,
+   "d": 1.7,
+   "n": 3,
+   "w": 67
+  },
+  "Obaidi, A": {
+   "id": 2664745,
+   "name": "Ali Obaidi",
+   "dept": "Information Technology",
+   "r": 3.2,
+   "d": 4.4,
+   "n": 14,
+   "w": 53
+  },
+  "Obler, B": {
+   "id": 1219679,
+   "name": "Bibiana Obler",
+   "dept": "Art History",
+   "r": 3.1,
+   "d": 4.4,
+   "n": 7,
+   "w": 50
+  },
+  "Ogelman, N": {
+   "id": 3161689,
+   "name": "Nedim Ogelman",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 1.5,
+   "n": 2,
+   "w": 100
+  },
+  "Ogunbiyi, B": {
+   "id": 2924108,
+   "name": "Bolatito Ogunbiyi",
+   "dept": "Public Health",
+   "r": 1.2,
+   "d": 4,
+   "n": 6,
+   "w": 0
+  },
+  "Olscamp, K": {
+   "id": 2783887,
+   "name": "Kate Olscamp",
+   "dept": "Public Health",
+   "r": 3.4,
+   "d": 3.4,
+   "n": 5,
+   "w": 60
+  },
+  "Olsen, N": {
+   "id": 1096770,
+   "name": "Nils Olsen",
+   "dept": "Organizational Studies",
+   "r": 4.8,
+   "d": 2.5,
+   "n": 38,
+   "w": 90
+  },
+  "Olson, L": {
+   "id": 493573,
+   "name": "Lawrence Olson",
+   "dept": "Political Science",
+   "r": 4.5,
+   "d": 2.2,
+   "n": 115,
+   "w": 91
+  },
+  "Oraby, E": {
+   "id": 1527553,
+   "name": "Ebtisam Oraby",
+   "dept": "Arabic",
+   "r": 4.7,
+   "d": 2.8,
+   "n": 31,
+   "w": 94
+  },
+  "Ormiston, M": {
+   "id": 2239541,
+   "name": "Margaret Ormiston",
+   "dept": "Business",
+   "r": 4.1,
+   "d": 2.9,
+   "n": 15,
+   "w": 73
+  },
+  "Orsini, K": {
+   "id": 3089670,
+   "name": "Katrina Orsini",
+   "dept": "Environmental Science",
+   "r": 5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Ortega-Santos, C": {
+   "id": 3097664,
+   "name": "Carmen Ortega-Santos",
+   "dept": "Health Science",
+   "r": 3.2,
+   "d": 3.2,
+   "n": 6,
+   "w": 50
+  },
+  "Orttung, R": {
+   "id": 2627069,
+   "name": "Robert Orttung",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 1.7,
+   "n": 3,
+   "w": 100
+  },
+  "Osder, J": {
+   "id": 991987,
+   "name": "Jason Osder",
+   "dept": "Journalism",
+   "r": 3.8,
+   "d": 2.8,
+   "n": 35,
+   "w": 75
+  },
+  "Ovtcharenko, E": {
+   "id": 328535,
+   "name": "Elena Ovtcharenko",
+   "dept": "Russian",
+   "r": 4.7,
+   "d": 2.6,
+   "n": 30,
+   "w": 100
+  },
+  "Ozcanli, S": {
+   "id": 2785549,
+   "name": "Sevket Ozcanli",
+   "dept": "Engineering",
+   "r": 3.3,
+   "d": 2.5,
+   "n": 4,
+   "w": 75
+  },
+  "Pace, S": {
+   "id": 1713555,
+   "name": "Scott Pace",
+   "dept": "International Affairs",
+   "r": 4.5,
+   "d": 3.5,
+   "n": 10,
+   "w": 86
+  },
+  "Page, L": {
+   "id": 776705,
+   "name": "Lisa Page",
+   "dept": "Creative Writing",
+   "r": 4.2,
+   "d": 2,
+   "n": 27,
+   "w": 77
+  },
+  "Paichadze, N": {
+   "id": 2659348,
+   "name": "Nino Paichadze",
+   "dept": "Public Health",
+   "r": 4.7,
+   "d": 2.7,
+   "n": 3,
+   "w": 100
+  },
+  "Pajoohesh-Ganji, A": {
+   "id": 2615016,
+   "name": "Ahdeah Pajoohesh-Ganji",
+   "dept": "Medicine",
+   "r": 5,
+   "d": 3.7,
+   "n": 3,
+   "w": 100
+  },
+  "Pak, M": {
+   "id": 1023231,
+   "name": "Miok Pak",
+   "dept": "Korean",
+   "r": 4.4,
+   "d": 2.3,
+   "n": 24,
+   "w": 100
+  },
+  "Paluskiewicz, J": {
+   "id": 2702567,
+   "name": "James Paluskiewicz",
+   "dept": "Political Science",
+   "r": 3,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Pamphile, V": {
+   "id": 2454795,
+   "name": "vontrese Pamphile",
+   "dept": "Business",
+   "r": 5,
+   "d": 2.6,
+   "n": 9,
+   "w": 100
+  },
+  "Pan, Q": {
+   "id": 1056516,
+   "name": "Qing Pan",
+   "dept": "Statistics",
+   "r": 2.6,
+   "d": 3,
+   "n": 7,
+   "w": null
+  },
+  "Panah, A": {
+   "id": 3097225,
+   "name": "Azar Panah",
+   "dept": "Mechanical Engineering",
+   "r": 4.6,
+   "d": 2.7,
+   "n": 9,
+   "w": 89
+  },
+  "Papish, L": {
+   "id": 2491466,
+   "name": "Laura Papish",
+   "dept": "Philosophy",
+   "r": 4.8,
+   "d": 2.8,
+   "n": 24,
+   "w": 96
+  },
+  "Parker, E": {
+   "id": 1713939,
+   "name": "Eliana Parker",
+   "dept": "Spanish",
+   "r": 4.2,
+   "d": 3.2,
+   "n": 29,
+   "w": 77
+  },
+  "Parsons, D": {
+   "id": 545897,
+   "name": "Donald Parsons",
+   "dept": "Economics",
+   "r": 3.3,
+   "d": 3.5,
+   "n": 45,
+   "w": 73
+  },
+  "Paul, N": {
+   "id": 2534358,
+   "name": "Nina Paul",
+   "dept": "Fine Arts",
+   "r": 5,
+   "d": 1.1,
+   "n": 8,
+   "w": 100
+  },
+  "Payosova, I": {
+   "id": 2099190,
+   "name": "Iryna Payosova",
+   "dept": "Engineering",
+   "r": 2.5,
+   "d": 3,
+   "n": 3,
+   "w": 0
+  },
+  "Pelzman, J": {
+   "id": 381417,
+   "name": "Joseph Pelzman",
+   "dept": "Economics",
+   "r": 2.2,
+   "d": 4,
+   "n": 53,
+   "w": 17
+  },
+  "Pemberton, K": {
+   "id": 477014,
+   "name": "Kelly Pemberton",
+   "dept": "Religion",
+   "r": 2.6,
+   "d": 2.9,
+   "n": 62,
+   "w": 40
+  },
+  "Peng, T": {
+   "id": 3130587,
+   "name": "Tao Peng",
+   "dept": "Chinese",
+   "r": 4.8,
+   "d": 4,
+   "n": 6,
+   "w": 100
+  },
+  "Peng, Y": {
+   "id": 2559500,
+   "name": "Yisheng Peng",
+   "dept": "Psychology",
+   "r": 3.5,
+   "d": 3.6,
+   "n": 10,
+   "w": 60
+  },
+  "Perez-Losada, M": {
+   "id": 2837168,
+   "name": "Marcos Perez-Losada",
+   "dept": "Public Health",
+   "r": 3,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Phalen, P": {
+   "id": 158270,
+   "name": "Patricia Phalen",
+   "dept": "Public Affairs",
+   "r": 3.4,
+   "d": 2.6,
+   "n": 77,
+   "w": 36
+  },
+  "Pham, N": {
+   "id": 591913,
+   "name": "Nam Pham",
+   "dept": "Economics",
+   "r": 3.4,
+   "d": 3.1,
+   "n": 24,
+   "w": 70
+  },
+  "Piatt, B": {
+   "id": 1899295,
+   "name": "Barry Piatt",
+   "dept": "Communication",
+   "r": 3.4,
+   "d": 2.8,
+   "n": 24,
+   "w": 59
+  },
+  "Pierce, B": {
+   "id": 1586217,
+   "name": "Bonnie Pierce",
+   "dept": "Business",
+   "r": 4.7,
+   "d": 2.6,
+   "n": 7,
+   "w": 86
+  },
+  "Pincus, L": {
+   "id": 3038010,
+   "name": "Lauren Pincus",
+   "dept": "Chemistry",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Pitner, B": {
+   "id": 2685848,
+   "name": "Barrett Pitner",
+   "dept": "Journalism",
+   "r": 4.3,
+   "d": 2.3,
+   "n": 8,
+   "w": 100
+  },
+  "Pitzer, T": {
+   "id": 2981938,
+   "name": "Tierney Pitzer",
+   "dept": "Information Technology",
+   "r": 5,
+   "d": 2,
+   "n": 8,
+   "w": 100
+  },
+  "Pless, R": {
+   "id": 2530443,
+   "name": "Robert Pless",
+   "dept": "Computer Science",
+   "r": 3.8,
+   "d": 2.7,
+   "n": 13,
+   "w": 69
+  },
+  "Pollack, R": {
+   "id": 801867,
+   "name": "Rachel Pollack",
+   "dept": "Art History",
+   "r": 4.7,
+   "d": 2.5,
+   "n": 108,
+   "w": 94
+  },
+  "Porter, E": {
+   "id": 2211403,
+   "name": "Ethan Porter",
+   "dept": "Political Science",
+   "r": 3.5,
+   "d": 3.3,
+   "n": 8,
+   "w": 78
+  },
+  "Pourmand, A": {
+   "id": 3044027,
+   "name": "Ali Pourmand",
+   "dept": "Health Science",
+   "r": 2.5,
+   "d": 3.4,
+   "n": 48,
+   "w": 38
+  },
+  "Prakash, P": {
+   "id": 3149587,
+   "name": "Punit Prakash",
+   "dept": "Engineering",
+   "r": 4,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Presser, P": {
+   "id": 114521,
+   "name": "Pamela Presser",
+   "dept": "Writing",
+   "r": 3.8,
+   "d": 1.4,
+   "n": 59,
+   "w": 80
+  },
+  "Price, L": {
+   "id": 2277446,
+   "name": "Lance Price",
+   "dept": "Public Health",
+   "r": 5,
+   "d": 1.5,
+   "n": 2,
+   "w": 100
+  },
+  "Przytycki, J": {
+   "id": 748922,
+   "name": "Józef Przytycki",
+   "dept": "Mathematics",
+   "r": 3.5,
+   "d": 1.9,
+   "n": 49,
+   "w": 65
+  },
+  "Psek, W": {
+   "id": 3012145,
+   "name": "Wayne Psek",
+   "dept": "Health Science",
+   "r": 1,
+   "d": 3.8,
+   "n": 5,
+   "w": 0
+  },
+  "Puck, L": {
+   "id": 2845442,
+   "name": "Logan Puck",
+   "dept": "Political Science",
+   "r": 4.5,
+   "d": 2.8,
+   "n": 21,
+   "w": 90
+  },
+  "Pyron, R": {
+   "id": 1599271,
+   "name": "R. Alexander Pyron",
+   "dept": "Biology",
+   "r": 4.8,
+   "d": 2,
+   "n": 6,
+   "w": 100
+  },
+  "Qiu, X": {
+   "id": 1515883,
+   "name": "Xiangyun Qiu",
+   "dept": "Physics",
+   "r": 3.8,
+   "d": 3.1,
+   "n": 17,
+   "w": 67
+  },
+  "Qu, X": {
+   "id": 3016448,
+   "name": "Xiaodong Qu",
+   "dept": "Computer Science",
+   "r": 3.4,
+   "d": 2.4,
+   "n": 14,
+   "w": 60
+  },
+  "Quave, K": {
+   "id": 2436998,
+   "name": "Kylie Quave",
+   "dept": "Anthropology",
+   "r": 5,
+   "d": 2.1,
+   "n": 51,
+   "w": 98
+  },
+  "Quinlan, S": {
+   "id": 2404895,
+   "name": "Scott Quinlan",
+   "dept": "Statistics",
+   "r": 5,
+   "d": 2.4,
+   "n": 10,
+   "w": 100
+  },
+  "Rady, D": {
+   "id": 2316393,
+   "name": "Dina Rady",
+   "dept": "Economics",
+   "r": 4.7,
+   "d": 2.2,
+   "n": 96,
+   "w": 93
+  },
+  "Rafanelli, L": {
+   "id": 2746757,
+   "name": "Lucia Rafanelli",
+   "dept": "Political Science",
+   "r": 3.8,
+   "d": 2.2,
+   "n": 6,
+   "w": 71
+  },
+  "Ragle, L": {
+   "id": 2787195,
+   "name": "Lauren Ragle",
+   "dept": "Chemistry",
+   "r": 4,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Rahimkhani, K": {
+   "id": 2894281,
+   "name": "Kourosh Rahimkhani",
+   "dept": "Political Science",
+   "r": 4.1,
+   "d": 3.2,
+   "n": 17,
+   "w": 83
+  },
+  "Rain, D": {
+   "id": 527967,
+   "name": "David Rain",
+   "dept": "Geography",
+   "r": 4.4,
+   "d": 2.5,
+   "n": 62,
+   "w": 93
+  },
+  "Rajam, A": {
+   "id": 3092779,
+   "name": "Arun Rajam",
+   "dept": "Physics",
+   "r": 2.9,
+   "d": 3.4,
+   "n": 14,
+   "w": 47
+  },
+  "Rajput, S": {
+   "id": 3065377,
+   "name": "Sudha Rajput",
+   "dept": "International Studies",
+   "r": 1,
+   "d": 4,
+   "n": 2,
+   "w": 0
+  },
+  "Ralkowski, M": {
+   "id": 1735147,
+   "name": "Mark Ralkowski",
+   "dept": "Honors",
+   "r": 4.8,
+   "d": 3,
+   "n": 45,
+   "w": 91
+  },
+  "Rappoport, P": {
+   "id": 1276747,
+   "name": "Philippa Rappoport",
+   "dept": "Russian",
+   "r": 3.4,
+   "d": 3,
+   "n": 7,
+   "w": 0
+  },
+  "Razunguzwa, T": {
+   "id": 2587533,
+   "name": "Tabitha Razunguzwa",
+   "dept": "Chemistry",
+   "r": 3.3,
+   "d": 3.7,
+   "n": 73,
+   "w": 65
+  },
+  "Realuyo, C": {
+   "id": 2694242,
+   "name": "Celina Realuyo",
+   "dept": "International Affairs",
+   "r": 4.7,
+   "d": 3,
+   "n": 3,
+   "w": 100
+  },
+  "Redmon, S": {
+   "id": 2949419,
+   "name": "Stephen Redmon",
+   "dept": "Public Health",
+   "r": 1,
+   "d": 3,
+   "n": 1,
+   "w": 0
+  },
+  "Reeves, M": {
+   "id": 402744,
+   "name": "Mark Reeves",
+   "dept": "Physics",
+   "r": 2.3,
+   "d": 3.9,
+   "n": 50,
+   "w": 25
+  },
+  "Reeves, S": {
+   "id": 2032584,
+   "name": "Silke Reeves",
+   "dept": "German",
+   "r": 5,
+   "d": 2.3,
+   "n": 9,
+   "w": 100
+  },
+  "Refaei, M": {
+   "id": 1561209,
+   "name": "Mohammed Refaei",
+   "dept": "Computer Science",
+   "r": 3.3,
+   "d": 3.3,
+   "n": 6,
+   "w": 67
+  },
+  "Regan, T": {
+   "id": 2842102,
+   "name": "Tanner Regan",
+   "dept": "Economics",
+   "r": 3.6,
+   "d": 3.9,
+   "n": 8,
+   "w": 75
+  },
+  "Rehman, S": {
+   "id": 508221,
+   "name": "Scheherezade Rehman",
+   "dept": "Business",
+   "r": 3.2,
+   "d": 3.7,
+   "n": 88,
+   "w": 45
+  },
+  "Reich, W": {
+   "id": 2957151,
+   "name": "Walter Reich",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2.1,
+   "n": 8,
+   "w": 100
+  },
+  "Rellihan, H": {
+   "id": 2918634,
+   "name": "Heather Rellihan",
+   "dept": "Women's Studies",
+   "r": 5,
+   "d": 2.2,
+   "n": 5,
+   "w": 100
+  },
+  "Ren, X": {
+   "id": 1154715,
+   "name": "Xiaofeng Ren",
+   "dept": "Mathematics",
+   "r": 1.9,
+   "d": 4.2,
+   "n": 59,
+   "w": 22
+  },
+  "Reuther, P": {
+   "id": 2900466,
+   "name": "Paul Reuther",
+   "dept": "Art History",
+   "r": 3.6,
+   "d": 2.9,
+   "n": 14,
+   "w": 57
+  },
+  "Riegelman, R": {
+   "id": 1680948,
+   "name": "Richard Riegelman",
+   "dept": "Public Health",
+   "r": 4.3,
+   "d": 2.1,
+   "n": 23,
+   "w": 89
+  },
+  "Ritz, M": {
+   "id": 3061420,
+   "name": "megan ritz",
+   "dept": "Philosophy",
+   "r": 3.1,
+   "d": 2,
+   "n": 8,
+   "w": 44
+  },
+  "Ritzenhein, D": {
+   "id": 3024306,
+   "name": "Donald Ritzenhein",
+   "dept": "Communication",
+   "r": 4.7,
+   "d": 1.6,
+   "n": 18,
+   "w": 95
+  },
+  "Rivera, J": {
+   "id": 1385875,
+   "name": "Jorge Rivera",
+   "dept": "Management",
+   "r": 4.2,
+   "d": 3.3,
+   "n": 72,
+   "w": 85
+  },
+  "Roberts, D": {
+   "id": 994627,
+   "name": "Dave Roberts",
+   "dept": "Computer Science",
+   "r": 3.4,
+   "d": 2.8,
+   "n": 11,
+   "w": 67
+  },
+  "Roberts, S": {
+   "id": 438244,
+   "name": "Steven Roberts",
+   "dept": "Public Affairs",
+   "r": 3.2,
+   "d": 4,
+   "n": 33,
+   "w": 71
+  },
+  "Roberts, W": {
+   "id": 635412,
+   "name": "William Roberts",
+   "dept": "Engineering",
+   "r": 4,
+   "d": 3.5,
+   "n": 2,
+   "w": null
+  },
+  "Rodrigo Flores, R": {
+   "id": 2903338,
+   "name": "Rodimiro Rodrigo Flores",
+   "dept": "Business",
+   "r": 3.9,
+   "d": 3.2,
+   "n": 27,
+   "w": 79
+  },
+  "Rodriguez, J": {
+   "id": 2107677,
+   "name": "Jonathan Rodriguez",
+   "dept": "Medicine",
+   "r": 4.3,
+   "d": 3,
+   "n": 9,
+   "w": 100
+  },
+  "Rollberg, P": {
+   "id": 425267,
+   "name": "Peter Rollberg",
+   "dept": "Russian",
+   "r": 4.8,
+   "d": 2.1,
+   "n": 37,
+   "w": 100
+  },
+  "Rollston, C": {
+   "id": 2029965,
+   "name": "Christopher Rollston",
+   "dept": "Classics",
+   "r": 4.9,
+   "d": 3.1,
+   "n": 45,
+   "w": 93
+  },
+  "Roosevelt, S": {
+   "id": 1842657,
+   "name": "Sharon Roosevelt",
+   "dept": "Mathematics",
+   "r": 3.5,
+   "d": 3.6,
+   "n": 110,
+   "w": 65
+  },
+  "Rosenblau, G": {
+   "id": 2430259,
+   "name": "Gabriella Rosenblau",
+   "dept": "Psychology",
+   "r": 2.6,
+   "d": 4.1,
+   "n": 17,
+   "w": 39
+  },
+  "Rossetti, M": {
+   "id": 2078621,
+   "name": "Michael Rossetti",
+   "dept": "Information Technology",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 25,
+   "w": 88
+  },
+  "Rotramel, S": {
+   "id": 2437825,
+   "name": "Seth Rotramel",
+   "dept": "History",
+   "r": 4.9,
+   "d": 2.8,
+   "n": 46,
+   "w": 98
+  },
+  "Rozenbaum, O": {
+   "id": 1943590,
+   "name": "Oded Rozenbaum",
+   "dept": "Accounting",
+   "r": 4.7,
+   "d": 3.3,
+   "n": 41,
+   "w": 94
+  },
+  "Rubin, J": {
+   "id": 1982910,
+   "name": "Jake Rubin",
+   "dept": "Political Science",
+   "r": 2.3,
+   "d": 3,
+   "n": 2,
+   "w": 0
+  },
+  "Ruiz, M": {
+   "id": 2000606,
+   "name": "Monica Ruiz",
+   "dept": "Public Health",
+   "r": 4,
+   "d": 3.7,
+   "n": 22,
+   "w": 68
+  },
+  "Russ, E": {
+   "id": 2688988,
+   "name": "Ebony Russ",
+   "dept": "Sociology",
+   "r": 3.8,
+   "d": 1.8,
+   "n": 24,
+   "w": 68
+  },
+  "Russo, T": {
+   "id": 2952881,
+   "name": "Thomas Russo",
+   "dept": "International Studies",
+   "r": 5,
+   "d": 3.2,
+   "n": 10,
+   "w": 100
+  },
+  "Rychkova, I": {
+   "id": 3153304,
+   "name": "Iuliia Rychkova Rychkova",
+   "dept": "Russian",
+   "r": 5,
+   "d": 2.2,
+   "n": 5,
+   "w": 100
+  },
+  "Ryder, P": {
+   "id": 196776,
+   "name": "Phyllis Ryder",
+   "dept": "Writing",
+   "r": 3.8,
+   "d": 3.7,
+   "n": 62,
+   "w": 79
+  },
+  "Sadek, F": {
+   "id": 2701410,
+   "name": "Fahim Sadek",
+   "dept": "Civil & Environ Engineering",
+   "r": 5,
+   "d": 4,
+   "n": 1,
+   "w": 100
+  },
+  "Sadtchenko, V": {
+   "id": 524449,
+   "name": "Vladislav Sadtchenko",
+   "dept": "Chemistry",
+   "r": 2.5,
+   "d": 3.3,
+   "n": 62,
+   "w": 12
+  },
+  "Saidel, E": {
+   "id": 8020,
+   "name": "Eric Saidel",
+   "dept": "Philosophy",
+   "r": 3.7,
+   "d": 4,
+   "n": 116,
+   "w": 80
+  },
+  "Sakhi, N": {
+   "id": 2905303,
+   "name": "Nilofar Sakhi",
+   "dept": "International Affairs",
+   "r": 3.4,
+   "d": 2.6,
+   "n": 14,
+   "w": 64
+  },
+  "Samaniego, R": {
+   "id": 193628,
+   "name": "Roberto Samaniego",
+   "dept": "Economics",
+   "r": 3.2,
+   "d": 3,
+   "n": 200,
+   "w": 58
+  },
+  "Santhappan, R": {
+   "id": 3040101,
+   "name": "Rema Santhappan",
+   "dept": "Biology",
+   "r": 1.3,
+   "d": 3.7,
+   "n": 3,
+   "w": 0
+  },
+  "Santos, J": {
+   "id": 1806271,
+   "name": "Joost Santos",
+   "dept": "Engineering",
+   "r": 4.4,
+   "d": 2.5,
+   "n": 6,
+   "w": 100
+  },
+  "Santucci, J": {
+   "id": 3064059,
+   "name": "Jon/Jack Santucci",
+   "dept": "Political Science",
+   "r": 4.2,
+   "d": 2.7,
+   "n": 9,
+   "w": 78
+  },
+  "Sauer, B": {
+   "id": 2972299,
+   "name": "Beverly Sauer",
+   "dept": "English",
+   "r": 2.4,
+   "d": 3.6,
+   "n": 14,
+   "w": 27
+  },
+  "Savickas, R": {
+   "id": 242149,
+   "name": "Robert Savickas",
+   "dept": "Business",
+   "r": 4.3,
+   "d": 2.9,
+   "n": 25,
+   "w": 80
+  },
+  "Saw, J": {
+   "id": 2478698,
+   "name": "Jimmy Saw",
+   "dept": "Biology",
+   "r": 3.3,
+   "d": 2.2,
+   "n": 11,
+   "w": 64
+  },
+  "Schell, D": {
+   "id": 8529,
+   "name": "Dennis Schell",
+   "dept": "Psychology",
+   "r": 4.5,
+   "d": 3,
+   "n": 177,
+   "w": 91
+  },
+  "Schell, H": {
+   "id": 374875,
+   "name": "Heather Schell",
+   "dept": "Writing",
+   "r": 2.6,
+   "d": 3.5,
+   "n": 84,
+   "w": 27
+  },
+  "Schirle, G": {
+   "id": 3128149,
+   "name": "Gracie Schirle",
+   "dept": "Psychology",
+   "r": 5,
+   "d": 3.3,
+   "n": 3,
+   "w": 100
+  },
+  "Schmidt, A": {
+   "id": 2619061,
+   "name": "Axel Schmidt",
+   "dept": "Physics",
+   "r": 4.8,
+   "d": 3.8,
+   "n": 6,
+   "w": 100
+  },
+  "Schmitz, M": {
+   "id": 2600013,
+   "name": "Michael Schmitz",
+   "dept": "Music",
+   "r": 4.8,
+   "d": 1.3,
+   "n": 9,
+   "w": 100
+  },
+  "Schofield, M": {
+   "id": 2374137,
+   "name": "Mark Schofield",
+   "dept": "Chemistry",
+   "r": 3,
+   "d": 4,
+   "n": 10,
+   "w": 40
+  },
+  "Schultheiss, K": {
+   "id": 1356837,
+   "name": "Katrin Schultheiss",
+   "dept": "History",
+   "r": 3.5,
+   "d": 3.2,
+   "n": 16,
+   "w": 55
+  },
+  "Schwartz, D": {
+   "id": 1077467,
+   "name": "Daniel Schwartz",
+   "dept": "History",
+   "r": 2.9,
+   "d": 3.7,
+   "n": 33,
+   "w": 21
+  },
+  "Scott, K": {
+   "id": 1901477,
+   "name": "Kristin Scott",
+   "dept": "Communication",
+   "r": 2.5,
+   "d": 3,
+   "n": 1,
+   "w": null
+  },
+  "Scott, R": {
+   "id": 886375,
+   "name": "Richard Scott",
+   "dept": "Sociology",
+   "r": 2.8,
+   "d": 2.3,
+   "n": 4,
+   "w": null
+  },
+  "Scully, T": {
+   "id": 598885,
+   "name": "Tara Scully",
+   "dept": "Biology",
+   "r": 3.9,
+   "d": 2.7,
+   "n": 113,
+   "w": 71
+  },
+  "Seek, C": {
+   "id": 3145146,
+   "name": "Chris Seek",
+   "dept": "Marketing",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Semaan, E": {
+   "id": 503817,
+   "name": "Elias Semaan",
+   "dept": "Finance",
+   "r": 4.8,
+   "d": 3.6,
+   "n": 14,
+   "w": 100
+  },
+  "Shaban, H": {
+   "id": 1963287,
+   "name": "Hanney Shaban",
+   "dept": "Computer Science",
+   "r": 2.6,
+   "d": 2.3,
+   "n": 27,
+   "w": 36
+  },
+  "Sham, J": {
+   "id": 1899663,
+   "name": "James Sham",
+   "dept": "Fine Arts",
+   "r": 3.6,
+   "d": 2.2,
+   "n": 5,
+   "w": 50
+  },
+  "Shambaugh, D": {
+   "id": 409511,
+   "name": "David Shambaugh",
+   "dept": "Political Science",
+   "r": 3.2,
+   "d": 3.5,
+   "n": 46,
+   "w": 29
+  },
+  "Shambaugh, J": {
+   "id": 1818533,
+   "name": "Jay Shambaugh",
+   "dept": "Economics",
+   "r": 4.1,
+   "d": 3.8,
+   "n": 24,
+   "w": 76
+  },
+  "Shaya, P": {
+   "id": 3155379,
+   "name": "Paul Shaya",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Shea, J": {
+   "id": 1908990,
+   "name": "Jonathan Shea",
+   "dept": "History",
+   "r": 4.9,
+   "d": 3.1,
+   "n": 14,
+   "w": 89
+  },
+  "Shell, C": {
+   "id": 3093221,
+   "name": "Christopher Shell",
+   "dept": "History",
+   "r": 5,
+   "d": 2,
+   "n": 3,
+   "w": 100
+  },
+  "Shenk, T": {
+   "id": 2731689,
+   "name": "Timothy Shenk",
+   "dept": "History",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 24,
+   "w": 88
+  },
+  "Sherwood, C": {
+   "id": 896132,
+   "name": "Chester Sherwood",
+   "dept": "Anthropology",
+   "r": 4.3,
+   "d": 2.6,
+   "n": 56,
+   "w": 91
+  },
+  "Shiklomanov, N": {
+   "id": 1381961,
+   "name": "Nikolay Shiklomanov",
+   "dept": "Geography",
+   "r": 3.1,
+   "d": 3.1,
+   "n": 65,
+   "w": 43
+  },
+  "Shin, Y": {
+   "id": 3013666,
+   "name": "Youngju Shin",
+   "dept": "Communication",
+   "r": 2.2,
+   "d": 3.1,
+   "n": 9,
+   "w": 30
+  },
+  "Shine, J": {
+   "id": 2842870,
+   "name": "James Shine",
+   "dept": "Public Health",
+   "r": 4.6,
+   "d": 1.9,
+   "n": 8,
+   "w": 100
+  },
+  "Shirck, S": {
+   "id": 5159788,
+   "name": "Sarah Shirck",
+   "dept": "Organizational Studies",
+   "r": 5,
+   "d": 1.8,
+   "n": 8,
+   "w": 89
+  },
+  "Shittu, E": {
+   "id": 2811538,
+   "name": "Ekundayo Shittu",
+   "dept": "Business",
+   "r": 2.5,
+   "d": 4,
+   "n": 2,
+   "w": 50
+  },
+  "Shomstein, S": {
+   "id": 1432884,
+   "name": "Sarah Shomstein",
+   "dept": "Psychology",
+   "r": 4.7,
+   "d": 3.7,
+   "n": 48,
+   "w": 100
+  },
+  "Shuai, D": {
+   "id": 2586100,
+   "name": "Danmeng Shuai",
+   "dept": "Civil & Environ Engineering",
+   "r": 3.5,
+   "d": 3,
+   "n": 4,
+   "w": 100
+  },
+  "Shull, M": {
+   "id": 1323003,
+   "name": "Michael Shull",
+   "dept": "Film",
+   "r": 3.2,
+   "d": 2.2,
+   "n": 40,
+   "w": 55
+  },
+  "Siczek, M": {
+   "id": 527956,
+   "name": "Megan Siczek",
+   "dept": "English",
+   "r": 4,
+   "d": 3.5,
+   "n": 25,
+   "w": 50
+  },
+  "Siegfriedt, K": {
+   "id": 3003903,
+   "name": "Klyde Siegfriedt",
+   "dept": "Communication",
+   "r": 2.9,
+   "d": 3.4,
+   "n": 20,
+   "w": 42
+  },
+  "Siers, R": {
+   "id": 2877245,
+   "name": "Rhea Siers",
+   "dept": "International Affairs",
+   "r": 3,
+   "d": 3,
+   "n": 1,
+   "w": 0
+  },
+  "Silva, P": {
+   "id": 961069,
+   "name": "Pedro Silva",
+   "dept": "Engineering",
+   "r": 4,
+   "d": 3.3,
+   "n": 12,
+   "w": 71
+  },
+  "Silver, H": {
+   "id": 2680957,
+   "name": "Hilary Silver",
+   "dept": "Sociology",
+   "r": 1.4,
+   "d": 3.2,
+   "n": 5,
+   "w": 0
+  },
+  "Silverman, D": {
+   "id": 309346,
+   "name": "David Silverman",
+   "dept": "History",
+   "r": 4.5,
+   "d": 3.4,
+   "n": 101,
+   "w": 75
+  },
+  "Simha, R": {
+   "id": 8258,
+   "name": "Rahul Simha",
+   "dept": "Computer Science",
+   "r": 3.4,
+   "d": 3.9,
+   "n": 27,
+   "w": 50
+  },
+  "Sinatora, F": {
+   "id": 2178760,
+   "name": "Francesco Sinatora",
+   "dept": "Arabic",
+   "r": 5,
+   "d": 3.4,
+   "n": 25,
+   "w": 100
+  },
+  "Sinclair, T": {
+   "id": 756897,
+   "name": "Tara Sinclair",
+   "dept": "Economics",
+   "r": 4.3,
+   "d": 3.5,
+   "n": 36,
+   "w": 93
+  },
+  "Sine, J": {
+   "id": 2838178,
+   "name": "Jack Sine",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2.8,
+   "n": 6,
+   "w": 100
+  },
+  "Sklar, S": {
+   "id": 1512680,
+   "name": "Scott Sklar",
+   "dept": "Geography",
+   "r": 3.7,
+   "d": 2.2,
+   "n": 9,
+   "w": 50
+  },
+  "Sleet, C": {
+   "id": 3129994,
+   "name": "christopher Sleet",
+   "dept": "Economics",
+   "r": 3,
+   "d": 3.5,
+   "n": 12,
+   "w": 46
+  },
+  "Smith, C": {
+   "id": 942406,
+   "name": "Caroline Smith",
+   "dept": "Writing",
+   "r": 4.6,
+   "d": 3.4,
+   "n": 91,
+   "w": 95
+  },
+  "Smith, J": {
+   "id": 2972359,
+   "name": "Jasmine Smith",
+   "dept": "Political Science",
+   "r": 4.8,
+   "d": 2.2,
+   "n": 17,
+   "w": 100
+  },
+  "Smith, K": {
+   "id": 163910,
+   "name": "Keith Smith",
+   "dept": "Accounting",
+   "r": 2.5,
+   "d": 3.8,
+   "n": 45,
+   "w": 0
+  },
+  "Smith, R": {
+   "id": 1137573,
+   "name": "Reed Smith",
+   "dept": "Medicine",
+   "r": 4.8,
+   "d": 3.3,
+   "n": 3,
+   "w": null
+  },
+  "Smith, S": {
+   "id": 914749,
+   "name": "Stephen Smith",
+   "dept": "Economics",
+   "r": 3.3,
+   "d": 3.7,
+   "n": 17,
+   "w": 25
+  },
+  "Snyder, M": {
+   "id": 1739174,
+   "name": "Murray Snyder",
+   "dept": "Mech. & Aerospace Engineering",
+   "r": 3.6,
+   "d": 3.4,
+   "n": 21,
+   "w": 73
+  },
+  "Sohn, M": {
+   "id": 476306,
+   "name": "Myeong-Ho Sohn",
+   "dept": "Psychology",
+   "r": 2.7,
+   "d": 3.5,
+   "n": 67,
+   "w": 42
+  },
+  "Soldner, J": {
+   "id": 990231,
+   "name": "John Soldner",
+   "dept": "Engineering",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 2,
+   "w": null
+  },
+  "Sonbas, E": {
+   "id": 2973978,
+   "name": "Eda Sonbas",
+   "dept": "Physics",
+   "r": 1.3,
+   "d": 4.5,
+   "n": 15,
+   "w": 7
+  },
+  "Sonzogni, D": {
+   "id": 2658009,
+   "name": "Davide Sonzogni",
+   "dept": "Finance",
+   "r": 4.5,
+   "d": 3,
+   "n": 2,
+   "w": 100
+  },
+  "Soyer, R": {
+   "id": 2176166,
+   "name": "Refik Soyer",
+   "dept": "Computer Science",
+   "r": 1.7,
+   "d": 4.3,
+   "n": 6,
+   "w": 14
+  },
+  "Speck, E": {
+   "id": 1397447,
+   "name": "Erin Speck",
+   "dept": "Interior Design",
+   "r": 5,
+   "d": 2.3,
+   "n": 12,
+   "w": 100
+  },
+  "Spencer, M": {
+   "id": 2671449,
+   "name": "Marc Spencer",
+   "dept": "Medicine",
+   "r": 5,
+   "d": 2.7,
+   "n": 10,
+   "w": 100
+  },
+  "Squire, D": {
+   "id": 2562820,
+   "name": "Daniel Squire",
+   "dept": "Geography",
+   "r": 3.3,
+   "d": 2.7,
+   "n": 3,
+   "w": 25
+  },
+  "Stamps, B": {
+   "id": 2457831,
+   "name": "Brian Stamps",
+   "dept": "Exercise & Sport Science",
+   "r": 4.9,
+   "d": 2.6,
+   "n": 16,
+   "w": 100
+  },
+  "Stebbins, H": {
+   "id": 2578764,
+   "name": "Heather Stebbins",
+   "dept": "Music",
+   "r": 5,
+   "d": 2.1,
+   "n": 16,
+   "w": 100
+  },
+  "Steele, J": {
+   "id": 83648,
+   "name": "Janet Steele",
+   "dept": "Public Affairs",
+   "r": 4.1,
+   "d": 2.5,
+   "n": 42,
+   "w": 62
+  },
+  "Stein, M": {
+   "id": 650820,
+   "name": "Mary Beth Stein",
+   "dept": "German",
+   "r": 4.5,
+   "d": 2.9,
+   "n": 43,
+   "w": 83
+  },
+  "Stine, V": {
+   "id": 820184,
+   "name": "Vincent Stine",
+   "dept": "Political Science",
+   "r": 4.3,
+   "d": 2.6,
+   "n": 64,
+   "w": 78
+  },
+  "Stock, M": {
+   "id": 1192474,
+   "name": "Michelle Stock",
+   "dept": "Psychology",
+   "r": 4.7,
+   "d": 2.1,
+   "n": 59,
+   "w": 93
+  },
+  "Stoddard, J": {
+   "id": 2658884,
+   "name": "Jeffrey Stoddard",
+   "dept": "Finance",
+   "r": 4.1,
+   "d": 2.8,
+   "n": 10,
+   "w": 91
+  },
+  "Stokes, A": {
+   "id": 1362320,
+   "name": "Allyson Stokes",
+   "dept": "Theatre & Dance",
+   "r": 4.2,
+   "d": 2.7,
+   "n": 7,
+   "w": 83
+  },
+  "Stoltz, K": {
+   "id": 2470742,
+   "name": "Karl Stoltz",
+   "dept": "Public Affairs",
+   "r": 2.5,
+   "d": 3.5,
+   "n": 2,
+   "w": 50
+  },
+  "Strader, E": {
+   "id": 2313681,
+   "name": "Eiko Strader",
+   "dept": "Women's Studies",
+   "r": 5,
+   "d": 2,
+   "n": 2,
+   "w": 100
+  },
+  "Strickland, N": {
+   "id": 2976573,
+   "name": "Nakiella Strickland",
+   "dept": "Counseling",
+   "r": 4,
+   "d": 1,
+   "n": 3,
+   "w": 67
+  },
+  "Stromsem, W": {
+   "id": 1214495,
+   "name": "William Stromsem",
+   "dept": "Accounting",
+   "r": 4.2,
+   "d": 2.5,
+   "n": 19,
+   "w": 83
+  },
+  "Subiaul, F": {
+   "id": 1066370,
+   "name": "Francys Subiaul",
+   "dept": "Speech & Hearing Sciences",
+   "r": 3.4,
+   "d": 3.7,
+   "n": 65,
+   "w": 60
+  },
+  "Suh, J": {
+   "id": 2696172,
+   "name": "Jungho Suh",
+   "dept": "Tourism Studies",
+   "r": 4,
+   "d": 1.9,
+   "n": 15,
+   "w": 80
+  },
+  "Sul, E": {
+   "id": 2447669,
+   "name": "Ed Sul",
+   "dept": "Accounting",
+   "r": 4.6,
+   "d": 3.3,
+   "n": 22,
+   "w": 91
+  },
+  "Sullivan, J": {
+   "id": 3165630,
+   "name": "Joseph Sullivan",
+   "dept": "Political Science",
+   "r": 4.7,
+   "d": 2.3,
+   "n": 3,
+   "w": 100
+  },
+  "Suranovic, S": {
+   "id": 304030,
+   "name": "Steve Suranovic",
+   "dept": "Economics",
+   "r": 3.7,
+   "d": 3.5,
+   "n": 248,
+   "w": 64
+  },
+  "Sutter, R": {
+   "id": 1967191,
+   "name": "Robert Sutter",
+   "dept": "International Affairs",
+   "r": 3.8,
+   "d": 3.5,
+   "n": 32,
+   "w": 65
+  },
+  "Sutton, Y": {
+   "id": 3059164,
+   "name": "Yasaman Sutton",
+   "dept": "International Affairs",
+   "r": 5,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "Swanson, H": {
+   "id": 3136529,
+   "name": "Holly Swanson",
+   "dept": "Biology",
+   "r": 4.8,
+   "d": 3.4,
+   "n": 10,
+   "w": 100
+  },
+  "Szakonyi, D": {
+   "id": 2190611,
+   "name": "David Szakonyi",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 3.2,
+   "n": 25,
+   "w": 100
+  },
+  "Tadesse, M": {
+   "id": 2940083,
+   "name": "Michael Tadesse",
+   "dept": "Marketing",
+   "r": 4.2,
+   "d": 2.2,
+   "n": 10,
+   "w": 89
+  },
+  "Taher, N": {
+   "id": 1160760,
+   "name": "Nashwa Taher",
+   "dept": "Arabic",
+   "r": 4.9,
+   "d": 3.1,
+   "n": 40,
+   "w": 100
+  },
+  "Tanen, J": {
+   "id": 3116645,
+   "name": "Jordan Tanen",
+   "dept": "Chemistry",
+   "r": 1.9,
+   "d": 4.1,
+   "n": 35,
+   "w": 31
+  },
+  "Tannenbaum, B": {
+   "id": 3331923,
+   "name": "Benn Tannenbaum",
+   "dept": "International Affairs",
+   "r": 1,
+   "d": 4,
+   "n": 1,
+   "w": 0
+  },
+  "Tarimcilar, M": {
+   "id": 2501461,
+   "name": "Murat Tarimcilar",
+   "dept": "Statistics",
+   "r": 4,
+   "d": 3,
+   "n": 6,
+   "w": 67
+  },
+  "Tarpley, R": {
+   "id": 61131,
+   "name": "Robin Tarpley",
+   "dept": "Accounting",
+   "r": 2.2,
+   "d": 4,
+   "n": 62,
+   "w": 24
+  },
+  "Taylor, J": {
+   "id": 2423987,
+   "name": "James Taylor",
+   "dept": "Computer Science",
+   "r": 4.2,
+   "d": 2.9,
+   "n": 59,
+   "w": 83
+  },
+  "Taylor, L": {
+   "id": 5130025,
+   "name": "Lauren Taylor",
+   "dept": "Sociology",
+   "r": 4.3,
+   "d": 1.7,
+   "n": 3,
+   "w": 100
+  },
+  "Taylor, V": {
+   "id": 2676100,
+   "name": "Victor Taylor",
+   "dept": "Medicine",
+   "r": 4.6,
+   "d": 3.5,
+   "n": 8,
+   "w": 88
+  },
+  "Teitelbaum, E": {
+   "id": 859607,
+   "name": "Emmanuel Teitelbaum",
+   "dept": "Political Science",
+   "r": 4.6,
+   "d": 2.6,
+   "n": 33,
+   "w": 91
+  },
+  "Thompson, C": {
+   "id": 2156139,
+   "name": "Cheryl Thompson",
+   "dept": "Journalism",
+   "r": 3.4,
+   "d": 4.2,
+   "n": 9,
+   "w": 50
+  },
+  "Throup, D": {
+   "id": 547135,
+   "name": "David Throup",
+   "dept": "International Politics",
+   "r": 3.3,
+   "d": 2.6,
+   "n": 61,
+   "w": 69
+  },
+  "Thulin, L": {
+   "id": 3116387,
+   "name": "Lesley Thulin",
+   "dept": "English",
+   "r": 4.5,
+   "d": 2.1,
+   "n": 14,
+   "w": 67
+  },
+  "Tien, P": {
+   "id": 2344891,
+   "name": "Pao-lin Tien",
+   "dept": "Economics",
+   "r": 2.6,
+   "d": 4.2,
+   "n": 136,
+   "w": 37
+  },
+  "Tobkin, J": {
+   "id": 755068,
+   "name": "Jennifer Tobkin",
+   "dept": "Arabic",
+   "r": 3.4,
+   "d": 3.2,
+   "n": 46,
+   "w": 67
+  },
+  "Tomasovic, S": {
+   "id": 1790397,
+   "name": "Susan Tomasovic",
+   "dept": "Communication",
+   "r": 3.3,
+   "d": 2.3,
+   "n": 17,
+   "w": 50
+  },
+  "Tomlinson, B": {
+   "id": 1055221,
+   "name": "B. N. Tomlinson",
+   "dept": "Writing",
+   "r": 4.9,
+   "d": 2,
+   "n": 38,
+   "w": 100
+  },
+  "Tosun, C": {
+   "id": 2738118,
+   "name": "Cevat Tosun",
+   "dept": "Tourism Studies",
+   "r": 2.8,
+   "d": 2.5,
+   "n": 6,
+   "w": 50
+  },
+  "Towns, M": {
+   "id": 2932437,
+   "name": "Marlene Towns",
+   "dept": "Marketing",
+   "r": 1.3,
+   "d": 2.7,
+   "n": 3,
+   "w": 0
+  },
+  "Toy, A": {
+   "id": 2891010,
+   "name": "Andrew Toy",
+   "dept": "Music",
+   "r": 5,
+   "d": 2.3,
+   "n": 3,
+   "w": 100
+  },
+  "Traub, J": {
+   "id": 1962922,
+   "name": "John Traub",
+   "dept": "Theatre  Dance",
+   "r": 4.7,
+   "d": 1.9,
+   "n": 7,
+   "w": 80
+  },
+  "Travis, S": {
+   "id": 1816314,
+   "name": "Stephanie Travis",
+   "dept": "Interior Design",
+   "r": 4.8,
+   "d": 3,
+   "n": 22,
+   "w": 95
+  },
+  "Troutman, P": {
+   "id": 464534,
+   "name": "Phillip Troutman",
+   "dept": "Writing",
+   "r": 3.7,
+   "d": 3,
+   "n": 57,
+   "w": 95
+  },
+  "Trullinger, J": {
+   "id": 1942599,
+   "name": "Joseph Trullinger",
+   "dept": "Honors",
+   "r": 3.8,
+   "d": 3.5,
+   "n": 57,
+   "w": 69
+  },
+  "Tsujioka, T": {
+   "id": 910768,
+   "name": "Takae Tsujioka",
+   "dept": "Japanese",
+   "r": 4.2,
+   "d": 3.3,
+   "n": 19,
+   "w": 70
+  },
+  "Tuamokumo, F": {
+   "id": 2873088,
+   "name": "Francois Tuamokumo",
+   "dept": "Statistics",
+   "r": 1.7,
+   "d": 4.3,
+   "n": 31,
+   "w": 19
+  },
+  "Turkot, K": {
+   "id": 2866254,
+   "name": "Kate Turkot",
+   "dept": "Marketing",
+   "r": 5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Ulasevich, A": {
+   "id": 2406581,
+   "name": "Alec Ulasevich",
+   "dept": "Public Health",
+   "r": 3,
+   "d": 4,
+   "n": 1,
+   "w": 0
+  },
+  "Ulfers, M": {
+   "id": 1897134,
+   "name": "Margaret Ulfers",
+   "dept": "Public Health",
+   "r": 2.2,
+   "d": 3.6,
+   "n": 39,
+   "w": 30
+  },
+  "Uyanik, J": {
+   "id": 3102355,
+   "name": "Jody Uyanik",
+   "dept": "Geography",
+   "r": 2.5,
+   "d": 1,
+   "n": 2,
+   "w": 50
+  },
+  "Uyanik, S": {
+   "id": 945727,
+   "name": "Senan Uyanik",
+   "dept": "Finance",
+   "r": 4.7,
+   "d": 3.1,
+   "n": 53,
+   "w": 100
+  },
+  "Vaisman, M": {
+   "id": 3123587,
+   "name": "Marck Vaisman",
+   "dept": "Business",
+   "r": 1,
+   "d": 4,
+   "n": 1,
+   "w": 0
+  },
+  "Valdivia Ruiz, V": {
+   "id": 2440929,
+   "name": "Victor Valdivia Ruiz",
+   "dept": "Spanish",
+   "r": 4.9,
+   "d": 2.7,
+   "n": 27,
+   "w": 96
+  },
+  "Van Metre, L": {
+   "id": 2259126,
+   "name": "Lauren Van Metre",
+   "dept": "International Affairs",
+   "r": 4.5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Van Order, R": {
+   "id": 2131290,
+   "name": "Robert Van Order",
+   "dept": "Finance",
+   "r": 2.3,
+   "d": 3,
+   "n": 6,
+   "w": 33
+  },
+  "Varela, B": {
+   "id": 3145678,
+   "name": "Bella Varela",
+   "dept": "Fine Arts",
+   "r": 4,
+   "d": 3,
+   "n": 3,
+   "w": 100
+  },
+  "Venkataramani, G": {
+   "id": 2334424,
+   "name": "Guru Prasadh Venkataramani",
+   "dept": "Engineering",
+   "r": 5,
+   "d": 3,
+   "n": 2,
+   "w": 100
+  },
+  "Venner, C": {
+   "id": 790434,
+   "name": "Christopher Venner",
+   "dept": "Philosophy",
+   "r": 4.4,
+   "d": 2.1,
+   "n": 81,
+   "w": 76
+  },
+  "Veve, M": {
+   "id": 3127227,
+   "name": "Michael Veve",
+   "dept": "Mathematics",
+   "r": 4.5,
+   "d": 2.6,
+   "n": 13,
+   "w": 93
+  },
+  "Vichare, A": {
+   "id": 2466515,
+   "name": "Anushree Vichare",
+   "dept": "Public Health",
+   "r": 1.2,
+   "d": 4.9,
+   "n": 19,
+   "w": 5
+  },
+  "Vidrine, E": {
+   "id": 396273,
+   "name": "Eileen Vidrine",
+   "dept": "Computer Science",
+   "r": 4.3,
+   "d": 1.6,
+   "n": 16,
+   "w": 80
+  },
+  "Vieira, A": {
+   "id": 2469470,
+   "name": "Allyson Vieira",
+   "dept": "Fine Arts",
+   "r": 2.8,
+   "d": 3.7,
+   "n": 6,
+   "w": 33
+  },
+  "Visek, A": {
+   "id": 1583129,
+   "name": "Amanda Visek",
+   "dept": "Exercise & Sport Science",
+   "r": 2.4,
+   "d": 3.1,
+   "n": 16,
+   "w": 29
+  },
+  "Vissa, K": {
+   "id": 2851800,
+   "name": "Kalpana Vissa",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 2,
+   "n": 4,
+   "w": 100
+  },
+  "Vistamehr, S": {
+   "id": 2220904,
+   "name": "Sepideh Vistamehr",
+   "dept": "French",
+   "r": 4.2,
+   "d": 3,
+   "n": 38,
+   "w": 82
+  },
+  "Volarich, J": {
+   "id": 1130997,
+   "name": "Joy Volarich",
+   "dept": "Finance",
+   "r": 2.1,
+   "d": 4.5,
+   "n": 12,
+   "w": 12
+  },
+  "Volchansky, N": {
+   "id": 1484286,
+   "name": "Nadia Volchansky",
+   "dept": "Interior Design",
+   "r": 2.8,
+   "d": 4,
+   "n": 3,
+   "w": null
+  },
+  "Von Euw, M": {
+   "id": 2318355,
+   "name": "Michelle von Euw",
+   "dept": "Creative Writing",
+   "r": 3.3,
+   "d": 2.3,
+   "n": 28,
+   "w": 48
+  },
+  "Vyas, A": {
+   "id": 1526402,
+   "name": "Amita Vyas",
+   "dept": "Public Health",
+   "r": 3.6,
+   "d": 2.8,
+   "n": 11,
+   "w": 71
+  },
+  "Wade, A": {
+   "id": 440346,
+   "name": "Alan Wade",
+   "dept": "Theater",
+   "r": 4,
+   "d": 1.9,
+   "n": 22,
+   "w": null
+  },
+  "Wade, H": {
+   "id": 2868673,
+   "name": "Holly Wade",
+   "dept": "Management",
+   "r": 4,
+   "d": 1,
+   "n": 3,
+   "w": 67
+  },
+  "Wade, J": {
+   "id": 2577363,
+   "name": "James Wade",
+   "dept": "Business",
+   "r": 3.6,
+   "d": 3.6,
+   "n": 5,
+   "w": 60
+  },
+  "Wadhwa, A": {
+   "id": 2673642,
+   "name": "Anju Wadhwa",
+   "dept": "Business",
+   "r": 4.6,
+   "d": 2.8,
+   "n": 53,
+   "w": 89
+  },
+  "Wagner, M": {
+   "id": 585199,
+   "name": "Michael Wagner",
+   "dept": "Chemistry",
+   "r": 3.3,
+   "d": 3.6,
+   "n": 25,
+   "w": 75
+  },
+  "Wagner, S": {
+   "id": 1838535,
+   "name": "Sarah Wagner",
+   "dept": "Anthropology",
+   "r": 4.1,
+   "d": 3.1,
+   "n": 29,
+   "w": 84
+  },
+  "Waisbord, S": {
+   "id": 1051330,
+   "name": "Silvio Waisbord",
+   "dept": "Journalism",
+   "r": 4.3,
+   "d": 3.1,
+   "n": 32,
+   "w": 73
+  },
+  "Waisman, S": {
+   "id": 516284,
+   "name": "Sergio Waisman",
+   "dept": "Spanish",
+   "r": 4,
+   "d": 3.2,
+   "n": 19,
+   "w": 71
+  },
+  "Wald, G": {
+   "id": 330375,
+   "name": "Gayle Wald",
+   "dept": "English",
+   "r": 4.3,
+   "d": 3.1,
+   "n": 38,
+   "w": 65
+  },
+  "Walker, A": {
+   "id": 3138155,
+   "name": "Angelica Walker",
+   "dept": "Computer Science",
+   "r": 5,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "Waller, J": {
+   "id": 2641208,
+   "name": "Julian Waller",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 3.2,
+   "n": 12,
+   "w": 100
+  },
+  "Wallington, S": {
+   "id": 2551124,
+   "name": "Sherrie Wallington",
+   "dept": "Nursing",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Wamble, J": {
+   "id": 2809571,
+   "name": "Julian Wamble",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 2.5,
+   "n": 2,
+   "w": 100
+  },
+  "Wang, Y": {
+   "id": 2365139,
+   "name": "Yan Wang",
+   "dept": "International Business",
+   "r": 2.3,
+   "d": 3.3,
+   "n": 3,
+   "w": 67
+  },
+  "Warbelow, S": {
+   "id": 1352572,
+   "name": "Sarah Warbelow",
+   "dept": "Women's Studies",
+   "r": 3.9,
+   "d": 2.1,
+   "n": 11,
+   "w": 60
+  },
+  "Warfield, P": {
+   "id": 2276461,
+   "name": "Paola Warfield",
+   "dept": "Italian",
+   "r": 5,
+   "d": 2.2,
+   "n": 23,
+   "w": 100
+  },
+  "Warford, N": {
+   "id": 5136039,
+   "name": "Noel Warford",
+   "dept": "Computer Science",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 100
+  },
+  "Watkins, R": {
+   "id": 575187,
+   "name": "Ryan Watkins",
+   "dept": "Education",
+   "r": 2.6,
+   "d": 4,
+   "n": 7,
+   "w": null
+  },
+  "Webber, C": {
+   "id": 5074325,
+   "name": "Clark Webber",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 2,
+   "n": 3,
+   "w": 100
+  },
+  "Wei, C": {
+   "id": 425162,
+   "name": "Chao Wei",
+   "dept": "Economics",
+   "r": 2.4,
+   "d": 3.3,
+   "n": 39,
+   "w": 21
+  },
+  "Weinberger, A": {
+   "id": 2589634,
+   "name": "Ariel Weinberger",
+   "dept": "Economics",
+   "r": 4.4,
+   "d": 2.9,
+   "n": 13,
+   "w": 85
+  },
+  "Weiner, A": {
+   "id": 226011,
+   "name": "Abbie Weiner",
+   "dept": "Communication",
+   "r": 2.8,
+   "d": 3.2,
+   "n": 48,
+   "w": 44
+  },
+  "Weiner, J": {
+   "id": 1794066,
+   "name": "Joanne Weiner",
+   "dept": "Economics",
+   "r": 2.9,
+   "d": 3.3,
+   "n": 23,
+   "w": 44
+  },
+  "Weiner, R": {
+   "id": 953798,
+   "name": "Robert Weiner",
+   "dept": "International Business",
+   "r": 2.8,
+   "d": 3.6,
+   "n": 16,
+   "w": 25
+  },
+  "Weiner, S": {
+   "id": 2165167,
+   "name": "Scott Weiner",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 2.7,
+   "n": 15,
+   "w": 80
+  },
+  "Weiss, B": {
+   "id": 1994953,
+   "name": "Brandi Weiss",
+   "dept": "Education",
+   "r": 4.3,
+   "d": 2.7,
+   "n": 3,
+   "w": 100
+  },
+  "Weiss, G": {
+   "id": 823098,
+   "name": "Gail Weiss",
+   "dept": "Philosophy",
+   "r": 2.8,
+   "d": 3.8,
+   "n": 28,
+   "w": 30
+  },
+  "Weiss, S": {
+   "id": 2091135,
+   "name": "Susan Weiss",
+   "dept": "Journalism",
+   "r": 3.8,
+   "d": 3,
+   "n": 2,
+   "w": null
+  },
+  "Weissman Joselit, J": {
+   "id": 2656906,
+   "name": "Jenna Weissman-Joselit",
+   "dept": "History",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": 50
+  },
+  "Welch, K": {
+   "id": 1990330,
+   "name": "Kyle Welch",
+   "dept": "Accounting",
+   "r": 4.3,
+   "d": 3.4,
+   "n": 72,
+   "w": 87
+  },
+  "Wells, R": {
+   "id": 2216386,
+   "name": "Robert Wells",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Westwater, L": {
+   "id": 865074,
+   "name": "Lynn Westwater",
+   "dept": "Italian",
+   "r": 4.4,
+   "d": 2.9,
+   "n": 13,
+   "w": 50
+  },
+  "Whatley, R": {
+   "id": 3097665,
+   "name": "Ray Whatley",
+   "dept": "Health Science",
+   "r": 5,
+   "d": 1,
+   "n": 2,
+   "w": 100
+  },
+  "White, I": {
+   "id": 2050400,
+   "name": "Ismail White",
+   "dept": "Political Science",
+   "r": 4.8,
+   "d": 1.2,
+   "n": 4,
+   "w": 100
+  },
+  "Whitegoat, W": {
+   "id": 3097663,
+   "name": "Wyatt Whitegoat",
+   "dept": "Exercise & Sport Science",
+   "r": 5,
+   "d": 3.5,
+   "n": 2,
+   "w": 100
+  },
+  "Whitehead, S": {
+   "id": 3096476,
+   "name": "Sandra Whitehead",
+   "dept": "Environmental Science",
+   "r": 3,
+   "d": 1,
+   "n": 2,
+   "w": 50
+  },
+  "Whitman, D": {
+   "id": 2616733,
+   "name": "Daniel Whitman",
+   "dept": "International Affairs",
+   "r": 4.5,
+   "d": 1.4,
+   "n": 15,
+   "w": 88
+  },
+  "Wilber, D": {
+   "id": 2947112,
+   "name": "Del Wilber",
+   "dept": "Journalism",
+   "r": 5,
+   "d": 3.1,
+   "n": 8,
+   "w": 100
+  },
+  "Wilensky, S": {
+   "id": 488869,
+   "name": "Sarah Wilensky",
+   "dept": "Public Health",
+   "r": 3.5,
+   "d": 4.1,
+   "n": 22,
+   "w": 67
+  },
+  "Wilenzik, I": {
+   "id": 3125358,
+   "name": "Ian Wilenzik",
+   "dept": "Biology",
+   "r": 2.1,
+   "d": 4.3,
+   "n": 90,
+   "w": 24
+  },
+  "Williams, B": {
+   "id": 1885868,
+   "name": "Benjamin Williams",
+   "dept": "Economics",
+   "r": 3.7,
+   "d": 4,
+   "n": 20,
+   "w": 78
+  },
+  "Williams, J": {
+   "id": 953799,
+   "name": "James Williams",
+   "dept": "Education",
+   "r": 5,
+   "d": 3,
+   "n": 1,
+   "w": null
+  },
+  "Williams, P": {
+   "id": 953800,
+   "name": "Paul Williams",
+   "dept": "International Politics",
+   "r": 4.6,
+   "d": 3,
+   "n": 9,
+   "w": 100
+  },
+  "Williams, T": {
+   "id": 2342522,
+   "name": "Tomas Williams",
+   "dept": "Economics",
+   "r": 3.6,
+   "d": 4,
+   "n": 25,
+   "w": 69
+  },
+  "Willis, M": {
+   "id": 1397440,
+   "name": "Mary-Sherman Willis",
+   "dept": "Creative Writing",
+   "r": 3.7,
+   "d": 2.6,
+   "n": 10,
+   "w": 50
+  },
+  "Wills, V": {
+   "id": 2120910,
+   "name": "Vanessa Wills",
+   "dept": "Philosophy",
+   "r": 3,
+   "d": 3.2,
+   "n": 25,
+   "w": 48
+  },
+  "Wilson, A": {
+   "id": 2832,
+   "name": "Arthur Wilson",
+   "dept": "Business",
+   "r": 2.4,
+   "d": 3.3,
+   "n": 69,
+   "w": 41
+  },
+  "Wilson, C": {
+   "id": 329584,
+   "name": "Christopher Wilson",
+   "dept": "Art History",
+   "r": 4.8,
+   "d": 2.6,
+   "n": 35,
+   "w": 95
+  },
+  "Wilson, L": {
+   "id": 2363867,
+   "name": "Luke Wilson",
+   "dept": "International Affairs",
+   "r": 3.1,
+   "d": 4.1,
+   "n": 8,
+   "w": 50
+  },
+  "Wilt, D": {
+   "id": 1323004,
+   "name": "David Wilt",
+   "dept": "Film",
+   "r": 3.7,
+   "d": 2.1,
+   "n": 15,
+   "w": 93
+  },
+  "Winkler, R": {
+   "id": 2908010,
+   "name": "Robert Winkler",
+   "dept": "International Affairs",
+   "r": 4.3,
+   "d": 2.3,
+   "n": 3,
+   "w": 75
+  },
+  "Winstead, W": {
+   "id": 263214,
+   "name": "William Winstead",
+   "dept": "Honors",
+   "r": 4.5,
+   "d": 3.1,
+   "n": 110,
+   "w": 88
+  },
+  "Wolchik, S": {
+   "id": 539576,
+   "name": "Sharon Wolchik",
+   "dept": "Political Science",
+   "r": 3.7,
+   "d": 3.2,
+   "n": 48,
+   "w": 59
+  },
+  "Wolfe, N": {
+   "id": 2848845,
+   "name": "Nicola Wolfe",
+   "dept": "Psychology",
+   "r": 4.9,
+   "d": 1.4,
+   "n": 12,
+   "w": 92
+  },
+  "Wolfe, Z": {
+   "id": 483491,
+   "name": "Zachary Wolfe",
+   "dept": "Writing",
+   "r": 3.4,
+   "d": 3.3,
+   "n": 84,
+   "w": 64
+  },
+  "Won, R": {
+   "id": 2854771,
+   "name": "Robert Won",
+   "dept": "Mathematics",
+   "r": 4.5,
+   "d": 4.3,
+   "n": 22,
+   "w": 86
+  },
+  "Wood, A": {
+   "id": 2218765,
+   "name": "Al Wood",
+   "dept": "Economics",
+   "r": 4.8,
+   "d": 3.5,
+   "n": 4,
+   "w": 100
+  },
+  "Wood, B": {
+   "id": 398057,
+   "name": "Bernard Wood",
+   "dept": "Anthropology",
+   "r": 4.3,
+   "d": 3.7,
+   "n": 29,
+   "w": 74
+  },
+  "Worth, M": {
+   "id": 2423501,
+   "name": "Michael Worth",
+   "dept": "Public Affairs",
+   "r": 4.7,
+   "d": 3,
+   "n": 3,
+   "w": 100
+  },
+  "Wortham, E": {
+   "id": 1807921,
+   "name": "Erica Wortham",
+   "dept": "Anthropology",
+   "r": 1.9,
+   "d": 2.5,
+   "n": 22,
+   "w": 8
+  },
+  "Wright, A": {
+   "id": 3054468,
+   "name": "Akae Wright",
+   "dept": "Women's Studies",
+   "r": 2.2,
+   "d": 3.4,
+   "n": 5,
+   "w": 25
+  },
+  "Wu, H": {
+   "id": 1234510,
+   "name": "Hao Wu",
+   "dept": "Mathematics",
+   "r": 2.5,
+   "d": 3.9,
+   "n": 67,
+   "w": 28
+  },
+  "Wunder, I": {
+   "id": 2218685,
+   "name": "Irina Wunder",
+   "dept": "Theatre  Dance",
+   "r": 3.8,
+   "d": 2.2,
+   "n": 5,
+   "w": 40
+  },
+  "Xu, Z": {
+   "id": 3033719,
+   "name": "Zhengtian Xu",
+   "dept": "Civil & Environ Engineering",
+   "r": 3,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Xue, Y": {
+   "id": 1320561,
+   "name": "Yanfeng Xue",
+   "dept": "Accountancy",
+   "r": 3,
+   "d": 3.6,
+   "n": 46,
+   "w": 54
+  },
+  "Yang, D": {
+   "id": 755507,
+   "name": "Daqing Yang",
+   "dept": "International Politics",
+   "r": 3.1,
+   "d": 3.7,
+   "n": 20,
+   "w": 67
+  },
+  "Yang, J": {
+   "id": 729471,
+   "name": "Jiawen Yang",
+   "dept": "Business",
+   "r": 3.9,
+   "d": 2.9,
+   "n": 27,
+   "w": 67
+  },
+  "Yerukhimovich, A": {
+   "id": 2879727,
+   "name": "Arkady Yerukhimovich",
+   "dept": "Computer Science",
+   "r": 4.4,
+   "d": 4.1,
+   "n": 7,
+   "w": 86
+  },
+  "Yeung, E": {
+   "id": 2546815,
+   "name": "Ellen Yeung",
+   "dept": "Psychology",
+   "r": 4.4,
+   "d": 1.6,
+   "n": 26,
+   "w": 88
+  },
+  "Yezer, A": {
+   "id": 24701,
+   "name": "Anthony Yezer",
+   "dept": "Economics",
+   "r": 2.8,
+   "d": 4.1,
+   "n": 278,
+   "w": 35
+  },
+  "Yin, J": {
+   "id": 3132278,
+   "name": "Junjun Yin",
+   "dept": "Humanities",
+   "r": 5,
+   "d": 2,
+   "n": 1,
+   "w": 100
+  },
+  "Youmans, W": {
+   "id": 1785065,
+   "name": "William Youmans",
+   "dept": "Public Affairs",
+   "r": 4.3,
+   "d": 3.1,
+   "n": 21,
+   "w": 86
+  },
+  "Young, E": {
+   "id": 3162139,
+   "name": "Elise Young",
+   "dept": "Communication",
+   "r": 1.4,
+   "d": 3,
+   "n": 7,
+   "w": 0
+  },
+  "Young, G": {
+   "id": 208377,
+   "name": "Garry Young",
+   "dept": "Political Science",
+   "r": 5,
+   "d": 2.3,
+   "n": 32,
+   "w": null
+  },
+  "Young, S": {
+   "id": 3105820,
+   "name": "Stephen Young",
+   "dept": "Business",
+   "r": 4.8,
+   "d": 2.6,
+   "n": 13,
+   "w": 100
+  },
+  "Yu, L": {
+   "id": 642957,
+   "name": "Liang Yu",
+   "dept": "Tourism Studies",
+   "r": 4.5,
+   "d": 2.1,
+   "n": 10,
+   "w": 75
+  },
+  "Yu, N": {
+   "id": 2398631,
+   "name": "Ning Yu",
+   "dept": "Music",
+   "r": 2,
+   "d": 2.5,
+   "n": 2,
+   "w": 0
+  },
+  "Yun, J": {
+   "id": 2372294,
+   "name": "Jung Yun",
+   "dept": "Creative Writing",
+   "r": 4.6,
+   "d": 2.9,
+   "n": 10,
+   "w": 90
+  },
+  "Zakai, O": {
+   "id": 2558137,
+   "name": "Orian Zakai",
+   "dept": "Hebrew",
+   "r": 4.8,
+   "d": 2.3,
+   "n": 4,
+   "w": 100
+  },
+  "Zamani, A": {
+   "id": 2648464,
+   "name": "Arzhang Zamani",
+   "dept": "Engineering",
+   "r": 5,
+   "d": 2.9,
+   "n": 11,
+   "w": 100
+  },
+  "Zara, J": {
+   "id": 392292,
+   "name": "Jason Zara",
+   "dept": "Engineering",
+   "r": 4.3,
+   "d": 1.3,
+   "n": 4,
+   "w": 100
+  },
+  "Zavaleta, A": {
+   "id": 2471998,
+   "name": "Antonio Zavaleta",
+   "dept": "Engineering",
+   "r": 1.1,
+   "d": 4.6,
+   "n": 11,
+   "w": 0
+  },
+  "Zawidzki, T": {
+   "id": 904747,
+   "name": "Tadeusz Zawidzki",
+   "dept": "Philosophy",
+   "r": 4.4,
+   "d": 2.9,
+   "n": 49,
+   "w": 79
+  },
+  "Zderic, V": {
+   "id": 1760280,
+   "name": "Vesna Zderic",
+   "dept": "Engineering",
+   "r": 3.4,
+   "d": 2.3,
+   "n": 6,
+   "w": 100
+  },
+  "Zeng, C": {
+   "id": 635330,
+   "name": "Chen Zeng",
+   "dept": "Physics",
+   "r": 4.3,
+   "d": 3.4,
+   "n": 9,
+   "w": 100
+  },
+  "Zha Giedt, J": {
+   "id": 2161593,
+   "name": "Jenny Zha Giedt",
+   "dept": "Accountancy",
+   "r": 3.2,
+   "d": 4,
+   "n": 62,
+   "w": 49
+  },
+  "Zhang, H": {
+   "id": 2427734,
+   "name": "Hang Zhang",
+   "dept": "Chinese",
+   "r": 4.9,
+   "d": 3.7,
+   "n": 10,
+   "w": 100
+  },
+  "Zhang, L": {
+   "id": 3081479,
+   "name": "Linyi Zhang",
+   "dept": "Biology",
+   "r": 2.5,
+   "d": 3.5,
+   "n": 4,
+   "w": 50
+  },
+  "Zhang, X": {
+   "id": 2301436,
+   "name": "Xiaoke Zhang",
+   "dept": "Statistics",
+   "r": 2.6,
+   "d": 3.5,
+   "n": 46,
+   "w": 48
+  },
+  "Zhang, Y": {
+   "id": 1798750,
+   "name": "Yun Zhang",
+   "dept": "Accountancy",
+   "r": 3.4,
+   "d": 3.3,
+   "n": 12,
+   "w": 50
+  },
+  "Zimmerman, A": {
+   "id": 225482,
+   "name": "Angela Zimmerman",
+   "dept": "History",
+   "r": 4.2,
+   "d": 2.9,
+   "n": 84,
+   "w": 79
+  },
+  "Zink, C": {
+   "id": 329583,
+   "name": "Christy Zink",
+   "dept": "Writing",
+   "r": 3.6,
+   "d": 3.7,
+   "n": 79,
+   "w": 66
+  },
+  "Zysmilich, M": {
+   "id": 111282,
+   "name": "Martin Zysmilich",
+   "dept": "Chemistry",
+   "r": 3.5,
+   "d": 3.3,
+   "n": 319,
+   "w": 48
+  },
+  "de la Fuente, M": {
+   "id": 1094781,
+   "name": "María José de la Fuente",
+   "dept": "Spanish",
+   "r": 4.2,
+   "d": 3.6,
+   "n": 50,
+   "w": 87
+  },
+  "del Rio Gonzalez, A": {
+   "id": 2588268,
+   "name": "Ana del Rio Gonzalez",
+   "dept": "Psychology",
+   "r": 4.3,
+   "d": 2.5,
+   "n": 4,
+   "w": 100
+  },
+  "van Dorp, J": {
+   "id": 1403982,
+   "name": "Johan Van Dorp",
+   "dept": "Engineering",
+   "r": 3.9,
+   "d": 4,
+   "n": 9,
+   "w": 100
+  },
+  "van der Horst, A": {
+   "id": 2325262,
+   "name": "Alexander van der Horst",
+   "dept": "Physics",
+   "r": 3.8,
+   "d": 3.4,
+   "n": 5,
+   "w": 60
+  },
+  "von Barghahn-Calvetti, B": {
+   "id": 250320,
+   "name": "Barbara Von Barghahn-Calvetti",
+   "dept": "Art History",
+   "r": 4.6,
+   "d": 2.8,
+   "n": 48,
+   "w": 71
+  }
+ }
+}

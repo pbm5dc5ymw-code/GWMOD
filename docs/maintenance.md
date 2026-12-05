@@ -20,6 +20,10 @@ GW publishes prerequisites only in the University Bulletin (https://bulletin.gwu
 
 `gw_scraper.py` re-applies `bulletin.json` whenever it rewrites the metadata, so a new semester's scrape keeps the prerequisites. All departments come from the 2026-2027 Bulletin PDF (saved from the Bulletin's print options); IAFF and HIST also from their saved pages, which take priority.
 
+## Rate My Professors scores
+
+Course pages show each instructor's Rate My Professors score from `src/data/rmp/ratings.json`. Refresh it after each semester's scrape with `python3 scraper/gw/gw_rmp.py` (it downloads GW's professors from Rate My Professors in a few requests and matches GW's "Last, F" names, keeping only unambiguous matches), then commit the file. Rate My Professors has no public API and its terms restrict copying its content; the site owner chose to show the scores anyway.
+
 ## When fonts change
 
 The web fonts are committed subsets, rebuilt by hand with `python3 scripts/fonts/subset-fonts.py`. Rerun it when a new character shows up on most pages, when a weight or font feature is added, or when the source fonts are replaced; see [fonts.md § When to rerun](fonts.md#when-to-rerun).
