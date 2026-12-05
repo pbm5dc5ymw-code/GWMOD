@@ -1,5 +1,5 @@
 {
- "source": "Foggy Bottom walkways, plazas and cut-throughs, placed by hand from the orange areas on GW's campus map and lined up on OpenStreetMap's streets and paths. Coordinates are [lon, lat]; path widths are in metres. Inside each block listed, these walkways replace OpenStreetMap's own path lines on the map.",
+ "source": "Foggy Bottom walkways, plazas and cut-throughs, placed by hand from the orange areas on GW's campus map and lined up on OpenStreetMap's streets and paths. Coordinates are [lon, lat]; path widths are in metres. Inside each block listed, these walkways replace OpenStreetMap's own path lines on the map; inside each osmPathArea, OpenStreetMap's paths are drawn as walkways.",
  "blocks": [
   {
    "name": "Gelman and Kogan Plaza (22nd-21st, H-G)",
@@ -197,6 +197,154 @@
     [
      -77.048766,
      38.898671
+    ]
+   ]
+  },
+  {
+   "name": "Mount Vernon campus",
+   "ring": [
+    [
+     -77.092622,
+     38.917541
+    ],
+    [
+     -77.092599,
+     38.917946
+    ],
+    [
+     -77.092437,
+     38.918396
+    ],
+    [
+     -77.092229,
+     38.918801
+    ],
+    [
+     -77.091652,
+     38.919016
+    ],
+    [
+     -77.090844,
+     38.91898
+    ],
+    [
+     -77.090267,
+     38.91898
+    ],
+    [
+     -77.08969,
+     38.919052
+    ],
+    [
+     -77.089113,
+     38.919052
+    ],
+    [
+     -77.088824,
+     38.918935
+    ],
+    [
+     -77.088824,
+     38.917181
+    ],
+    [
+     -77.089055,
+     38.917019
+    ],
+    [
+     -77.089574,
+     38.916974
+    ],
+    [
+     -77.090382,
+     38.916947
+    ],
+    [
+     -77.09119,
+     38.916983
+    ],
+    [
+     -77.091883,
+     38.917091
+    ],
+    [
+     -77.092345,
+     38.917253
+    ]
+   ]
+  }
+ ],
+ "osmPathAreas": [
+  {
+   "name": "Mount Vernon campus",
+   "ring": [
+    [
+     -77.092622,
+     38.917541
+    ],
+    [
+     -77.092599,
+     38.917946
+    ],
+    [
+     -77.092437,
+     38.918396
+    ],
+    [
+     -77.092229,
+     38.918801
+    ],
+    [
+     -77.091652,
+     38.919016
+    ],
+    [
+     -77.090844,
+     38.91898
+    ],
+    [
+     -77.090267,
+     38.91898
+    ],
+    [
+     -77.08969,
+     38.919052
+    ],
+    [
+     -77.089113,
+     38.919052
+    ],
+    [
+     -77.088824,
+     38.918935
+    ],
+    [
+     -77.088824,
+     38.917181
+    ],
+    [
+     -77.089055,
+     38.917019
+    ],
+    [
+     -77.089574,
+     38.916974
+    ],
+    [
+     -77.090382,
+     38.916947
+    ],
+    [
+     -77.09119,
+     38.916983
+    ],
+    [
+     -77.091883,
+     38.917091
+    ],
+    [
+     -77.092345,
+     38.917253
     ]
    ]
   }

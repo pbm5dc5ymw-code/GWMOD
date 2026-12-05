@@ -60,11 +60,17 @@ CAMPUSES = {
 # street it stops on, or an OSM node by name.
 SHUTTLE_STOPS = {
     "fb": ("side", ("TOMP", "west")),  # 23rd St NW, in front of Tompkins Hall
-    "mv": ("osm", "Mount Vernon Campus Express (VEX)"),
+    # Campus Drive, in front of the Women's Leadership Program (GW's Mount
+    # Vernon map; OSM's own stop node sits east of the Academic Building).
+    "mv": ("point", (38.917901, -77.090648)),
 }
 SHUTTLE_STOP_NAMES = {
     "fb": "Vern Express stop (23rd St, Tompkins Hall)",
-    "mv": "Vern Express stop (Mount Vernon)",
+    "mv": "Vern Express stop (Women's Leadership Program)",
+}
+# Other stops GW's maps show, as markers only: trips are routed via the stops above.
+SHUTTLE_EXTRA_STOPS = {
+    "mv": [("Vern Express stop (Somers Hall)", 38.917833, -77.089528)],
 }
 SHUTTLE_LANDMARK = re.compile(r"vern express|campus express", re.I)
 LAT0 = min(b[0] for _, b in CAMPUSES.values())  # south
@@ -113,6 +119,7 @@ HIDDEN_LABELS = {"Veterans Memorial Park"}
 # Open spaces OpenStreetMap does not name as an area: {name: (lat, lon)}.
 NAMED_PLAZAS = {
     "Kogan Plaza": (38.89888, -77.04734),
+    "The Quad": (38.917901, -77.089799),
 }
 
 # Extra doors, by the side of the building they are on, for entrances that
@@ -532,6 +539,8 @@ class Walkways:
         data = json.loads(WALKWAYS_FILE.read_text(encoding="utf-8"))
         self.areas = [[to_m(lon, lat) for lon, lat in a["ring"]] for a in data["areas"]]
         self.lawns = [[to_m(lon, lat) for lon, lat in a["ring"]] for a in data.get("lawns", [])]
+        self.osm_path_areas = [[to_m(lon, lat) for lon, lat in a["ring"]]
+                               for a in data.get("osmPathAreas", [])]
         self.paths = [(p["width"], [to_m(lon, lat) for lon, lat in p["line"]]) for p in data["paths"]]
         # City blocks whose walkways are all mapped here, kept 10 m in from the
         # street centrelines so sidewalks stay out of them.
@@ -547,6 +556,10 @@ class Walkways:
         for w, line in self.paths:
             xs, ys = [p[0] for p in line], [p[1] for p in line]
             self.boxes.append((min(xs) - w / 2, min(ys) - w / 2, max(xs) + w / 2, max(ys) + w / 2))
+
+    def styles_osm_paths(self, pts: list[tuple[float, float]]) -> bool:
+        """Whether a path lies in an area whose OSM paths are drawn as walkways."""
+        return any(all(point_in(r, x, y) for x, y in pts) for r in self.osm_path_areas)
 
     def in_mapped_block(self, x: float, y: float) -> bool:
         return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in self.blocks)
@@ -995,6 +1008,11 @@ def main() -> None:
                 if len(pts) >= 2:
                     terrain["roads"][cls].append(flat(pts))
                 continue
+            # On campuses whose paths all count as walkways (Mount Vernon), draw
+            # OSM's own paths in the walkway style.
+            if pts and walkways.styles_osm_paths(pts):
+                terrain["walkways"].append({"w": 2.5, "pts": flat(pts)})
+                continue
             # The walkways show where to walk: drop the OSM path lines that run
             # across them or through a block whose walkways are all mapped,
             # which only clutter the drawing. Routing still uses them.
@@ -1141,6 +1159,9 @@ def main() -> None:
         if kind == "osm":
             node = next(e for e in osm["pois"] if e.get("tags", {}).get("name") == ref)
             return to_m(node["lon"], node["lat"])
+        if kind == "point":
+            lat, lon = ref
+            return to_m(lon, lat)
         code, side = ref
         rings = matched[code]["rings"]
         outline = [p for r in rings for p in r]
@@ -1192,6 +1213,11 @@ def main() -> None:
     for st in shuttle:
         data["landmarks"].append({"id": f"vex-{st['campus']}", "c": "transport", "n": st["name"],
                                   "b": None, "z": 0, "x": st["x"], "y": st["y"]})
+    for cid, extras in SHUTTLE_EXTRA_STOPS.items():
+        for i, (name, lat, lon) in enumerate(extras):
+            x, y = node_m[snap(*to_m(lon, lat))]
+            data["landmarks"].append({"id": f"vex-{cid}-{i + 2}", "c": "transport", "n": name,
+                                      "b": None, "z": 0, "x": round(x, 1), "y": round(y, 1)})
 
     OUT.mkdir(parents=True, exist_ok=True)
     for name, obj in (("venues.json", data), ("terrain.json", terrain), ("walks.json", walks)):

@@ -104,7 +104,9 @@ export const useDayRoute = (
             estimated: !walk,
             gap,
             walkMin,
-            status: gap > MAX_GAP ? "ok" : legStatus(gap, walkMin)
+            // The Vern Express time is a rough allowance (it depends on the
+            // shuttle's timing), so a shuttle leg is never called too tight.
+            status: w.shuttle || gap > MAX_GAP ? "ok" : legStatus(gap, walkMin)
           }
         }))
       }
