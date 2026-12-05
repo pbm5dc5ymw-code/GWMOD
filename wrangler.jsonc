@@ -23,7 +23,7 @@
   // Production traffic must only ever reach the app via your
   // custom domain (attached in the dashboard, not here). Set up your own D1
   // database with `wrangler d1 create gw-mods` and paste its ID below.
-  // GWMods has no custom domain yet, so it is served at
+  // GWCourses has no custom domain yet, so it is served at
   // https://gwmod.gwmods.workers.dev. Set this back to false once a custom
   // domain is attached, so traffic only reaches the app through it.
   "workers_dev": true,

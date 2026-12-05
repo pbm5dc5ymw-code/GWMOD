@@ -3,9 +3,9 @@ title: "Article title"
 description: "One concise sentence that explains the article for search results and social previews."
 date: "2026-04-29"
 updated: "2026-04-29"
-author: "GWMods"
+author: "GWCourses"
 category: "General"
-tags: ["GW", "GWMods"]
+tags: ["GW", "GWCourses"]
 thumbnailText: ""   # short keyword drawn on the thumbnail, about 12 characters
 thumbnail: ""       # only used as the social share image
 ---
@@ -23,7 +23,7 @@ Write your article in Markdown. The page will automatically build the right side
 - Use lists where they help.
 - [ ] Use task lists if you want checkboxes.
 - [x] Mark completed items with an x.
-- Add links like [GWMods](https://gwmods.com).
+- Add links like [GWCourses](https://gwmods.com).
 - Add images with standard Markdown syntax: `![Alt text](https://example.com/image.jpg)`.
 - Add tables when comparison helps:
 

@@ -52,9 +52,15 @@ as shown above.
 
 Set these as Worker secrets (not in `.env`); they are read through `locals.runtime.env`.
 
-| Name                   | Used by                                         |
-| ---------------------- | ----------------------------------------------- |
-| `RESEND_KEY`           | `/api/feedback`, which sends the feedback email |
-| `PUBLIC_POSTHOG_TOKEN` | PostHog, client and server-side capture         |
+| Name                   | Used by                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `RESEND_KEY`           | `/api/feedback`, which sends the feedback email               |
+| `FEEDBACK_TO`          | `/api/feedback`: the address feedback goes to (kept secret)   |
+| `FEEDBACK_FROM`        | Optional sender; defaults to Resend's `onboarding@resend.dev` |
+| `PUBLIC_POSTHOG_TOKEN` | PostHog, client and server-side capture                       |
+
+`onboarding@resend.dev` only delivers to the Resend account's own address, so
+`FEEDBACK_TO` must be the address the Resend account was made with, or
+`FEEDBACK_FROM` must use a domain verified in Resend.
 
 **Billing alerts.** Set up Cloudflare notifications for Workers usage and a usage-based billing threshold in the dashboard. There is no spend cap.

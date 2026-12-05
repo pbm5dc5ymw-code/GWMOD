@@ -89,7 +89,9 @@ export const POST: APIRoute = async ({ request, url: requestUrl }) => {
       Authorization: `Bearer ${RESEND_KEY}`
     },
     body: JSON.stringify({
-      from: FEEDBACK_FROM ?? "feedback@gwmods.com",
+      // Resend's shared sender works without a verified domain, but only
+      // delivers to the Resend account's own address, which FEEDBACK_TO is.
+      from: FEEDBACK_FROM ?? "GWCourses feedback <onboarding@resend.dev>",
       to: FEEDBACK_TO,
       subject: "New Feedback on GWCourses",
       text: emailLines.join("\n")
