@@ -128,7 +128,7 @@ export default defineConfig({
   // equity on /stars in particular.
   redirects: {
     "/stars": { status: 301, destination: "/timetable" },
-    "/mod": { status: 301, destination: "/mods" },
+    "/mod": { status: 301, destination: "/classes" },
     "/help": { status: 301, destination: "/faq" },
     "/settings": { status: 301, destination: "/feedback" },
     // Old AI assistant guides; the AI features are gone.

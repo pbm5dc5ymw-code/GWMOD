@@ -19,14 +19,14 @@ const LandingStats = ({ semesterLabel, stats }: Props) => {
       value: stats.modules,
       label: "Courses",
       note: "Offered this semester",
-      href: "/mods",
+      href: "/classes",
       tone: "bg-muted hover:bg-accent"
     },
     {
       value: stats.subjects,
       label: "Subjects",
       note: "From Accountancy to Women's Studies",
-      href: "/mods",
+      href: "/classes",
       tone: "bg-primary text-primary-foreground hover:bg-primary/90"
     },
     {

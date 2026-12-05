@@ -9,11 +9,11 @@
 export const currentAYStart = (now = new Date()) =>
   now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1
 
-/** Versioned /mods/CODE/Y/S pages: this and the previous AY. */
+/** Versioned /classes/CODE/Y/S pages: this and the previous AY. */
 export const versionedYearCutoff = (now = new Date()) => currentAYStart(now) - 1
 
 /**
- * /mods/CODE pages: modules last offered in the last three AYs. Older,
+ * /classes/CODE pages: modules last offered in the last three AYs. Older,
  * unrevised pages are thin and stale.
  */
 export const moduleYearCutoff = (now = new Date()) => currentAYStart(now) - 2
@@ -22,7 +22,7 @@ export const moduleYearCutoff = (now = new Date()) => currentAYStart(now) - 2
  * What makes an older snapshot "the same page" as the module's latest offering:
  * the descriptive text. Index codes are renumbered every semester and programme
  * lists drift, but the page is still a near-duplicate, and Google folds it into
- * /mods/CODE anyway. Shared by the page's canonical tag and the sitemap so the
+ * /classes/CODE anyway. Shared by the page's canonical tag and the sitemap so the
  * two cannot disagree.
  *
  * Text is compared by letters and digits only: the portal re-cases titles

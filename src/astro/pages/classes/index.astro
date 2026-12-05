@@ -52,7 +52,7 @@ const initialModules = allModules
 const modsJsonLd = collectionPageJsonLd({
   name: siteConfig.metatags.mods.title,
   description: siteConfig.metatags.mods.desc,
-  path: "/mods",
+  path: "/classes",
   items: directory.flatMap(([, list]) =>
     list
       .filter(({ code }) => modules[code].description?.trim())
@@ -67,7 +67,7 @@ const modsJsonLd = collectionPageJsonLd({
 <BaseLayout
   title={siteConfig.metatags.mods.title}
   description={siteConfig.metatags.mods.desc}
-  canonical="/mods"
+  canonical="/classes"
   ogImage={`${siteConfig.url}/og/mods.png`}
   ogImageAlt="GWCourses module browser searching GW modules, listing Digital Logic and other SC modules">
   <JsonLd data={modsJsonLd} />

@@ -134,7 +134,7 @@ await browser.close()
 server.close()
 
 const group = (p) =>
-  p.startsWith("/mods/")
+  p.startsWith("/classes/")
     ? "module pages"
     : p.startsWith("/articles/")
       ? "articles"

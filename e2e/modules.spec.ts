@@ -1,14 +1,14 @@
 /**
  * Module URL strategy (modules.spec.ts)
  *
- * Tests: the current-versus-past module split, that /mods/CODE shows the latest
+ * Tests: the current-versus-past module split, that /classes/CODE shows the latest
  * offered semester, latest-semester and older-semester canonicals, the h1,
  * Course JSON-LD on current modules with descriptions, and the sitemap policy
  * for module URLs. Why: modules move between prerendered and on-demand every
- * semester, and the URL, status and canonical of /mods/CODE must not change
+ * semester, and the URL, status and canonical of /classes/CODE must not change
  * when they do. How: derives the expected result from the module data, then
  * requests a sample of URLs without following redirects. The per-page checks
- * for /mods/CODE itself (200, indexable, self-canonical) live in pages.spec.
+ * for /classes/CODE itself (200, indexable, self-canonical) live in pages.spec.
  * Needs: `pnpm build`, a running server and a seeded local D1. Sample:
  * SEO_SAMPLE modules per group for the canonical checks, 5 to 15 for the rest.
  */
@@ -24,15 +24,15 @@ import { moduleYearCutoff } from "../src/lib/sitemap-policy"
 import { sample, SITE, sitemapPaths } from "./lib/urls"
 
 // SEO contract for module URLs:
-//   /mods/CODE              the one evergreen URL per module. Always 200 and
+//   /classes/CODE              the one evergreen URL per module. Always 200 and
 //                           never redirected, always shows the module's most
 //                           recently offered data (static when it is in the
 //                           current semester, rendered on demand otherwise).
-//   /mods/CODE/Y/S (latest) same data as /mods/CODE, so it canonicalises there.
-//   /mods/CODE/Y/S (older)  archive page, self-canonical.
+//   /classes/CODE/Y/S (latest) same data as /classes/CODE, so it canonicalises there.
+//   /classes/CODE/Y/S (older)  archive page, self-canonical.
 // A new semester only moves codes between "static" and "on demand"; the URL,
-// status and canonical of /mods/CODE must not change. The per-page checks for
-// /mods/CODE itself (200, indexable, self-canonical, no snapshot header) live
+// status and canonical of /classes/CODE must not change. The per-page checks for
+// /classes/CODE itself (200, indexable, self-canonical, no snapshot header) live
 // in pages.spec; this file covers what only it can: the current/past split,
 // latest-semester canonicalisation and the sitemap policy.
 const N = Number(process.env.SEO_SAMPLE || 20)
@@ -56,12 +56,12 @@ test.describe("module URL strategy", () => {
   ] as const) {
     if (group.length === 0) throw new Error(`No ${label} modules to sample`)
 
-    test(`${label} /mods/CODE shows the latest offered semester`, async ({
+    test(`${label} /classes/CODE shows the latest offered semester`, async ({
       request
     }) => {
       const bad: string[] = []
       for (const o of sample(group, 5, `mods-data-${label}`)) {
-        const html = await (await request.get(`/mods/${o.code}`)).text()
+        const html = await (await request.get(`/classes/${o.code}`)).text()
         // Title carries the code and the page links the module's other
         // semesters; the "not offered" banner appears only for past-only.
         if (!html.includes(o.code)) bad.push(`${o.code} missing code`)
@@ -73,16 +73,16 @@ test.describe("module URL strategy", () => {
       expect(bad).toEqual([])
     })
 
-    test(`${label} latest-offered semester page canonicalises to /mods/CODE`, async ({
+    test(`${label} latest-offered semester page canonicalises to /classes/CODE`, async ({
       request
     }) => {
       const bad: string[] = []
       for (const o of sample(group, N, `mods-latest-${label}`)) {
-        const p = `/mods/${o.code}/${o.year}/${o.semester}`
+        const p = `/classes/${o.code}/${o.year}/${o.semester}`
         const res = await request.get(p, { maxRedirects: 0 })
         const c = canonicalOf(await res.text())
         if (res.status() !== 200) bad.push(`${p} -> ${res.status()}`)
-        else if (c.length !== 1 || c[0] !== `${SITE}/mods/${o.code}`)
+        else if (c.length !== 1 || c[0] !== `${SITE}/classes/${o.code}`)
           bad.push(`${p} canonical ${c.join(",")}`)
       }
       expect(bad).toEqual([])
@@ -94,7 +94,7 @@ test.describe("module URL strategy", () => {
   }) => {
     const bad: string[] = []
     for (const o of sample([...current, ...past], 15, "mods-h1")) {
-      const html = await (await request.get(`/mods/${o.code}`)).text()
+      const html = await (await request.get(`/classes/${o.code}`)).text()
       const inner = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1]
       const h1 = (inner === undefined ? undefined : stripTags(inner))
         ?.replace(/&amp;/g, "&")
@@ -113,7 +113,7 @@ test.describe("module URL strategy", () => {
     request
   }) => {
     const hasCourse = async (code: string) =>
-      /"@type":"Course"/.test(await (await request.get(`/mods/${code}`)).text())
+      /"@type":"Course"/.test(await (await request.get(`/classes/${code}`)).text())
     for (const [group, modules, expected] of [
       [
         "current-described",
@@ -132,14 +132,14 @@ test.describe("module URL strategy", () => {
     }
   })
 
-  test("older semester pages are self-canonical or fold into /mods/CODE", async ({
+  test("older semester pages are self-canonical or fold into /classes/CODE", async ({
     request
   }) => {
     const latest = new Set(
-      offerings.map((o) => `/mods/${o.code}/${o.year}/${o.semester}`)
+      offerings.map((o) => `/classes/${o.code}/${o.year}/${o.semester}`)
     )
     const older = sitemapPaths().filter(
-      (p) => /^\/mods\/[^/]+\/\d{4}\/[12ST]$/.test(p) && !latest.has(p)
+      (p) => /^\/classes\/[^/]+\/\d{4}\/[12ST]$/.test(p) && !latest.has(p)
     )
     expect(older.length).toBeGreaterThan(0)
     const bad: string[] = []
@@ -159,18 +159,18 @@ test.describe("module URL strategy", () => {
     expect(bad).toEqual([])
   })
 
-  test("sitemap lists /mods/CODE for recently offered modules only, and no latest-semester duplicates", () => {
+  test("sitemap lists /classes/CODE for recently offered modules only, and no latest-semester duplicates", () => {
     const paths = new Set(sitemapPaths())
     const cutoff = moduleYearCutoff()
     const recent = offerings.filter((o) => Number(o.year) >= cutoff)
     const stale = offerings.filter((o) => Number(o.year) < cutoff)
     expect(recent.length).toBeGreaterThan(100)
     expect(stale.length).toBeGreaterThan(0)
-    expect(recent.filter((o) => !paths.has(`/mods/${o.code}`))).toEqual([])
+    expect(recent.filter((o) => !paths.has(`/classes/${o.code}`))).toEqual([])
     // Stale pages stay live and indexable, just not advertised.
-    expect(stale.filter((o) => paths.has(`/mods/${o.code}`))).toEqual([])
+    expect(stale.filter((o) => paths.has(`/classes/${o.code}`))).toEqual([])
     const dupes = offerings
-      .map((o) => `/mods/${o.code}/${o.year}/${o.semester}`)
+      .map((o) => `/classes/${o.code}/${o.year}/${o.semester}`)
       .filter((p) => paths.has(p))
     expect(dupes).toEqual([])
   })

@@ -5,7 +5,7 @@
 // worker requests"). An untagged fetch is served from the edge cache like any
 // other request and honours the long Cache-Control on prerendered pages.
 const seen = new Set<string>()
-const moduleSnapshotPath = /^\/mods\/[^/]+\/\d{4}\/[12ST]\/?$/i
+const moduleSnapshotPath = /^\/classes\/[^/]+\/\d{4}\/[12ST]\/?$/i
 let timer: number | undefined
 
 const conn = (navigator as { connection?: { saveData?: boolean } }).connection

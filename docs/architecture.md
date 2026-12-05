@@ -29,7 +29,7 @@ flowchart TB
     D1 --> EDGE
 
     BROWSER[Browser] -- "pages, bulk JSON" --> ASSETS
-    BROWSER -- "/mods/:code/:year/:sem<br/>/api/feedback, /api/walk, /ingest" --> EDGE
+    BROWSER -- "/classes/:code/:year/:sem<br/>/api/feedback, /api/walk, /ingest" --> EDGE
     EDGE --> RESEND[Resend]
     EDGE --> PH[PostHog]
     EDGE --> MM[MazeMap]
@@ -38,7 +38,7 @@ flowchart TB
 ## Key decisions
 
 - **Data is the source of truth in git.** `src/data/api` is committed, so every deploy is reproducible and reviewable. D1 is a second copy for the one route that cannot be prerendered.
-- **Prerender everything it can.** Workers has no filesystem, so the build runs in plain Node and reads the JSON there. Only `/mods/:code/:year/:semester` (about 28k combinations), `/api/feedback`, `/api/walk` and `/ingest/*` run on demand.
+- **Prerender everything it can.** Workers has no filesystem, so the build runs in plain Node and reads the JSON there. Only `/classes/:code/:year/:semester` (about 28k combinations), `/api/feedback`, `/api/walk` and `/ingest/*` run on demand.
 - **Two read paths, kept apart.** Build-time code uses `lib/server/db/json-source.ts`; on-demand code uses `lib/server/edge/*` and the `DB` binding. On-demand code must never import the build-time path. See [src/README.md](../src/README.md#rendering-model).
 - **The client is mostly local.** The timetable builder fetches the bulk JSON once and works in the browser, with Zustand holding state. Sharing encodes the timetable in the URL.
 - **Analytics are proxied.** Events go to PostHog through a same-origin `/ingest` proxy; see [src/README.md](../src/README.md#analytics).

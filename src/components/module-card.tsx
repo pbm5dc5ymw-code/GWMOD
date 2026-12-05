@@ -14,7 +14,7 @@ interface ModuleCardProps {
 }
 
 export const ModuleCard = ({ module, cardClassName }: ModuleCardProps) => (
-  <a key={module.code} href={`/mods/${module.code}`}>
+  <a key={module.code} href={`/classes/${module.code}`}>
     <div
       className={cn(
         cardVariants({ interactive: true }),

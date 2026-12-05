@@ -87,7 +87,7 @@ const TimetableOverview = () => {
 
                   <td className="hidden lg:table-cell">
                     <TextLink
-                      href={`/mods/${moduleKey}`}
+                      href={`/classes/${moduleKey}`}
                       onClick={() => track("timetable_overview_module_clicked")}
                       variant="subtle"
                       className="group inline-flex items-center gap-1">

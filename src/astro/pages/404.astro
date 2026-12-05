@@ -12,17 +12,17 @@ import { SNAPSHOT_HEADER } from "@/astro/middleware"
 // On-demand, not prerendered. Astro only runs middleware for requests that
 // match a route, so a prerendered 404 means every unmatched URL is answered
 // straight from the asset bundle and src/astro/middleware.ts never sees it —
-// which is exactly where the /mods/:code case-normalising redirect lives.
+// which is exactly where the /classes/:code case-normalising redirect lives.
 export const prerender = false
 
-// /mods/[module] only statically builds the active semester's codes (see its
+// /classes/[module] only statically builds the active semester's codes (see its
 // getStaticPaths); every other module code misses the asset bundle and
 // worker route table entirely, and lands here — the same fall-through the
 // case-normalising redirect above relies on. If the code turns out to be
 // real, render its current-offering page on demand instead of a real 404.
 // This is deliberately narrower than middleware's MODULE_PATH: only a bare
-// /mods/CODE, not the already-SSR'd /mods/CODE/YEAR/SEM.
-const MODULE_ONLY_PATH = /^\/mods\/([A-Z0-9]+)$/
+// /classes/CODE, not the already-SSR'd /classes/CODE/YEAR/SEM.
+const MODULE_ONLY_PATH = /^\/classes\/([A-Z0-9]+)$/
 const match = MODULE_ONLY_PATH.exec(Astro.url.pathname)
 const moduleKey = match?.[1] ?? ""
 const snapshot = match ? await getLatestModuleSnapshot(moduleKey) : null
@@ -36,7 +36,7 @@ if (snapshot) {
   Astro.response.headers.set("Cache-Control", ON_DEMAND_CACHE_CONTROL)
 } else {
   // Scanner and typo URLs repeat; a short edge copy stops each one re-running
-  // a full render (and, for /mods/CODE, a D1 lookup).
+  // a full render (and, for /classes/CODE, a D1 lookup).
   Astro.response.headers.set(
     "Cache-Control",
     "public, max-age=300, s-maxage=3600"

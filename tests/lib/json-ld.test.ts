@@ -13,7 +13,7 @@ import {
 
 describe("absoluteUrl", () => {
   it("prefixes site-relative paths and leaves absolute URLs alone", () => {
-    expect(absoluteUrl("/mods")).toBe("https://gwmod.gwmods.workers.dev/mods")
+    expect(absoluteUrl("/classes")).toBe("https://gwmod.gwmods.workers.dev/classes")
     expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x")
   })
 })
@@ -91,7 +91,7 @@ describe("builders", () => {
     const ld = collectionPageJsonLd({
       name: "n",
       description: "d",
-      path: "/mods"
+      path: "/classes"
     })
     expect(ld).not.toHaveProperty("mainEntity")
   })

@@ -21,7 +21,7 @@ const CORE_LINKS = [
   },
   {
     label: "Courses",
-    href: "/mods",
+    href: "/classes",
     description:
       "Browse all GW courses, view class times, venues, and prerequisites"
   },
@@ -197,7 +197,7 @@ const SitemapContent = async () => {
 
               <div className="text-muted-foreground [&>a:hover]:text-foreground [&>a>span]:text-foreground mt-3 grid gap-x-4 gap-y-2 text-sm leading-6 sm:grid-cols-2 lg:grid-cols-3 [&>a]:transition-colors [&>a>span]:font-medium">
                 {group.modules.map((moduleItem) => (
-                  <a key={moduleItem.code} href={`/mods/${moduleItem.code}`}>
+                  <a key={moduleItem.code} href={`/classes/${moduleItem.code}`}>
                     <span>{moduleItem.code}</span> {moduleItem.title}
                   </a>
                 ))}

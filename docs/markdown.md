@@ -5,9 +5,9 @@ Append `.md` to the page path. The homepage uses `/index.md`.
 | HTML page             | Markdown                 |
 | --------------------- | ------------------------ |
 | `/`                   | `/index.md`              |
-| `/mods`               | `/mods.md`               |
-| `/mods/MH1101`        | `/mods/MH1101.md`        |
-| `/mods/MH1101/2025/2` | `/mods/MH1101/2025/2.md` |
+| `/classes`               | `/classes.md`               |
+| `/classes/MH1101`        | `/classes/MH1101.md`        |
+| `/classes/MH1101/2025/2` | `/classes/MH1101/2025/2.md` |
 
 `pnpm build` writes each prerendered page's Markdown file beside the HTML
 in `dist/client`. Cloudflare serves these files directly as static assets.
@@ -101,7 +101,7 @@ cached HTML and Markdown stay separate.
 ```sh
 curl -fsSI https://gwmod.gwmods.workers.dev/
 curl -fsSI -H 'Accept: text/markdown' https://gwmod.gwmods.workers.dev/
-curl -fsSI https://gwmod.gwmods.workers.dev/mods
-curl -fsSI -H 'Accept: text/markdown' https://gwmod.gwmods.workers.dev/mods
-curl -fsSI -H 'Accept: text/plain' https://gwmod.gwmods.workers.dev/mods
+curl -fsSI https://gwmod.gwmods.workers.dev/classes
+curl -fsSI -H 'Accept: text/markdown' https://gwmod.gwmods.workers.dev/classes
+curl -fsSI -H 'Accept: text/plain' https://gwmod.gwmods.workers.dev/classes
 ```

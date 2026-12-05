@@ -124,10 +124,10 @@ test.describe("machine-readable files", () => {
 // redirect from the middleware.
 const REDIRECTS: [string, string][] = [
   ["/stars", "/timetable"],
-  ["/mod", "/mods"],
+  ["/mod", "/classes"],
   ["/help", "/faq"],
   ["/fgo", "/tools/fgo-optimiser"],
-  ["/mods/ee3011", "/mods/EE3011"]
+  ["/classes/ee3011", "/classes/EE3011"]
 ]
 
 test.describe("redirects", () => {
@@ -153,9 +153,9 @@ test.describe("redirects", () => {
   test("trailing slash does not create a duplicate or a chain", async ({
     request
   }) => {
-    const res = await request.get("/mods/", { maxRedirects: 0 })
+    const res = await request.get("/classes/", { maxRedirects: 0 })
     if (res.status() === 200) {
-      expect(await res.text()).toContain(`rel="canonical" href="${SITE}/mods"`)
+      expect(await res.text()).toContain(`rel="canonical" href="${SITE}/classes"`)
     } else {
       // 307 is what Cloudflare's asset layer sends for the slash variant.
       expect([301, 307, 308]).toContain(res.status())
@@ -170,8 +170,8 @@ test.describe("redirects", () => {
 test.describe("404 handling", () => {
   const MISSING = [
     "/definitely-not-a-page",
-    "/mods/ZZZ9999",
-    "/mods/EE3011/1999/9",
+    "/classes/ZZZ9999",
+    "/classes/EE3011/1999/9",
     "/articles/definitely-not-an-article"
   ]
   test("missing pages are real 404s, noindex, with no canonical", async ({

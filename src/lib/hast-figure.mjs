@@ -63,7 +63,7 @@ const textOf = (n) =>
  *   >
  *   > One sentence of context.
  *   >
- *   > [Browse modules](/mods "cta")
+ *   > [Browse modules](/classes "cta")
  */
 const ctaCard = {
   filter: ["blockquote"],

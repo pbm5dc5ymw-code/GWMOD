@@ -40,7 +40,7 @@ const write = (p: string, value: unknown) => fs.writeFile(p, JSON.stringify(valu
 
 /**
  * One entry per module code, taken from its most recent offering — the
- * payload behind /mods and the module search.
+ * payload behind /classes and the module search.
  *
  * Exactly the AllModule shape in src/types/mods.ts and nothing more. It used
  * to carry the whole metadata record: every restriction field, the
@@ -121,7 +121,7 @@ function buildRandomSamples(latestSem: string) {
  * available?": modules and indexes for the newest semester with offerings,
  * exams for every semester of the newest academic year that has any.
  * `categories` counts this semester's modules per type (BDE, core...) for the
- * navbar's Mods menu, matching what /mods shows for that filter.
+ * navbar's Mods menu, matching what /classes shows for that filter.
  */
 function buildStatus(
   latest: json.SemesterEntry,

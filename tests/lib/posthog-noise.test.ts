@@ -88,8 +88,8 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmod.gwmods.workers.dev/mods" },
-            { filename: "https://gwmod.gwmods.workers.dev/mods" }
+            { filename: "https://gwmod.gwmods.workers.dev/classes" },
+            { filename: "https://gwmod.gwmods.workers.dev/classes" }
           ],
           { $browser: "Google Search App", $os: "iOS" }
         )
@@ -115,7 +115,7 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmod.gwmods.workers.dev/mods" },
+            { filename: "https://gwmod.gwmods.workers.dev/classes" },
             { filename: "[native code]" }
           ],
           { $browser: "Mobile Safari", $os: "iOS" }
@@ -130,7 +130,7 @@ describe("PostHog before_send filter", () => {
         exception(
           "Maximum call stack size exceeded.",
           [
-            { filename: "https://gwmod.gwmods.workers.dev/mods" },
+            { filename: "https://gwmod.gwmods.workers.dev/classes" },
             {
               filename:
                 "https://gwmod.gwmods.workers.dev/_astro/mods-page.abc123.js"
@@ -159,7 +159,7 @@ describe("PostHog before_send filter", () => {
       isNoise(
         exception(
           "Maximum call stack size exceeded.",
-          [{ filename: "https://gwmod.gwmods.workers.dev/mods" }],
+          [{ filename: "https://gwmod.gwmods.workers.dev/classes" }],
           { $browser: "Chrome", $os: "Mac OS X" }
         )
       )

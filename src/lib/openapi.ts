@@ -77,7 +77,7 @@ const MODULE_EXAMPLE = {
     { year: "2024", semester: "2" }
   ],
   exam: null,
-  url: "https://gwmod.gwmods.workers.dev/mods/SC1003"
+  url: "https://gwmod.gwmods.workers.dev/classes/SC1003"
 }
 
 const nullable = (type: string, description: string) => ({
@@ -110,7 +110,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
           "x-last-updated": UPDATED,
           summary: "Get one course",
           description:
-            "Returns the record behind the course page `/mods/{code}`. Use an uppercase code and no query string. A lowercase code or a query string gets a `308` redirect to the canonical URL.",
+            "Returns the record behind the course page `/classes/{code}`. Use an uppercase code and no query string. A lowercase code or a query string gets a `308` redirect to the canonical URL.",
           parameters: [
             {
               name: "code",

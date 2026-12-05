@@ -105,7 +105,7 @@ export const siteConfig = {
   // linked until GW versions exist; their pages are still in the codebase.
   navLinks: [
     { label: "Timetable", route: "/timetable" },
-    { label: "Courses", route: "/mods" },
+    { label: "Courses", route: "/classes" },
     { label: "Exams", route: "/exams" },
     { label: "Map", route: "/maps" },
     { label: "Developers", route: "/developers" }

@@ -8,7 +8,7 @@ interface Props {
   emptyLabel?: string
 }
 
-// Presentational only — the two callers (the prerendered /mods/[module] page
+// Presentational only — the two callers (the prerendered /classes/[module] page
 // and the on-demand fallback in 404.astro) source `related` differently
 // (build-time JSON vs a D1 query), since the JSON reader this used to call
 // directly (repo.ts's getAllModuleMetadata) needs node:fs and can't run in
@@ -19,7 +19,7 @@ const RelatedModules = ({ related, emptyHref, emptyLabel }: Props) =>
       {related.map((module) => (
         <li key={module.code} className="border-b">
           <a
-            href={`/mods/${module.code}`}
+            href={`/classes/${module.code}`}
             className="hover:bg-accent group -mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm transition-colors">
             <span className="text-muted-foreground w-16 shrink-0 font-mono text-xs">
               {module.code}

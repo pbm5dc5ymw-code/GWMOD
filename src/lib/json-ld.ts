@@ -10,7 +10,7 @@ export type JsonLd = Record<string, unknown>
 
 const CONTEXT = "https://schema.org"
 
-/** Site-relative path ("/mods") or an already absolute URL -> absolute URL. */
+/** Site-relative path ("/classes") or an already absolute URL -> absolute URL. */
 export const absoluteUrl = (pathOrUrl: string) =>
   pathOrUrl.startsWith("http") ? pathOrUrl : `${siteConfig.url}${pathOrUrl}`
 

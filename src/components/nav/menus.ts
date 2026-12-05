@@ -61,19 +61,19 @@ export interface CardMenu extends MenuBase {
 export type Menu = ListMenu | CardMenu
 
 export const NAV_MENUS: Record<string, Menu> = {
-  "/mods": {
+  "/classes": {
     kind: "list",
     title: "Browse courses",
     items: [
       {
         label: "All courses",
-        href: "/mods",
+        href: "/classes",
         desc: "Search by code, title or school",
         icon: Library
       },
       {
         label: "Favourites",
-        href: "/mods?favouritesOnly=true",
+        href: "/classes?favouritesOnly=true",
         desc: "Courses you have saved",
         icon: Heart
       }

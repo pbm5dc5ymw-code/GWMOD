@@ -11,7 +11,7 @@ export const prerender = false
 const headers = {
   "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
-  // A JSON duplicate of /mods/CODE: keep it out of search results.
+  // A JSON duplicate of /classes/CODE: keep it out of search results.
   "X-Robots-Tag": "noindex"
 }
 
@@ -29,7 +29,7 @@ const reply = (body: unknown, status: number, extra: HeadersInit = {}) =>
   })
 
 /**
- * One module as JSON: the record behind /mods/CODE, documented in the developer
+ * One module as JSON: the record behind /classes/CODE, documented in the developer
  * docs. Read-only, no personal data.
  *
  * Public and built on by third parties, and a cold request costs about a dozen

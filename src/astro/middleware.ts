@@ -8,14 +8,17 @@ import { trailingSlashRedirect } from "@/lib/trailing-slash"
 // it happens here instead — the request only reaches the worker when no static
 // asset matched, which is exactly the lowercase case.
 //
-// Covers both /mods/:code and /mods/:code/:year/:semester.
+// Covers both /classes/:code and /classes/:code/:year/:semester.
 //
 // Segments are strictly alphanumeric. Module codes and term identifiers always
 // are, and the narrow pattern also keeps this off paths that only look like
 // module URLs — in particular the build-time pass, where prerendering a page
-// under `build.format: "file"` presents its own output path (/mods/SC1003.html)
+// under `build.format: "file"` presents its own output path (/classes/SC1003.html)
 // to middleware and a looser pattern would "normalise" the file extension.
-const MODULE_PATH = /^\/mods\/([A-Za-z0-9]+)((?:\/[A-Za-z0-9]+)*)$/
+const MODULE_PATH = /^\/classes\/([A-Za-z0-9]+)((?:\/[A-Za-z0-9]+)*)$/
+
+// The old home of class pages: /mods, /mods/:code, /mods/:code.md and so on.
+const LEGACY_PATH = /^\/mods(\/.*)?$/
 
 export const SNAPSHOT_HEADER = "x-module-snapshot"
 
@@ -31,13 +34,22 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
     )
   }
 
+  // Class pages moved from /mods to /classes; keep old and shared links working.
+  const legacy = LEGACY_PATH.exec(context.url.pathname)
+  if (legacy) {
+    return context.redirect(
+      `/classes${legacy[1] ?? ""}${context.url.search}`,
+      301
+    )
+  }
+
   const match = MODULE_PATH.exec(context.url.pathname)
 
   if (match) {
     const [, code, rest] = match
     if (code !== code.toUpperCase()) {
       return context.redirect(
-        `/mods/${code.toUpperCase()}${rest}${context.url.search}`,
+        `/classes/${code.toUpperCase()}${rest}${context.url.search}`,
         301
       )
     }

@@ -6,7 +6,7 @@ Course data is produced by [`scraper/`](../scraper/README.md), which also docume
 
 ```mermaid
 flowchart LR
-    D1[(Cloudflare D1)] --> EDGE["lib/server/edge<br/>/mods/:code/:year/:sem"]
+    D1[(Cloudflare D1)] --> EDGE["lib/server/edge<br/>/classes/:code/:year/:sem"]
     API["src/data/api/*.json<br/>(committed)"] --> BUILD[pnpm build]
     BUILD --> PAGES[Prerendered pages]
     BUILD --> BULK["public/data/api<br/>(client bulk JSON)"]

@@ -66,7 +66,7 @@ export const useModsSearchParams = (paramValue: string, key: Key) => {
     // params. Pushing then would rewrite the URL from an empty base and drop
     // every other param. Skip until the real pathname is known, and replace
     // rather than push when the URL is unchanged — otherwise simply loading
-    // /mods?searchTerm=x stacks a duplicate history entry per param and traps
+    // /classes?searchTerm=x stacks a duplicate history entry per param and traps
     // the back button.
     if (!currentPathname) return
 

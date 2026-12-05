@@ -371,7 +371,7 @@ export default function ExamsList({ exams }: Props) {
     if (!q) return base
 
     // Code-shaped queries (e.g. "SC") show every module whose code contains
-    // it before title-only matches, mirroring /mods search — otherwise
+    // it before title-only matches, mirroring /classes search — otherwise
     // searching "SC" buries SC-coded modules under unrelated titles that
     // happen to contain "sc" somewhere in their name.
     if (CODE_QUERY_RE.test(q)) {

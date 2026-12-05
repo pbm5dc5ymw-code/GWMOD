@@ -4,8 +4,8 @@ import { trailingSlashRedirect } from "@/lib/trailing-slash"
 
 describe("trailingSlashRedirect", () => {
   it("strips trailing slashes and keeps the query", () => {
-    expect(trailingSlashRedirect("/mods/SC1003/", "?a=1")).toBe(
-      "/mods/SC1003?a=1"
+    expect(trailingSlashRedirect("/classes/SC1003/", "?a=1")).toBe(
+      "/classes/SC1003?a=1"
     )
     expect(trailingSlashRedirect("/faq//", "")).toBe("/faq")
   })

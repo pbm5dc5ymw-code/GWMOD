@@ -80,7 +80,7 @@ const CHANGELOG_BASE: Omit<ChangelogRelease, "id">[] = [
           <>
             Every GW course and section for Fall 2026 and Spring 2027, from
             GW&apos;s public Schedule of Classes, in the{" "}
-            <ChangelogLink href="/mods">course browser</ChangelogLink>.
+            <ChangelogLink href="/classes">course browser</ChangelogLink>.
           </>
         )
       },

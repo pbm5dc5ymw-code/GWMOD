@@ -49,7 +49,7 @@ describe("toModuleJson", () => {
       },
       otherSemesters: [{ year: "2025", semester: "1" }],
       exam: null,
-      url: "https://gwmod.gwmods.workers.dev/mods/SC1003"
+      url: "https://gwmod.gwmods.workers.dev/classes/SC1003"
     })
   })
 

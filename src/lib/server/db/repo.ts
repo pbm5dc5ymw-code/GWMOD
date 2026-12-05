@@ -71,7 +71,7 @@ export async function getAllModuleCodes(): Promise<string[]> {
 }
 
 /**
- * Codes offered in the active/latest semester — the /mods/[module]
+ * Codes offered in the active/latest semester — the /classes/[module]
  * getStaticPaths subset. Building all ~4,300 codes ever offered dominated build
  * time for pages almost nobody visits; codes not in this set 404 out of the
  * static build and render on demand via src/astro/pages/404.astro +

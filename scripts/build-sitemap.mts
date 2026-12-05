@@ -98,7 +98,7 @@ async function getArticleRoutes(): Promise<SitemapRoute[]> {
 
 // Was a merge of module-map.json with a walk of all 45 metadata files. The two
 // exclusions it applied are now versionedOfferings' own filtering: excluding
-// each module's current offering (those URLs redirect to /mods/:code) and the
+// each module's current offering (those URLs redirect to /classes/:code) and the
 // year cutoff, which drops old thin pages that read as soft 404s.
 function moduleFingerprint(code: string, year: string, semester: string) {
   return fingerprint([
@@ -115,13 +115,13 @@ function getModuleRoutes() {
     .latestOfferings()
     .filter((o) => Number(o.year) >= MODULE_YEAR_CUTOFF)
     .map((o) => ({
-      loc: `/mods/${o.code}`,
+      loc: `/classes/${o.code}`,
       lastmod: semDate(o.sem),
       fingerprint: moduleFingerprint(o.code, o.year, o.semester)
     }))
 
   // An older snapshot matching the module's latest offering canonicalises to
-  // /mods/CODE (see isSameAsLatest in get-module-snapshot.ts), so listing it
+  // /classes/CODE (see isSameAsLatest in get-module-snapshot.ts), so listing it
   // only produces GSC "Alternate page with proper canonical tag".
   const snapshotKey = (code, year, semester) =>
     snapshotFingerprint(json.getModuleMetadata(code, year, semester))
@@ -137,7 +137,7 @@ function getModuleRoutes() {
       (o) => snapshotKey(o.code, o.year, o.semester) !== latestKeys.get(o.code)
     )
     .map((o) => ({
-      loc: `/mods/${o.code}/${o.year}/${o.semester}`,
+      loc: `/classes/${o.code}/${o.year}/${o.semester}`,
       lastmod: semDate(`${o.year}_${o.semester}`),
       fingerprint: moduleFingerprint(o.code, o.year, o.semester)
     }))
@@ -154,7 +154,7 @@ const CORE_ROUTES = [
   "/faq",
   "/feedback",
   "/maps",
-  "/mods",
+  "/classes",
   "/privacy",
   "/timetable"
 ]

@@ -101,14 +101,14 @@ const FAQ_CONFIG: FaqConfig[] = [
     question: "How do I browse courses?",
     answer: (
       <>
-        Use the <TextLink href="/mods">courses</TextLink> page to search and
+        Use the <TextLink href="/classes">courses</TextLink> page to search and
         filter all GW courses. Click on any course to see its full details:
         description, credits, prerequisites, exam schedule, and all available
         sections with their timeslots and venues.
       </>
     ),
     answerText:
-      "Use the courses page at /mods to search and filter all GW courses. Click on any course to see its full details: description, credits, prerequisites, exam schedule, and all available sections with their timeslots and venues."
+      "Use the courses page at /classes to search and filter all GW courses. Click on any course to see its full details: description, credits, prerequisites, exam schedule, and all available sections with their timeslots and venues."
   },
   {
     id: "export-timetable",

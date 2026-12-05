@@ -187,7 +187,7 @@ const latestModules = new Map(
 for (const url of sitemapUrls) {
   const { pathname } = new URL(url)
   if (pageSources.has(pathname)) continue
-  const module = /^\/mods\/([A-Z0-9]+)(?:\/(\d{4})\/(\d+))?$/.exec(pathname)
+  const module = /^\/classes\/([A-Z0-9]+)(?:\/(\d{4})\/(\d+))?$/.exec(pathname)
   if (!module) continue
   const [, code, year, semester] = module
   const offering = year ? { year, semester } : latestModules.get(code)

@@ -82,7 +82,7 @@ function sitemap(context) {
   const { document, content } = context
   remove(content, 'a[href^="#modules-"]')
   for (const group of select(content, 'section[id^="modules-"]')) {
-    listLinks(document, select(group, 'a[href^="/mods/"]'))
+    listLinks(document, select(group, 'a[href^="/classes/"]'))
   }
   splitCardLinks(context)
 }
@@ -124,7 +124,7 @@ const pages = new Map([
   ["/feedback", feedback],
   ["/links", studentLinks],
   ["/maps", campusMap],
-  ["/mods", modules],
+  ["/classes", modules],
   ["/privacy", prose],
   ["/share", sharedTimetable],
   ["/sitemap", sitemap],
@@ -136,7 +136,7 @@ export function renderPage(context) {
   const { page } = context
   const render =
     pages.get(page) ??
-    (/^\/mods\/[^/]+$/.test(page) ? modulePage : undefined) ??
+    (/^\/classes\/[^/]+$/.test(page) ? modulePage : undefined) ??
     (/^\/articles\/[^/]+$/.test(page) ? article : undefined)
   if (!render) throw new Error(`No Markdown renderer for ${page}`)
   return render(context)

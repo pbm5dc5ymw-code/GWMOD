@@ -43,8 +43,8 @@ export function sitemapPaths(): string[] {
 const kindOf = (p: string): Kind | null => {
   if (/^\/llms\.(txt|md)$/.test(p)) return null // not HTML
   if (/^\/articles\/[^/]+$/.test(p)) return "article"
-  if (/^\/mods\/[^/]+$/.test(p)) return "module"
-  if (/^\/mods\/[^/]+\/\d{4}\/[12ST]$/.test(p)) return "semester"
+  if (/^\/classes\/[^/]+$/.test(p)) return "module"
+  if (/^\/classes\/[^/]+\/\d{4}\/[12ST]$/.test(p)) return "semester"
   return "static"
 }
 

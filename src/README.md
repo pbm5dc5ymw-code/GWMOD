@@ -29,7 +29,7 @@ Cloudflare Workers has no filesystem, so every route is prerendered at build tim
 
 | Route                         | Why on-demand                                        |
 | ----------------------------- | ---------------------------------------------------- |
-| `/mods/:code/:year/:semester` | ~28k combinations; prerendering dominated build time |
+| `/classes/:code/:year/:semester` | ~28k combinations; prerendering dominated build time |
 | `/api/feedback`               | Sends mail through Resend at request time            |
 | `/ingest/*`                   | PostHog reverse proxy                                |
 

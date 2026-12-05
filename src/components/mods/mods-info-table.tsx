@@ -34,7 +34,7 @@ export function renderModuleValue(
     const groups = value as string[][]
     const item = (code: string) =>
       MODULE_CODE_RE.test(code) && (!knownCodes || knownCodes.has(code)) ? (
-        <TextLink href={`/mods/${code}`}>{code}</TextLink>
+        <TextLink href={`/classes/${code}`}>{code}</TextLink>
       ) : (
         code
       )

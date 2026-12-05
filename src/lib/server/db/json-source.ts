@@ -221,7 +221,7 @@ export function getModuleSemesters(code: string): SemesterEntry[] {
 
 /**
  * Codes offered in the active/latest semester only — the getStaticPaths subset
- * for the /mods/[module] build. Everything else (~3,200 of the 4,300 codes ever
+ * for the /classes/[module] build. Everything else (~3,200 of the 4,300 codes ever
  * offered) renders on demand instead; see src/astro/pages/404.astro.
  */
 export function activeOfferingCodes(): string[] {
@@ -329,7 +329,7 @@ export function getModuleMetadata(
   return raw ? shapeModule(raw) : null
 }
 
-// Memoised: every prerendered /mods/[module] page asks for the whole
+// Memoised: every prerendered /classes/[module] page asks for the whole
 // semester, and re-deriving faculty/categories for ~4k modules per page was
 // ~a third of build time. Callers treat the result as read-only.
 const allModuleMetadataCache = new Map<string, Record<string, DbModule>>()

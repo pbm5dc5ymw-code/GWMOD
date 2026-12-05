@@ -24,7 +24,7 @@ const source = "https://my.gwu.edu/mod/exam_schedules/"
 // Every semester with exams in the newest academic year is listed together,
 // so semester 1 exams still running stay visible once semester 2 is released.
 // GW sometimes lists an exam for a module it never loaded, so it has no page.
-const pageUrls = new Set((await getAllModuleCodes()).map((c) => `/mods/${c}`))
+const pageUrls = new Set((await getAllModuleCodes()).map((c) => `/classes/${c}`))
 const semesters = await getCurrentYearExamSemesters()
 const parts = await Promise.all(
   semesters.map(async ({ year, semester }) => {

@@ -71,7 +71,7 @@ const FEATURES: Feature[] = [
     name: "All courses and sections",
     art: "/landing/all-courses.svg",
     artSize: [150, 90],
-    href: "/mods",
+    href: "/classes",
     desc: "Every GW course and section, with CRNs, times, rooms and instructors."
   },
   {

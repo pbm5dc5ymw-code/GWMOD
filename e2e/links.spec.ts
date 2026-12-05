@@ -51,7 +51,7 @@ const inBatches = async <T>(
   }
 }
 
-const MODULE_PATH = /^\/mods\/[A-Z0-9]+(\/\d{4}\/[12ST])?$/
+const MODULE_PATH = /^\/classes\/[A-Z0-9]+(\/\d{4}\/[12ST])?$/
 
 // One crawl of every sampled page plus all articles, shared by the tests below.
 test.describe("crawl", () => {
@@ -123,11 +123,11 @@ test.describe("crawl", () => {
   test("module links in every built page point at a real module or semester", () => {
     const known = new Set<string>()
     for (const o of latestOfferings()) {
-      known.add(`/mods/${o.code}`)
-      known.add(`/mods/${o.code}/${o.year}/${o.semester}`)
+      known.add(`/classes/${o.code}`)
+      known.add(`/classes/${o.code}/${o.year}/${o.semester}`)
     }
     for (const o of versionedOfferings(0))
-      known.add(`/mods/${o.code}/${o.year}/${o.semester}`)
+      known.add(`/classes/${o.code}/${o.year}/${o.semester}`)
 
     const bad: string[] = []
     for (const file of distHtmlFiles()) {

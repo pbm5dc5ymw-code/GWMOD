@@ -20,14 +20,14 @@ const IGNORED: RegExp[] = []
 
 // Theme is a client-side class toggle, so light only needs a few
 // representative pages (home, a list page, a heavy island).
-const LIGHT = new Set(["/", "/mods", "/timetable"])
+const LIGHT = new Set(["/", "/classes", "/timetable"])
 
 // Pages with heavy client islands get a full network-idle wait; for the rest
 // `load` plus two frames catches hydration errors without the idle timer.
 const HEAVY = new Set([
   "/",
   "/timetable",
-  "/mods",
+  "/classes",
   "/exams",
   "/tools/cgpa-planner",
   "/tools/fgo-optimiser"
@@ -40,7 +40,7 @@ const pages = pagesUnderTest(5, { semester: 3 })
 const kinds = [...new Set(pages.map((p) => p.kind))]
 
 // Grouped theme -> kind -> path, so a failure reads
-// "Console and network errors > dark > module > /mods/X".
+// "Console and network errors > dark > module > /classes/X".
 test.describe("Console and network errors", () => {
   for (const theme of ["dark", "light"] as const) {
     test.describe(theme, () => {

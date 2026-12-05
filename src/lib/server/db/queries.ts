@@ -18,7 +18,7 @@
  * Deliberately NOT `semesters.json[0]`, which is what src/lib/semesters.ts uses
  * today. That file is the portal's catalogue, scraped independently of whether
  * any courses were loaded for those semesters — so when GW lists a new semester
- * before it is scraped, /mods defaults to an empty semester, the timetable
+ * before it is scraped, /classes defaults to an empty semester, the timetable
  * builder fetches an indexes file that 404s, and every module renders the "not
  * offered in the current semester" banner.
  *

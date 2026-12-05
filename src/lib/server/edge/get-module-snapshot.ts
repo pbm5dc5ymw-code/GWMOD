@@ -55,7 +55,7 @@ export interface ModuleSnapshot {
   indexes: Record<string, Index[]>
   exam: DbExam | null
   isCurrentOffering: boolean
-  /** This module's most recent semester; /mods/CODE shows the same data. */
+  /** This module's most recent semester; /classes/CODE shows the same data. */
   isLatestOffering: boolean
 }
 
@@ -195,7 +195,7 @@ export async function getModuleIndexes(
 /**
  * True when an older semester's page has the same title, description, AUs and
  * grade type as the module's latest offering. Google folds those into
- * /mods/CODE anyway ("Google chose different canonical"), so they should
+ * /classes/CODE anyway ("Google chose different canonical"), so they should
  * declare it.
  */
 function isSameAsLatest(
@@ -227,14 +227,14 @@ export interface ModuleFullSnapshot extends ModuleSnapshot {
 }
 
 /**
- * Request-time counterpart to /mods/[module]'s build-time data (repo.ts's
+ * Request-time counterpart to /classes/[module]'s build-time data (repo.ts's
  * getModuleCurrentSemester + friends), for module codes outside the active
  * semester and therefore not in its getStaticPaths — see
  * src/astro/pages/404.astro, the route that calls this.
  *
  * Unlike getModuleSnapshot, the caller doesn't know which semester a code was
  * last offered in, so this resolves that first and then fetches everything the
- * /mods/[module] page needs: the offering itself, its other semesters, and a
+ * /classes/[module] page needs: the offering itself, its other semesters, and a
  * two-hop slice of the prerequisite graph (this module's direct edges plus
  * their titles) rather than the whole graph, which is only ever built from JSON
  * at build time.
