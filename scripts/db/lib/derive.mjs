@@ -20,58 +20,16 @@ export const ROOT = path.join(__dirname, "../../..")
 
 export const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf-8"))
 
-/**
- * Faculty keys, read straight out of src/lib/module-constants.ts rather than
- * duplicated, so the two can never drift. Order matters: the rule is
- * last-match-wins, and the original iterated the object in insertion order.
- */
-function readFacultyKeys() {
-  const src = fs.readFileSync(
-    path.join(ROOT, "src/lib/module-constants.ts"),
-    "utf-8"
-  )
-  const block = src.match(
-    /export const MODULE_FACULTY = \{([\s\S]*?)\n\} as const/
-  )
-  if (!block) {
-    throw new Error("Could not locate MODULE_FACULTY in module-constants.ts")
-  }
-  const keys = [...block[1].matchAll(/^\s*([A-Z]+):/gm)].map((m) => m[1])
-  if (keys.length < 20) throw new Error(`Parsed only ${keys.length} faculty keys`)
-  return keys
-}
-
-let facultyKeysCache = null
-/**
- * Lazy and memoized, not a top-level `const FACULTY_KEYS = readFacultyKeys()`:
- * that ran the file read + regex parse of src/lib/module-constants.ts the
- * instant anything imported this module, so a formatting change there (or
- * running from a directory where it doesn't exist) broke every script that
- * merely imports derive.mjs, not just the ones that call deriveFaculty.
- */
-function getFacultyKeys() {
-  facultyKeysCache ??= readFacultyKeys()
-  return facultyKeysCache
-}
+let schoolsCache = null
 
 /**
- * A module's faculty, from its programme keys.
- *
- * This is now the only implementation — it replaced src/lib/get-module-faculty.ts,
- * which ran in the browser on every card render. Behaviour is preserved exactly:
- * the last matching segment across all searchKeys wins, and the result is "" if
- * nothing matches.
+ * A class's GW school ("SEAS"), from its subject code through
+ * src/data/api/schools.json (made by scraper/gw/gw_schools.py); "" for a
+ * subject the file doesn't list.
  */
-export function deriveFaculty(searchKeys) {
-  let result = ""
-  for (const term of searchKeys) {
-    for (const segment of term.split(";")) {
-      for (const faculty of getFacultyKeys()) {
-        if (segment === faculty) result = segment
-      }
-    }
-  }
-  return result
+export function schoolOf(code) {
+  schoolsCache ??= readJson(path.join(ROOT, "src/data/api/schools.json"))
+  return schoolsCache[/^[A-Z]+/.exec(code)?.[0] ?? ""] ?? ""
 }
 
 /**
@@ -112,9 +70,9 @@ export function programmeIsCore(key) {
   return /^[0-9]$/.test(year) ? 1 : 0
 }
 
-/** Faculty for a single programme key (same last-match-wins rule, one key). */
-export function programmeFaculty(key) {
-  return deriveFaculty([key]) || null
+/** A programme key's school: GW programmes carry none, so always null. */
+export function programmeFaculty() {
+  return null
 }
 
 /**

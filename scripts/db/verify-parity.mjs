@@ -14,7 +14,7 @@ import path from "path"
 import { DatabaseSync } from "node:sqlite"
 
 import { d1Query } from "./lib/d1.mjs"
-import { ROOT, deriveCategories, deriveFaculty, readJson } from "./lib/derive.mjs"
+import { ROOT, deriveCategories, schoolOf, readJson } from "./lib/derive.mjs"
 
 const SRC = path.join(ROOT, "src/data/api")
 const DB = path.join(ROOT, "db/ntu-mods.sqlite")
@@ -116,7 +116,7 @@ function verifySemester(db, sem) {
     if (!same(keys, expectedKeys)) fail(`${sem} ${code} searchKeys ${JSON.stringify(keys)} != ${JSON.stringify(expectedKeys)}`)
 
     // Precomputed columns must equal what the client functions produce today.
-    if ((o.faculty ?? "") !== deriveFaculty(m.searchKeys ?? []))
+    if ((o.faculty ?? "") !== schoolOf(code))
       fail(`${sem} ${code} faculty`)
     if (!same(JSON.parse(o.categories), deriveCategories(m.searchKeys ?? [])))
       fail(`${sem} ${code} categories`)

@@ -13,7 +13,7 @@ const mod = (overrides: Partial<AllModule> = {}): AllModule => ({
   code: "CZ2001",
   title: "Algorithms",
   au: "3",
-  faculty: "CSC",
+  faculty: "SEAS",
   categories: ["CORE"],
   isCurrentSemester: true,
   ...overrides
@@ -59,11 +59,11 @@ describe("groupModules", () => {
 
   it("sorts non-level/au groupings alphabetically by label", () => {
     const modules = [
-      mod({ code: "A", faculty: "EEE" }),
-      mod({ code: "B", faculty: "CSC" })
+      mod({ code: "A", faculty: "GWSB" }),
+      mod({ code: "B", faculty: "SEAS" })
     ]
     const groups = groupModules(modules, "faculty")
-    expect(groups.map((g) => g.key)).toEqual(["CSC", "EEE"])
+    expect(groups.map((g) => g.key)).toEqual(["GWSB", "SEAS"])
   })
 })
 
@@ -99,8 +99,8 @@ describe("filterModules", () => {
 
   it("filters by requirement/faculty/level", () => {
     const modules = [
-      mod({ code: "CZ2001", attributes: ["CCOM"], faculty: "CSC" }),
-      mod({ code: "EE2001", attributes: ["CAH"], faculty: "EEE" })
+      mod({ code: "CZ2001", attributes: ["CCOM"], faculty: "SEAS" }),
+      mod({ code: "EE2001", attributes: ["CAH"], faculty: "GWSB" })
     ]
     expect(
       filterModules(modules, { ...baseOpts, requirement: "CAH" }).map(
@@ -108,7 +108,7 @@ describe("filterModules", () => {
       )
     ).toEqual(["EE2001"])
     expect(
-      filterModules(modules, { ...baseOpts, moduleFaculty: "CSC" }).map(
+      filterModules(modules, { ...baseOpts, moduleFaculty: "SEAS" }).map(
         (m) => m.code
       )
     ).toEqual(["CZ2001"])
@@ -122,9 +122,9 @@ describe("filterModules", () => {
 
   it("accepts several comma-separated values per filter", () => {
     const modules = [
-      mod({ code: "CZ2001", attributes: ["CCOM", "CASS"], faculty: "CSC" }),
-      mod({ code: "EE3001", attributes: ["CAH"], faculty: "EEE" }),
-      mod({ code: "ME4001", attributes: ["CCOM"], faculty: "ME" })
+      mod({ code: "CZ2001", attributes: ["CCOM", "CASS"], faculty: "SEAS" }),
+      mod({ code: "EE3001", attributes: ["CAH"], faculty: "GWSB" }),
+      mod({ code: "ME4001", attributes: ["CCOM"], faculty: "ESIA" })
     ]
     const codes = (o: Partial<typeof baseOpts>) =>
       filterModules(modules, { ...baseOpts, ...o }).map((m) => m.code)
@@ -133,7 +133,7 @@ describe("filterModules", () => {
     // Requirements must all be met, to find classes that double count.
     expect(codes({ requirement: "CCOM" })).toEqual(["CZ2001", "ME4001"])
     expect(codes({ requirement: "CCOM,CASS" })).toEqual(["CZ2001"])
-    expect(codes({ moduleFaculty: "EEE,ME" })).toEqual(["EE3001", "ME4001"])
+    expect(codes({ moduleFaculty: "GWSB,ESIA" })).toEqual(["EE3001", "ME4001"])
   })
 
   it("ranks code matches before title matches for a course-code-shaped query", () => {

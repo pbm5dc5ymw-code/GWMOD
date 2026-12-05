@@ -3,7 +3,7 @@
  *
  * repo.ts reads src/data/api through json-source.ts. This file reimplements
  * the same reads independently — its own walk of the JSON, its own copies of
- * deriveFaculty/deriveCategories/MODULE_CODE_RE imported from scripts/db/lib,
+ * schoolOf/deriveCategories/MODULE_CODE_RE imported from scripts/db/lib,
  * not from json-source.ts — so a bug in json-source.ts's actual logic has a
  * real chance of showing up as a mismatch rather than passing silently
  * because both sides share the same code.
@@ -15,7 +15,7 @@ import fs from "fs"
 import path from "path"
 
 import { MODULE_CODE_RE } from "./lib/constants.mjs"
-import { deriveCategories, deriveFaculty, readJson } from "./lib/derive.mjs"
+import { deriveCategories, readJson, schoolOf } from "./lib/derive.mjs"
 
 import {
   getAllModuleMetadata,
@@ -113,7 +113,7 @@ async function main() {
       // compared. Everything else must match exactly.
       const { faculty, categories, ...rest } = all[code] ?? {}
       eq(`${sem} ${code} getAllModuleMetadata`, rest, { ...(want as object), code })
-      eq(`${sem} ${code} faculty`, faculty, deriveFaculty(want.searchKeys ?? []))
+      eq(`${sem} ${code} faculty`, faculty, schoolOf(code))
       eq(`${sem} ${code} categories`, categories, deriveCategories(want.searchKeys ?? []))
       if (failures > 5) return
     }

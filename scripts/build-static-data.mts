@@ -60,7 +60,7 @@ function buildModules(latestSem: string) {
       code: o.code,
       title: o.raw.title,
       au: o.raw.au,
-      faculty: json.deriveFaculty(searchKeys) || "",
+      faculty: json.schoolOf(o.code),
       categories: json.deriveCategories(searchKeys),
       latestYear: o.year,
       latestSemester: o.semester,

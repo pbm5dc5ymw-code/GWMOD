@@ -27,3 +27,7 @@ Course pages show each instructor's Rate My Professors score from `src/data/rmp/
 ## When fonts change
 
 The web fonts are committed subsets, rebuilt by hand with `python3 scripts/fonts/subset-fonts.py`. Rerun it when a new character shows up on most pages, when a weight or font feature is added, or when the source fonts are replaced; see [fonts.md § When to rerun](fonts.md#when-to-rerun).
+
+## Schools
+
+The School filter puts each class in a GW school by its subject code (CSCI → School of Engineering and Applied Science), using `src/data/api/schools.json`. When a new subject code appears, add it to `SUBJECT_SCHOOLS` in `scraper/gw/gw_schools.py` and run `python3 scraper/gw/gw_schools.py`; it prints any subject the table is missing (with the Bulletin's guess when the Bulletin PDF is in `scraper/gw/bulletin/`). Then rebuild the data and reload D1 as in [scraper/README.md § Maintenance](../scraper/README.md#maintenance).

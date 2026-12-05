@@ -19,7 +19,7 @@ import crypto from "crypto"
 import {
   MODULE_CODE_RE,
   deriveCategories,
-  deriveFaculty,
+  schoolOf,
   parseSem,
   parseTimeRange,
   programmeFaculty,
@@ -145,7 +145,7 @@ export function writeCourses(db, sem, { metadata, indexes }, { stmts, conflicts 
       sem,
       m.title ?? "",
       m.au ?? "0",
-      deriveFaculty(searchKeys) || null,
+      schoolOf(code) || null,
       JSON.stringify(deriveCategories(searchKeys)),
       m.description ?? null,
       m.gradeType ?? null,

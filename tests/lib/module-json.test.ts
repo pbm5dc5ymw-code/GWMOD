@@ -61,7 +61,7 @@ describe("toModuleJson", () => {
           title: "Algorithms",
           au: "4.0",
           searchKeys: [],
-          faculty: "CSC",
+          faculty: "SEAS",
           categories: ["CORE"],
           prerequisite: [["SC1003", "SC1004"]],
           notAvailableAsPeToProgramme: "CS"
@@ -75,7 +75,7 @@ describe("toModuleJson", () => {
     )
     expect(json).toMatchObject({
       au: 4,
-      school: "CSC",
+      school: "SEAS",
       categories: ["CORE"],
       prerequisites: [["SC1003", "SC1004"]],
       requires: ["SC1003"],

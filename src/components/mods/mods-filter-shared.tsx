@@ -47,7 +47,7 @@ export const REQUIREMENT_OPTIONS: Option[] = REQUIREMENTS.map(
 )
 
 export const FACULTY_OPTIONS: Option[] = Object.entries(MODULE_FACULTY).map(
-  ([value, name]) => ({ value, label: `${value} · ${name}` })
+  ([value, name]) => ({ value, label: name })
 )
 
 export const DAYS = [1, 2, 3, 4, 5, 6, 7] as const

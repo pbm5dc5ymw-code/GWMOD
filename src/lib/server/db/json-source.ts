@@ -9,18 +9,17 @@
  * process — a full build touches every semester anyway (getStaticPaths alone
  * spans all of them), so this is a straight win over re-parsing.
  *
- * Faculty/category derivation and semester-name/ordering logic mirror
+ * School/category derivation and semester-name/ordering logic mirror
  * scripts/db/lib/derive.mjs. That file can't import this one — it's a plain
  * .mjs run by `node` directly, no TypeScript loader — so the two are kept in
- * sync by hand. This side gets to import src/lib/module-constants.ts normally
- * rather than scraping it as source text, which is why MODULE_FACULTY here is a
- * real import instead of a regex.
+ * sync by hand; both read schools from src/data/api/schools.json.
  */
 
 import fs from "fs"
 import path from "path"
 
-import { MODULE_CODE_RE, MODULE_FACULTY } from "@/lib/module-constants"
+import schools from "@/data/api/schools.json"
+import { MODULE_CODE_RE } from "@/lib/module-constants"
 import type {
   DbExam,
   DbModule,
@@ -60,23 +59,13 @@ export function semesterName(year: string, semester: string): string {
   return termLabel(year, semester)
 }
 
-const FACULTY_KEYS = Object.keys(MODULE_FACULTY)
-
 /**
- * A module's faculty, from its programme keys. Mirrors derive.mjs's
- * deriveFaculty exactly: last matching segment across all searchKeys wins, ""
- * if nothing matches.
+ * A class's GW school ("SEAS"), from its subject code. Mirrors derive.mjs's
+ * schoolOf; "" for a subject schools.json doesn't list.
  */
-export function deriveFaculty(searchKeys: string[]): string {
-  let result = ""
-  for (const term of searchKeys) {
-    for (const segment of term.split(";")) {
-      for (const faculty of FACULTY_KEYS) {
-        if (segment === faculty) result = segment
-      }
-    }
-  }
-  return result
+export function schoolOf(code: string): ModuleFaculty | "" {
+  const subject = /^[A-Z]+/.exec(code)?.[0] ?? ""
+  return (schools as Record<string, ModuleFaculty>)[subject] ?? ""
 }
 
 /**
@@ -288,7 +277,7 @@ function shapeModule(raw: RawModule): DbModule {
     code: raw.code,
     title: raw.title,
     au: raw.au,
-    faculty: (deriveFaculty(searchKeys) || "") as DbModule["faculty"],
+    faculty: schoolOf(raw.code) as DbModule["faculty"],
     categories: deriveCategories(searchKeys) as ModuleType[]
   }
   if (raw.description !== undefined) module.description = raw.description

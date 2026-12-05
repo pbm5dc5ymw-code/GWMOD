@@ -87,41 +87,20 @@ export const MODULE_CATEGORY = {
  */
 export const MODULE_CODE_RE = /^[A-Z]{2,6}\d{4}[A-Z]?$/
 
+/**
+ * GW's schools and colleges, the School filter's options. Each class's school
+ * comes from its subject code, through src/data/api/schools.json (made by
+ * scraper/gw/gw_schools.py).
+ */
 export const MODULE_FACULTY = {
-  ACC: "Accountancy",
-  ADM: "Art, Design & Media",
-  BMS: "Biomedical Sciences",
-  BS: "Biological Sciences",
-  BUS: "Business",
-  CBE: "Chemical & Biomolecular Engineering",
-  CE: "Computer Engineering",
-  CEE: "Civil Engineering",
-  CHEM: "Chemistry and Biological Chemistry",
-  CHIN: "Chinese",
-  CS: "Communication Studies",
-  CSC: "Computer Science",
-  ECON: "Economics",
-  EEE: "Electrical & Electronic Engineering",
-  EESS: "Environmental Earth Systems Science",
-  ELH: "English",
-  HIST: "History",
-  ICC: "Interdisciplinary Collaborative Courses",
-  LMS: "Linguistics & Multilingual Studies",
-  MAT: "Materials Engineering",
-  MATH: "Mathematical Sciences",
-  ME: "Mechanical Engineering",
-  MED: "Medicine",
-  MS: "Maritime Studies",
-  NIE: "NIE",
-  NTC: "Nanyang Technopreneurship Centre",
-  PHIL: "Philosophy",
-  PHY: "Physics and Applied Physics",
-  PPGA: "Public Policy And Global Affairs",
-  PSY: "Psychology",
-  SOC: "Sociology",
-  SOH: "Humanities",
-  SPS: "Physical and Mathematical Sciences",
-  SSM: "Sport Science And Management",
-  SSS: "Social Sciences",
-  OTHERS: "Others"
+  CCAS: "Columbian College of Arts and Sciences",
+  CPS: "College of Professional Studies",
+  ESIA: "Elliott School of International Affairs",
+  GSEHD: "Graduate School of Education and Human Development",
+  GWSB: "GW School of Business",
+  GWSPH: "Milken Institute School of Public Health",
+  SEAS: "School of Engineering and Applied Science",
+  SMHS: "School of Medicine and Health Sciences",
+  SON: "School of Nursing",
+  ISP: "Interdisciplinary and Special Programs"
 } as const

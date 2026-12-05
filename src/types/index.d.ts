@@ -19,42 +19,16 @@ type ModuleType =
   | "USP" // CN Yang Scholars
 
 type ModuleFaculty =
-  | "OTHERS"
-  | "ACC" // Accountancy
-  | "ADM" // Art, Design & Media
-  | "BMS" // Biomedical Sciences
-  | "BS" // Biological Sciences
-  | "BUS" // Business
-  | "CBE" // Chemical & Biomolecular Engineering
-  | "CE" // Computer Engineering
-  | "CEE" // Civil Engineering
-  | "CHEM" // Chemistry and Biological Chemistry
-  | "CHIN" // Chinese
-  | "CS" // Communication Studies
-  | "CSC" // Computer Science
-  | "ECON" // Economics
-  | "EEE" // Electrical & Electronic Engineering
-  | "EESS" // Environmental Earth Systems Science
-  | "ELH" // English
-  | "HIST" // History
-  | "ICC" // Interdisciplinary Collaborative Courses
-  | "LMS" // Linguistics & Multilingual Studies
-  | "MAT" // Materials Engineering
-  | "MATH" // Mathematical Sciences
-  | "ME" // Mechanical Engineering
-  | "MED" // Medicine
-  | "MS" // Maritime Studies
-  | "NIE" // National Institute of Education
-  | "NTC" // Nanyang Technopreneurship Centre
-  | "PHIL" // Philosophy
-  | "PHY" // Physics and Applied Physics
-  | "PPGA" // Public Policy And Global Affairs
-  | "PSY" // Psychology
-  | "SOC" // Sociology
-  | "SOH" // Humanities
-  | "SPS" // Physical and Mathematical Sciences
-  | "SSM" // Sport Science And Management
-  | "SSS" // Social Science
+  | "CCAS" // Columbian College of Arts and Sciences
+  | "CPS" // College of Professional Studies
+  | "ESIA" // Elliott School of International Affairs
+  | "GSEHD" // Graduate School of Education and Human Development
+  | "GWSB" // GW School of Business
+  | "GWSPH" // Milken Institute School of Public Health
+  | "SEAS" // School of Engineering and Applied Science
+  | "SMHS" // School of Medicine and Health Sciences
+  | "SON" // School of Nursing
+  | "ISP" // Interdisciplinary and Special Programs
 
 interface Module {
   code: string
