@@ -147,22 +147,16 @@ function getModuleRoutes() {
 
 const CORE_ROUTES = [
   "/",
-  "/ai-instructions",
   "/changelog",
   "/developers",
   "/developers/api",
-  "/developers/mcp",
-  "/developers/webmcp",
   "/exams",
   "/faq",
   "/feedback",
-  "/llms.txt",
-  "/llms.md",
   "/maps",
   "/mods",
   "/privacy",
-  "/timetable",
-  "/tools"
+  "/timetable"
 ]
 
 function buildUrlEntry({ loc, lastmod }) {

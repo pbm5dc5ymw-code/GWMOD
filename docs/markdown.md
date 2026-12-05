@@ -15,8 +15,7 @@ Historical module pages and modules outside the current catalogue use Astro
 endpoints backed by D1. Both paths return `text/markdown; charset=utf-8`.
 
 Publish through the normal site deployment. Requests to the `.md` URLs
-need no special headers or Cloudflare rules. Agents can find the convention
-in `/llms.txt`.
+need no special headers or Cloudflare rules.
 
 Generated Markdown uses absolute URLs for local links and images. Links to
 exported pages in site navigation use the `.md` path and retain any query

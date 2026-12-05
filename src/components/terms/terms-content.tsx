@@ -28,10 +28,8 @@ const TermsContent = () => {
           GWMods is a free, open-source tool for planning GW timetables and
           browsing course, section and exam data. You may use it for personal,
           non-commercial planning. Do not misuse it: do not attempt to disrupt
-          it, overload it, scrape it beyond the documented public API, open data
-          files and MCP server, or bypass its rate limits. The MCP server is
-          read-only and free to use from AI assistants, but it is provided as is
-          and its answers may be late, incomplete or wrong.
+          it, overload it, scrape it beyond the documented public API and open
+          data files, or bypass its rate limits.
         </p>
       </section>
 

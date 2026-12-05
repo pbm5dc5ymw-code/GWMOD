@@ -12,13 +12,6 @@ const FOOTER_GROUPS = [
     ]
   },
   {
-    title: "Tools",
-    links: [
-      { label: "All tools", href: "/tools" },
-      ...siteConfig.tools.map((t) => ({ label: t.name, href: t.href }))
-    ]
-  },
-  {
     title: "Resources",
     links: [
       { label: "Changelog", href: "/changelog" },
@@ -31,9 +24,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: "Overview", href: "/developers" },
       { label: "GitHub", href: siteConfig.links.repo },
-      { label: "MCP Server", href: "/developers/mcp" },
       { label: "REST API", href: "/developers/api" },
-      { label: "WebMCP", href: "/developers/webmcp" },
       {
         label: "Contributing",
         href: `${siteConfig.links.repo}/blob/main/CONTRIBUTING.md`
@@ -45,7 +36,6 @@ const FOOTER_GROUPS = [
 const LEGAL_LINKS = [
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
-  { label: "AI instructions", href: "/ai-instructions" },
   { label: "Sitemap", href: "/sitemap" },
   { label: "Based on NTUMods", href: siteConfig.links.upstream }
 ] as const

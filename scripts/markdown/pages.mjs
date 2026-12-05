@@ -1,5 +1,3 @@
-import { siteConfig } from "../../src/config/site.ts"
-import { MCP_CLIENTS } from "../../src/lib/developers/mcp-clients.ts"
 import { DEV_LINKS } from "../../src/lib/developers/pages.ts"
 import { calendar, changelog, modules } from "./catalogues.mjs"
 import { apiReference, exams, modulePage } from "./data.mjs"
@@ -94,29 +92,8 @@ function studentLinks(context) {
   splitCardLinks(context)
 }
 
-function tools(context) {
-  discardIslands(context, ["tools-grid"])
-  splitCardLinks(context)
-  context.append.push("## Tools")
-  for (const tool of siteConfig.tools) {
-    const target = new URL(tool.href, context.url)
-    target.pathname += ".md"
-    context.append.push(`### [${tool.name}](${target.href})\n\n${tool.desc}`)
-    if (tool.guide && tool.guide.href !== tool.href) {
-      context.append.push(
-        `[${tool.guide.label}](${new URL(tool.guide.href, context.url).href})`
-      )
-    }
-  }
-}
-
 function developerDocs(context) {
-  discardIslands(context, [
-    "article-toc",
-    "side-nav-drawer",
-    "assistant-preview",
-    "github-stars"
-  ])
+  discardIslands(context, ["article-toc", "side-nav-drawer", "github-stars"])
   // The hash icon is a visual permalink. Keep the heading text and let
   // Markdown consumers generate their own heading anchors.
   stripHeadingPermalinks(context.content)
@@ -136,15 +113,12 @@ function prose({ content }) {
 
 const pages = new Map([
   ...DEV_LINKS.map(({ href }) => [href, developerDocs]),
-  ...MCP_CLIENTS.map(({ id }) => [`/developers/mcp/${id}`, developerDocs]),
   ["/", landing],
-  ["/ai-instructions", prose],
   ["/articles", articleCatalogue],
   ["/calendar", calendar],
   ["/changelog", changelog],
   ["/debug", debug],
   ["/developers/api", developerReference],
-  ["/developers/discovery", developerReference],
   ["/exams", exams],
   ["/faq", prose],
   ["/feedback", feedback],
@@ -155,8 +129,7 @@ const pages = new Map([
   ["/share", sharedTimetable],
   ["/sitemap", sitemap],
   ["/terms", prose],
-  ["/timetable", timetable],
-  ["/tools", tools]
+  ["/timetable", timetable]
 ])
 
 export function renderPage(context) {

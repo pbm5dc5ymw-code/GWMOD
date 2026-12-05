@@ -66,19 +66,11 @@ export const siteConfig = {
     },
     developers: {
       title: "GWMods API for Developers",
-      desc: "Free public API and open data for GW courses, class sections and exam timetables. No key needed. Built for student projects and AI tools."
+      desc: "Free public API and open data for GW courses, class sections and exam timetables. No key needed. Built for student projects."
     },
     developersApi: {
       title: "GWMods REST API and Open Data",
       desc: "Free public course API and open JSON files for GW courses, class sections and exam timetables. No key needed, with an OpenAPI file."
-    },
-    developersMcp: {
-      title: "GWMods MCP Server for Claude and ChatGPT",
-      desc: "Add the GWMods MCP server to Claude, ChatGPT, Claude Code or Cursor to look up GW courses, class sections and exams. Free, read-only, no sign-in."
-    },
-    developersWebmcp: {
-      title: "GWMods WebMCP and AI Discovery Files",
-      desc: "WebMCP browser tools for your own GW timetable plans, plus llms.txt, the AI catalog and the tool list for crawlers and agents."
     },
     sitemap: {
       title: "Sitemap",
@@ -95,10 +87,6 @@ export const siteConfig = {
     studentLinks: {
       title: "GW Student Links",
       desc: "Quick links to the most-used GW student portals: GWeb, NTULearn, Degree Audit, CareerAxis, GEM, library booking, and more."
-    },
-    tools: {
-      title: "GW Student Tools",
-      desc: "Free tools for GW students: a connector that lets Claude or ChatGPT look up GW courses and exams."
     },
     exams: {
       title: "GW Exam Schedule",
@@ -120,35 +108,16 @@ export const siteConfig = {
     { label: "Courses", route: "/mods" },
     { label: "Exams", route: "/exams" },
     { label: "Map", route: "/maps" },
-    { label: "Tools", route: "/tools" },
     { label: "Developers", route: "/developers" }
   ],
   features: {
     /** Foggy Bottom campus map and walking times between classes. */
     campusMap: true
   },
-  tools: [
-    {
-      name: "AI Assistant Connector",
-      href: "/developers/mcp",
-      isNew: true,
-      desc: "Add GWMods to Claude or ChatGPT and ask about courses, class sections and exams",
-      facts: ["No sign-in", "Read-only course data"],
-      time: "1 min",
-      guide: {
-        label: "Read about it",
-        href: "/developers/mcp"
-      }
-    }
-  ],
   links: {
     github: "https://github.com/pbm5dc5ymw-code",
     repo: "https://github.com/pbm5dc5ymw-code/GWMOD",
     // The project this site is based on (MIT), credited in the footer.
-    upstream: "https://github.com/Dallas-Ng/ntu-mods",
-    // Official directory listings of the MCP server. null until GWMods is
-    // listed; the docs show "Coming soon" instead of a link.
-    claudeDirectory: null as string | null,
-    openaiDirectory: null as string | null
+    upstream: "https://github.com/Dallas-Ng/ntu-mods"
   }
 } as const

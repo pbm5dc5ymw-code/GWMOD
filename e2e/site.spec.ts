@@ -92,58 +92,6 @@ test.describe("robots and sitemap", () => {
 })
 
 test.describe("machine-readable files", () => {
-  for (const f of ["/llms.txt", "/llms.md"]) {
-    test(`${f} serves text and its links resolve`, async ({ request }) => {
-      const res = await request.get(f)
-      expect(res.status()).toBe(200)
-      expect(res.headers()["content-type"]).toMatch(/text\//)
-      const body = await res.text()
-      expect(body.trim().length).toBeGreaterThan(100)
-      const links = [...body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)]
-        .map((m) => m[1])
-        .filter((u) => u.startsWith(SITE))
-      const bad: string[] = []
-      for (const u of new Set(links)) {
-        const r = await request.get(local(u), { maxRedirects: 0 })
-        if (r.status() !== 200) bad.push(`${u} -> ${r.status()}`)
-      }
-      expect(bad).toEqual([])
-    })
-  }
-
-  test("ai-catalog.json is valid and every entry resolves", async ({
-    request
-  }) => {
-    const res = await request.get("/.well-known/ai-catalog.json")
-    expect(res.status()).toBe(200)
-    expect(res.headers()["access-control-allow-origin"]).toBe("*")
-    const catalog = await res.json()
-    expect(catalog.specVersion).toBe("1.0")
-    expect(catalog.entries.length).toBeGreaterThan(0)
-    const bad: string[] = []
-    for (const entry of catalog.entries) {
-      expect(entry.identifier).toBeTruthy()
-      expect(entry.type).toBeTruthy()
-      const r = await request.get(local(entry.url), { maxRedirects: 0 })
-      if (r.status() !== 200) bad.push(`${entry.url} -> ${r.status()}`)
-    }
-    expect(bad).toEqual([])
-  })
-
-  test("webmcp.json lists the tools the catalog points at", async ({
-    request
-  }) => {
-    const res = await request.get("/.well-known/webmcp.json")
-    expect(res.status()).toBe(200)
-    const { tools } = await res.json()
-    expect(tools.length).toBeGreaterThan(20)
-    for (const tool of tools) {
-      expect(tool.name).toMatch(/^[a-z][a-z0-9_]*$/)
-      expect(tool.description).toMatch(/\S/)
-      expect(tool.inputSchema.type).toBe("object")
-    }
-  })
-
   test("/api/modules/:code returns a module and 404s an unknown code", async ({
     request
   }) => {

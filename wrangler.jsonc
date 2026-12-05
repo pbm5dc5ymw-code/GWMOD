@@ -104,13 +104,6 @@
       "name": "WALK_LIMITER",
       "namespace_id": "1004",
       "simple": { "limit": 60, "period": 60 }
-    },
-    // /mcp has no sign-in, and connector calls share the vendors' egress IPs
-    // and campus NAT, so this is a high flood ceiling, not a per-user limit.
-    {
-      "name": "MCP_LIMITER",
-      "namespace_id": "1005",
-      "simple": { "limit": 3000, "period": 60 }
     }
   ],
   "observability": {

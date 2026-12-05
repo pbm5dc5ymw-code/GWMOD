@@ -1,5 +1,4 @@
 ---
-import { MCP_CLIENTS } from "@/lib/developers/mcp-clients"
 import { DEV_LINKS } from "@/lib/developers/pages"
 import { htmlHeadings } from "@/lib/html-headings"
 import { webPageJsonLd, type JsonLd as JsonLdData } from "@/lib/json-ld"
@@ -29,9 +28,7 @@ interface Props {
 const { title, description, path, heading, eyebrow, intro, structuredData } =
   Astro.props
 const currentLabel =
-  DEV_LINKS.find((link) => link.href === path)?.label ??
-  MCP_CLIENTS.find((c) => path === `/developers/mcp/${c.id}`)?.label ??
-  "Menu"
+  DEV_LINKS.find((link) => link.href === path)?.label ?? "Menu"
 const jsonLd =
   structuredData ?? webPageJsonLd({ name: title, description, path })
 

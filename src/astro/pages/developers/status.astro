@@ -15,11 +15,6 @@ const limits = [
     "Data files, `/data/api/*`",
     "No fixed limit. They are static files cached for a day, so download each one once.",
     "Heavy use may be blocked"
-  ],
-  [
-    "MCP server, `/mcp`",
-    "3,000 requests a minute from one address. A body over 16 KB is refused, and results are capped at 100 courses or 200 exams.",
-    "`429` with `Retry-After`"
   ]
 ]
 
@@ -95,12 +90,6 @@ const code = (text: string) => text.replace(/`([^`]+)`/g, "<code>$1</code>")
         </tbody>
       </table>
     </div>
-
-    <p>
-      The MCP server's limits, in order of checks, are on the <a
-        href="/developers/mcp/limits">MCP limits and errors</a
-      > page.
-    </p>
 
     <h2 id="codes">
       Status codes<HeadingAnchor id="codes" label="Status codes" />

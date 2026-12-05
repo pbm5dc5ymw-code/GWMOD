@@ -4,7 +4,6 @@ import { createDocument } from "@mixmark-io/domino"
 
 import { NAV_MENUS } from "../src/components/nav/menus.ts"
 import { siteConfig } from "../src/config/site.ts"
-import { MCP_CLIENTS } from "../src/lib/developers/mcp-clients.ts"
 import { DEV_LINKS } from "../src/lib/developers/pages.ts"
 import {
   AGENT_SEARCH_INDEX,
@@ -72,8 +71,7 @@ const navigation = new Set(
         item.guide?.href
       ])
     ]),
-    ...DEV_LINKS.map((link) => link.href),
-    ...MCP_CLIENTS.map((client) => `/developers/mcp/${client.id}`)
+    ...DEV_LINKS.map((link) => link.href)
   ]
     .filter(Boolean)
     .map((href) => new URL(href, site))

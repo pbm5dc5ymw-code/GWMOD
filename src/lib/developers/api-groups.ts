@@ -1,5 +1,5 @@
 // Builds the REST API reference (grouped operations and field tables) from the
-// OpenAPI document, so /developers/api and /developers/webmcp cannot drift from
+// OpenAPI document, so /developers/api cannot drift from
 // /developers/openapi.json. Build-time only: it reads the committed data.
 
 import { buildOpenApi } from "@/lib/openapi"

@@ -100,8 +100,7 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
     servers: [{ url: siteConfig.url }],
     tags: [
       { name: "Modules", description: "One course as JSON." },
-      { name: "Open data", description: "Whole-dataset JSON files." },
-      { name: "Discovery", description: "Files for tools and AI assistants." }
+      { name: "Open data", description: "Whole-dataset JSON files." }
     ],
     paths: {
       "/api/modules/{code}": {
@@ -265,111 +264,6 @@ export function buildOpenApi({ indexSemester, examSemester }: OpenApiInput) {
             }),
             "404": { description: "No data for that semester." }
           }
-        }
-      },
-      "/.well-known/ai-catalog.json": {
-        get: {
-          tags: ["Discovery"],
-          operationId: "getAiCatalog",
-          "x-last-updated": UPDATED,
-          summary: "AI catalog",
-          description:
-            "A machine-readable list of what an AI agent can use on this site, in the ai-catalog format. It always points to the latest semester files.",
-          responses: ok("The catalog.", {
-            "application/json": {
-              schema: { type: "object" },
-              "x-example-text": `{
-  "specVersion": "1.0",
-  "host": {
-    "displayName": "GWMods",
-    "identifier": "https://gwmod.gwmods.workers.dev",
-    ...
-  },
-  "entries": [
-    {
-      "displayName": "Course record API",
-      "type": "application/json",
-      "url": "https://gwmod.gwmods.workers.dev/api/modules/SC1003",
-      ...
-    },
-    ...
-  ]
-}`
-            }
-          })
-        }
-      },
-      "/.well-known/webmcp.json": {
-        get: {
-          tags: ["Discovery"],
-          operationId: "getWebMcpTools",
-          "x-last-updated": UPDATED,
-          summary: "WebMCP tool list (early developer preview)",
-          description:
-            "The names and input schemas of the tools the site registers through WebMCP. The tools only run inside a supporting browser tab on gwmod.gwmods.workers.dev, on the visitor's own saved plans. This file is for discovery.",
-          responses: ok("The tool list.", {
-            "application/json": {
-              schema: { type: "object" },
-              "x-example-text": `{
-  "name": "GWMods",
-  "url": "https://gwmod.gwmods.workers.dev",
-  "tools": [
-    {
-      "name": "search_modules",
-      "title": "Search courses",
-      "description": "Search GW courses by code or title. ...",
-      "inputSchema": { ... },
-      ...
-    },
-    ...
-  ]
-}`
-            }
-          })
-        }
-      },
-      "/llms.txt": {
-        get: {
-          tags: ["Discovery"],
-          operationId: "getLlmsTxt",
-          "x-last-updated": UPDATED,
-          summary: "Site summary for language models",
-          responses: ok("Plain text.", {
-            "text/plain": {
-              schema: { type: "string" },
-              "x-example-text": `# GWMods
-
-> GWMods is a free, unofficial course browser, timetable planner and final exam schedule for George Washington University (GW) students in Washington, D.C. ...
-
-## Core Tools
-
-- [Timetable Planner](https://gwmod.gwmods.workers.dev/timetable): Visual timetable builder with automatic clash detection ...
-- [Course Browser](https://gwmod.gwmods.workers.dev/mods): Search GW courses by code or title ...
-...`
-            }
-          })
-        }
-      },
-      "/llms.md": {
-        get: {
-          tags: ["Discovery"],
-          operationId: "getLlmsMd",
-          "x-last-updated": UPDATED,
-          summary: "Site summary for language models, as Markdown",
-          description: "The same content as `/llms.txt`, served as Markdown.",
-          responses: ok("Markdown.", {
-            "text/markdown": {
-              schema: { type: "string" },
-              "x-example-text": `# GWMods
-
-> GWMods is a free, independent timetable planner, course browser, and exam schedule ...
-
-## Core Tools
-
-- [Timetable Planner](https://gwmod.gwmods.workers.dev/timetable): ...
-...`
-            }
-          })
         }
       }
     },

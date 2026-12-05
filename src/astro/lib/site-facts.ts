@@ -21,8 +21,8 @@ export interface SiteFacts {
 }
 
 /**
- * Numbers and article lists quoted by llms.txt and /ai-instructions, read from
- * the same data the site is built from so they cannot drift out of date.
+ * Numbers and article lists quoted on the developer pages, read from the same
+ * data the site is built from so they cannot drift out of date.
  */
 export async function getSiteFacts(): Promise<SiteFacts> {
   const [current, examSemester, articles, codes] = await Promise.all([

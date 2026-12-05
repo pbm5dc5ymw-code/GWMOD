@@ -131,15 +131,18 @@ export default defineConfig({
     "/mod": { status: 301, destination: "/mods" },
     "/help": { status: 301, destination: "/faq" },
     "/settings": { status: 301, destination: "/feedback" },
-    // The MCP and WebMCP guides became the developer docs.
+    // Old AI assistant guides; the AI features are gone.
     "/articles/ntu-mods-mcp-server-guide": {
       status: 301,
-      destination: "/developers/mcp"
+      destination: "/developers"
     },
     "/articles/ntu-ai-agents-webmcp-guide": {
       status: 301,
-      destination: "/developers/webmcp"
-    }
+      destination: "/developers"
+    },
+    "/developers/mcp": { status: 301, destination: "/developers" },
+    "/developers/webmcp": { status: 301, destination: "/developers" },
+    "/tools": { status: 301, destination: "/timetable" }
   },
   vite: {
     // Worktrees symlink the main checkout's node_modules, so the default

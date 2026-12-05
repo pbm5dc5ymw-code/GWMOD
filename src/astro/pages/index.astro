@@ -4,7 +4,6 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld"
 import { LATEST_SEMESTER_LABEL } from "@/lib/semesters"
 import { getLatestSemester } from "@/lib/server/db/repo"
 import { buttonVariants } from "@/components/ui/button"
-import LandingAssistant from "@/components/landing/landing-assistant"
 import LandingCTA from "@/components/landing/landing-cta"
 import LandingDemo from "@/components/landing/landing-demo"
 import LandingFeatures from "@/components/landing/landing-features"
@@ -36,10 +35,7 @@ const stats = await getSemesterStats(year, semester)
   </div>
 
   <div class="mt-24 md:mt-36">
-    <LandingAssistant client:visible />
-    <div class="mt-24 md:mt-36">
-      <LandingFeatures client:visible />
-    </div>
+    <LandingFeatures client:visible />
   </div>
 
   <section class="mx-auto mt-24 mb-12 max-w-7xl px-4 md:mt-36 md:mb-20">

@@ -1,15 +1,11 @@
 import {
-  Bot,
   Braces,
   Github,
   Heart,
   Library,
-  MousePointerClick,
   Rocket,
   type LucideIcon
 } from "lucide-react"
-
-import { siteConfig } from "@/config/site"
 
 /**
  * What each dropdown in the desktop navbar holds. Top-level items without an
@@ -64,13 +60,6 @@ export interface CardMenu extends MenuBase {
 
 export type Menu = ListMenu | CardMenu
 
-const TOOL_DETAILS: Record<string, { icon: LucideIcon; desc: string }> = {
-  "/developers/mcp": {
-    icon: Bot,
-    desc: "Ask Claude or ChatGPT about courses and exams"
-  }
-}
-
 export const NAV_MENUS: Record<string, Menu> = {
   "/mods": {
     kind: "list",
@@ -90,48 +79,15 @@ export const NAV_MENUS: Record<string, Menu> = {
       }
     ]
   },
-  "/tools": {
-    kind: "cards",
-    title: "Tools",
-    items: siteConfig.tools.map((tool) => {
-      const guide = tool.guide as { label: string; href: string } | null
-      return {
-        label: tool.name,
-        href: tool.href,
-        icon: TOOL_DETAILS[tool.href]?.icon,
-        desc: TOOL_DETAILS[tool.href]?.desc ?? tool.desc,
-        isNew: tool.isNew,
-        meta: `${tool.time} · ${tool.facts[0]}`,
-        // No guide link when the guide is the tool page itself.
-        guide:
-          guide && guide.href !== tool.href
-            ? { label: "Guide", href: guide.href }
-            : undefined
-      }
-    }),
-    footer: { label: "All tools", href: "/tools" }
-  },
   "/developers": {
     kind: "list",
     title: "Build with GWMods",
     items: [
       {
-        label: "MCP server",
-        href: "/developers/mcp",
-        desc: "Ask Claude or ChatGPT about courses",
-        icon: Bot
-      },
-      {
         label: "REST API",
         href: "/developers/api",
         desc: "Courses, sections and exams as JSON",
         icon: Braces
-      },
-      {
-        label: "WebMCP",
-        href: "/developers/webmcp",
-        desc: "Let an assistant edit your saved plans",
-        icon: MousePointerClick
       },
       {
         label: "Quickstart",

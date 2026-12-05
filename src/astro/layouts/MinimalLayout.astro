@@ -14,7 +14,6 @@ import { markdownPath } from "@/lib/markdown/metadata"
 import { Toaster } from "@/components/ui/sonner"
 import AppearanceStyleProvider from "@/components/appearance-style-provider"
 import MobileTracker from "@/components/mobile-tracker"
-import WebMcpProvider from "@/components/webmcp-provider"
 import Analytics from "@/astro/components/Analytics.astro"
 import ConsentBanner from "@/astro/components/ConsentBanner.astro"
 import FontPreload from "@/astro/components/FontPreload.astro"
@@ -88,8 +87,6 @@ const resolvedTitle =
     <TranslationGuard />
     <StaleChunkReload />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
-    <link rel="ard" href="/.well-known/ard.json" />
 
     <Font cssVariable="--font-inter" />
     <FontPreload cssVariable="--font-inter" />
@@ -126,7 +123,6 @@ const resolvedTitle =
     </footer>
     {ANALYTICS_CONFIGURED && <ConsentBanner />}
     <MobileTracker client:idle />
-    <WebMcpProvider client:idle />
     <Toaster client:idle position="top-center" />
     {IS_PROD && import.meta.env.PUBLIC_GA_ID && <Analytics />}
   </body>

@@ -63,12 +63,10 @@
 - Walking directions and times along streets, campus walkways and plazas; trips between campuses via the Vern Express
 - Standard, hybrid and satellite views, and shareable links to an exact view
 
-**For developers and AI assistants**
+**For developers**
 
-- Free public module API and open JSON data for modules, indexes and exams, documented in the [developer docs](https://gwmod.gwmods.workers.dev/developers) with an OpenAPI file
-- A public, read-only [MCP server](https://gwmod.gwmods.workers.dev/developers/mcp) for Claude, ChatGPT, Claude Code and Cursor; see [docs/mcp.md](docs/mcp.md)
-- [WebMCP](https://github.com/webmachinelearning/webmcp) support (developer preview), so a supporting browser can let an assistant search modules and generate timetables from your saved plans
-- `llms.txt` for AI crawlers and [per-page Markdown](docs/markdown.md)
+- Free public course API and open JSON data for courses, class sections and exams, documented in the [developer docs](https://gwmod.gwmods.workers.dev/developers) with an OpenAPI file
+- [Per-page Markdown](docs/markdown.md)
 
 **Guides and community**
 

@@ -1,14 +1,6 @@
 ---
-import { MCP_CLIENTS } from "@/lib/developers/mcp-clients"
 import { DEV_NAV } from "@/lib/developers/pages"
 import { sideNavItem, sideNavLabel } from "@/components/ui/side-nav"
-import {
-  CLAUDE_COLOUR,
-  ClaudeIcon,
-  CursorIcon,
-  OpenAIIcon,
-  VSCodeIcon
-} from "@/components/brand-icons"
 
 interface Props {
   /** Path of the page being viewed, to highlight it. */
@@ -19,16 +11,6 @@ interface Props {
 // The grouped developer docs links. The desktop sidebar and the phone menu
 // both render this, so they cannot drift apart.
 const { path, class: className } = Astro.props
-const CLIENT_ICONS: Record<
-  string,
-  { component: typeof ClaudeIcon; colour?: string }
-> = {
-  "claude-desktop": { component: ClaudeIcon, colour: CLAUDE_COLOUR },
-  "claude-code": { component: ClaudeIcon, colour: CLAUDE_COLOUR },
-  "chatgpt-codex": { component: OpenAIIcon },
-  cursor: { component: CursorIcon },
-  vscode: { component: VSCodeIcon, colour: "#007ACC" }
-}
 ---
 
 <nav aria-label="Developer docs" class={className}>
@@ -43,35 +25,6 @@ const CLIENT_ICONS: Record<
                 <p class="text-muted-foreground px-3 pt-2 text-xs">
                   {item.subheading}
                 </p>
-              </li>
-            ) : "clients" in item ? (
-              <li class="space-y-0.5">
-                <p class="text-muted-foreground px-3 pt-1 text-xs">Adding to</p>
-                <ul class="space-y-0.5">
-                  {MCP_CLIENTS.map((c) => {
-                    const Icon = CLIENT_ICONS[c.id]
-                    const href = `/developers/mcp/${c.id}`
-                    return (
-                      <li>
-                        <a
-                          href={href}
-                          aria-current={path === href ? "page" : undefined}
-                          class:list={[
-                            sideNavItem({ active: path === href }),
-                            "flex items-center gap-2"
-                          ]}>
-                          {Icon && (
-                            <Icon.component
-                              className="size-4 shrink-0"
-                              style={{ color: Icon.colour }}
-                            />
-                          )}
-                          {c.label}
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
               </li>
             ) : (
               <li>

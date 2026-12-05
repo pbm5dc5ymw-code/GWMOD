@@ -66,10 +66,7 @@ export async function exams(context) {
 
 export async function apiReference(context) {
   discardIslands(context, ["api-explorer"])
-  const discovery = context.page === "/developers/discovery"
-  for (const group of (await getApiGroups()).filter(
-    (group) => (group.name === "Discovery") === discovery
-  )) {
+  for (const group of await getApiGroups()) {
     context.append.push(`## ${group.name}`, group.description)
     for (const op of group.ops) {
       context.append.push(

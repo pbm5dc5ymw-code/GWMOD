@@ -19,7 +19,6 @@ import FeedbackSection from "@/components/feedback-section"
 import Footer from "@/components/footer"
 import MobileTracker from "@/components/mobile-tracker"
 import Navbar from "@/components/navbar"
-import WebMcpProvider from "@/components/webmcp-provider"
 import Analytics from "@/astro/components/Analytics.astro"
 import AgentSearchMetadata from "@/astro/components/AgentSearchMetadata.astro"
 import ConsentBanner from "@/astro/components/ConsentBanner.astro"
@@ -161,8 +160,6 @@ const author = defaults.authors.map(({ name }) => name).join(", ")
     <TranslationGuard />
     <StaleChunkReload />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
-    <link rel="ard" href="/.well-known/ard.json" />
 
     <Font cssVariable="--font-inter" />
     <FontPreload cssVariable="--font-inter" />
@@ -237,7 +234,6 @@ const author = defaults.authors.map(({ name }) => name).join(", ")
     </div>
     {ANALYTICS_CONFIGURED && <ConsentBanner />}
     <MobileTracker client:idle />
-    <WebMcpProvider client:idle />
     <Toaster client:idle position="top-center" />
     {IS_PROD && import.meta.env.PUBLIC_GA_ID && <Analytics />}
   </body>

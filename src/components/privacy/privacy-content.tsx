@@ -115,33 +115,15 @@ const PrivacyContent = () => {
         </p>
 
         <SectionHeading as="h3" className="mt-4">
-          Public API, open data and MCP server
+          Public API and open data
         </SectionHeading>
 
         <p>
           The <TextLink href="/developers">developers page</TextLink> documents
-          a free, read-only API, open data files and an MCP server for AI
-          assistants, all with GW course, section and exam data. They contain no
-          personal data and need no account or key. To limit abuse, Cloudflare
-          counts requests per IP address; we do not store those addresses or
-          counts ourselves. For each MCP call we log the tool name, the result
-          status, how long it took, and the name of the connecting client. We do
-          not log what was searched for. The AI assistant you connect is a
-          separate service, and what you tell it is handled by its provider
-          under that provider&apos;s own privacy policy.
-        </p>
-
-        <SectionHeading as="h3" className="mt-4">
-          AI assistants in your browser (WebMCP, developer preview)
-        </SectionHeading>
-
-        <p>
-          In a browser that supports WebMCP, an AI assistant you use can call
-          tools GWMods offers on the page, such as searching courses or changing
-          your saved timetables. These tools run in your browser on the data
-          stored there and do not send your plans to our servers. The assistant
-          itself is a separate service, and what it reads and what you tell it
-          is handled by its provider.
+          a free, read-only API and open data files with GW course, section and
+          exam data. They contain no personal data and need no account or key.
+          To limit abuse, Cloudflare counts requests per IP address; we do not
+          store those addresses or counts ourselves.
         </p>
 
         <SectionHeading as="h3" className="mt-4">

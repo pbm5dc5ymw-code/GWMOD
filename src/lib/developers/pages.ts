@@ -22,20 +22,6 @@ export const DEV_PAGES = [
       "One course as JSON, plus open data files for courses, class sections and exams."
   },
   {
-    group: "AI assistants",
-    href: "/developers/mcp",
-    label: "MCP server",
-    description:
-      "Add GWMods to Claude, ChatGPT, Claude Code or Cursor. Tools, limits and errors."
-  },
-  {
-    group: "AI assistants",
-    href: "/developers/webmcp",
-    label: "WebMCP",
-    description:
-      "Early preview: browser tools that let an assistant work on your own saved plans."
-  },
-  {
     group: "Community",
     href: "/developers/github",
     label: "GitHub",
@@ -53,11 +39,10 @@ export const DEV_GROUPS = DEV_PAGES.reduce<
   return groups
 }, [])
 
-// The developer side nav. "Adding to" stands for the MCP client pages, which
-// DevDocsLayout fills in from MCP_CLIENTS. Pages not in DEV_PAGES (data
-// reference, freshness, status, MCP troubleshooting) are reached from here.
+// The developer side nav. Pages not in DEV_PAGES (data reference, freshness,
+// status) are reached from here.
 type NavLink = { href: string; label: string }
-type NavItem = NavLink | { clients: true } | { subheading: string }
+type NavItem = NavLink | { subheading: string }
 
 export const DEV_NAV: { title: string; items: NavItem[] }[] = [
   {
@@ -78,33 +63,12 @@ export const DEV_NAV: { title: string; items: NavItem[] }[] = [
     ]
   },
   {
-    title: "MCP",
-    items: [
-      { href: "/developers/mcp", label: "What is MCP" },
-      { clients: true },
-      { subheading: "Reference" },
-      { href: "/developers/mcp/tools", label: "MCP tools" },
-      { href: "/developers/mcp/limits", label: "MCP limits and errors" },
-      { href: "/developers/mcp/troubleshooting", label: "Troubleshooting" }
-    ]
-  },
-  {
     title: "Build with the data",
     items: [
       { href: "/developers/api", label: "REST API" },
       { href: "/developers/data", label: "Data reference" },
       { href: "/developers/freshness", label: "Data freshness" },
-      { href: "/developers/status", label: "Status and limits" },
-      { href: "/developers/discovery", label: "AI discovery files" }
-    ]
-  },
-  {
-    title: "WebMCP",
-    items: [
-      { href: "/developers/webmcp", label: "What is WebMCP" },
-      { href: "/developers/webmcp/examples", label: "What you can ask" },
-      { href: "/developers/webmcp/try", label: "Try it" },
-      { href: "/developers/webmcp/tools", label: "WebMCP tools" }
+      { href: "/developers/status", label: "Status and limits" }
     ]
   }
 ]

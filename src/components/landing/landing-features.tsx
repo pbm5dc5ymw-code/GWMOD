@@ -85,11 +85,6 @@ const FEATURES: Feature[] = [
     artSize: [203, 71],
     href: "/exams",
     desc: "Browse GW final exam dates, times and rooms by course code."
-  },
-  {
-    name: "Student tools",
-    href: "/tools",
-    desc: "Ask Claude or ChatGPT about GW courses and exams."
   }
 ]
 
@@ -109,9 +104,7 @@ const CORE: [string, ComponentType<{ className?: string }>][] = [
 ]
 
 // Everything else is a link in a row under the cards
-const ALSO = ["All courses and sections", "Exam schedule", "Student tools"].map(
-  byName
-)
+const ALSO = ["All courses and sections", "Exam schedule"].map(byName)
 
 const LandingFeatures = () => (
   <section

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react"
 
-import { siteConfig } from "@/config/site"
 import { getModulePrefix } from "@/lib/format"
 import { getModuleTitles } from "@/lib/server/db/repo"
 import { cn } from "@/lib/utils"
@@ -38,11 +37,6 @@ const CORE_LINKS = [
       "Find the Foggy Bottom building for any class, with walking times between buildings"
   },
   {
-    label: "Tools",
-    href: "/tools",
-    description: "Free GW student tools, including the AI assistant connector"
-  },
-  {
     label: "FAQ",
     href: "/faq",
     description: "Quick answers about using GWMods and how your data is stored"
@@ -50,11 +44,6 @@ const CORE_LINKS = [
 ]
 
 const TOOL_LINKS = [
-  ...siteConfig.tools.map((t) => ({
-    label: t.name,
-    href: t.href,
-    description: t.desc
-  })),
   {
     label: "Changelog",
     href: "/changelog",
@@ -69,11 +58,6 @@ const TOOL_LINKS = [
     label: "Terms",
     href: "/terms",
     description: "The terms for using GWMods"
-  },
-  {
-    label: "AI Instructions",
-    href: "/ai-instructions",
-    description: "Instructions for AI assistants to understand GWMods"
   },
   {
     label: "Developers",
@@ -92,11 +76,6 @@ const TOOL_LINKS = [
     description: "The course API and whole-dataset JSON files, with OpenAPI"
   },
   {
-    label: "MCP server",
-    href: "/developers/mcp",
-    description: "Add GWMods to Claude, ChatGPT, Claude Code or Cursor"
-  },
-  {
     label: "Data reference",
     href: "/developers/data",
     description: "File layout, semester codes and what each field means"
@@ -110,47 +89,6 @@ const TOOL_LINKS = [
     label: "Status and limits",
     href: "/developers/status",
     description: "Rate limits, status codes, caching and availability"
-  },
-  {
-    label: "MCP troubleshooting",
-    href: "/developers/mcp/troubleshooting",
-    description: "Fixes for connection, missing tools and wrong answers"
-  },
-  {
-    label: "MCP tools",
-    href: "/developers/mcp/tools",
-    description: "The six MCP tools, what each returns, and how to call one"
-  },
-  {
-    label: "MCP limits and errors",
-    href: "/developers/mcp/limits",
-    description: "Caps, rate limit, status codes and tool errors"
-  },
-  {
-    label: "WebMCP",
-    href: "/developers/webmcp",
-    description: "Early preview: browser tools for your own saved plans"
-  },
-  {
-    label: "What you can ask through WebMCP",
-    href: "/developers/webmcp/examples",
-    description: "Example requests for a browser assistant"
-  },
-  {
-    label: "Try WebMCP",
-    href: "/developers/webmcp/try",
-    description: "Turn on the Chrome flag and test the tools"
-  },
-  {
-    label: "WebMCP tools",
-    href: "/developers/webmcp/tools",
-    description: "Every browser tool, grouped by what it does"
-  },
-  {
-    label: "AI discovery files",
-    href: "/developers/discovery",
-    description:
-      "llms.txt, ai-catalog.json and webmcp.json for crawlers and agents"
   },
   {
     label: "Feedback",
