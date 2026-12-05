@@ -31,7 +31,7 @@ import {
   FACULTY_OPTIONS,
   LEVEL_OPTIONS,
   TimeSelect,
-  TYPE_OPTIONS,
+  REQUIREMENT_OPTIONS,
   useFilters,
   type FacetKey,
   type ModsFilterProps,
@@ -104,7 +104,7 @@ export const ModsFilterPills = ({
 }: ModsFilterProps & { drawer: FilterDrawer }) => {
   const f = useFilters(props)
   const schools = parseFilterList(props.moduleFaculty)
-  const types = parseFilterList(props.moduleType)
+  const types = parseFilterList(props.requirement)
 
   const label = (name: string, selected: string[], options: Option[]) => {
     if (selected.length === 0) return name
@@ -122,7 +122,7 @@ export const ModsFilterPills = ({
         active={types.length > 0}
         caret
         onClick={() => drawer.openView("types")}>
-        {label("Type", types, TYPE_OPTIONS)}
+        {label("Requirement", types, REQUIREMENT_OPTIONS)}
       </Pill>
       {/* Same label and fill as the desktop chip: filled means on. */}
       <Pill
@@ -201,7 +201,7 @@ function ShowResults({ count, label }: { count: number; label?: string }) {
           {label ??
             (count === 0
               ? "No courses match"
-              : `Show ${count} module${count === 1 ? "" : "s"}`)}
+              : `Show ${count} ${count === 1 ? "class" : "classes"}`)}
         </Button>
       </DrawerClose>
     </div>
@@ -260,7 +260,7 @@ export const ModsFilterDrawer = ({
   const f = useFilters(props)
 
   const schools = parseFilterList(props.moduleFaculty)
-  const types = parseFilterList(props.moduleType)
+  const types = parseFilterList(props.requirement)
   const levels = parseFilterList(props.moduleLevel)
 
   const schoolSummary =
@@ -270,10 +270,10 @@ export const ModsFilterDrawer = ({
         ? schools.join(", ")
         : `${schools.length} selected`
 
-  const typeChips = TYPE_OPTIONS.map((o) => ({
+  const typeChips = REQUIREMENT_OPTIONS.map((o) => ({
     value: o.value,
     label: o.label,
-    faded: props.countOption("moduleType", o.value) === 0
+    faded: props.countOption("requirement", o.value) === 0
   }))
 
   return (
@@ -281,7 +281,7 @@ export const ModsFilterDrawer = ({
       <Drawer open={drawer.open} onOpenChange={drawer.setOpen}>
         <DrawerContent className={DRAWER_CLASS}>
           <DrawerTitle className="sr-only">
-            {drawer.view === "all" ? "Filters" : "Type"}
+            {drawer.view === "all" ? "Filters" : "Requirement"}
           </DrawerTitle>
           <DrawerDescription className="sr-only">
             Narrow the course list.
@@ -290,11 +290,11 @@ export const ModsFilterDrawer = ({
           {drawer.view === "types" ? (
             <>
               <DrawerHead
-                title="Type"
+                title="Requirement"
                 resetLabel="Clear"
                 onReset={
                   types.length > 0
-                    ? () => f.setParam("moduleType", "all")
+                    ? () => f.setParam("requirement", "all")
                     : undefined
                 }
               />
@@ -303,7 +303,7 @@ export const ModsFilterDrawer = ({
                   value={types}
                   options={typeChips}
                   onValueChange={(next) =>
-                    f.setParam("moduleType", next.join(","))
+                    f.setParam("requirement", next.join(","))
                   }
                 />
               </div>
@@ -352,12 +352,12 @@ export const ModsFilterDrawer = ({
                   />
                 </Group>
 
-                <Group title="Type">
+                <Group title="Requirement" hint="all picked">
                   <ChipGroup
                     value={types}
                     options={typeChips}
                     onValueChange={(next) =>
-                      f.setParam("moduleType", next.join(","))
+                      f.setParam("requirement", next.join(","))
                     }
                   />
                 </Group>

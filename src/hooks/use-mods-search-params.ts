@@ -6,7 +6,7 @@ import { pushSearchParams, useSearchParams } from "@/hooks/use-search-params"
 type Key =
   | "searchTerm"
   | "semester"
-  | "moduleType"
+  | "requirement"
   | "moduleFaculty"
   | "moduleLevel"
   | "currentOnly"

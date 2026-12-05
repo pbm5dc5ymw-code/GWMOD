@@ -35,6 +35,7 @@ export const ModsFilterChips = (props: ModsFilterProps) => {
         return (
           <FilterChip
             key={key}
+            wide={key === "requirement"}
             label={summary ? `${label}: ${summary}` : label}
             active={selected.length > 0}>
             <FacetOptions
@@ -116,7 +117,7 @@ function FilterChip({
           variant="outline"
           size="sm"
           className={cn(
-            "h-8 max-w-full shrink-0 gap-1.5 rounded-full px-3",
+            "h-8 max-w-sm shrink-0 gap-1.5 rounded-full px-3",
             active && ACTIVE
           )}>
           <span className="truncate">{label}</span>

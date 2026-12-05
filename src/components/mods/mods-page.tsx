@@ -54,7 +54,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
   const searchParams = useSearchParams()
   const pathname = usePathname()
   const searchTerm = searchParams.get("searchTerm") ?? ""
-  const moduleType = searchParams.get("moduleType") ?? "all"
+  const requirement = searchParams.get("requirement") ?? "all"
   const moduleFaculty = searchParams.get("moduleFaculty") ?? "all"
   const moduleLevel = searchParams.get("moduleLevel") ?? "all"
   const currentOnly = searchParams.get("currentOnly") ?? "true"
@@ -99,7 +99,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
   const hasActiveFilters =
     searchTerm !== "" ||
     favouritesOnly === "true" ||
-    moduleType !== "all" ||
+    requirement !== "all" ||
     moduleFaculty !== "all" ||
     moduleLevel !== "all" ||
     currentOnly === "false" ||
@@ -125,7 +125,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
   const filterOpts = useMemo(
     () => ({
       searchTerm,
-      moduleType,
+      requirement,
       moduleFaculty,
       moduleLevel,
       currentOnly: currentOnly === "true",
@@ -138,7 +138,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
     }),
     [
       searchTerm,
-      moduleType,
+      requirement,
       moduleFaculty,
       moduleLevel,
       currentOnly,
@@ -161,7 +161,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
 
   const filterDrawer = useFilterDrawer()
   const filterProps = {
-    moduleType,
+    requirement,
     moduleFaculty,
     moduleLevel,
     moduleDay,
@@ -196,7 +196,7 @@ const ModsPage = ({ initialModules }: { initialModules?: AllModule[] }) => {
     setExpandedGroups(new Set())
   }, [
     searchTerm,
-    moduleType,
+    requirement,
     moduleFaculty,
     moduleLevel,
     currentOnly,

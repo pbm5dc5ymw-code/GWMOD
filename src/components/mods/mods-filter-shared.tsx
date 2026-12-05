@@ -1,13 +1,10 @@
 "use client"
 
+import { REQUIREMENTS } from "@/lib/course-attributes"
 import { track } from "@/lib/analytics"
 import { parseFilterList } from "@/lib/filter-modules"
 import { TIME_OPTIONS } from "@/lib/generation-config"
-import {
-  MODULE_CATEGORY,
-  MODULE_FACULTY,
-  TRUN_DAY_MAP
-} from "@/lib/module-constants"
+import { MODULE_FACULTY, TRUN_DAY_MAP } from "@/lib/module-constants"
 import { cn } from "@/lib/utils"
 import { usePathname } from "@/hooks/use-pathname"
 import { pushSearchParams, useSearchParams } from "@/hooks/use-search-params"
@@ -21,12 +18,12 @@ import {
 } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-export type FacetKey = "moduleLevel" | "moduleType" | "moduleFaculty"
+export type FacetKey = "moduleLevel" | "requirement" | "moduleFaculty"
 
 export const FILTER_KEYS = [
   "searchTerm",
   "favouritesOnly",
-  "moduleType",
+  "requirement",
   "moduleFaculty",
   "moduleLevel",
   "currentOnly",
@@ -44,9 +41,10 @@ export const LEVEL_OPTIONS: Option[] = ["1", "2", "3", "4", "6", "8"].map(
   (l) => ({ value: l, label: `${l}000 level` })
 )
 
-export const TYPE_OPTIONS: Option[] = Object.entries(MODULE_CATEGORY)
-  .filter(([k]) => k !== "USP")
-  .map(([value, label]) => ({ value, label }))
+/** GW-wide, G-PAC and Elliott School requirements, by attribute code. */
+export const REQUIREMENT_OPTIONS: Option[] = REQUIREMENTS.map(
+  ({ code, name }) => ({ value: code, label: name })
+)
 
 export const FACULTY_OPTIONS: Option[] = Object.entries(MODULE_FACULTY).map(
   ([value, name]) => ({ value, label: `${value} · ${name}` })
@@ -56,13 +54,13 @@ export const DAYS = [1, 2, 3, 4, 5, 6, 7] as const
 
 export const FACETS: { key: FacetKey; label: string; options: Option[] }[] = [
   { key: "moduleLevel", label: "Level", options: LEVEL_OPTIONS },
-  { key: "moduleType", label: "Type", options: TYPE_OPTIONS },
+  { key: "requirement", label: "Requirement", options: REQUIREMENT_OPTIONS },
   { key: "moduleFaculty", label: "School", options: FACULTY_OPTIONS }
 ]
 
 const FACET_ANALYTICS: Record<string, string> = {
   moduleLevel: "module_level",
-  moduleType: "module_type",
+  requirement: "requirement",
   moduleFaculty: "faculty",
   moduleDay: "module_day",
   moduleTimeStart: "module_time_start",
@@ -74,7 +72,7 @@ export const ACTIVE =
   "bg-foreground text-background hover:bg-foreground/90 hover:text-background dark:bg-foreground dark:hover:bg-foreground/90 border-transparent dark:border-transparent"
 
 export interface ModsFilterProps {
-  moduleType: string
+  requirement: string
   moduleFaculty: string
   moduleLevel: string
   moduleDay: string
@@ -125,7 +123,7 @@ export function useFilters(props: ModsFilterProps) {
 
   const values: Record<FacetKey, string> = {
     moduleLevel: props.moduleLevel,
-    moduleType: props.moduleType,
+    requirement: props.requirement,
     moduleFaculty: props.moduleFaculty
   }
   const days = parseFilterList(props.moduleDay).map(Number)
@@ -175,6 +173,9 @@ export function summarise(
 ) {
   if (selected.length === 0) return ""
   if (selected.length > 2) return `${selected.length} selected`
+  // Requirement names are long; two would stretch the chip across the page.
+  if (key === "requirement" && selected.length > 1)
+    return `${selected.length} selected`
   return selected
     .map((v) => {
       if (key === "moduleLevel") return `${v}000`
@@ -229,7 +230,7 @@ export function FacetOptions({
                 )
               }
             />
-            <span className="min-w-0 flex-1 truncate">{o.label}</span>
+            <span className="min-w-0 flex-1">{o.label}</span>
             <span
               className={cn(
                 "text-muted-foreground text-xs tabular-nums",
@@ -290,7 +291,7 @@ export function ChipGroup({
             "data-[state=on]:bg-foreground data-[state=on]:text-background data-[state=on]:hover:bg-foreground/90 data-[state=on]:hover:text-background data-[state=on]:border-transparent data-[state=on]:font-semibold",
             layout === "grid"
               ? "h-10 rounded-lg px-0"
-              : "h-9 min-w-12 rounded-full px-3.5",
+              : "h-auto min-h-9 max-w-full min-w-12 shrink rounded-full px-3.5 py-1.5 text-left whitespace-normal",
             o.faded && !value.includes(o.value) && "opacity-40"
           )}>
           {o.label}

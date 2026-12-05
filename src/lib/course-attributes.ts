@@ -34,6 +34,14 @@ const NAMED: Record<string, [name: string, group: RequirementGroup]> = {
   PHHC: ["Humanities (Public Health)", "Other"]
 }
 
+/**
+ * The named GW-wide, G-PAC and Elliott School requirements, in order: the
+ * search filter's options.
+ */
+export const REQUIREMENTS = Object.entries(NAMED)
+  .filter(([, [, group]]) => group !== "Other")
+  .map(([code, [name, group]]) => ({ code, name, group }))
+
 /** The order groups and named requirements are listed in. */
 const GROUP_ORDER: RequirementGroup[] = [
   "GW general education",

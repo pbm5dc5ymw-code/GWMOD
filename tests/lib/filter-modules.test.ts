@@ -21,7 +21,7 @@ const mod = (overrides: Partial<AllModule> = {}): AllModule => ({
 
 const baseOpts = {
   searchTerm: "",
-  moduleType: "all",
+  requirement: "all",
   moduleFaculty: "all",
   moduleLevel: "all",
   currentOnly: false
@@ -97,13 +97,13 @@ describe("filterModules", () => {
     expect(result.map((m) => m.code)).toEqual(["B"])
   })
 
-  it("filters by course type/faculty/level", () => {
+  it("filters by requirement/faculty/level", () => {
     const modules = [
-      mod({ code: "CZ2001", categories: ["CORE"], faculty: "CSC" }),
-      mod({ code: "EE2001", categories: ["GERP"], faculty: "EEE" })
+      mod({ code: "CZ2001", attributes: ["CCOM"], faculty: "CSC" }),
+      mod({ code: "EE2001", attributes: ["CAH"], faculty: "EEE" })
     ]
     expect(
-      filterModules(modules, { ...baseOpts, moduleType: "GERP" }).map(
+      filterModules(modules, { ...baseOpts, requirement: "CAH" }).map(
         (m) => m.code
       )
     ).toEqual(["EE2001"])
@@ -122,15 +122,17 @@ describe("filterModules", () => {
 
   it("accepts several comma-separated values per filter", () => {
     const modules = [
-      mod({ code: "CZ2001", categories: ["CORE"], faculty: "CSC" }),
-      mod({ code: "EE3001", categories: ["GERP"], faculty: "EEE" }),
-      mod({ code: "ME4001", categories: ["GLOAD"], faculty: "ME" })
+      mod({ code: "CZ2001", attributes: ["CCOM", "CASS"], faculty: "CSC" }),
+      mod({ code: "EE3001", attributes: ["CAH"], faculty: "EEE" }),
+      mod({ code: "ME4001", attributes: ["CCOM"], faculty: "ME" })
     ]
     const codes = (o: Partial<typeof baseOpts>) =>
       filterModules(modules, { ...baseOpts, ...o }).map((m) => m.code)
     expect(codes({ moduleLevel: "2,3" })).toEqual(["CZ2001", "EE3001"])
     expect(codes({ searchTerm: "cz 2001" })).toEqual(["CZ2001"])
-    expect(codes({ moduleType: "CORE,GLOAD" })).toEqual(["CZ2001", "ME4001"])
+    // Requirements must all be met, to find classes that double count.
+    expect(codes({ requirement: "CCOM" })).toEqual(["CZ2001", "ME4001"])
+    expect(codes({ requirement: "CCOM,CASS" })).toEqual(["CZ2001"])
     expect(codes({ moduleFaculty: "EEE,ME" })).toEqual(["EE3001", "ME4001"])
   })
 

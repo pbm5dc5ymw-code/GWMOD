@@ -87,7 +87,7 @@ export function filterModules(
   modules: AllModule[],
   opts: {
     searchTerm: string
-    moduleType: string
+    requirement: string
     moduleFaculty: string
     moduleLevel: string
     currentOnly: boolean
@@ -109,10 +109,12 @@ export function filterModules(
     filtered = filtered.filter((m) => opts.favouriteModules!.includes(m.code))
   }
 
-  const types = parseFilterList(opts.moduleType)
-  if (types.length > 0) {
+  // Requirements: a class must meet every one picked, so two at once lists
+  // the classes that double count.
+  const requirements = parseFilterList(opts.requirement)
+  if (requirements.length > 0) {
     filtered = filtered.filter((m) =>
-      (m.categories ?? []).some((c) => types.includes(c))
+      requirements.every((r) => m.attributes?.includes(r))
     )
   }
 
