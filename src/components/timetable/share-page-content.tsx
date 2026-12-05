@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { TextLink } from "@/components/ui/text-link"
 import TimetableCopyButton from "@/components/timetable/buttons/timetable-copy-button"
 import TimetableDownloadCalendarButton from "@/components/timetable/buttons/timetable-download-calendar-button"
-import TimetableScreenshotButton from "@/components/timetable/buttons/timetable-screenshot-button"
 import TimetableLegend from "@/components/timetable/timetable-legend"
 import TimetableOverview from "@/components/timetable/timetable-overview"
 import TimetableTable from "@/components/timetable/timetable-table"
@@ -57,8 +56,7 @@ const SharePageContent = () => {
 
         <div className="flex w-full flex-col gap-2 sm:ml-auto sm:w-auto sm:flex-row">
           <TimetableCopyButton />
-          <div className="grid grid-cols-2 gap-2 sm:order-first sm:flex">
-            <TimetableScreenshotButton persistQuerystring labelled />
+          <div className="grid gap-2 sm:order-first sm:flex">
             <TimetableDownloadCalendarButton labelled />
           </div>
           <Button variant="outline" asChild className="h-10 sm:hidden">

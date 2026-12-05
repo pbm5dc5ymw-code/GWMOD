@@ -53,7 +53,7 @@ const FIXED_TIME = /^\d{4}-\d{4}$/ // e.g. "0830-0920"
 const MODULE_PATH = /^\/mods\/([A-Z0-9]+)/i // e.g. "/mods/SC1001" -> "SC1001"
 const CLOCK_TIME = /^(\d{1,2})[.:](\d{2})\s*(am|pm)$/i // e.g. "9.00 am" -> "9", "00", "am"
 const ALLOWED_PATH =
-  /^\/(?:(?:timetable|mods|exams|tools|articles|faq|links|changelog|settings|screenshot|privacy|feedback|ai-instructions|sitemap)(?:\/[A-Za-z0-9_-]+){0,3})?(?:\?[A-Za-z0-9_\-=&.%]*)?$/ // e.g. "/mods/SC1001"
+  /^\/(?:(?:timetable|mods|exams|tools|articles|faq|links|changelog|settings|privacy|feedback|ai-instructions|sitemap)(?:\/[A-Za-z0-9_-]+){0,3})?(?:\?[A-Za-z0-9_\-=&.%]*)?$/ // e.g. "/mods/SC1001"
 
 const store = () => useBoundState.getState()
 
@@ -441,10 +441,7 @@ const PAGES = [
     "Course browser: search and filter every GW course, with a page per course."
   ],
   ["/exams", "GW final exam schedule for the current semester."],
-  [
-    "/tools",
-    "Student tools: timetable wallpaper maker and the AI assistant connector."
-  ],
+  ["/tools", "Student tools: the AI assistant connector."],
   ["/faq", "Frequently asked questions."],
   ["/changelog", "What changed and when."]
 ] as const

@@ -52,10 +52,6 @@ export const siteConfig = {
       title: "Terms of Use",
       desc: "The terms for using GWMods: a free, unofficial GW planning tool, with no warranty, and not affiliated with George Washington University."
     },
-    screenshot: {
-      title: "GW Timetable Wallpaper Maker",
-      desc: "Compose your GW timetable as a clean lockscreen wallpaper or shareable image, with presets for phone screens and simple positioning controls."
-    },
     calendar: {
       title: "GW Academic Calendar: Teaching Weeks, Recess and Holidays",
       desc: "GW teaching weeks, recess week, revision and exam weeks, public holidays and no-class days, from GW's official academic calendar. Subscribe in your calendar app."
@@ -102,7 +98,7 @@ export const siteConfig = {
     },
     tools: {
       title: "GW Student Tools",
-      desc: "Free tools for GW students: a timetable wallpaper maker and a connector that lets Claude or ChatGPT look up GW courses and exams."
+      desc: "Free tools for GW students: a connector that lets Claude or ChatGPT look up GW courses and exams."
     },
     exams: {
       title: "GW Exam Schedule",
@@ -143,15 +139,6 @@ export const siteConfig = {
         label: "Read about it",
         href: "/developers/mcp"
       }
-    },
-    {
-      name: "Wallpaper Maker",
-      href: "/screenshot",
-      isNew: false,
-      desc: "Export your timetable as a phone wallpaper or shareable image",
-      facts: ["Phone sized", "Uses your timetable"],
-      time: "1 min",
-      guide: null
     }
   ],
   links: {

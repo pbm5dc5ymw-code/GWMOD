@@ -47,14 +47,6 @@ Open the original share link in a browser to view the plan. You can copy a share
 [Start a new timetable](${new URL("/timetable.md", url).href}).`
 }
 
-function wallpaper({ url }) {
-  return `# GW timetable wallpaper maker
-
-Add modules in the [timetable planner](${new URL("/timetable.md", url).href}), then open the [wallpaper maker](${url.href}) in the same browser. Pick a phone preset or customise the layout, then export an image.
-
-The wallpaper maker uses the timetable saved in your browser.`
-}
-
 function feedback(context) {
   discardIslands(context, ["feedback-card"])
   context.append.push(
@@ -160,7 +152,6 @@ const pages = new Map([
   ["/maps", campusMap],
   ["/mods", modules],
   ["/privacy", prose],
-  ["/screenshot", wallpaper],
   ["/share", sharedTimetable],
   ["/sitemap", sitemap],
   ["/terms", prose],

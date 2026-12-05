@@ -24,7 +24,7 @@ export function getLlmsIndex() {
 
 ## Optional
 
-- [Student tools](${url}/tools.md): Timetable wallpaper maker and the AI assistant connector.
+- [Student tools](${url}/tools.md): The AI assistant connector.
 - [FAQ](${url}/faq.md): Common questions about the site.
 - [Privacy](${url}/privacy.md): Data handling and browser storage.
 `
@@ -45,10 +45,10 @@ Terms used on this site: a course code is written without a space (CSCI 1111 is 
 
 ## Core Tools
 
-- [Timetable Planner](${url}/timetable): Visual timetable builder with automatic clash detection and section comparison. Manual planning plus a generator (free days, daily hours, lunch breaks, section locking, up to 60 distinct timetables per run). Custom blocks for work, practice or other commitments. Up to 5 named plans, bulk import of comma-separated course codes, calendar export (.ics), sharing via URL, and a phone wallpaper export.
+- [Timetable Planner](${url}/timetable): Visual timetable builder with automatic clash detection and section comparison. Manual planning plus a generator (free days, daily hours, lunch breaks, section locking, up to 60 distinct timetables per run). Custom blocks for work, practice or other commitments. Up to 5 named plans, bulk import of comma-separated course codes, calendar export (.ics), and sharing via URL.
 - [Course Browser](${url}/mods): Search ${modules} GW courses (${facts.semesterLabel}) by code or title, and filter by level, day and time range. Each course page lists its ${indexes} sections in total across courses, with days, times, rooms and instructors.
 - [Exam Schedule](${url}/exams): GW's final exam schedule for the latest published term, with dates, times and rooms. GW schedules exams per lecture section; where a course's sections differ, each time is listed with its sections.
-- [Tools](${url}/tools): The timetable wallpaper maker and the AI assistant connector.
+- [Tools](${url}/tools): The AI assistant connector.
 - [AI Instructions](${url}/ai-instructions): Reference for AI systems describing GWMods and how to cite it.
 
 ## For AI Agents
@@ -68,7 +68,6 @@ Terms used on this site: a course code is written without a space (CSCI 1111 is 
 
 ## Optional
 
-- [Wallpaper Maker](${url}/screenshot): Export a timetable as a phone lockscreen wallpaper image.
 - [Feedback](${url}/feedback): Bug reports and feature suggestions.
 - [Changelog](${url}/changelog): Update history.
 - [Sitemap](${url}/sitemap): Full page list.

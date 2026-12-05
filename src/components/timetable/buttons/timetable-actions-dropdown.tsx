@@ -6,7 +6,6 @@ import {
   Calendar,
   Copy,
   Download,
-  ImageDown,
   Link as LinkIcon,
   MousePointerClick,
   Palette,
@@ -276,12 +275,6 @@ const TimetableActionsDropdown = ({
       onClick: closeThen(openCalendar)
     },
     {
-      title: "Export image",
-      hint: "Save it as a wallpaper or picture.",
-      icon: ImageDown,
-      href: "/screenshot"
-    },
-    {
       title: "Appearance",
       hint: "Switch theme and change the colours of your classes.",
       icon: Palette,
@@ -526,21 +519,6 @@ const TimetableActionsDropdown = ({
                       onClick: openCalendar,
                       disabled: calendarLoading
                     })
-                )}
-                {tool(
-                  "Export image",
-                  "Save it as a wallpaper or picture.",
-                  <ImageDown className="size-4" />,
-                  (icon) => (
-                    <Button
-                      asChild
-                      variant="ghost"
-                      size="icon"
-                      className="size-8"
-                      aria-label="Export as image">
-                      <a href="/screenshot">{icon}</a>
-                    </Button>
-                  )
                 )}
               </div>
               <span className="bg-border mx-1 h-4 w-px" />

@@ -46,7 +46,7 @@
 - Generate mode that produces up to 60 distinct timetables, with constraints for day hours, lunch breaks and spacing, module locks and blocked slots
 - Custom courses and blocks (gym, CCA, work) with multiple options, treated as real obstacles during generation
 - Walking time between back-to-back classes, shown on the campus map with a warning when the gap is too short
-- Share a timetable by URL, export to `.ics` with a preview, or save a screenshot
+- Share a timetable by URL, or export to `.ics` with a preview
 - Appearance settings for radius, density, contrast, colour palette and table scale, with dark mode. Granular control recolours or fades a class type, or one module, so the classes you skip recede
 
 **Modules and exams**
@@ -62,10 +62,6 @@
 - Foggy Bottom and Mount Vernon: find the building for any class, plus residence halls, food, study spaces and the Metro
 - Walking directions and times along streets, campus walkways and plazas; trips between campuses via the Vern Express
 - Standard, hybrid and satellite views, and shareable links to an exact view
-
-**Tools** (run in your browser)
-
-- Timetable wallpaper maker
 
 **For developers and AI assistants**
 

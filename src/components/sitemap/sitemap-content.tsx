@@ -40,8 +40,7 @@ const CORE_LINKS = [
   {
     label: "Tools",
     href: "/tools",
-    description:
-      "Free GW student tools, including the timetable wallpaper maker"
+    description: "Free GW student tools, including the AI assistant connector"
   },
   {
     label: "FAQ",

@@ -10,29 +10,8 @@ import { CardCta } from "@/components/ui/text-link"
 import { NewBadge } from "@/components/new-dot"
 import AssistantPreview from "@/components/tools/assistant-preview"
 
-// Static miniatures of each tool so the cards read differently at a glance.
-// All share a fixed height so the cards line up.
-const WallpaperPreview = () => (
-  <div
-    className="-mb-5 flex h-44 items-end justify-center md:mb-0 md:h-full"
-    aria-hidden>
-    <div className="bg-muted w-44 space-y-1.5 rounded-t-[2rem] border-[3px] border-b-0 px-3 pt-3 pb-0">
-      <div className="bg-foreground/20 mx-auto h-1.5 w-12 rounded-full" />
-      {/* Miniature timetable: grid exception to the type scale. */}
-      <div className="text-muted-foreground pt-0.5 text-center text-[10px] font-medium">
-        Mon
-      </div>
-      <div className="bg-primary/70 h-5 rounded" />
-      <div className="h-8 rounded bg-emerald-500/70" />
-      <div className="h-6 rounded bg-amber-500/70" />
-      <div className="bg-primary/40 h-9 rounded" />
-      <div className="h-5 rounded bg-rose-500/60" />
-    </div>
-  </div>
-)
-
+// A static miniature of each tool so the cards read differently at a glance.
 const PREVIEWS: Record<string, () => React.JSX.Element> = {
-  "/screenshot": WallpaperPreview,
   "/developers/mcp": () => <AssistantPreview compact />
 }
 

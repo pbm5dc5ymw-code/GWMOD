@@ -6,7 +6,6 @@ import {
   Library,
   MousePointerClick,
   Rocket,
-  Smartphone,
   type LucideIcon
 } from "lucide-react"
 
@@ -69,10 +68,6 @@ const TOOL_DETAILS: Record<string, { icon: LucideIcon; desc: string }> = {
   "/developers/mcp": {
     icon: Bot,
     desc: "Ask Claude or ChatGPT about courses and exams"
-  },
-  "/screenshot": {
-    icon: Smartphone,
-    desc: "Turn your timetable into a lock screen"
   }
 }
 

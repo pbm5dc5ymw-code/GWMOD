@@ -1,6 +1,5 @@
 /**
- * Sätteri hast plugin: wraps a lone markdown image in <figure>, with a
- * <figcaption> that is always present: the image's title
+ * Sätteri hast plugin: wraps a lone markdown image in <figure>, with a<figcaption> that is always present: the image's title
  * (`![alt](src "caption")`), else its alt text. A visible caption next to the
  * image is an image-search signal and keeps screenshots readable without
  * zooming. Also lazy-loads and async-decodes the image; the title is dropped so
@@ -15,9 +14,11 @@ import path from "node:path"
 
 const isBlank = (node) => node.type === "text" && !node.value.trim()
 
-/** Pixel size of a /articles/*.webp, read from its header (no image dependency).
- *  Written as width/height so the browser reserves the space before the image
- *  loads, and a theme swap between same-sized light/dark twins never reflows. */
+/**
+ * Pixel size of a /articles/*.webp, read from its header (no image dependency).
+ * Written as width/height so the browser reserves the space before the image
+ * loads, and a theme swap between same-sized light/dark twins never reflows.
+ */
 const webpSize = (src) => {
   try {
     const fd = fs.openSync(path.join(process.cwd(), "public", src), "r")
@@ -59,11 +60,11 @@ const textOf = (n) =>
  * CTA card: a blockquote whose last paragraph is a link titled "cta" becomes a
  * card with a button.
  *
- *   > **Start planning**
- *   >
- *   > One sentence of context.
- *   >
- *   > [Browse modules](/mods "cta")
+ * > **Start planning**
+ *
+ * > One sentence of context.
+ *
+ * > [Browse modules](/mods)
  */
 const ctaCard = {
   filter: ["blockquote"],

@@ -1,7 +1,7 @@
 import type { ComponentType } from "react"
 import {
+  CalendarPlus,
   Footprints,
-  Image as ImageIcon,
   Layers,
   Share2,
   SlidersHorizontal,
@@ -75,11 +75,9 @@ const FEATURES: Feature[] = [
     desc: "Every GW course and section, with CRNs, times, rooms and instructors."
   },
   {
-    name: "Save as photo or calendar",
-    art: "/landing/save-as-photo.svg",
-    artSize: [260, 244],
-    href: "/screenshot",
-    desc: "Export your timetable as a lockscreen photo or to your calendar."
+    name: "Save to your calendar",
+    href: "/timetable",
+    desc: "Export your timetable to Google, Apple or Outlook Calendar as an .ics file."
   },
   {
     name: "Exam schedule",
@@ -91,7 +89,7 @@ const FEATURES: Feature[] = [
   {
     name: "Student tools",
     href: "/tools",
-    desc: "Free tools that run in your browser, like a timetable wallpaper maker."
+    desc: "Ask Claude or ChatGPT about GW courses and exams."
   }
 ]
 
@@ -107,7 +105,7 @@ const CORE: [string, ComponentType<{ className?: string }>][] = [
   ["Multiple plans", Layers],
   ["Custom blocks", SquareDashed],
   ["Share with friends", Share2],
-  ["Save as photo or calendar", ImageIcon]
+  ["Save to your calendar", CalendarPlus]
 ]
 
 // Everything else is a link in a row under the cards
