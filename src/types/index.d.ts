@@ -66,6 +66,7 @@ interface Module {
   notAvailableToAllProgrammeWith?: string
   notAvailableAsPeToProgramme?: string
   prerequisite?: string[][]
+  attributes?: string[]
   notAvailableToProgramme?: string
   gradeType?: string
   notAvailableAsBdeueToProgramme?: string

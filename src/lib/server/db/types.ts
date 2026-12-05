@@ -17,6 +17,8 @@ export interface DbModule {
   faculty?: ModuleFaculty | ""
   categories?: ModuleType[]
   prerequisite?: string[][]
+  /** GW course attributes, e.g. "GenEd:OralCommunication", and "WID". */
+  attributes?: string[]
   description?: string
   gradeType?: string
   mutuallyExclusiveWith?: string[]

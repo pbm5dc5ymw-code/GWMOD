@@ -237,19 +237,37 @@ def parse_row(tr) -> dict | None:
     }
 
 
+def parse_attributes(tr) -> list[str]:
+    """A section's course attributes, e.g. ["GenEd:OralCommunication"]. GW
+    lists each as "CODE: Description"; retired ones say INACTIVE."""
+    out = []
+    for row in tr.select("table tr"):
+        cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
+        if len(cells) >= 2 and cells[1] and "INACTIVE" not in cells[1].upper():
+            out.append(re.sub(r"\s+", " ", cells[1]))
+    return out
+
+
 def parse_page(html: str) -> list[dict]:
     """Each primary section, with its linked sections under "linked"."""
     soup = BeautifulSoup(html, "html.parser")
     out = []
     for table in soup.select("table.courseListing"):
         primary, linked = None, []
+        last = None
         for tr in table.find_all("tr"):
             classes = tr.get("class") or []
+            # A section's "Course Attributes" sit in a hidden row right after it.
+            if "crseRow2" in classes and last is not None and tr.find(
+                    "a", attrs={"aria-label": re.compile(r"^View Course Attributes")}):
+                last["attributes"] = parse_attributes(tr)
+                continue
             if "crseRow1" not in classes:
                 continue
             row = parse_row(tr)
             if not row:
                 continue
+            last = row
             if "secondaryCoursetable" in classes:
                 linked.append(row)
             elif primary is None:
@@ -313,6 +331,15 @@ def convert(sections: list[dict]) -> tuple[dict, dict]:
             "title": s["title"],
             "au": s["credits"],
         })
+        # Attributes from every lecture section; GW tags them per section,
+        # usually the same for all of a course's sections.
+        attrs = set(meta.get("attributes", [])) | set(s.get("attributes", []))
+        # Writing in the Discipline is not an attribute: GW marks it with a W
+        # after the course number (AMST 2020W).
+        if re.search(r"\dW$", s["code"]):
+            attrs.add("WID")
+        if attrs:
+            meta["attributes"] = sorted(attrs)
         # Prefer the lecture's title and credits over a lab's.
         if float(s["credits"] or 0) > float(meta["au"] or 0):
             meta["title"], meta["au"] = s["title"], s["credits"]

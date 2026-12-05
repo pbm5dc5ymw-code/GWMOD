@@ -1,4 +1,5 @@
 import { formatCredits } from "@/lib/format"
+import CourseAttributeTags from "@/components/mods/course-attribute-tags"
 import type { AllModule } from "@/types/mods"
 import { MODULE_CATEGORY } from "@/lib/module-constants"
 import { getModuleUrl, getModuleVersionUrl } from "@/lib/module-url"
@@ -130,6 +131,11 @@ export const ModuleCardDetail = ({
               {MODULE_CATEGORY[category]}
             </span>
           ))}
+          <CourseAttributeTags
+            attributes={moduleData.attributes}
+            compact
+            tone={isCurrentSemester ? "background" : "muted"}
+          />
         </div>
       </a>
 
@@ -195,6 +201,7 @@ export const ModuleListRow = ({
               {MODULE_CATEGORY[category]}
             </span>
           ))}
+          <CourseAttributeTags attributes={moduleData.attributes} compact />
         </div>
 
         <span className="text-muted-foreground hidden shrink-0 text-xs sm:block">

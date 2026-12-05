@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { cardVariants } from "@/components/ui/card"
 import { TextLink } from "@/components/ui/text-link"
 import { formatCredits, formatExamTime } from "@/lib/format"
+import CourseAttributeTags from "@/components/mods/course-attribute-tags"
 
 interface Props {
   module: DbModule
@@ -66,6 +67,17 @@ const ModsInfoTable = ({ module, exam, knownCodes }: Props) => (
       <div className={ROW_CLASS}>
         <dt className="text-muted-foreground">Credits</dt>
         <dd>{formatCredits(module.au)}</dd>
+      </div>
+
+      <div className={ROW_CLASS}>
+        <dt className="text-muted-foreground">Attributes</dt>
+        <dd>
+          {module.attributes?.length ? (
+            <CourseAttributeTags attributes={module.attributes} />
+          ) : (
+            "None"
+          )}
+        </dd>
       </div>
 
       {FIELDS.map(({ key, label }) => {

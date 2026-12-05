@@ -20,6 +20,8 @@ export interface AllModule {
   faculty?: ModuleFaculty | ""
   categories?: ModuleType[]
   notAvailableToProgramme?: string
+  /** GW course attributes (see lib/course-attributes.ts). */
+  attributes?: string[]
   isCurrentSemester?: boolean
   latestYear?: string
   latestSemester?: string

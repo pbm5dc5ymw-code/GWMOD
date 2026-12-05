@@ -6,7 +6,9 @@ from GW's public Schedule of Classes (https://my.gwu.edu/mod/pws/).
 - `semesters.json`: terms with data, newest first
 - `metadata/{term}.json`: course code, title, credits, and where the Bulletin
   has them a description and `prerequisite` groups (every group is needed, any
-  one course in a group will do) from [`scraper/gw/gw_prereqs.py`](../../../scraper/gw/gw_prereqs.py)
+  one course in a group will do), and `attributes`: GW's course attributes from
+  the schedule ("GenEd:OralCommunication", "ESIA: Intl Politics", ...) plus "WID"
+  for a W course; labels in `src/lib/course-attributes.ts` from [`scraper/gw/gw_prereqs.py`](../../../scraper/gw/gw_prereqs.py)
 - `indexes/{term}.json`: options per course. An option is one lecture section
   plus one of each linked section (lab, discussion), keyed by CRNs joined with `-`
 - `exams/{term}.json`: final exams from [`scraper/gw/gw_exams.py`](../../../scraper/gw/gw_exams.py)

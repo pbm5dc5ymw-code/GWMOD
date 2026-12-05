@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type MouseEvent } from "react"
+import { useMemo, useState, type MouseEvent } from "react"
 import { useBoundState } from "@/state/bound.state"
 import { Eye, EyeOff, Trash2 } from "lucide-react"
 
@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics"
 import { getRemarkScope, REMARK_SCOPE_DOT_CLASS } from "@/lib/remark-scope"
 import { cn } from "@/lib/utils"
 import { siteConfig } from "@/config/site"
+import { useAllModules } from "@/hooks/use-all-modules"
 import { useTimetable } from "@/hooks/use-timetable"
 import {
   Accordion,
@@ -22,6 +23,7 @@ import {
   TooltipTrigger
 } from "@/components/ui/tooltip"
 
+import CourseAttributeTags from "@/components/mods/course-attribute-tags"
 import CustomCourseEditor from "./custom-course-editor"
 import InfoTip from "./info-tip"
 import TimetableGenerationConfig from "./mode-generation/timetable-generation-config"
@@ -37,6 +39,8 @@ interface ModuleRowProps {
   isActive: boolean
   /** Hidden from the grid and the map; still registered. */
   hidden: boolean
+  /** The class's GW attributes (WID, oral communication, ...). */
+  attributes?: readonly string[]
   onOpenChange: (moduleKey: string) => void
   onRemove: (event: MouseEvent<HTMLButtonElement>, moduleKey: string) => void
   onToggleHide: (
@@ -50,6 +54,7 @@ const ModuleRow = ({
   indexKey,
   isActive,
   hidden,
+  attributes,
   onOpenChange,
   onRemove,
   onToggleHide
@@ -115,6 +120,12 @@ const ModuleRow = ({
           </button>
         </div>
       </div>
+      <CourseAttributeTags
+        attributes={attributes}
+        compact
+        tone="muted"
+        className="-mt-1 pb-2"
+      />
     </div>
   )
 
@@ -168,6 +179,12 @@ const fixedTrigger = "pointer-events-none [&>svg]:hidden"
 const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
   const [open, setOpen] = useState(ALL_SECTIONS)
   const { timetable, removeItemFromTimetable } = useTimetable()
+  // Attributes for the registered classes, from the shared class list.
+  const { modules } = useAllModules()
+  const attributesByCode = useMemo(
+    () => new Map(modules.map((m) => [m.code, m.attributes])),
+    [modules]
+  )
   const [activeKey, setActiveKey] = useState<string | null>(null)
   const toggleModuleHidden = useBoundState((s) => s.toggleModuleHidden)
   const hiddenList = useBoundState(
@@ -255,6 +272,7 @@ const TimetableModifier = ({ horizontal = false }: ModifierProps) => {
                         indexKey={indexKey}
                         isActive={activeKey === moduleKey}
                         hidden={hiddenList.includes(moduleKey)}
+                        attributes={attributesByCode.get(moduleKey)}
                         onOpenChange={setActiveKey}
                         onRemove={handleRemoveClick}
                         onToggleHide={handleHideToggle}

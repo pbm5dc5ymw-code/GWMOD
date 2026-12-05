@@ -7,22 +7,22 @@
  * browser at once — so these stay bulk static artifacts.
  *
  * Emitted (all consumed by client code — see the fetch call sites named below):
- *   public/data/api/indexes/{sem}.json   use-season-indexes.ts
- *   public/data/api/exams/{sem}.json     use-season-exams.ts, timetable-overview.tsx
- *   public/data/api/modules.json         use-all-modules.ts
- *   public/data/api/random-samples.json  settings/table-settings.tsx
- *   public/data/api/calendar.json        open data only (/developers/data)
- *   public/data/api/status.json          nav/semester-status.tsx, nav/mega-menu.tsx
- *   src/data/api/semesters.json          bundled by src/lib/semesters.ts and exams/index.astro
+ * public/data/api/indexes/{sem}.json use-season-indexes.ts
+ * public/data/api/exams/{sem}.json use-season-exams.ts, timetable-overview.tsx
+ * public/data/api/modules.json use-all-modules.ts
+ * public/data/api/random-samples.json settings/table-settings.tsx
+ * public/data/api/calendar.json open data only (/developers/data)
+ * public/data/api/status.json nav/semester-status.tsx, nav/mega-menu.tsx
+ * src/data/api/semesters.json bundled by src/lib/semesters.ts and
+ * exams/index.astro
  *
- * indexes/{sem}.json and exams/{sem}.json aren't reshaped, only
- * re-serialized: the raw src/data/api files are already in the exact shape
- * the client fetches (they predate this whole data layer), but they're
- * space-formatted (Python's json.dump default) and these are fetched by the
- * client, so writing them back out through JSON.stringify to minify is worth
- * the read. Every semester with a metadata file is included, even 2014_S,
- * whose metadata file is empty (0 modules) — this loop runs on file
- * existence, not on having offerings.
+ * Indexes/{sem}.json and exams/{sem}.json aren't reshaped, only re-serialized:
+ * the raw src/data/api files are already in the exact shape the client fetches
+ * (they predate this whole data layer), but they're space-formatted (Python's
+ * json.dump default) and these are fetched by the client, so writing them back
+ * out through JSON.stringify to minify is worth the read. Every semester with a
+ * metadata file is included, even 2014_S, whose metadata file is empty (0
+ * modules) — this loop runs on file existence, not on having offerings.
  */
 
 import fs from "fs/promises"
@@ -36,22 +36,22 @@ const ROOT = path.join(import.meta.dirname, "..")
 const SRC_DATA = path.join(ROOT, "src/data/api")
 const PUBLIC_DATA = path.join(ROOT, "public/data/api")
 
-const write = (p: string, value: unknown) => fs.writeFile(p, JSON.stringify(value))
+const write = (p: string, value: unknown) =>
+  fs.writeFile(p, JSON.stringify(value))
 
 /**
- * One entry per module code, taken from its most recent offering — the
- * payload behind /classes and the module search.
+ * One entry per module code, taken from its most recent offering — the payload
+ * behind /classes and the module search.
  *
- * Exactly the AllModule shape in src/types/mods.ts and nothing more. It used
- * to carry the whole metadata record: every restriction field, the
- * description, the prerequisite nesting, and the raw `searchKeys` programme
- * codes, none of which the list view reads. searchKeys in particular was
- * shipped to the browser only to be re-parsed on every card render and every
- * filter pass to work out faculty and category — both are computed once here
- * instead.
+ * Exactly the AllModule shape in src/types/mods.ts and nothing more. It used to
+ * carry the whole metadata record: every restriction field, the description,
+ * the prerequisite nesting, and the raw `searchKeys` programme codes, none of
+ * which the list view reads. searchKeys in particular was shipped to the
+ * browser only to be re-parsed on every card render and every filter pass to
+ * work out faculty and category — both are computed once here instead.
  *
- * The full record is still available per module: prerendered into the page
- * by getModuleMetadata, or queried from D1 by the snapshot route.
+ * The full record is still available per module: prerendered into the page by
+ * getModuleMetadata, or queried from D1 by the snapshot route.
  */
 function buildModules(latestSem: string) {
   const modules = json.latestOfferings().map((o) => {
@@ -69,17 +69,24 @@ function buildModules(latestSem: string) {
     if (o.raw.notAvailableToProgramme !== undefined) {
       module.notAvailableToProgramme = o.raw.notAvailableToProgramme
     }
+    if (o.raw.attributes?.length) module.attributes = o.raw.attributes
     return module
   })
 
   return { modules }
 }
 
-/** 200 sampled modules with one real timetabled slot each, for the settings preview. */
+/**
+ * 200 sampled modules with one real timetabled slot each, for the settings
+ * preview.
+ */
 function buildRandomSamples(latestSem: string) {
   const indexes = json.readIndexes(latestSem)
   const metadata = JSON.parse(
-    fsSync.readFileSync(path.join(SRC_DATA, "metadata", `${latestSem}.json`), "utf-8")
+    fsSync.readFileSync(
+      path.join(SRC_DATA, "metadata", `${latestSem}.json`),
+      "utf-8"
+    )
   ) as Record<string, { title: string; au: string }>
 
   // Group by module, then pick one module at a time so a module with many
@@ -164,13 +171,13 @@ function buildStatus(
 }
 
 /**
- * The semester catalogue, newest first, restricted to semesters that
- * actually have offerings.
+ * The semester catalogue, newest first, restricted to semesters that actually
+ * have offerings.
  *
- * Names are carried forward from the currently committed semesters.json
- * (itself last written by this same function) rather than re-derived, so a
- * name never changes underneath a semester once set. Anything not already
- * named — a semester this file has never listed before — falls back to
+ * Names are carried forward from the currently committed semesters.json (itself
+ * last written by this same function) rather than re-derived, so a name never
+ * changes underneath a semester once set. Anything not already named — a
+ * semester this file has never listed before — falls back to
  * json.semesterName().
  */
 function buildSemesters() {
@@ -206,10 +213,18 @@ async function main() {
     // Not a straight file copy: src/data/api is space-formatted (Python's
     // json.dump default), but the client fetches these, so re-serializing
     // through JSON.stringify to minify is worth the read.
-    await write(path.join(PUBLIC_DATA, "indexes", `${sem}.json`), json.readIndexes(sem))
-    await write(path.join(PUBLIC_DATA, "exams", `${sem}.json`), json.readExams(sem))
+    await write(
+      path.join(PUBLIC_DATA, "indexes", `${sem}.json`),
+      json.readIndexes(sem)
+    )
+    await write(
+      path.join(PUBLIC_DATA, "exams", `${sem}.json`),
+      json.readExams(sem)
+    )
   }
-  console.log(`  Wrote ${allSems.length} indexes/*.json and ${allSems.length} exams/*.json`)
+  console.log(
+    `  Wrote ${allSems.length} indexes/*.json and ${allSems.length} exams/*.json`
+  )
 
   const modules = buildModules(latest.sem)
   await write(path.join(PUBLIC_DATA, "modules.json"), modules)
@@ -224,7 +239,9 @@ async function main() {
   // The academic calendar, as open data (the /calendar page reads it from src).
   await write(
     path.join(PUBLIC_DATA, "calendar.json"),
-    JSON.parse(fsSync.readFileSync(path.join(SRC_DATA, "calendar.json"), "utf-8"))
+    JSON.parse(
+      fsSync.readFileSync(path.join(SRC_DATA, "calendar.json"), "utf-8")
+    )
   )
   console.log("  Wrote calendar.json")
 
