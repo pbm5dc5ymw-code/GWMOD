@@ -166,7 +166,7 @@ The strip is the only element above dialogs that touches the top edge (toasts ar
 
 ## Copy
 
-- Sentence case for every heading, label, button and dialog title. Title Case only for names: article titles, tools ("CGPA Planner"), documents ("Privacy Policy", "Terms of Use").
+- Sentence case for every heading, label, button and dialog title. Title Case only for names: article titles, tools ("Timetable Planner"), documents ("Privacy Policy", "Terms of Use").
 - No em dashes. Use a colon, a comma or two sentences.
 - Toasts: `toast.success` for a done action in "Thing done" form ("Link copied", "Duplicated to Plan 2"); `toast.error` with "Could not … ." or "Something went wrong. Try again later."; `toast.info` for hints ("Add modules to your timetable first"). One sentence has no full stop; two sentences do.
 - Links to official GW pages are checked live before they are added; do not write a URL from memory.

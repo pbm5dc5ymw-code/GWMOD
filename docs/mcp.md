@@ -19,7 +19,7 @@ A public, read-only [MCP](https://modelcontextprotocol.io) server at `https://gw
 | `get_exam`           | Exam date, time and duration for one module in a semester               | `/data/api/exams/{sem}.json` via `env.ASSETS`                                              | 0                                                       |
 | `list_exams`         | Exams in a semester, filtered by text and date                          | `/data/api/exams/{sem}.json` via `env.ASSETS`                                              | 0                                                       |
 
-**Not exposed:** anything that needs the user's browser state (timetables, plans, favourites, generation settings, CGPA, share links), anything that navigates or writes, raw SQL and bulk export. Bulk users download `/data/api/*.json`. The browser-only tools are WebMCP tools, documented at `/developers/webmcp`.
+**Not exposed:** anything that needs the user's browser state (timetables, plans, favourites, generation settings, share links), anything that navigates or writes, raw SQL and bulk export. Bulk users download `/data/api/*.json`. The browser-only tools are WebMCP tools, documented at `/developers/webmcp`.
 
 ## One source for tools and docs
 

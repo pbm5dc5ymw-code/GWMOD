@@ -59,13 +59,12 @@
 
 **Campus map**
 
-- Search any lecture theatre, tutorial room, hall or canteen on MazeMap, with indoor floor plans from Basement 7 to Level 9
-- Walking directions with times, standard, hybrid and satellite views, and shareable links to an exact view
-- Browse halls, food, bus stops, car parks and toilets
+- Foggy Bottom and Mount Vernon: find the building for any class, plus residence halls, food, study spaces and the Metro
+- Walking directions and times along streets, campus walkways and plazas; trips between campuses via the Vern Express
+- Standard, hybrid and satellite views, and shareable links to an exact view
 
-**Tools** (run in your browser; transcripts are not uploaded)
+**Tools** (run in your browser)
 
-- CGPA planner: the average grade needed for each honours class, from a manual entry or an uploaded transcript
 - Timetable wallpaper maker
 
 **For developers and AI assistants**

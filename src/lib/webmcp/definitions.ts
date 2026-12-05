@@ -161,7 +161,7 @@ export const WEBMCP_TOOLS = [
     name: "navigate_to",
     title: "Open a page",
     description:
-      "Open a page of this site in the user's tab. Accepts a site path such as /timetable, /mods, /exams, /tools/cgpa-planner or /mods/SC1003. This reloads the page, which re-registers these tools.",
+      "Open a page of this site in the user's tab. Accepts a site path such as /timetable, /mods, /exams, /maps or /mods/CSCI1111. This reloads the page, which re-registers these tools.",
     inputSchema: object(
       {
         path: {

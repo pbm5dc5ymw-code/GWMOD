@@ -69,16 +69,6 @@ function debug(context) {
   )
 }
 
-function gradeTool(component, instructions) {
-  return (context) => {
-    discardIslands(context, [component])
-    splitCardLinks(context)
-    context.append.push(
-      `## How to use it\n\n${instructions}\n\n[Open the tool](${context.url.href}).`
-    )
-  }
-}
-
 function article(context) {
   discardIslands(context, ["article-toc", "article-view-tracker"])
   splitCardLinks(context)
@@ -175,14 +165,7 @@ const pages = new Map([
   ["/sitemap", sitemap],
   ["/terms", prose],
   ["/timetable", timetable],
-  ["/tools", tools],
-  [
-    "/tools/cgpa-planner",
-    gradeTool(
-      "cgpa-planner",
-      "Enter your CGPA and completed and remaining letter-graded academic units, or import a transcript. Pick an honours class to see the average grade you need."
-    )
-  ]
+  ["/tools", tools]
 ])
 
 export function renderPage(context) {
