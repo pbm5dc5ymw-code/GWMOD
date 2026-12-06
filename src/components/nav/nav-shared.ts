@@ -5,7 +5,7 @@ export const NEW_DOTS: Record<string, string> = {
   "/tools": "seen-tools",
   "/maps": "seen-maps",
   "/exams": "seen-exams",
-  "/developers": "seen-developers"
+  "/degreemap": "seen-degreemap"
 }
 
 /** True on the route itself and every page under it. */

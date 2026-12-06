@@ -61,35 +61,21 @@ const TOOL_LINKS = [
     description: "The terms for using GWCourses"
   },
   {
+    label: "DegreeMAP",
+    href: "/degreemap",
+    description:
+      "What you still need to graduate and the classes that count twice"
+  },
+  {
     label: "Developers",
     href: "/developers",
     description:
       "Free public API and open data for GW courses, sections and exams"
   },
   {
-    label: "Quickstart",
-    href: "/developers/quickstart",
-    description: "Make your first API request in a minute"
-  },
-  {
     label: "REST API and open data",
     href: "/developers/api",
     description: "The course API and whole-dataset JSON files, with OpenAPI"
-  },
-  {
-    label: "Data reference",
-    href: "/developers/data",
-    description: "File layout, semester codes and what each field means"
-  },
-  {
-    label: "Data freshness",
-    href: "/developers/freshness",
-    description: "Where the data comes from and how current it is"
-  },
-  {
-    label: "Status and limits",
-    href: "/developers/status",
-    description: "Rate limits, status codes, caching and availability"
   },
   {
     label: "Feedback",

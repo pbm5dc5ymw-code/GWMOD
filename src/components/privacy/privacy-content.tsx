@@ -61,6 +61,13 @@ const PrivacyContent = () => {
           browser.
         </p>
 
+        <p>
+          A DegreeMAP audit you add on the DegreeMAP page is read in your
+          browser and never uploaded. Only the requirements it lists and the
+          course codes you have taken are kept, in localStorage; your name and
+          student ID are not. &ldquo;Clear audit&rdquo; removes them.
+        </p>
+
         <SectionHeading as="h3" id="analytics" className="mt-4">
           Analytics
         </SectionHeading>

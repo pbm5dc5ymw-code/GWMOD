@@ -85,7 +85,7 @@ const StatusCard = () => {
 
       <div className="flex items-center justify-between gap-2 pt-3 text-xs">
         <TextLink
-          href="/developers/freshness"
+          href="/changelog"
           variant="subtle"
           className="text-muted-foreground"
           title={

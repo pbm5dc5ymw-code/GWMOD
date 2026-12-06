@@ -37,6 +37,15 @@ function campusMap(context) {
   )
 }
 
+function degreemap(context) {
+  discardIslands(context, ["degreemap-page"])
+  context.append.push(
+    "## Open the planner\n\nAdd a DegreeMAP audit (a PDF or pasted text) at [" +
+      context.url.href +
+      "]; it is read in the browser and never uploaded."
+  )
+}
+
 function sharedTimetable({ url }) {
   return `# Shared GW timetable
 
@@ -118,6 +127,7 @@ const pages = new Map([
   ["/calendar", calendar],
   ["/changelog", changelog],
   ["/debug", debug],
+  ["/degreemap", degreemap],
   ["/developers/api", developerReference],
   ["/exams", exams],
   ["/faq", prose],

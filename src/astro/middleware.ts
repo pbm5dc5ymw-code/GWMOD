@@ -20,6 +20,10 @@ const MODULE_PATH = /^\/classes\/([A-Za-z0-9]+)((?:\/[A-Za-z0-9]+)*)$/
 // The old home of class pages: /mods, /mods/:code, /mods/:code.md and so on.
 const LEGACY_PATH = /^\/mods(\/.*)?$/
 
+// Developer pages folded into /developers.
+const OLD_DEV_PAGE =
+  /^\/developers\/(quickstart|data|freshness|status|github)(\/.*)?$/
+
 export const SNAPSHOT_HEADER = "x-module-snapshot"
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
@@ -41,6 +45,10 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
       `/classes${legacy[1] ?? ""}${context.url.search}`,
       301
     )
+  }
+
+  if (OLD_DEV_PAGE.test(context.url.pathname)) {
+    return context.redirect("/developers", 301)
   }
 
   const match = MODULE_PATH.exec(context.url.pathname)

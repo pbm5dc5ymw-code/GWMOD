@@ -48,6 +48,7 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^6.5.438",
     "posthog-js": "^1.438.12",
     "posthog-node": "^5.56.2",
     "radix-ui": "^1.4.3",

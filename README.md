@@ -57,6 +57,10 @@
 - Exam timetable browser with search and grouping
 - Favourite modules, and a student links page for STARS, NTULearn, Degree Audit and other portals
 
+**DegreeMAP planner**
+
+- Add a DegreeMAP audit (PDF or pasted text): see each requirement still needed, the classes that meet it, and the classes that count toward more than one. The audit is read in the browser and never uploaded.
+
 **Campus map**
 
 - Foggy Bottom and Mount Vernon: find the building for any class, plus residence halls, food, study spaces and the Metro
@@ -65,7 +69,7 @@
 
 **For developers**
 
-- Free public course API and open JSON data for courses, class sections and exams, documented in the [developer docs](https://gwmod.gwmods.workers.dev/developers) with an OpenAPI file
+- Free public course API and open JSON data, documented on the [developers page](https://gwmod.gwmods.workers.dev/developers) with an OpenAPI file
 - [Per-page Markdown](docs/markdown.md)
 
 **Guides and community**

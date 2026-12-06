@@ -1,11 +1,4 @@
-import {
-  Braces,
-  Github,
-  Heart,
-  Library,
-  Rocket,
-  type LucideIcon
-} from "lucide-react"
+import { Heart, Library, type LucideIcon } from "lucide-react"
 
 /**
  * What each dropdown in the desktop navbar holds. Top-level items without an
@@ -78,36 +71,5 @@ export const NAV_MENUS: Record<string, Menu> = {
         icon: Heart
       }
     ]
-  },
-  "/developers": {
-    kind: "list",
-    title: "Build with GWCourses",
-    items: [
-      {
-        label: "REST API",
-        href: "/developers/api",
-        desc: "Courses, sections and exams as JSON",
-        icon: Braces
-      },
-      {
-        label: "Quickstart",
-        href: "/developers/quickstart",
-        desc: "Your first request in a minute",
-        icon: Rocket
-      }
-    ],
-    aside: {
-      title: "Open source",
-      items: [
-        { label: "GitHub", href: "/developers/github", icon: Github },
-        {
-          label: "Your first contribution",
-          href: "/developers/github/first-contribution"
-        },
-        { label: "Data freshness", href: "/developers/freshness" },
-        { label: "Status and limits", href: "/developers/status" }
-      ]
-    },
-    footer: { label: "Developer docs", href: "/developers" }
   }
 }

@@ -158,7 +158,7 @@ const getQuarter = (date: string) => {
 
 const ChangelogContent = () => {
   // The filter lives in the URL (?filter=data) so other pages can link to a
-  // filtered changelog, e.g. the data updates on /developers/freshness.
+  // filtered changelog.
   const searchParams = useSearchParams()
   const activeFilter =
     FILTERS.find((f) => filterSlug(f) === searchParams.get("filter")) ?? "All"

@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest"
+
+import { describeNeed, meets, parseAudit, parseNeeded } from "@/lib/degreemap"
+import { SAMPLE_AUDIT } from "@/lib/degreemap-sample"
+
+describe("parseNeeded", () => {
+  it("reads courses, wildcards, attributes and exceptions", () => {
+    expect(parseNeeded("1 Class in CSCI 2113 or 2312")).toMatchObject({
+      count: 1,
+      unit: "class",
+      courses: [
+        { subject: "CSCI", number: "2113" },
+        { subject: "CSCI", number: "2312" }
+      ],
+      attributes: []
+    })
+    expect(parseNeeded("3 Credits in @ @ with Attribute = CCOM")).toMatchObject(
+      {
+        count: 3,
+        unit: "credit",
+        courses: [{ subject: null, number: "@" }],
+        attributes: ["CCOM"]
+      }
+    )
+    expect(
+      parseNeeded("2 Classes in IAFF 3@ or 4@ Except IAFF 3190")
+    ).toMatchObject({
+      courses: [
+        { subject: "IAFF", number: "3@" },
+        { subject: "IAFF", number: "4@" }
+      ],
+      except: [{ subject: "IAFF", number: "3190" }]
+    })
+    expect(
+      parseNeeded("1 Class in @ @ with Attribute = CCOM or CASS")?.attributes
+    ).toEqual(["CCOM", "CASS"])
+    expect(parseNeeded("See Major block")).toBeNull()
+  })
+})
+
+describe("parseAudit", () => {
+  const audit = parseAudit(SAMPLE_AUDIT)
+
+  it("finds every unmet requirement with its block", () => {
+    expect(audit.requirements.map((r) => r.title)).toEqual([
+      "Oral Communication",
+      "Critical Thinking in the Social Sciences",
+      "Scientific Reasoning",
+      "Writing in the Disciplines",
+      "Economics",
+      "Research Methods",
+      "Upper-level International Affairs",
+      "History Survey",
+      "History Upper Level"
+    ])
+    expect(audit.requirements[4].block).toBe("Major in International Affairs")
+    expect(audit.requirements[7].block).toBe("Minor in History")
+    expect(audit.requirements[6].except).toEqual([
+      { subject: "IAFF", number: "3190" }
+    ])
+    expect(audit.degree).toBe("Bachelor of Arts")
+  })
+
+  it("keeps the classes already taken, not the student's details", () => {
+    expect(audit.taken).toEqual(
+      expect.arrayContaining(["UW1020", "IAFF1001", "HIST1011"])
+    )
+    expect(JSON.stringify(audit)).not.toContain("G00000000")
+    expect(JSON.stringify(audit)).not.toContain("Sample Student")
+  })
+
+  it("matches classes to requirements", () => {
+    const [oral, , , wid, econ, methods, upper] = audit.requirements
+    expect(meets(oral, "COMM1040", ["CCOM"])).toBe(true)
+    expect(meets(oral, "COMM1040", [])).toBe(false)
+    expect(meets(wid, "HIST3001W")).toBe(true)
+    expect(meets(wid, "HIST3001")).toBe(false)
+    expect(meets(econ, "ECON1011")).toBe(true)
+    expect(meets(econ, "ECON1011W")).toBe(true)
+    expect(meets(econ, "ECON2101")).toBe(false)
+    expect(meets(methods, "IAFF2190W", ["ESRM"])).toBe(true)
+    expect(meets(methods, "PSC2101", ["ESRM"])).toBe(false)
+    expect(meets(upper, "IAFF3101")).toBe(true)
+    expect(meets(upper, "IAFF3190")).toBe(false)
+    expect(meets(upper, "IAFF2190")).toBe(false)
+  })
+})
+
+describe("describeNeed", () => {
+  it("says what is needed in plain words", () => {
+    const [oral, , , wid, econ, , upper, , hist] =
+      parseAudit(SAMPLE_AUDIT).requirements
+    expect(describeNeed(oral, () => ["Oral Communication"])).toBe(
+      "1 class with Oral Communication"
+    )
+    expect(describeNeed(wid)).toBe("2 classes: any W class")
+    expect(describeNeed(econ)).toBe("1 class: ECON 1011 or ECON 1012")
+    expect(describeNeed(upper)).toBe(
+      "2 classes: IAFF 3000-level or IAFF 4000-level, not IAFF 3190"
+    )
+    expect(describeNeed(hist)).toBe("3 credits: HIST 3000-level")
+  })
+})

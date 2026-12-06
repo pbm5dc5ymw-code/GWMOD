@@ -1,0 +1,22 @@
+---
+import { siteConfig } from "@/config/site"
+import DegreemapPage from "@/components/degreemap/degreemap-page"
+import Header from "@/components/header"
+import BaseLayout from "@/astro/layouts/BaseLayout.astro"
+
+export const prerender = true
+
+const { title, desc } = siteConfig.metatags.degreemap
+---
+
+<BaseLayout
+  title={title}
+  description={desc}
+  canonical="/degreemap"
+  containerClassName="space-y-8">
+  <Header
+    title="DegreeMAP"
+    subtitle="See what you still need to graduate, the classes that meet it, and the ones that count twice."
+  />
+  <DegreemapPage client:load />
+</BaseLayout>

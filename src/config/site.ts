@@ -72,6 +72,10 @@ export const siteConfig = {
       title: "GWCourses REST API and Open Data",
       desc: "Free public course API and open JSON files for GW courses, class sections and exam timetables. No key needed, with an OpenAPI file."
     },
+    degreemap: {
+      title: "DegreeMAP Planner",
+      desc: "Add your GW DegreeMAP audit to see the requirements you still need, the classes that meet them this term, and the classes that count toward more than one."
+    },
     sitemap: {
       title: "Sitemap",
       desc: "Browse every major GWCourses page, planning guide, and GW course detail page from one organized sitemap."
@@ -106,9 +110,9 @@ export const siteConfig = {
   navLinks: [
     { label: "Timetable", route: "/timetable" },
     { label: "Courses", route: "/classes" },
+    { label: "DegreeMAP", route: "/degreemap" },
     { label: "Exams", route: "/exams" },
-    { label: "Map", route: "/maps" },
-    { label: "Developers", route: "/developers" }
+    { label: "Map", route: "/maps" }
   ],
   features: {
     /** Foggy Bottom campus map and walking times between classes. */

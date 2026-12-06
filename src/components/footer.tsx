@@ -7,6 +7,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: "Timetable", href: "/timetable" },
       { label: "Courses", href: "/classes" },
+      { label: "DegreeMAP", href: "/degreemap" },
       { label: "Exams", href: "/exams" },
       { label: "Campus map", href: "/maps" }
     ]
@@ -22,13 +23,8 @@ const FOOTER_GROUPS = [
   {
     title: "Developers",
     links: [
-      { label: "Overview", href: "/developers" },
-      { label: "GitHub", href: siteConfig.links.repo },
-      { label: "REST API", href: "/developers/api" },
-      {
-        label: "Contributing",
-        href: `${siteConfig.links.repo}/blob/main/CONTRIBUTING.md`
-      }
+      { label: "REST API", href: "/developers" },
+      { label: "GitHub", href: siteConfig.links.repo }
     ]
   }
 ]
