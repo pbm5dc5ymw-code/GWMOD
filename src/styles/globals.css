@@ -24,6 +24,14 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-subtle: hsl(var(--primary-subtle));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-1-foreground: hsl(var(--chart-1-foreground));
+  --color-chart-2-foreground: hsl(var(--chart-2-foreground));
+  --color-chart-3-foreground: hsl(var(--chart-3-foreground));
+  --color-chart-4-foreground: hsl(var(--chart-4-foreground));
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-muted: hsl(var(--muted));
@@ -111,6 +119,16 @@
     --primary: 221.2 83.2% 50%;
     --primary-foreground: 210 40% 98%;
     --primary-subtle: 221 83% 93%;
+    /* Sequential blue for heatmaps, light to dark (validated: one hue, even
+       steps, lightest clears the muted card at 2:1); each with a 4.5:1 ink. */
+    --chart-1: 211 83% 68%;
+    --chart-2: 211 84% 56%;
+    --chart-3: 213 75% 43%;
+    --chart-4: 215 80% 27%;
+    --chart-1-foreground: 222.2 84% 4.9%;
+    --chart-2-foreground: 222.2 84% 4.9%;
+    --chart-3-foreground: 210 40% 98%;
+    --chart-4-foreground: 210 40% 98%;
     --secondary: 235 22% 91%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 235 22% 94%;
@@ -208,6 +226,15 @@
     --primary: 217.2 91.2% 59.8%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --primary-subtle: 217 60% 13%;
+    /* Dark mode: more is lighter, against the dark muted card. */
+    --chart-1: 214 76% 38%;
+    --chart-2: 211 84% 56%;
+    --chart-3: 211 83% 68%;
+    --chart-4: 212 83% 84%;
+    --chart-1-foreground: 210 40% 98%;
+    --chart-2-foreground: 222.2 84% 4.9%;
+    --chart-3-foreground: 222.2 84% 4.9%;
+    --chart-4-foreground: 222.2 84% 4.9%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 12%;

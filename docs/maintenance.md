@@ -31,3 +31,7 @@ The web fonts are committed subsets, rebuilt by hand with `python3 scripts/fonts
 ## Schools
 
 The School filter puts each class in a GW school by its subject code (CSCI → School of Engineering and Applied Science), using `src/data/api/schools.json`. When a new subject code appears, add it to `SUBJECT_SCHOOLS` in `scraper/gw/gw_schools.py` and run `python3 scraper/gw/gw_schools.py`; it prints any subject the table is missing (with the Bulletin's guess when the Bulletin PDF is in `scraper/gw/bulletin/`). Then rebuild the data and reload D1 as in [scraper/README.md § Maintenance](../scraper/README.md#maintenance).
+
+## Programs (DegreeMAP page)
+
+The DegreeMAP page's "Add a major, minor or concentration" list comes from the Bulletin PDF: `python3 scraper/gw/gw_programs.py` reads every undergraduate major, minor and concentration and its requirement tables into `src/data/api/programs.json` (committed). Rerun it when a new Bulletin comes out (save the PDF as `scraper/gw/bulletin/bulletin-YYYY-YYYY.pdf` and update `PDF` in the script), then commit the file. The reading is approximate: each program is a list of sections and their courses, with a count only where the Bulletin states one clearly, and the page tells students to check the Bulletin.
