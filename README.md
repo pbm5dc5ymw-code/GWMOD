@@ -61,6 +61,8 @@
 
 - Add a DegreeMAP audit (PDF or pasted text): see each requirement still needed, the classes that meet it, and the classes that count toward more than one. The audit is read in the browser and never uploaded.
 - Add any major, minor or concentration from the Bulletin, or type in your own concentration's requirements, and see how they overlap in a heatmap, with pairs from different schools marked
+- Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
+- "What can I take next?": a flow chart of the classes that count toward your programs, by the first term each can be taken given your prerequisites, with arrows from each class to what it opens up
 
 **Campus map**
 

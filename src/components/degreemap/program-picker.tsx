@@ -5,7 +5,12 @@ import { Plus, Search } from "lucide-react"
 
 import { MODULE_FACULTY } from "@/lib/module-constants"
 import { parseNeeded, type Requirement } from "@/lib/degreemap"
-import { loadPrograms, type Program, type ProgramKind } from "@/lib/programs"
+import {
+  concentrationName,
+  loadPrograms,
+  type Program,
+  type ProgramKind
+} from "@/lib/programs"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -214,6 +219,46 @@ export function CustomBlockForm({
         </Button>
       </div>
       {error && <p className="text-destructive text-sm">{error}</p>}
+    </div>
+  )
+}
+
+/**
+ * For a major with no concentration yet (DegreeMAP leaves it blank until you
+ * declare one): pick one from the Bulletin to plan with.
+ */
+export function ConcentrationPrompt({
+  field,
+  options,
+  onPick
+}: {
+  field: string
+  options: Program[]
+  onPick: (p: Program) => void
+}) {
+  return (
+    <div className="bg-primary-subtle space-y-3 rounded-xl p-4">
+      <div className="space-y-1">
+        <h3 className="text-sm font-semibold">
+          Choose your {field} concentration
+        </h3>
+        <p className="text-sm text-pretty">
+          Your {field} major has no concentration yet. Pick the one you are
+          thinking about and it is added below, to the overlap chart and to what
+          you can take next. You can remove it at any time.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((p) => (
+          <Button
+            key={p.name}
+            variant="outline"
+            size="sm"
+            onClick={() => onPick(p)}>
+            <Plus /> {concentrationName(p)}
+          </Button>
+        ))}
+      </div>
     </div>
   )
 }

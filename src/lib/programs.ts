@@ -138,3 +138,49 @@ export function sectionSize(s: ProgramSection) {
     ? `${s.count} required`
     : `Choose ${s.count}`
 }
+
+/**
+ * "International Affairs" from "Major in International Affairs" or
+ * "International Affairs major (BA)".
+ */
+export function majorField(name: string) {
+  return name
+    .replace(/^major\s+(in|of)\s+/i, "")
+    .replace(/\s+major\b.*$/i, "")
+    .trim()
+}
+
+/**
+ * Majors in view that have Bulletin concentrations but none chosen yet, with
+ * the concentrations to pick from.
+ */
+export function missingConcentrations(blocks: Block[], programs: Program[]) {
+  const out: { field: string; options: Program[] }[] = []
+  const chosen = blocks.filter((b) => b.kind === "concentration")
+  for (const b of blocks) {
+    if (b.kind !== "major") continue
+    const field = majorField(b.name).toLowerCase()
+    if (out.some((o) => o.field.toLowerCase() === field)) continue
+    const options = programs.filter(
+      (p) =>
+        p.kind === "concentration" &&
+        p.name.toLowerCase().startsWith(`${field}:`)
+    )
+    if (!options.length) continue
+    // An audit block such as "Concentration in Security Policy" or one added
+    // from the list counts as chosen.
+    const has = chosen.some(
+      (c) =>
+        c.source === "audit" || c.name.toLowerCase().startsWith(`${field}:`)
+    )
+    if (!has) out.push({ field: majorField(b.name), options })
+  }
+  return out
+}
+
+/**
+ * "Security Policy" from "International Affairs: Security Policy
+ * concentration".
+ */
+export const concentrationName = (p: Program) =>
+  p.name.replace(/^[^:]*:\s*/, "").replace(/\s+concentration$/i, "")

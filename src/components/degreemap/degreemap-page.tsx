@@ -27,6 +27,7 @@ import {
   blockClasses,
   likelySchool,
   loadPrograms,
+  missingConcentrations,
   overlaps,
   programBlock,
   type Block,
@@ -43,8 +44,10 @@ import { Textarea } from "@/components/ui/textarea"
 import { SectionHeading } from "@/components/header"
 import { BlockCard } from "@/components/degreemap/block-card"
 import { ClassList, TERM } from "@/components/degreemap/class-list"
+import { NextClasses } from "@/components/degreemap/next-classes"
 import { OverlapChart } from "@/components/degreemap/overlap-chart"
 import {
+  ConcentrationPrompt,
   CustomBlockForm,
   ProgramPicker
 } from "@/components/degreemap/program-picker"
@@ -248,9 +251,13 @@ export default function DegreemapPage() {
     setCustom(stored<CustomBlock[]>(CUSTOM_KEY, []))
   }, [])
 
+  // Programs load when one is added, or to offer a concentration for the
+  // audit's major.
+  const hasMajor = !!audit?.requirements.some((r) => /^major\b/i.test(r.block))
   useEffect(() => {
-    if (added.length && !programs.length) loadPrograms().then(setPrograms)
-  }, [added, programs.length])
+    if ((added.length || hasMajor) && !programs.length)
+      loadPrograms().then(setPrograms)
+  }, [added, hasMajor, programs.length])
 
   function save(a: Audit | null) {
     setAudit(a)
@@ -342,6 +349,10 @@ export default function DegreemapPage() {
   }, [audit, extra, pool, modules])
 
   const pairs = useMemo(() => overlaps(classes), [classes])
+  const missing = useMemo(
+    () => missingConcentrations(blocks, programs),
+    [blocks, programs]
+  )
   const cross = (a: number, b: number) =>
     !!blocks[a]?.school &&
     !!blocks[b]?.school &&
@@ -389,6 +400,14 @@ export default function DegreemapPage() {
             Only classes offered in {TERM}
           </label>
         </div>
+        {missing.map((m) => (
+          <ConcentrationPrompt
+            key={m.field}
+            field={m.field}
+            options={m.options}
+            onPick={(p) => saveAdded([...added, p.name])}
+          />
+        ))}
         <div className="flex flex-wrap gap-2">
           <Button
             variant={adding === "program" ? "default" : "outline"}
@@ -535,6 +554,10 @@ export default function DegreemapPage() {
             </div>
           )}
         </section>
+      )}
+
+      {blocks.length > 0 && !isLoading && (
+        <NextClasses blocks={blocks} modules={modules} taken={taken} />
       )}
 
       {audit && !isLoading && (
