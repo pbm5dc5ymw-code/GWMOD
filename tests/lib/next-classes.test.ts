@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { chainOf, planAhead, type Graph } from "@/lib/next-classes"
+import { planAhead, type Graph } from "@/lib/next-classes"
 import { missingConcentrations, type Block, type Program } from "@/lib/programs"
 
 const node = (groups: string[][]) => ({
@@ -39,11 +39,6 @@ describe("planAhead", () => {
     expect(plan.get("D1")?.step).toBe(2)
     expect(plan.has("L1")).toBe(false)
     expect(plan.has("A1")).toBe(false)
-  })
-
-  it("follows a class's path both ways", () => {
-    const plan = planAhead(["D1"], [], graph)
-    expect([...chainOf("B1", plan)].sort()).toEqual(["A1", "B1", "C1", "D1"])
   })
 })
 

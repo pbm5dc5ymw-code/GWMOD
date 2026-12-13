@@ -7,6 +7,20 @@ import { meets, type CoursePattern, type Requirement } from "@/lib/degreemap"
  * between any of them and a DegreeMAP audit's blocks.
  */
 
+const LANGUAGE_SUBJECT =
+  /^(ARAB|CHIN|FREN|GER|HEBR|ITAL|JAPN|KOR|PERS|PORT|SLAV|SPAN|TURK|HNDI|SWAH|LATN|GREK)$/
+const REGIONS = new Set([
+  "africa",
+  "asia",
+  "europe and eurasia",
+  "latin america",
+  "middle east"
+])
+const LANGUAGE = {
+  test: (code: string) =>
+    LANGUAGE_SUBJECT.test(code.match(/^[A-Z]+/)?.[0] ?? "")
+}
+
 export type ProgramKind = "major" | "minor" | "concentration"
 
 export interface ProgramSection {
@@ -22,6 +36,8 @@ export interface Program {
   kind: ProgramKind
   /** School code, e.g. "ESIA". */
   school: string
+  /** Total credits, where the Bulletin states them (most minors). */
+  credits?: number
   sections: ProgramSection[]
 }
 
@@ -58,14 +74,24 @@ export function programBlock(p: Program): Block {
     kind: p.kind,
     school: p.school,
     requirements: p.sections.map((s) => ({
-      title: s.title,
+      // A few titles are read from table text ("Wgss 3136w)").
+      title: /\d{4}/.test(s.title) ? "Other courses" : s.title,
       block: p.name,
       needed: "",
       count: s.count ?? 1,
       unit: s.unit ?? "class",
       courses: s.courses.map(pattern),
       attributes: [],
-      except: []
+      except: [],
+      // The Elliott School's regional lists: one region's is needed.
+      ...(s.count === undefined && REGIONS.has(s.title.toLowerCase())
+        ? { alt: "region", option: s.title }
+        : {}),
+      // The Bulletin lists every language a program accepts; one will do.
+      ...(s.courses.length &&
+      s.courses.every(([subj]) => LANGUAGE_SUBJECT.test(subj))
+        ? { alt: "language", option: s.courses[0][0] }
+        : {})
     }))
   }
 }
@@ -211,8 +237,6 @@ const ESIA_INTRO = new Set([
   "GEOG1001",
   "GEOG1003"
 ])
-const LANGUAGE =
-  /^(ARAB|CHIN|FREN|GER|HEBR|ITAL|JAPN|KOR|PERS|PORT|SLAV|SPAN|TURK|HNDI|SWAH)\d/
 
 /** Major classes International Affairs and a regional major may share. */
 export const ESIA_SHARED_LIMIT = 5

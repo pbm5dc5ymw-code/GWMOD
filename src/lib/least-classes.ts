@@ -1,0 +1,325 @@
+import type { AllModule } from "@/types/mods"
+import { meets, type Requirement } from "@/lib/degreemap"
+import { planAhead, type Graph } from "@/lib/next-classes"
+import {
+  ESIA_SHARED_LIMIT,
+  programBlock,
+  sharing,
+  type Block,
+  type Program,
+  type ShareRule
+} from "@/lib/programs"
+
+/**
+ * The fewest classes that finish every requirement in view: classes that count
+ * for several requirements first, prerequisites included, each class counting
+ * at most once per program and across programs only where the Bulletin allows
+ * it. A greedy pick, so close to the fewest, not proven so.
+ */
+
+export interface Fill {
+  block: number
+  req: Requirement
+}
+
+export interface Pick {
+  code: string
+  /** Requirements it counts toward, at most one per program. */
+  fills: Fill[]
+  /** Classes in the plan it is a prerequisite for. */
+  before: string[]
+  /** The loosest rule it relies on to count twice, if it does. */
+  shared: ShareRule | null
+  /** Terms of prerequisites before it: 0 means it can be taken now. */
+  step: number
+}
+
+export interface Need {
+  block: number
+  req: Requirement
+  left: number
+}
+
+export interface LeastPlan {
+  picks: Pick[]
+  /** Requirements no class in the schedule could finish. */
+  unmet: Need[]
+}
+
+/** Classes left for a requirement: credits as 3-credit classes. */
+const size = (r: Requirement) =>
+  r.unit === "credit" ? Math.ceil(r.count / 3) : r.count
+
+/** Exact course codes a requirement lists, or null for an open one. */
+function exactCodes(r: Requirement) {
+  if (r.attributes.length || !r.courses.length) return null
+  const out: string[] = []
+  for (const p of r.courses) {
+    if (!p.subject || !/^\d{4}[A-Z]?$/.test(p.number)) return null
+    out.push(`${p.subject}${p.number}`)
+  }
+  return out
+}
+
+/**
+ * Each block's requirements as needs, less classes already taken (Bulletin
+ * programs only: an audit's requirements are already what is left), keeping
+ * only the cheapest option of each set of alternatives.
+ */
+function needsOf(
+  blocks: Block[],
+  done: Set<string>,
+  attrsOf: (code: string) => readonly string[]
+): Need[] {
+  const out: Need[] = []
+  blocks.forEach((block, b) => {
+    const used = new Set<string>()
+    const needs = block.requirements.map((req) => {
+      let left = size(req)
+      if (block.source !== "audit")
+        for (const code of done) {
+          if (left <= 0) break
+          if (!used.has(code) && meets(req, code, attrsOf(code))) {
+            used.add(code)
+            left--
+          }
+        }
+      return { block: b, req, left }
+    })
+    // Alternatives: keep the option with the fewest classes left.
+    const best = new Map<string, string>()
+    const cost = new Map<string, number>()
+    for (const n of needs) {
+      if (!n.req.alt) continue
+      const key = `${n.req.alt}:${n.req.option}`
+      cost.set(key, (cost.get(key) ?? 0) + n.left)
+    }
+    // Ties go to the option the program is named for (Asia for Asian
+    // Studies), then the first listed.
+    const named = (option: string) =>
+      Number(
+        block.name.toLowerCase().includes(option.toLowerCase().slice(0, 4))
+      )
+    for (const [key, c] of cost) {
+      const [alt, option] = key.split(":")
+      const cur = best.get(alt)
+      const curCost = cur === undefined ? Infinity : cost.get(`${alt}:${cur}`)!
+      if (c < curCost || (c === curCost && named(option) > named(cur!)))
+        best.set(alt, option)
+    }
+    for (const n of needs)
+      if (!n.req.alt || best.get(n.req.alt) === n.req.option) out.push(n)
+  })
+  return out.filter((n) => n.left > 0)
+}
+
+const ORDER: ShareRule[] = ["both", "limited", "ask"]
+
+export function leastClasses(
+  blocks: Block[],
+  modules: AllModule[],
+  taken: Iterable<string>,
+  graph: Graph | null
+): LeastPlan {
+  const done = new Set(taken)
+  const byCode = new Map(modules.map((m) => [m.code, m]))
+  const attrsOf = (code: string) => byCode.get(code)?.attributes ?? []
+  const needs = needsOf(blocks, done, attrsOf)
+
+  // Candidates and the needs each could fill.
+  const fillable = new Map<string, number[]>()
+  const addCandidate = (code: string, i: number) => {
+    if (done.has(code)) return
+    const list = fillable.get(code) ?? []
+    list.push(i)
+    fillable.set(code, list)
+  }
+  needs.forEach((n, i) => {
+    const codes = exactCodes(n.req)
+    if (codes) {
+      for (const c of codes) if (byCode.has(c)) addCandidate(c, i)
+    } else
+      for (const m of modules)
+        if (meets(n.req, m.code, m.attributes)) addCandidate(m.code, i)
+  })
+
+  const plan = graph
+    ? planAhead(fillable.keys(), done, graph)
+    : new Map<string, never>()
+  const chains = new Map<string, string[]>()
+  const upchain = (code: string) => {
+    const known = chains.get(code)
+    if (known) return known
+    const out: string[] = []
+    const stack = [code]
+    while (stack.length)
+      for (const p of plan.get(stack.pop()!)?.needs ?? [])
+        if (!out.includes(p)) {
+          out.push(p)
+          stack.push(p)
+        }
+    chains.set(code, out)
+    return out
+  }
+
+  const picked = new Map<string, Pick>()
+  const limitedUsed = new Map<string, number>()
+  const pairKey = (a: number, b: number) => (a < b ? `${a}|${b}` : `${b}|${a}`)
+
+  // The needs a class would fill now: one per block, and in a second block
+  // only where the Bulletin's rule lets it count twice.
+  function fills(code: string) {
+    const chosen: number[] = []
+    let loosest: ShareRule | null = null
+    for (const i of fillable.get(code) ?? []) {
+      const n = needs[i]
+      if (n.left <= 0 || chosen.some((j) => needs[j].block === n.block))
+        continue
+      let ok = true
+      let rule: ShareRule | null = null
+      for (const j of chosen) {
+        const r = sharing(blocks[needs[j].block], blocks[n.block], code).rule
+        const key = pairKey(needs[j].block, n.block)
+        if (
+          r === "one" ||
+          (r === "limited" && (limitedUsed.get(key) ?? 0) >= ESIA_SHARED_LIMIT)
+        )
+          ok = false
+        else if (!rule || ORDER.indexOf(r) > ORDER.indexOf(rule)) rule = r
+      }
+      if (!ok) continue
+      chosen.push(i)
+      if (rule && (!loosest || ORDER.indexOf(rule) > ORDER.indexOf(loosest)))
+        loosest = rule
+    }
+    return { chosen, loosest }
+  }
+
+  function take(code: string, before: string[]) {
+    const have = picked.get(code)
+    if (have) {
+      for (const b of before) if (!have.before.includes(b)) have.before.push(b)
+      return
+    }
+    const { chosen, loosest } = fills(code)
+    for (const i of chosen) needs[i].left--
+    for (let x = 0; x < chosen.length; x++)
+      for (let y = x + 1; y < chosen.length; y++) {
+        const a = needs[chosen[x]].block
+        const b = needs[chosen[y]].block
+        if (sharing(blocks[a], blocks[b], code).rule === "limited") {
+          const key = pairKey(a, b)
+          limitedUsed.set(key, (limitedUsed.get(key) ?? 0) + 1)
+        }
+      }
+    picked.set(code, {
+      code,
+      fills: chosen.map((i) => ({ block: needs[i].block, req: needs[i].req })),
+      before: [...before],
+      shared: chosen.length > 1 ? loosest : null,
+      step: 0
+    })
+  }
+
+  const offered = (code: string) =>
+    byCode.get(code)?.isCurrentSemester !== false ? 1 : 0
+  for (;;) {
+    let best: string | null = null
+    let bestScore = 0
+    let bestTie = [0, 0, 0]
+    for (const code of fillable.keys()) {
+      if (picked.has(code)) continue
+      const gain = fills(code).chosen.length
+      if (!gain) continue
+      const extra = upchain(code).filter((c) => !picked.has(c)).length
+      const score = gain / (1 + extra)
+      // Ties: a class open to everyone (not honors), offered this term,
+      // with fewer prerequisites.
+      const tie = [Number(!code.startsWith("HONR")), offered(code), -extra]
+      const k = tie.findIndex((v, i) => v !== bestTie[i])
+      if (
+        score > bestScore ||
+        (score === bestScore && k >= 0 && tie[k] > bestTie[k])
+      ) {
+        best = code
+        bestScore = score
+        bestTie = tie
+      }
+    }
+    if (!best) break
+    // Prerequisites first, deepest first, so each can fill needs too.
+    const chain = [...upchain(best)].reverse()
+    for (const c of chain)
+      take(
+        c,
+        [best, ...chain].filter((x) => plan.get(x)?.needs.includes(c))
+      )
+    take(best, [])
+  }
+
+  // When each class can be taken, within the plan.
+  if (graph) {
+    const steps = planAhead(picked.keys(), done, graph)
+    for (const p of picked.values()) p.step = steps.get(p.code)?.step ?? 0
+  }
+  const picks = [...picked.values()].sort(
+    (a, b) => a.step - b.step || a.code.localeCompare(b.code)
+  )
+  return { picks, unmet: needs.filter((n) => n.left > 0) }
+}
+
+/**
+ * About how many more classes a program would take on top of what you have
+ * taken and plan to take: its listed classes and their prerequisites, or, for a
+ * minor whose total credits the Bulletin states, the classes still short of
+ * that total if more. Classes in the minor's own subject count toward its
+ * electives.
+ */
+export function extraFor(
+  program: Program,
+  modules: AllModule[],
+  have: Iterable<string>,
+  graph: Graph | null
+) {
+  const done = new Set(have)
+  const block = programBlock(program)
+  const { picks, unmet } = leastClasses([block], modules, done, graph)
+  const listed = new Set(
+    program.sections.flatMap((s) => s.courses.map(([a, b]) => a + b))
+  )
+  const bySubject = new Map<string, number>()
+  for (const code of listed) {
+    const subj = code.match(/^[A-Z]+/)![0]
+    bySubject.set(subj, (bySubject.get(subj) ?? 0) + 1)
+  }
+  const common = [...bySubject].filter(([, n]) => n >= 2)
+  const main = (common.length ? common : [...bySubject]).map(([subj]) => subj)
+  const counts = (code: string) =>
+    listed.has(code) ||
+    main.some((subj) => new RegExp(`^${subj}[2-4]\\d{3}`).test(code))
+  const applied = [...done].filter(counts).length
+  const fromSections = picks.length + unmet.reduce((s, n) => s + n.left, 0)
+  // GW minors are 15 to 24 credits: without a stated total, assume 18.
+  // Majors are rarely read whole from the Bulletin: assume at least 12
+  // classes (36 credits, the low end at GW).
+  const listedSize = needsOf([block], new Set<string>(), () => []).reduce(
+    (s, n) => s + n.left,
+    0
+  )
+  const minorCredits =
+    program.credits && program.credits >= 12 ? program.credits : null
+  const total =
+    program.kind === "minor"
+      ? Math.ceil((minorCredits ?? 18) / 3)
+      : Math.max(listedSize, 12)
+  const stated =
+    program.kind === "minor" ? minorCredits !== null : listedSize >= 12
+  const fromTotal = Math.max(0, total - applied)
+  return {
+    extra: Math.max(fromSections, fromTotal),
+    applied: Math.min(applied, total),
+    total,
+    /** False where the total is assumed, not read from the Bulletin. */
+    stated
+  }
+}

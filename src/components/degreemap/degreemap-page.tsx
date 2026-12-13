@@ -44,7 +44,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { SectionHeading } from "@/components/header"
 import { BlockCard } from "@/components/degreemap/block-card"
 import { ClassList, TERM } from "@/components/degreemap/class-list"
-import { NextClasses } from "@/components/degreemap/next-classes"
+import { LeastClasses } from "@/components/degreemap/least-classes"
 import { OverlapCompare } from "@/components/degreemap/overlap-compare"
 import {
   ConcentrationPrompt,
@@ -249,13 +249,12 @@ export default function DegreemapPage() {
     setCustom(stored<CustomBlock[]>(CUSTOM_KEY, []))
   }, [])
 
-  // Programs load when one is added, or to offer a concentration for the
-  // audit's major.
-  const hasMajor = !!audit?.requirements.some((r) => /^major\b/i.test(r.block))
+  // Programs load once there is anything to plan: for concentrations, the
+  // fewest-classes ranking and added programs.
+  const planning = !!audit || added.length > 0 || custom.length > 0
   useEffect(() => {
-    if ((added.length || hasMajor) && !programs.length)
-      loadPrograms().then(setPrograms)
-  }, [added, hasMajor, programs.length])
+    if (planning && !programs.length) loadPrograms().then(setPrograms)
+  }, [planning, programs.length])
 
   function save(a: Audit | null) {
     setAudit(a)
@@ -461,7 +460,13 @@ export default function DegreemapPage() {
       )}
 
       {blocks.length > 0 && !isLoading && (
-        <NextClasses blocks={blocks} modules={modules} taken={taken} />
+        <LeastClasses
+          blocks={blocks}
+          modules={modules}
+          taken={taken}
+          programs={programs}
+          onAdd={(p) => saveAdded([...added, p.name])}
+        />
       )}
 
       {audit && !isLoading && (

@@ -276,6 +276,20 @@ def sections(reqs: list[dict]) -> list[dict]:
     return out
 
 
+TOTAL = re.compile(
+    r"(?:requirements? must be fulfilled|requires?|consists? of|comprises?|minimum of|total of)"
+    r"[^.]{0,40}?\b(\d{2,3})\s+credits", re.I)
+
+
+def total_credits(body: list[str]) -> int | None:
+    """The program's total credits, where its text states them early on."""
+    text = re.sub(r"\s+", " ", " ".join(body[:80]))
+    m = TOTAL.search(text)
+    n = int(m.group(1)) if m else 0
+    # 120 and up is the whole degree, not the program.
+    return n if 9 <= n <= 90 else None
+
+
 def main() -> None:
     if not PDF.exists():
         sys.exit(f"Put the Bulletin PDF at {PDF.relative_to(ROOT)} first.")
@@ -299,10 +313,12 @@ def main() -> None:
         if not secs:
             continue  # nothing readable, or a graduate program
         name, kind = describe(h)
+        credits = total_credits(lines[i + 1:end])
         size = sum(len(x["courses"]) for x in secs)
         if name in programs and programs[name]["_size"] >= size:
             continue
         programs[name] = {"name": name, "kind": kind, "school": school_of_line[i],
+                          **({"credits": credits} if credits else {}),
                           "sections": secs, "_size": size}
 
     out = sorted(programs.values(), key=lambda p: (p["name"].lower()))

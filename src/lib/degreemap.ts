@@ -38,6 +38,12 @@ export interface Requirement {
   /** Attribute codes a class must carry (any one of them), e.g. ["CCOM"]. */
   attributes: string[]
   except: CoursePattern[]
+  /**
+   * Alternatives: of the requirements sharing an `alt`, only those of one
+   * `option` are needed (a program's language sections: one language).
+   */
+  alt?: string
+  option?: string
 }
 
 export interface Audit {

@@ -100,27 +100,3 @@ export function planAhead(
   want.forEach(add)
   return out
 }
-
-/** Every class a node leads to or comes from in the plan, itself included. */
-export function chainOf(code: string, plan: Map<string, PlanNode>) {
-  const chain = new Set([code])
-  const up = [code]
-  while (up.length)
-    for (const n of plan.get(up.pop()!)?.needs ?? [])
-      if (!chain.has(n)) {
-        chain.add(n)
-        up.push(n)
-      }
-  const down = [code]
-  const seen = new Set([code])
-  while (down.length) {
-    const c = down.pop()!
-    for (const node of plan.values())
-      if (node.needs.includes(c) && !seen.has(node.code)) {
-        seen.add(node.code)
-        chain.add(node.code)
-        down.push(node.code)
-      }
-  }
-  return chain
-}

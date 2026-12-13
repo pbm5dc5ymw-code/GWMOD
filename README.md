@@ -62,7 +62,8 @@
 - Add a DegreeMAP audit (PDF or pasted text): see each requirement still needed, the classes that meet it, and the classes that count toward more than one. The audit is read in the browser and never uploaded.
 - Add any major, minor or concentration from the Bulletin, or type in your own concentration's requirements, and compare any two side by side: the classes they share, and whether each may count for both under the Bulletin's rules (such as the Elliott School's for an International Affairs and regional double major)
 - Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
-- "What can I take next?": a flow chart of the classes that count toward your programs, by the first term each can be taken given your prerequisites, with arrows from each class to what it opens up
+- "The fewest classes left": the shortest list of classes that finishes everything, preferring classes that count twice, prerequisites included, grouped by the term each can be taken
+- Minors and majors ranked by how few extra classes they would take on top of that list
 
 **Campus map**
 
