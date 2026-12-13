@@ -9,8 +9,11 @@ import {
   blockClasses,
   likelySchool,
   overlaps,
+  pairConflict,
   programBlock,
   sectionSize,
+  sharing,
+  type Block,
   type Program
 } from "@/lib/programs"
 
@@ -98,5 +101,46 @@ describe("overlap", () => {
     expect(sectionSize({ title: "", courses: [["A", "1"]] })).toBe(
       "Choose from these"
     )
+  })
+})
+
+describe("sharing", () => {
+  const block = (
+    name: string,
+    kind: Block["kind"],
+    school = "ESIA"
+  ): Block => ({
+    id: name,
+    name,
+    source: "program",
+    kind,
+    school,
+    requirements: []
+  })
+  const ia = block("International Affairs major (BA)", "major")
+  const asia = block("Asian Studies major (BA)", "major")
+  const asiaConc = block(
+    "International Affairs: Asia concentration",
+    "concentration"
+  )
+  const econ = block("Economics minor", "minor", "CCAS")
+
+  it("lets Elliott introductory and language classes count for both majors", () => {
+    expect(sharing(ia, asia, "ECON1011").rule).toBe("both")
+    expect(sharing(asia, ia, "CHIN2003").rule).toBe("both")
+  })
+  it("limits other major classes between International Affairs and a regional major", () => {
+    expect(sharing(ia, asia, "HIST3621").rule).toBe("limited")
+  })
+  it("keeps International Affairs requirements apart, except WID", () => {
+    expect(sharing(ia, asiaConc, "IAFF3186").rule).toBe("one")
+    expect(sharing(ia, asiaConc, "IAFF2202W").rule).toBe("both")
+  })
+  it("leaves other pairs to an advisor", () => {
+    expect(sharing(ia, econ, "ECON2101").rule).toBe("ask")
+  })
+  it("flags a regional concentration matching the regional major", () => {
+    expect(pairConflict(asia, asiaConc)).toMatch(/Asia concentration/)
+    expect(pairConflict(ia, asiaConc)).toBeNull()
   })
 })

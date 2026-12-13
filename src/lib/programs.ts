@@ -184,3 +184,118 @@ export function missingConcentrations(blocks: Block[], programs: Program[]) {
  */
 export const concentrationName = (p: Program) =>
   p.name.replace(/^[^:]*:\s*/, "").replace(/\s+concentration$/i, "")
+
+/**
+ * Whether a class shared by two programs may count toward both. Only the rules
+ * the Bulletin states are applied; everything else is for the student's schools
+ * to decide.
+ */
+export type ShareRule = "both" | "limited" | "one" | "ask"
+
+export interface Sharing {
+  rule: ShareRule
+  /** Why, in a sentence. */
+  why: string
+}
+
+/** The Elliott School introductory requirements, the same for every major. */
+const ESIA_INTRO = new Set([
+  "IAFF1001",
+  "IAFF1005",
+  "ECON1011",
+  "ECON1012",
+  "HIST1011",
+  "PSC1001",
+  "ANTH1002",
+  "ANTH1004",
+  "GEOG1001",
+  "GEOG1003"
+])
+const LANGUAGE =
+  /^(ARAB|CHIN|FREN|GER|HEBR|ITAL|JAPN|KOR|PERS|PORT|SLAV|SPAN|TURK|HNDI|SWAH)\d/
+
+/** Major classes International Affairs and a regional major may share. */
+export const ESIA_SHARED_LIMIT = 5
+
+const isIA = (b: Block) =>
+  (b.kind === "major" && /international affairs/i.test(majorField(b.name))) ||
+  (b.kind === "concentration" &&
+    (/^international affairs:/i.test(b.name) ||
+      (b.source === "audit" && b.school === "ESIA")))
+const isRegional = (b: Block) =>
+  b.kind === "major" && b.school === "ESIA" && !isIA(b)
+const isGenEd = (b: Block) => b.source === "audit" && !b.kind
+
+/** The International Affairs concentration a regional major rules out. */
+const REGION: Record<string, string> = {
+  "asian studies": "Asia",
+  "latin american and hemispheric studies": "Latin America",
+  "middle east studies": "Middle East",
+  "european and eurasian studies": "Europe and Eurasia"
+}
+
+export function sharing(a: Block, b: Block, code: string): Sharing {
+  const esia = (x: Block) => x.school === "ESIA"
+  if ((isGenEd(a) && esia(b)) || (isGenEd(b) && esia(a)))
+    return {
+      rule: "both",
+      why: "General education classes count toward Elliott School majors too."
+    }
+  const iaPair = (isIA(a) && isRegional(b)) || (isIA(b) && isRegional(a))
+  const twoRegional = isRegional(a) && isRegional(b)
+  if (iaPair || twoRegional) {
+    if (ESIA_INTRO.has(code))
+      return {
+        rule: "both",
+        why: "An Elliott School introductory requirement counts for both majors."
+      }
+    if (LANGUAGE.test(code))
+      return {
+        rule: "both",
+        why: "Language classes for the proficiency requirement count for both, if the language is approved for the regional major."
+      }
+    if (iaPair)
+      return {
+        rule: "limited",
+        why: `Only ${ESIA_SHARED_LIMIT} major classes may count for both International Affairs and a regional major.`
+      }
+  }
+  const iaMajorAndConc = isIA(a) && isIA(b) && a.kind !== b.kind
+  if (iaMajorAndConc)
+    return code.endsWith("W")
+      ? {
+          rule: "both",
+          why: "Writing in the Disciplines classes may count twice within International Affairs."
+        }
+      : {
+          rule: "one",
+          why: "Classes may not count twice between International Affairs requirements, except Writing in the Disciplines."
+        }
+  return {
+    rule: "ask",
+    why: "The Bulletin leaves this to your schools, so ask your advisor."
+  }
+}
+
+/** A pairing the Bulletin does not allow, if this is one. */
+export function pairConflict(a: Block, b: Block): string | null {
+  for (const [major, conc] of [
+    [a, b],
+    [b, a]
+  ]) {
+    if (!isRegional(major) || !isIA(conc) || conc.kind !== "concentration")
+      continue
+    const region = REGION[majorField(major.name).toLowerCase()]
+    if (region && concentrationField(conc.name) === region.toLowerCase())
+      return `The Bulletin does not allow an International Affairs ${region} concentration with the ${majorField(major.name)} major.`
+  }
+  return null
+}
+
+const concentrationField = (name: string) =>
+  name
+    .replace(/^[^:]*:\s*/, "")
+    .replace(/^concentration\s+in\s+/i, "")
+    .replace(/\s+concentration$/i, "")
+    .trim()
+    .toLowerCase()

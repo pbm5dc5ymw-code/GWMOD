@@ -85,6 +85,8 @@ def headings(lines: list[str]):
             i += 1
             continue
         h = re.sub(r"\s+(OVERVIEW|GENERAL EDUCATION)$", "", " ".join(parts))
+        # "UNDERGRADUATE PROGRAMS" sits right above some first headings.
+        h = re.sub(r"^(UNDERGRADUATE |GRADUATE )?PROGRAMS ", "", h)
         h = h.split(" MINOR IN ")[-1] if h.count("MINOR IN ") > 1 else h
         if h.count("MINOR IN ") == 0 and " MINOR IN " in h:
             pass

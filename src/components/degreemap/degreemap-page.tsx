@@ -45,7 +45,7 @@ import { SectionHeading } from "@/components/header"
 import { BlockCard } from "@/components/degreemap/block-card"
 import { ClassList, TERM } from "@/components/degreemap/class-list"
 import { NextClasses } from "@/components/degreemap/next-classes"
-import { OverlapChart } from "@/components/degreemap/overlap-chart"
+import { OverlapCompare } from "@/components/degreemap/overlap-compare"
 import {
   ConcentrationPrompt,
   CustomBlockForm,
@@ -240,9 +240,7 @@ export default function DegreemapPage() {
   const [custom, setCustom] = useState<CustomBlock[]>([])
   const [programs, setPrograms] = useState<Program[]>([])
   const [adding, setAdding] = useState<"" | "program" | "custom">("")
-  const [selected, setSelected] = useState<[number, number] | null>(null)
   const [thisTerm, setThisTerm] = useState(true)
-  const [acrossOnly, setAcrossOnly] = useState(false)
   const { modules, isLoading } = useAllModules()
 
   useEffect(() => {
@@ -262,17 +260,14 @@ export default function DegreemapPage() {
   function save(a: Audit | null) {
     setAudit(a)
     store(STORAGE_KEY, a)
-    setSelected(null)
   }
   function saveAdded(next: string[]) {
     setAdded(next)
     store(PROGRAMS_KEY, next)
-    setSelected(null)
   }
   function saveCustom(next: CustomBlock[]) {
     setCustom(next)
     store(CUSTOM_KEY, next)
-    setSelected(null)
   }
 
   const taken = useMemo(() => audit?.taken ?? [], [audit])
@@ -353,16 +348,6 @@ export default function DegreemapPage() {
     () => missingConcentrations(blocks, programs),
     [blocks, programs]
   )
-  const cross = (a: number, b: number) =>
-    !!blocks[a]?.school &&
-    !!blocks[b]?.school &&
-    blocks[a].school !== blocks[b].school
-  const top = pairs
-    .filter((p) => p.shared.length > 0 && (!acrossOnly || cross(p.a, p.b)))
-    .slice(0, 8)
-  const current =
-    selected && pairs.find((p) => p.a === selected[0] && p.b === selected[1])
-
   const reqsOf = new Map(doubles.map((d) => [d.m.code, d.reqs]))
   const n = audit?.requirements.length ?? 0
 
@@ -467,93 +452,12 @@ export default function DegreemapPage() {
       </section>
 
       {blocks.length > 1 && !isLoading && (
-        <section className="space-y-4">
-          <div className="space-y-1">
-            <SectionHeading>How your programs overlap</SectionHeading>
-            <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
-              Each square is the number of classes
-              {thisTerm ? ` offered in ${TERM}` : ""} that count toward both
-              programs; the stronger the blue, the more they share. Select a
-              square to see the classes.
-            </p>
-          </div>
-          <div className={cn(cardVariants(), "p-4")}>
-            <OverlapChart
-              blocks={blocks}
-              classes={classes}
-              selected={selected}
-              onSelect={setSelected}
-            />
-          </div>
-          {pairs.some((p) => p.shared.length > 0) && (
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold">Biggest overlaps</h3>
-                <label className="flex items-center gap-2 text-sm">
-                  <Switch
-                    checked={acrossOnly}
-                    onCheckedChange={setAcrossOnly}
-                  />
-                  Across schools only
-                </label>
-              </div>
-              {top.length === 0 && (
-                <p className="text-muted-foreground text-sm">
-                  None of your programs from different schools share a class
-                  {thisTerm ? ` in ${TERM}` : ""}.
-                </p>
-              )}
-              <ol className="bg-muted overflow-hidden rounded-xl">
-                {top.map((p) => (
-                  <li
-                    key={`${p.a}-${p.b}`}
-                    className="border-background border-b-2 last:border-b-0">
-                    <button
-                      type="button"
-                      aria-pressed={
-                        !!current && current.a === p.a && current.b === p.b
-                      }
-                      onClick={() => setSelected([p.a, p.b])}
-                      className={cn(
-                        "hover:bg-accent flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left text-sm transition-colors",
-                        current &&
-                          current.a === p.a &&
-                          current.b === p.b &&
-                          "bg-accent"
-                      )}>
-                      <span className="min-w-0 flex-1">
-                        {blocks[p.a].name}{" "}
-                        <span className="text-muted-foreground">+</span>{" "}
-                        {blocks[p.b].name}
-                      </span>
-                      {cross(p.a, p.b) && (
-                        <span className="bg-primary-subtle text-primary rounded-full px-2 py-0.5 text-xs font-medium">
-                          {blocks[p.a].school} + {blocks[p.b].school}
-                        </span>
-                      )}
-                      <span className="font-semibold tabular-nums">
-                        {p.shared.length}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-          {current && (
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold">
-                {current.shared.length} classes for both{" "}
-                {blocks[current.a].name} and {blocks[current.b].name}
-              </h3>
-              <p className="text-muted-foreground text-xs">
-                Whether a class may count toward both is up to your schools;
-                check with your advisor.
-              </p>
-              <ClassList classes={current.shared} />
-            </div>
-          )}
-        </section>
+        <OverlapCompare
+          blocks={blocks}
+          classes={classes}
+          pairs={pairs}
+          thisTerm={thisTerm}
+        />
       )}
 
       {blocks.length > 0 && !isLoading && (
