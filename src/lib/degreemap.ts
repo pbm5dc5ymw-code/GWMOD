@@ -18,6 +18,8 @@
  * and nothing here leaves the browser.
  */
 
+import { apCredit } from "@/lib/ap-credit"
+
 /** One course pattern: subject (null = any) and number pattern. */
 export interface CoursePattern {
   subject: string | null
@@ -60,9 +62,11 @@ const BLOCK =
 const NUMBER = /^(\d{4}[A-Z]?|\d{1,3}@|@W?|\d{4}:\d{4}|\d[0-9X]{3})$/i
 const SUBJECT = /^([A-Z]{2,5}|@)$/
 // A taken class: "CSCI 1111 Intro to Software Development A 3 Fall 2024" or
-// "... IP (3) Spring 2027"; the grade sits just before the credits.
+// "... IP (3) Spring 2027"; the grade sits just before the credits. AP and
+// transfer credit ("BISC 1111 Introductory Biology TR 4", "AP", "T") often has
+// no term after the credits, and may be a generic "BISC 1XXX".
 const TAKEN =
-  /\b([A-Z]{2,5}) (\d{4}[A-Z]?)\b.*?\s(A-?|B[+-]?|C[+-]?|D[+-]?|F|P|CR|IP|TR|T[A-Z+-]{0,2})\s+\(?\d+(\.\d+)?\)?\s/
+  /\b([A-Z]{2,5}) (\d{4}[A-Z]?|\d[0-9X]{3})\b.*?\s(A-?|B[+-]?|C[+-]?|D[+-]?|F|P|CR|IP|TR|AP|T[A-Z+-]{0,2})\s+\(?\d+(\.\d+)?\)?(?=\s|$)/
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim()
 
@@ -165,6 +169,9 @@ export function parseAudit(text: string): Audit {
     }
     prev = line
   }
+  // AP exams the audit names with a score ("AP Biology 5"), through the
+  // Bulletin's AP chart, in case the classes they stand for are not listed.
+  for (const code of apCredit(text)) taken.add(code)
   return { requirements, taken: [...taken], degree }
 }
 

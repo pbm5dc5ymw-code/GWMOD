@@ -66,9 +66,7 @@ const PrivacyContent = () => {
           browser and never uploaded. Only the requirements it lists and the
           course codes you have taken are kept, in localStorage; your name and
           student ID are not. &ldquo;Clear audit&rdquo; removes them. Programs
-          and concentrations you add there are kept the same way. A transcript
-          you add there is read the same way: only its course codes and AP exam
-          scores are kept, and the &times; on each removes them.
+          and concentrations you add there are kept the same way.
         </p>
 
         <SectionHeading as="h3" id="analytics" className="mt-4">

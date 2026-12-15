@@ -14,7 +14,6 @@ import {
 import { leastClasses } from "@/lib/least-classes"
 import { parseAudit, type Audit, type Requirement } from "@/lib/degreemap"
 import { SAMPLE_AUDIT } from "@/lib/degreemap-sample"
-import { creditCodes, NO_CREDITS, type Credits } from "@/lib/transcript"
 import {
   auditBlocks,
   blockClasses,
@@ -36,7 +35,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { SectionHeading } from "@/components/header"
 import { OverlapCompare } from "@/components/degreemap/overlap-compare"
-import { CreditsCard } from "@/components/degreemap/credits"
 import { MinimumClasses } from "@/components/degreemap/minimum-classes"
 import {
   RequirementsTab,
@@ -168,7 +166,6 @@ function AuditInput({ onAudit }: { onAudit: (a: Audit) => void }) {
 
 const PROGRAMS_KEY = "degreemap-programs"
 const CUSTOM_KEY = "degreemap-custom"
-const CREDITS_KEY = "degreemap-credits"
 
 interface CustomBlock {
   name: string
@@ -195,7 +192,6 @@ export default function DegreemapPage() {
   const [audit, setAudit] = useState<Audit | null>(null)
   const [added, setAdded] = useState<string[]>([])
   const [custom, setCustom] = useState<CustomBlock[]>([])
-  const [credits, setCredits] = useState<Credits>(NO_CREDITS)
   const [programs, setPrograms] = useState<Program[]>([])
   const [adding, setAdding] = useState<"" | "program" | "custom">("")
   const [tab, setTab] = useState("minimum")
@@ -205,7 +201,6 @@ export default function DegreemapPage() {
     setAudit(stored<Audit | null>(STORAGE_KEY, null))
     setAdded(stored<string[]>(PROGRAMS_KEY, []))
     setCustom(stored<CustomBlock[]>(CUSTOM_KEY, []))
-    setCredits(stored<Credits>(CREDITS_KEY, NO_CREDITS))
   }, [])
 
   // Programs load once there is anything to plan: for concentrations, the
@@ -223,20 +218,12 @@ export default function DegreemapPage() {
     setAdded(next)
     store(PROGRAMS_KEY, next)
   }
-  function saveCredits(next: Credits) {
-    setCredits(next)
-    store(CREDITS_KEY, next.codes.length || next.ap.length ? next : null)
-  }
   function saveCustom(next: CustomBlock[]) {
     setCustom(next)
     store(CUSTOM_KEY, next)
   }
 
-  // Classes the audit shows, plus AP and transcript credit.
-  const taken = useMemo(
-    () => [...new Set([...(audit?.taken ?? []), ...creditCodes(credits)])],
-    [audit, credits]
-  )
+  const taken = useMemo(() => audit?.taken ?? [], [audit])
   const pool = useMemo(() => {
     const done = new Set(taken)
     return modules.filter(
@@ -422,8 +409,6 @@ export default function DegreemapPage() {
         </div>
       </section>
 
-      <CreditsCard credits={credits} onChange={saveCredits} />
-
       {!audit && <AuditInput onAudit={save} />}
 
       {!plan ? (
@@ -484,10 +469,10 @@ export default function DegreemapPage() {
       )}
 
       <p className="text-muted-foreground text-xs text-pretty">
-        An estimate from the 2026–27 Bulletin, your audit and your credit, not
-        an official plan. Prerequisites can also need a placement test, a
-        minimum grade or permission, and your schools decide what may count
-        twice, so go over it with your advisor.
+        An estimate from the 2026–27 Bulletin and your audit, not an official
+        plan. Prerequisites can also need a placement test, a minimum grade or
+        permission, and your schools decide what may count twice, so go over it
+        with your advisor.
       </p>
     </div>
   )

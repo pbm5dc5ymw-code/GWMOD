@@ -1,8 +1,8 @@
 /**
- * Credit you bring in: GW classes on a transcript (taken, transferred or in
- * progress) and Advanced Placement exams, as site class codes.
+ * Advanced Placement credit as GW classes, for an audit that names AP exams and
+ * scores ("AP Biology 5") without listing the classes they stand for.
  *
- * The AP chart is the 2026–27 Bulletin's "Advanced Placement Equivalents"
+ * The chart is the 2026–27 Bulletin's "Advanced Placement Equivalents"
  * (Undergraduate Admissions). Codes ending in 1099 are elective credit with no
  * matching class, so they fill no listed requirement.
  */
@@ -18,14 +18,6 @@ export interface ApScore {
   exam: string
   score: number
 }
-
-export interface Credits {
-  /** Classes read from a transcript. */
-  codes: string[]
-  ap: ApScore[]
-}
-
-export const NO_CREDITS: Credits = { codes: [], ap: [] }
 
 const rule = (exam: string, scores: number[], ...codes: string[]): ApRule => ({
   exam,
@@ -77,28 +69,12 @@ export const AP_CHART: ApRule[] = [
   rule("Spanish Literature and Culture", FOUR_FIVE, "SPAN2006")
 ]
 
-/** Every exam on the chart, once, in chart order. */
-export const AP_EXAMS = [...new Set(AP_CHART.map((r) => r.exam))]
-
 /** The GW classes an AP score earns: none below the chart's lowest score. */
 export function apCodes(exam: string, score: number): string[] {
   return (
     AP_CHART.find((r) => r.exam === exam && r.scores.includes(score))?.codes ??
     []
   )
-}
-
-/** Whether a code is elective credit with no class of its own. */
-export const isElective = (code: string) => /^[A-Z]+1099$/.test(code)
-
-/** All the class codes your credits stand for. */
-export function creditCodes(credits: Credits): string[] {
-  return [
-    ...new Set([
-      ...credits.codes,
-      ...credits.ap.flatMap((a) => apCodes(a.exam, a.score))
-    ])
-  ]
 }
 
 // How an exam is written on a transcript or score report, which shortens and
@@ -158,33 +134,16 @@ export function examName(text: string): string | null {
   return null
 }
 
-// A class line on a transcript. GW's (Banner) reads "MATH 1231 UG
-// Single-Variable Calculus I TR 4.000 0.00": subject, number, an optional
-// level, the title, a grade (none while in progress), then credit hours.
-const CLASS = /^\s*([A-Z]{2,4})\s+(\d{4}[A-Z]?)\b(.*)$/
-const HOURS = /\s(\d{1,2}\.\d{1,3})\b/
-// Grades that earn no credit: failed, withdrawn, no credit, incomplete,
-// audited or not yet reported.
-const NO_CREDIT = /\s(F|W|WF|WP|NC|NP|I|IF|AU|Z|NR)\s+\d{1,2}\.\d/
 // An AP line: "AP Calculus BC 5", "Advanced Placement: Biology   Score 4".
 const AP_LINE = /\b(AP|Advanced Placement)\b/
 // A lone 1 to 5, not part of a longer number such as credit hours.
 const SCORE = /(?<![\d.])[1-5](?![\d.])/g
 
-/**
- * The classes and AP scores in a transcript's or score report's text. Only
- * codes and exam names come back: nothing about who the transcript is for.
- */
-export function parseTranscript(text: string): Credits {
-  const codes = new Set<string>()
+/** The AP exams and scores named in a text, the best score per exam. */
+export function apScores(text: string): ApScore[] {
   const ap = new Map<string, number>()
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/\s+/g, " ")
-    const c = line.match(CLASS)
-    if (c && HOURS.test(c[3]) && !NO_CREDIT.test(line)) {
-      codes.add(`${c[1]}${c[2]}`)
-      continue
-    }
     if (!AP_LINE.test(line)) continue
     const after = line.slice(line.search(AP_LINE))
     const exam = examName(after.replace(AP_LINE, ""))
@@ -196,8 +155,10 @@ export function parseTranscript(text: string): Credits {
     const score = Number([...rest.matchAll(SCORE)].at(-1)?.[0] ?? 0)
     if (score) ap.set(exam, Math.max(score, ap.get(exam) ?? 0))
   }
-  return {
-    codes: [...codes],
-    ap: [...ap].map(([exam, score]) => ({ exam, score }))
-  }
+  return [...ap].map(([exam, score]) => ({ exam, score }))
 }
+
+/** The GW classes the AP scores in a text earn. */
+export const apCredit = (text: string) => [
+  ...new Set(apScores(text).flatMap((a) => apCodes(a.exam, a.score)))
+]

@@ -86,6 +86,26 @@ describe("parseAudit", () => {
   })
 })
 
+describe("parseAudit AP and transfer credit", () => {
+  // Made up, in the shapes DegreeMAP shows credit by exam and transfer.
+  const { taken } = parseAudit(`Scientific Reasoning
+BISC 1111 Introductory Biology: Cells and Molecules TR 4
+BISC 1112 Introductory Biology: Organisms T (4)
+MATH 1231 Single-Variable Calculus I AP 4
+HIST 1XXX History Elective TR 3 Fall 2022
+Test scores: AP Chemistry 5`)
+
+  it("counts AP and transfer classes with no term after the credits", () => {
+    expect(taken).toEqual(
+      expect.arrayContaining(["BISC1111", "BISC1112", "MATH1231", "HIST1XXX"])
+    )
+  })
+
+  it("counts the classes an AP score stands for", () => {
+    expect(taken).toEqual(expect.arrayContaining(["CHEM1111", "CHEM1112"]))
+  })
+})
+
 describe("describeNeed", () => {
   it("says what is needed in plain words", () => {
     const [oral, , , wid, econ, , upper, , hist] =
