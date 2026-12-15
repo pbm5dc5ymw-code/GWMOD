@@ -6,6 +6,7 @@ import {
   extraFor,
   groupPicks,
   leastClasses,
+  requirementOverlaps,
   slotOptions
 } from "@/lib/least-classes"
 import type { Graph } from "@/lib/next-classes"
@@ -196,5 +197,31 @@ describe("extraFor", () => {
     expect(r.total).toBe(6)
     expect(r.applied).toBe(2)
     expect(r.extra).toBe(4)
+  })
+})
+
+describe("requirementOverlaps", () => {
+  const a = block("History minor", [
+    req("Survey", ["HIST1011", "HIST2001"]),
+    req("Theory", ["ECON2101"])
+  ])
+  const b = block("Global minor", [
+    req("Any", ["HIST1011", "HIST2001", "ECON1011"])
+  ])
+
+  it("pairs open requirements in different programs that share classes", () => {
+    const plan = leastClasses([a, b], modules, [], graph)
+    const found = requirementOverlaps([a, b], plan, modules, [])
+    expect(found).toHaveLength(1)
+    const [o] = found
+    expect([o.a.req.title, o.b.req.title]).toEqual(["Survey", "Any"])
+    expect(o.classes).toEqual(["HIST1011", "HIST2001"])
+    expect(o.inPlan).toBe(plan.picks.find((p) => p.fills.length > 1)?.code)
+  })
+
+  it("skips requirements that are done and classes already taken", () => {
+    const plan = leastClasses([a, b], modules, ["HIST2001"], graph)
+    const found = requirementOverlaps([a, b], plan, modules, ["HIST2001"])
+    expect(found).toEqual([])
   })
 })

@@ -64,7 +64,7 @@
   - Minimum classes: how many classes are left, each led by the requirement it covers, with classes that cover two requirements first and classes that must come in order grouped. Where several classes fill a slot, one is picked at random as the example (from subjects you already study) and a dropdown lists the others; Shuffle examples draws new ones
   - Requirements: each program's open requirements, with the class to take for each
   - Suggested minors: minors and majors ranked by how few extra classes they would take
-  - Overlap: any two programs side by side, and whether each shared class may count for both under the Bulletin's rules (such as the Elliott School's)
+  - Overlap: each pair of open requirements, in different programs, that one class could cover, whether the Bulletin lets it count for both (such as the Elliott School's rules), and which pairs your plan already uses
 - Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
 
 **Campus map**

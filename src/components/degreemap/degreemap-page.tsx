@@ -20,7 +20,6 @@ import {
   likelySchool,
   loadPrograms,
   missingConcentrations,
-  overlaps,
   programBlock,
   type Block,
   type Program,
@@ -256,13 +255,12 @@ export default function DegreemapPage() {
     return list
   }, [added, custom, programByName])
 
-  const { blocks, classes } = useMemo(() => {
+  const blocks = useMemo(() => {
     const all = [
       ...(audit ? auditBlocks(audit.requirements) : []),
       ...extra.map((e) => e.block)
     ]
-    const classes = all.map((b) => blockClasses(b, pool))
-    const blocks = all.map((b) => ({
+    return all.map((b) => ({
       ...b,
       // University-wide requirements (general education) have no school.
       school:
@@ -271,10 +269,8 @@ export default function DegreemapPage() {
           ? undefined
           : likelySchool(blockClasses(b, modules.length ? modules : pool)))
     }))
-    return { blocks, classes }
   }, [audit, extra, pool, modules])
 
-  const pairs = useMemo(() => overlaps(classes), [classes])
   const missing = useMemo(
     () => missingConcentrations(blocks, programs),
     [blocks, programs]
@@ -459,9 +455,9 @@ export default function DegreemapPage() {
             <TabsContent value="overlap">
               <OverlapCompare
                 blocks={blocks}
-                classes={classes}
-                pairs={pairs}
-                thisTerm
+                plan={plan}
+                modules={modules}
+                taken={taken}
               />
             </TabsContent>
           )}

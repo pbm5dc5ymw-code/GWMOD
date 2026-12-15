@@ -366,18 +366,25 @@ export function extraFor(
   }
   const common = [...bySubject].filter(([, n]) => n >= 2)
   const main = (common.length ? common : [...bySubject]).map(([subj]) => subj)
+  // Prerequisite courses (a language's first two years) come before the
+  // program's own credits and do not count toward them.
+  const before = new Set(
+    program.sections
+      .filter((s) => /prerequisite/i.test(s.title))
+      .flatMap((s) => s.courses.map(([a, b]) => a + b))
+  )
   const counts = (code: string) =>
-    listed.has(code) ||
-    main.some((subj) => new RegExp(`^${subj}[2-4]\\d{3}`).test(code))
+    !before.has(code) &&
+    (listed.has(code) ||
+      main.some((subj) => new RegExp(`^${subj}[2-4]\\d{3}`).test(code)))
   const applied = [...done].filter(counts).length
   const fromSections = picks.length + unmet.reduce((s, n) => s + n.left, 0)
   // GW minors are 15 to 24 credits: without a stated total, assume 18.
   // Majors are rarely read whole from the Bulletin: assume at least 12
   // classes (36 credits, the low end at GW).
-  const listedSize = needsOf([block], new Set<string>(), () => []).reduce(
-    (s, n) => s + n.left,
-    0
-  )
+  const listedSize = needsOf([block], new Set<string>(), () => [])
+    .filter((n) => !/prerequisite/i.test(n.req.title))
+    .reduce((s, n) => s + n.left, 0)
   const minorCredits =
     program.credits && program.credits >= 12 ? program.credits : null
   const total =
@@ -498,5 +505,86 @@ export function groupPicks(
     (a, b) =>
       Number(covers(b) > 1) - Number(covers(a) > 1) ||
       Number(b.length > 1) - Number(a.length > 1)
+  )
+}
+
+/** Rules from most to least permissive, for picking the best a pair allows. */
+const RULE_ORDER: ShareRule[] = ["both", "limited", "ask", "one"]
+
+/** Two open requirements, in different programs, that one class can cover. */
+export interface ReqOverlap {
+  a: Row
+  b: Row
+  /** The most permissive rule any shared class gets, and why. */
+  rule: ShareRule
+  why: string
+  /** Classes that cover both under that rule: offered, familiar first. */
+  classes: string[]
+  /** The class the plan already takes for both, if any. */
+  inPlan: string | null
+}
+
+/**
+ * Every pair of open requirements in different programs that a single class
+ * could cover, with whether the Bulletin lets it count twice. Pairs the plan
+ * already uses come first, then by how freely they may count twice.
+ */
+export function requirementOverlaps(
+  blocks: Block[],
+  plan: LeastPlan,
+  modules: AllModule[],
+  taken: Iterable<string>
+): ReqOverlap[] {
+  const done = new Set(taken)
+  const known = familiarSubjects(blocks, done)
+  const open = plan.rows.filter((r) => !r.skipped && r.left > 0)
+  const fits = open.map(
+    (r) =>
+      new Set(
+        modules
+          .filter(
+            (m) => !done.has(m.code) && meets(r.req, m.code, m.attributes)
+          )
+          .map((m) => m.code)
+      )
+  )
+  const byCode = new Map(modules.map((m) => [m.code, m]))
+  const same = (f: Fill, r: Row) =>
+    f.block === r.block && f.req.title === r.req.title
+  const out: ReqOverlap[] = []
+  for (let i = 0; i < open.length; i++)
+    for (let j = i + 1; j < open.length; j++) {
+      const a = open[i]
+      const b = open[j]
+      if (a.block === b.block) continue
+      const shared = [...fits[i]].filter((c) => fits[j].has(c))
+      if (!shared.length) continue
+      const rules = new Map<ShareRule, { why: string; codes: string[] }>()
+      for (const c of shared) {
+        const s = sharing(blocks[a.block], blocks[b.block], c)
+        const g = rules.get(s.rule) ?? { why: s.why, codes: [] }
+        g.codes.push(c)
+        rules.set(s.rule, g)
+      }
+      const rule = RULE_ORDER.find((r) => rules.has(r))!
+      const { why, codes } = rules.get(rule)!
+      codes.sort(
+        (x, y) =>
+          Number(byCode.get(y)?.isCurrentSemester !== false) -
+            Number(byCode.get(x)?.isCurrentSemester !== false) ||
+          (known.get(subjectOf(y)) ?? 0) - (known.get(subjectOf(x)) ?? 0) ||
+          x.localeCompare(y)
+      )
+      const pick = plan.picks.find(
+        (p) =>
+          p.fills.some((f) => same(f, a)) && p.fills.some((f) => same(f, b))
+      )
+      out.push({ a, b, rule, why, classes: codes, inPlan: pick?.code ?? null })
+    }
+  return out.sort(
+    (x, y) =>
+      Number(!!y.inPlan) - Number(!!x.inPlan) ||
+      RULE_ORDER.indexOf(x.rule) - RULE_ORDER.indexOf(y.rule) ||
+      y.classes.length - x.classes.length
   )
 }

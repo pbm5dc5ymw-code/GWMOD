@@ -54,7 +54,7 @@ RANGE = [
     re.compile(r"\b([A-Z]{2,4})\)? courses? (?:numbered |at the )?(\d)000[- ]level or above"),
     re.compile(r"\(([A-Z]{2,4})\)[^.]*?at the (\d)000[- ]level or above"),
 ]
-STOP = re.compile(r"^(Plan of study|Sample plan|Four-year plan|Special honors|Combined programs?|Concentrations|Specializations|Minors?$|Dual degree|Recommended course sequence)\b", re.I)
+STOP = re.compile(r"^(Plan of study|Suggested program of study|Sample plan|Four-year plan|Special honors|Combined programs?|Concentrations|Specializations|Minors?$|Dual degree|Recommended course sequence)\b", re.I)
 
 
 def columns() -> list[str]:
@@ -136,7 +136,7 @@ ROW = re.compile(r"^(or |& |and )?([A-Z]{2,4}) (\d{4}[A-Z]?)(?:\s{2,}|:|\s*\(|$)
 COUNT = re.compile(
     r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|eighteen)"
     r"\s+(?:additional\s+|upper-level\s+|elective\s+|more\s+)*"
-    r"(?:(courses?|credits?)\b(?:\s*\(\d+ credits?\))?[^.:]{0,80}?\b(?:selected|taken|chosen|from|in)\b"
+    r"(?:(courses?|credits?)\b(?:\s*\(\d+ credits?\))?[^.:]{0,130}?\b(?:selected|taken|chosen|from|in)\b"
     r"|(of the following))",
     re.I)
 LISTY = re.compile(r"elective|select|choose|option|list|following|supporting|one of", re.I)
@@ -152,6 +152,30 @@ def count_of(text: str) -> tuple[int, str] | None:
     if unit == "credit" and count < 3:
         return None
     return count, unit
+
+
+def group_title(text: str) -> str:
+    """A "choose N" paragraph as a requirement name: "Three additional
+    upper-level courses (9 credits) in Chinese language and culture, selected
+    from the following list:" -> "Three additional upper-level courses in
+    Chinese language and culture"."""
+    t = re.sub(r"\s*\(\d+ credits?\)", "", text)
+    t = re.split(r",?\s+(?:selected|chosen|taken)\b|,?\s+from the following|:|\.\s", t)[0]
+    t = t.strip(" ,;")
+    return (t[:1].upper() + t[1:])[:90]
+
+
+def group_name(text: str, section: str) -> str:
+    """A "choose N" group's name: its own wording where that says what it is,
+    else the heading it sits under."""
+    t = group_title(text)
+    words = t.lower().split()
+    counted = bool(words) and (words[0] in NUMBERS or words[0].isdigit())
+    if not counted:
+        return section or t
+    if len(words) <= 3 and section:  # "One course", "Three additional courses"
+        return f"{section}: {t[:1].lower()}{t[1:]}"
+    return t
 
 
 def ranges(text: str) -> list[list[str]]:
@@ -190,7 +214,12 @@ def requirements(body: list[str]) -> list[dict]:
         if found or rng:
             close()
             count, unit = found or (1, "class")
-            group = {"title": section or text[:80], "count": count, "unit": unit,
+            # Several "choose N" lists can sit under one heading; sharing its
+            # name would merge them, so later ones are named from their wording.
+            # The heading's name, unless something under it already has it.
+            used = any(x["title"] == section for x in reqs)
+            name = section if section and not used else group_name(text, section)
+            group = {"title": name, "count": count, "unit": unit,
                      "courses": list(rng)}
         elif len(lines) == 1 and len(text) < 70 and not text.endswith((".", ",", ";", ")")) \
                 and text[0].isupper() and "(" not in text \
@@ -259,21 +288,34 @@ def sections(reqs: list[dict]) -> list[dict]:
             for c in courses:
                 if c not in last["courses"]:
                     last["courses"].append(c)
+            last["_reqs"].append(courses)
             last["_singles"] += r["count"] == 1 and len(r["courses"]) <= 3
             last["_groups"] += r["count"] if len(r["courses"]) > 3 or r["count"] > 1 else 0
         else:
             single = r["count"] == 1 and len(courses) <= 3
-            out.append({"title": name, "courses": courses, "unit": r["unit"],
+            out.append({"title": name, "courses": list(courses), "unit": r["unit"], "_reqs": [courses],
                         "_singles": int(single), "_groups": 0 if single else r["count"]})
+    final: list[dict] = []
     for sec in out:
-        singles, groups = sec.pop("_singles"), sec.pop("_groups")
+        singles, groups, reqs = sec.pop("_singles"), sec.pop("_groups"), sec.pop("_reqs")
         if singles and not groups and singles <= 8:
-            sec["count"], sec["unit"] = singles, "class"
-        elif groups and not singles:
+            # A list of required classes. One with alternatives ("CHIN 4107 or
+            # CHIN 4108") is a requirement of its own, so taking both does not
+            # count as two of the list.
+            alts = [c for c in reqs if len(c) > 1]
+            plain = [c[0] for c in reqs if len(c) == 1]
+            if plain:
+                final.append({**sec, "courses": plain, "count": len(plain), "unit": "class"})
+            for c in alts:
+                final.append({"title": " or ".join(f"{a} {b}" for a, b in c),
+                              "courses": c, "count": 1, "unit": "class"})
+            continue
+        if groups and not singles:
             sec["count"] = groups
         else:
             sec.pop("unit")
-    return out
+        final.append(sec)
+    return final
 
 
 TOTAL = re.compile(

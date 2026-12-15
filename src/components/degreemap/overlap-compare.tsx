@@ -1,288 +1,283 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { TriangleAlert } from "lucide-react"
+import { Check, ChevronDown, TriangleAlert } from "lucide-react"
 
 import type { AllModule } from "@/types/mods"
 import {
+  requirementOverlaps,
+  type LeastPlan,
+  type ReqOverlap,
+  type Row
+} from "@/lib/least-classes"
+import {
   ESIA_SHARED_LIMIT,
   pairConflict,
-  sharing,
   type Block,
-  type Overlap,
   type ShareRule
 } from "@/lib/programs"
 import { cn } from "@/lib/utils"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from "@/components/ui/select"
-import { Switch } from "@/components/ui/switch"
-import { ClassList, TERM } from "@/components/degreemap/class-list"
-import { schoolName } from "@/components/degreemap/program-picker"
+import { ClassList } from "@/components/degreemap/class-list"
+import { field, reqName } from "@/components/degreemap/planner"
 
-/** The rules in the order they are shown, with their label and colours. */
-const RULES: {
-  rule: ShareRule
-  label: string
-  tag: string
-}[] = [
-  {
-    rule: "both",
-    label: "Count for both",
-    tag: "bg-success-subtle text-success"
-  },
-  {
-    rule: "limited",
-    label: `Up to ${ESIA_SHARED_LIMIT} count for both`,
+/** Each rule's label and colours. */
+const RULES: Record<ShareRule, { label: string; tag: string }> = {
+  both: { label: "Counts for both", tag: "bg-success-subtle text-success" },
+  limited: {
+    label: `Counts for both, up to ${ESIA_SHARED_LIMIT} classes`,
     tag: "bg-warning-subtle text-warning"
   },
-  {
-    rule: "one",
-    label: "Count for one program only",
-    tag: "bg-destructive-subtle text-destructive"
+  ask: {
+    label: "Counts for both if your advisor agrees",
+    tag: "bg-muted text-muted-foreground"
   },
-  {
-    rule: "ask",
-    label: "Ask your advisor",
-    tag: "bg-background text-muted-foreground"
+  one: {
+    label: "Counts for one only",
+    tag: "bg-destructive-subtle text-destructive"
   }
-]
+}
 
-function Tile({
-  label,
-  count,
-  strong
-}: {
-  label: string
-  count: number
-  strong?: boolean
-}) {
+const code = (c: string) => c.replace(/^([A-Z]+)/, "$1 ")
+
+function ReqTag({ row, blocks }: { row: Row; blocks: Block[] }) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-xl p-3 sm:p-4",
-        strong ? "bg-primary-subtle" : "bg-background"
-      )}>
-      <span
-        className={cn(
-          "text-2xl font-bold tabular-nums",
-          strong && "text-primary"
-        )}>
-        {count}
-      </span>
-      <span className="text-muted-foreground text-xs text-pretty">{label}</span>
-    </div>
+    <span className="bg-primary-subtle text-primary rounded-full px-2.5 py-0.5 text-xs">
+      <span className="font-semibold">{reqName(row.req.title)}</span>
+      {" · "}
+      {field(blocks[row.block].name)}
+    </span>
   )
 }
 
-/** One group of shared classes: the rule, why, and the classes. */
-function RuleGroup({
-  rule,
-  label,
-  tag,
-  why,
-  classes
+/** One pair of requirements a single class can cover. */
+function OverlapCard({
+  o,
+  blocks,
+  byCode
 }: {
-  rule: ShareRule
-  label: string
-  tag: string
-  why: string[]
-  classes: AllModule[]
+  o: ReqOverlap
+  blocks: Block[]
+  byCode: Map<string, AllModule>
 }) {
+  const [open, setOpen] = useState(false)
+  const rule = RULES[o.rule]
+  const examples = o.classes.slice(0, 3).map(code).join(", ")
+  const planned = o.inPlan ? byCode.get(o.inPlan) : null
   return (
-    <div className="space-y-2" data-rule={rule}>
+    <li className="bg-background space-y-2 rounded-xl p-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <ReqTag row={o.a} blocks={blocks} />
+        <span className="text-muted-foreground text-xs">and</span>
+        <ReqTag row={o.b} blocks={blocks} />
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", tag)}>
-          {label}
+          className={cn(
+            "rounded-full px-2.5 py-0.5 text-xs font-medium",
+            rule.tag
+          )}>
+          {rule.label}
         </span>
-        <span className="text-sm font-semibold tabular-nums">
-          {classes.length} {classes.length === 1 ? "class" : "classes"}
+        <span className="text-muted-foreground text-xs text-pretty">
+          {o.why}
         </span>
       </div>
-      {why.map((w) => (
-        <p key={w} className="text-muted-foreground text-xs text-pretty">
-          {w}
+      {o.inPlan ? (
+        <p className="flex items-start gap-1.5 text-sm">
+          <Check className="text-success mt-0.5 size-4 shrink-0" />
+          <span>
+            Your plan uses{" "}
+            <span className="font-medium">
+              {code(o.inPlan)}
+              {planned ? ` ${planned.title}` : ""}
+            </span>{" "}
+            for both.
+            {o.classes.length > 1 &&
+              ` ${o.classes.length - 1} other ${o.classes.length === 2 ? "class works" : "classes work"} too.`}
+          </span>
         </p>
-      ))}
-      <ClassList classes={classes} first={3} />
-    </div>
+      ) : (
+        <p className="text-sm text-pretty">
+          {o.classes.length === 1
+            ? `One class covers both: ${examples}.`
+            : `${o.classes.length} classes cover both, such as ${examples}.`}{" "}
+          <span className="text-muted-foreground">Not used in your plan.</span>
+        </p>
+      )}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="text-primary flex items-center gap-1 text-xs font-medium">
+        <ChevronDown
+          className={cn("size-4 transition-transform", open && "rotate-180")}
+        />
+        {open ? "Hide the classes" : "See the classes"}
+      </button>
+      {open && (
+        <div className="-mx-4 -mb-4">
+          <ClassList
+            classes={o.classes.flatMap((c) => byCode.get(c) ?? [])}
+            first={6}
+          />
+        </div>
+      )}
+    </li>
   )
 }
 
 /**
- * Two programs side by side: what only each needs, what they share, and whether
- * each shared class may count toward both.
+ * Where your programs overlap: each pair of open requirements, from different
+ * programs, that one class can cover, whether the Bulletin lets it count for
+ * both, and whether your plan already takes such a class.
  */
 export function OverlapCompare({
   blocks,
-  classes,
-  pairs,
-  thisTerm
+  plan,
+  modules,
+  taken
 }: {
   blocks: Block[]
-  classes: AllModule[][]
-  pairs: Overlap[]
-  thisTerm: boolean
+  plan: LeastPlan
+  modules: AllModule[]
+  taken: string[]
 }) {
-  const [chosen, setChosen] = useState<[number, number] | null>(null)
-  const [acrossOnly, setAcrossOnly] = useState(false)
-
-  const valid = (p: [number, number] | null) =>
-    p && p[0] !== p[1] && blocks[p[0]] && blocks[p[1]] ? p : null
-  const best = pairs.find((p) => p.shared.length > 0) ?? pairs[0]
-  const [a, b] = valid(chosen) ?? (best ? [best.a, best.b] : [0, 1])
-  const A = blocks[a]
-  const B = blocks[b]
-
-  const shared = useMemo(() => {
-    const inB = new Set(classes[b]?.map((m) => m.code))
-    return (classes[a] ?? []).filter((m) => inB.has(m.code))
-  }, [a, b, classes])
-
-  const groups = useMemo(
-    () =>
-      RULES.map((r) => {
-        const why = new Set<string>()
-        const list: AllModule[] = []
-        for (const m of shared) {
-          const s = sharing(A, B, m.code)
-          if (s.rule !== r.rule) continue
-          why.add(s.why)
-          list.push(m)
-        }
-        return { ...r, why: [...why], classes: list }
-      }).filter((g) => g.classes.length),
-    [A, B, shared]
+  const [pair, setPair] = useState("all")
+  const [showOne, setShowOne] = useState(false)
+  const byCode = useMemo(
+    () => new Map(modules.map((m) => [m.code, m])),
+    [modules]
+  )
+  const all = useMemo(
+    () => requirementOverlaps(blocks, plan, modules, taken),
+    [blocks, plan, modules, taken]
   )
 
-  const cross = (x: number, y: number) =>
-    !!blocks[x]?.school &&
-    !!blocks[y]?.school &&
-    blocks[x].school !== blocks[y].school
-  const list = pairs.filter(
-    (p) => p.shared.length > 0 && (!acrossOnly || cross(p.a, p.b))
-  )
-  const conflict = A && B ? pairConflict(A, B) : null
+  const key = (o: ReqOverlap) =>
+    [o.a.block, o.b.block].sort((x, y) => x - y).join("-")
+  const pairs = useMemo(() => {
+    const out = new Map<string, number>()
+    for (const o of all)
+      if (o.rule !== "one") out.set(key(o), (out.get(key(o)) ?? 0) + 1)
+    return [...out]
+  }, [all])
+  const shown = all.filter((o) => pair === "all" || key(o) === pair)
+  const usable = shown.filter((o) => o.rule !== "one")
+  const blocked = shown.filter((o) => o.rule === "one")
 
-  if (!A || !B) return null
-
-  const picker = (value: number, other: number, set: (i: number) => void) => (
-    <Select value={String(value)} onValueChange={(v) => set(Number(v))}>
-      <SelectTrigger className="bg-background w-full sm:w-72">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {blocks.map((x, i) => (
-          <SelectItem key={x.id} value={String(i)} disabled={i === other}>
-            {x.name}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+  const saved = plan.picks.reduce(
+    (s, p) => s + Math.max(0, p.fills.length - 1),
+    0
   )
+  const conflicts = blocks.flatMap((a, i) =>
+    blocks.slice(i + 1).flatMap((b) => pairConflict(a, b) ?? [])
+  )
+  const pairName = (k: string) =>
+    k
+      .split("-")
+      .map((i) => field(blocks[Number(i)].name))
+      .join(" and ")
 
   return (
     <section className="space-y-4">
-      <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
-        Pick two programs to see the classes
-        {thisTerm ? ` offered in ${TERM}` : ""} that count toward both, and
-        whether the Bulletin lets a class count twice.
-      </p>
-
-      <div className="bg-muted space-y-4 rounded-2xl p-4 sm:p-5">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          {picker(a, b, (i) => setChosen([i, b]))}
-          <span className="text-muted-foreground text-sm">and</span>
-          {picker(b, a, (i) => setChosen([a, i]))}
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <Tile
-            label={`Only ${A.name}`}
-            count={(classes[a]?.length ?? 0) - shared.length}
-          />
-          <Tile label="In both programs" count={shared.length} strong />
-          <Tile
-            label={`Only ${B.name}`}
-            count={(classes[b]?.length ?? 0) - shared.length}
-          />
-        </div>
-        {cross(a, b) && (
-          <p className="text-muted-foreground text-xs">
-            Different schools: {schoolName(A.school)} and {schoolName(B.school)}
-            .
-          </p>
-        )}
-
-        {conflict && (
-          <p className="bg-destructive-subtle text-destructive flex gap-2 rounded-xl p-3 text-sm">
-            <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-            {conflict}
-          </p>
-        )}
-
-        {groups.length ? (
-          <div className="space-y-5">
-            {groups.map((g) => (
-              <RuleGroup key={g.rule} {...g} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground text-sm">
-            These two share no classes{thisTerm ? ` in ${TERM}` : ""}.
-          </p>
-        )}
+      <div className="bg-muted space-y-1 rounded-2xl p-4 sm:p-5">
+        <p className="text-2xl font-bold tracking-tight">
+          {saved > 0
+            ? `${saved} ${saved === 1 ? "class" : "classes"} saved by double counting`
+            : "Nothing counts twice yet"}
+        </p>
+        <p className="text-muted-foreground text-sm text-pretty">
+          {saved > 0
+            ? `Classes that cover two requirements bring your plan to ${plan.picks.length} classes instead of ${plan.picks.length + saved}. `
+            : ""}
+          Below is every place one class could cover requirements in two of your
+          programs, and whether the Bulletin lets it count for both.
+        </p>
       </div>
 
-      {list.length > 0 && (
+      {conflicts.map((c) => (
+        <p
+          key={c}
+          className="bg-destructive-subtle text-destructive flex gap-2 rounded-xl p-3 text-sm">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+          {c}
+        </p>
+      ))}
+
+      {pairs.length > 1 && (
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Programs">
+          {[
+            ["all", all.filter((o) => o.rule !== "one").length] as const,
+            ...pairs
+          ].map(([k, n]) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={pair === k}
+              onClick={() => setPair(k)}
+              className={cn(
+                "rounded-full px-3 py-1 text-sm transition-colors",
+                pair === k
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted hover:bg-accent"
+              )}>
+              {k === "all" ? "All programs" : pairName(k)}{" "}
+              <span className="tabular-nums">{n}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {usable.length ? (
+        <ol className="bg-muted space-y-2 rounded-2xl p-3">
+          {usable.map((o) => (
+            <OverlapCard
+              key={`${o.a.block}:${o.a.req.title}|${o.b.block}:${o.b.req.title}`}
+              o={o}
+              blocks={blocks}
+              byCode={byCode}
+            />
+          ))}
+        </ol>
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          No class covers open requirements in two of your programs.
+        </p>
+      )}
+
+      {blocked.length > 0 && (
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold">
-              Every pair, most shared first
-            </h3>
-            <label className="flex items-center gap-2 text-sm">
-              <Switch checked={acrossOnly} onCheckedChange={setAcrossOnly} />
-              Across schools only
-            </label>
-          </div>
-          <ol className="bg-muted overflow-hidden rounded-xl">
-            {list.slice(0, 10).map((p) => {
-              const on = p.a === a && p.b === b
-              return (
+          <button
+            type="button"
+            aria-expanded={showOne}
+            onClick={() => setShowOne(!showOne)}
+            className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-sm font-medium">
+            <ChevronDown
+              className={cn(
+                "size-4 transition-transform",
+                showOne && "rotate-180"
+              )}
+            />
+            {blocked.length} more{" "}
+            {blocked.length === 1 ? "overlap" : "overlaps"} where a class may
+            count for only one
+          </button>
+          {showOne && (
+            <ul className="space-y-1.5">
+              {blocked.map((o) => (
                 <li
-                  key={`${p.a}-${p.b}`}
-                  className="border-background border-b-2 last:border-b-0">
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setChosen([p.a, p.b])}
-                    className={cn(
-                      "hover:bg-accent flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left text-sm transition-colors",
-                      on && "bg-accent"
-                    )}>
-                    <span className="min-w-0 flex-1">
-                      {blocks[p.a].name}{" "}
-                      <span className="text-muted-foreground">and</span>{" "}
-                      {blocks[p.b].name}
-                    </span>
-                    {cross(p.a, p.b) && (
-                      <span className="bg-primary-subtle text-primary rounded-full px-2 py-0.5 text-xs font-medium">
-                        {blocks[p.a].school} and {blocks[p.b].school}
-                      </span>
-                    )}
-                    <span className="font-semibold tabular-nums">
-                      {p.shared.length}
-                    </span>
-                  </button>
+                  key={`${o.a.block}:${o.a.req.title}|${o.b.block}:${o.b.req.title}`}
+                  className="flex flex-wrap items-center gap-1.5">
+                  <ReqTag row={o.a} blocks={blocks} />
+                  <span className="text-muted-foreground text-xs">and</span>
+                  <ReqTag row={o.b} blocks={blocks} />
                 </li>
-              )
-            })}
-          </ol>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </section>

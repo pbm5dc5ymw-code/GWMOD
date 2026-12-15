@@ -8,7 +8,6 @@ import {
   auditBlocks,
   blockClasses,
   likelySchool,
-  overlaps,
   pairConflict,
   programBlock,
   sectionSize,
@@ -53,12 +52,11 @@ describe("overlap", () => {
     mod("FREN1001", "CCAS")
   ]
 
-  it("finds the classes two programs share", () => {
-    const [a, b] = [blockClasses(econ, pool), blockClasses(iaff, pool)]
-    expect(a.map((m) => m.code)).toContain("ECON1011")
-    const [pair] = overlaps([a, b])
-    expect(pair.shared.map((m) => m.code)).toContain("ECON1011")
-    expect(pair.shared.map((m) => m.code)).not.toContain("IAFF1001")
+  it("lists the classes a program accepts", () => {
+    const codes = (b: typeof econ) => blockClasses(b, pool).map((m) => m.code)
+    expect(codes(econ)).toContain("ECON1011")
+    expect(codes(iaff)).toContain("ECON1011")
+    expect(codes(econ)).not.toContain("IAFF1001")
   })
 
   it("splits an audit into its blocks and guesses their school", () => {

@@ -70,7 +70,9 @@ const pattern = ([subject, number]: [string, string]): CoursePattern => ({
 function sectionTitle(sections: ProgramSection[], i: number): string {
   const t = sections[i].title.replace(/[:.]\s*$/, "").trim()
   // A few titles are read from table text ("Wgss 3136w)").
-  if (/\d{4}/.test(t)) return "Other courses"
+  // A required class with alternatives keeps its name: "CHIN 4107 or CHIN 4108".
+  const alternatives = /^[A-Z]{2,4} \d{4}[A-Z]?( or [A-Z]{2,4} \d{4}[A-Z]?)+$/
+  if (/\d{4}/.test(t) && !alternatives.test(t)) return "Other courses"
   // "And the following courses" continues the section before it.
   if (/^and the following/i.test(t) && i > 0)
     return `${sectionTitle(sections, i - 1).replace(/ \(continued\)$/, "")} (continued)`
@@ -144,26 +146,6 @@ export function likelySchool(classes: AllModule[]) {
   for (const m of classes)
     if (m.faculty) count.set(m.faculty, (count.get(m.faculty) ?? 0) + 1)
   return [...count].sort((a, b) => b[1] - a[1])[0]?.[0]
-}
-
-export interface Overlap {
-  a: number
-  b: number
-  shared: AllModule[]
-}
-
-/** Every pair of blocks with the classes they share, most shared first. */
-export function overlaps(classes: AllModule[][]): Overlap[] {
-  const out: Overlap[] = []
-  const sets = classes.map((list) => new Set(list.map((m) => m.code)))
-  for (let a = 0; a < classes.length; a++)
-    for (let b = a + 1; b < classes.length; b++)
-      out.push({
-        a,
-        b,
-        shared: classes[a].filter((m) => sets[b].has(m.code))
-      })
-  return out.sort((x, y) => y.shared.length - x.shared.length)
 }
 
 /** A section's size in words: "Choose 2", "6 required", "Choose from". */
