@@ -66,6 +66,17 @@ const pattern = ([subject, number]: [string, string]): CoursePattern => ({
   number
 })
 
+/** A section's title, tidied: no trailing colon, no table text. */
+function sectionTitle(sections: ProgramSection[], i: number): string {
+  const t = sections[i].title.replace(/[:.]\s*$/, "").trim()
+  // A few titles are read from table text ("Wgss 3136w)").
+  if (/\d{4}/.test(t)) return "Other courses"
+  // "And the following courses" continues the section before it.
+  if (/^and the following/i.test(t) && i > 0)
+    return `${sectionTitle(sections, i - 1).replace(/ \(continued\)$/, "")} (continued)`
+  return t
+}
+
 export function programBlock(p: Program): Block {
   return {
     id: `program:${p.name}`,
@@ -73,9 +84,8 @@ export function programBlock(p: Program): Block {
     source: "program",
     kind: p.kind,
     school: p.school,
-    requirements: p.sections.map((s) => ({
-      // A few titles are read from table text ("Wgss 3136w)").
-      title: /\d{4}/.test(s.title) ? "Other courses" : s.title,
+    requirements: p.sections.map((s, i) => ({
+      title: sectionTitle(p.sections, i),
       block: p.name,
       needed: "",
       count: s.count ?? 1,

@@ -14,6 +14,13 @@ import {
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@/components/ui/select"
 
 const KINDS: { value: ProgramKind | "all"; label: string }[] = [
   { value: "all", label: "All" },
@@ -237,28 +244,29 @@ export function ConcentrationPrompt({
   onPick: (p: Program) => void
 }) {
   return (
-    <div className="bg-primary-subtle space-y-3 rounded-xl p-4">
-      <div className="space-y-1">
-        <h3 className="text-sm font-semibold">
-          Choose your {field} concentration
-        </h3>
-        <p className="text-sm text-pretty">
-          Your {field} major has no concentration yet. Pick the one you are
-          thinking about and it is added below, to the overlap chart and to what
-          you can take next. You can remove it at any time.
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {options.map((p) => (
-          <Button
-            key={p.name}
-            variant="outline"
-            size="sm"
-            onClick={() => onPick(p)}>
-            <Plus /> {concentrationName(p)}
-          </Button>
-        ))}
-      </div>
+    <div className="bg-primary-subtle flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-center">
+      <p className="flex-1 text-sm text-pretty">
+        <span className="font-semibold">No {field} concentration yet.</span>{" "}
+        Pick the one you are thinking about to plan with it.
+      </p>
+      <Select
+        onValueChange={(name) => {
+          const p = options.find((o) => o.name === name)
+          if (p) onPick(p)
+        }}>
+        <SelectTrigger
+          className="bg-background w-full sm:w-64"
+          aria-label={`Choose a ${field} concentration`}>
+          <SelectValue placeholder="Choose a concentration" />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((p) => (
+            <SelectItem key={p.name} value={p.name}>
+              {concentrationName(p)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   )
 }

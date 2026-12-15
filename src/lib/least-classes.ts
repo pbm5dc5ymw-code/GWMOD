@@ -40,10 +40,28 @@ export interface Need {
   left: number
 }
 
+/** Where one requirement stands. */
+export interface Row {
+  block: number
+  req: Requirement
+  /** Classes it needs in all (credits as 3-credit classes). */
+  total: number
+  /** Classes still needed after those taken. */
+  left: number
+  /** Taken classes counted toward it (Bulletin programs only). */
+  taken: string[]
+  /** An alternative not chosen (another language or region). */
+  skipped: boolean
+  /** Classes the plan takes for it. */
+  picks: string[]
+}
+
 export interface LeastPlan {
   picks: Pick[]
   /** Requirements no class in the schedule could finish. */
   unmet: Need[]
+  /** Every requirement in view, in block order. */
+  rows: Row[]
 }
 
 /** Classes left for a requirement: credits as 3-credit classes. */
@@ -66,25 +84,28 @@ function exactCodes(r: Requirement) {
  * programs only: an audit's requirements are already what is left), keeping
  * only the cheapest option of each set of alternatives.
  */
-function needsOf(
+function assess(
   blocks: Block[],
   done: Set<string>,
   attrsOf: (code: string) => readonly string[]
-): Need[] {
-  const out: Need[] = []
+): Row[] {
+  const out: Row[] = []
   blocks.forEach((block, b) => {
     const used = new Set<string>()
     const needs = block.requirements.map((req) => {
-      let left = size(req)
+      const total = size(req)
+      let left = total
+      const taken: string[] = []
       if (block.source !== "audit")
         for (const code of done) {
           if (left <= 0) break
           if (!used.has(code) && meets(req, code, attrsOf(code))) {
             used.add(code)
+            taken.push(code)
             left--
           }
         }
-      return { block: b, req, left }
+      return { block: b, req, total, left, taken, skipped: false, picks: [] }
     })
     // Alternatives: keep the option with the fewest classes left.
     const best = new Map<string, string>()
@@ -107,10 +128,23 @@ function needsOf(
       if (c < curCost || (c === curCost && named(option) > named(cur!)))
         best.set(alt, option)
     }
-    for (const n of needs)
-      if (!n.req.alt || best.get(n.req.alt) === n.req.option) out.push(n)
+    for (const n of needs) {
+      n.skipped = !!n.req.alt && best.get(n.req.alt) !== n.req.option
+      out.push(n)
+    }
   })
-  return out.filter((n) => n.left > 0)
+  return out
+}
+
+/** The requirements still to finish: not done, not a skipped alternative. */
+function needsOf(
+  blocks: Block[],
+  done: Set<string>,
+  attrsOf: (code: string) => readonly string[]
+): Need[] {
+  return assess(blocks, done, attrsOf)
+    .filter((r) => !r.skipped && r.left > 0)
+    .map(({ block, req, left }) => ({ block, req, left }))
 }
 
 const ORDER: ShareRule[] = ["both", "limited", "ask"]
@@ -124,7 +158,10 @@ export function leastClasses(
   const done = new Set(taken)
   const byCode = new Map(modules.map((m) => [m.code, m]))
   const attrsOf = (code: string) => byCode.get(code)?.attributes ?? []
-  const needs = needsOf(blocks, done, attrsOf)
+  const rows = assess(blocks, done, attrsOf)
+  const needs: Need[] = rows
+    .filter((r) => !r.skipped && r.left > 0)
+    .map(({ block, req, left }) => ({ block, req, left }))
 
   // Candidates and the needs each could fill.
   const fillable = new Map<string, number[]>()
@@ -265,7 +302,12 @@ export function leastClasses(
   const picks = [...picked.values()].sort(
     (a, b) => a.step - b.step || a.code.localeCompare(b.code)
   )
-  return { picks, unmet: needs.filter((n) => n.left > 0) }
+  for (const p of picks)
+    for (const f of p.fills)
+      rows
+        .find((r) => r.block === f.block && r.req === f.req)
+        ?.picks.push(p.code)
+  return { picks, unmet: needs.filter((n) => n.left > 0), rows }
 }
 
 /**

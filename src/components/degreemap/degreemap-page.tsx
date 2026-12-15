@@ -11,16 +11,8 @@ import {
   X
 } from "lucide-react"
 
-import type { AllModule } from "@/types/mods"
-import { courseAttributes } from "@/lib/course-attributes"
-import {
-  describeNeed,
-  isOpenEnded,
-  meets,
-  parseAudit,
-  type Audit,
-  type Requirement
-} from "@/lib/degreemap"
+import { leastClasses } from "@/lib/least-classes"
+import { parseAudit, type Audit, type Requirement } from "@/lib/degreemap"
 import { SAMPLE_AUDIT } from "@/lib/degreemap-sample"
 import {
   auditBlocks,
@@ -37,15 +29,18 @@ import {
 import { cn } from "@/lib/utils"
 import { useAllModules } from "@/hooks/use-all-modules"
 import { useHydrated } from "@/hooks/use-hydrated"
+import { usePrerequisiteGraph } from "@/hooks/use-prerequisite-graph"
 import { Button } from "@/components/ui/button"
-import { cardVariants } from "@/components/ui/card"
-import { Switch } from "@/components/ui/switch"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { SectionHeading } from "@/components/header"
-import { BlockCard } from "@/components/degreemap/block-card"
-import { ClassList, TERM } from "@/components/degreemap/class-list"
-import { LeastClasses } from "@/components/degreemap/least-classes"
 import { OverlapCompare } from "@/components/degreemap/overlap-compare"
+import {
+  PlanTab,
+  RequirementsTab,
+  Stat,
+  SuggestionsTab
+} from "@/components/degreemap/planner"
 import {
   ConcentrationPrompt,
   CustomBlockForm,
@@ -55,47 +50,6 @@ import {
 // Only the parsed requirements and taken class codes are kept, never the
 // audit's text, name or ID.
 const STORAGE_KEY = "degreemap-audit"
-
-function RequirementCard({
-  req,
-  classes
-}: {
-  req: Requirement
-  classes: AllModule[]
-}) {
-  return (
-    <section className={cn(cardVariants(), "space-y-3 p-4")}>
-      <div className="space-y-1">
-        {req.block && (
-          <p className="text-muted-foreground text-xs">{req.block}</p>
-        )}
-        <h3 className="font-semibold">{req.title}</h3>
-        <p className="text-sm" title={`DegreeMAP: ${req.needed}`}>
-          Still needed:{" "}
-          {describeNeed(req, (codes) =>
-            courseAttributes(codes).map((a) => a.name)
-          )}
-        </p>
-        {req.attributes.length > 0 && (
-          <a
-            href={`/classes?requirement=${req.attributes[0]}`}
-            className="text-primary inline-block text-sm font-medium hover:underline">
-            Search all classes with this requirement
-          </a>
-        )}
-      </div>
-      {classes.length ? (
-        <ClassList classes={classes} />
-      ) : (
-        <p className="text-muted-foreground text-sm">
-          No matching classes in the schedule
-          {isOpenEnded(req) ? "" : " this term"}. Check the Bulletin or ask your
-          advisor.
-        </p>
-      )}
-    </section>
-  )
-}
 
 function AuditInput({ onAudit }: { onAudit: (a: Audit) => void }) {
   const input = useRef<HTMLInputElement>(null)
@@ -240,7 +194,7 @@ export default function DegreemapPage() {
   const [custom, setCustom] = useState<CustomBlock[]>([])
   const [programs, setPrograms] = useState<Program[]>([])
   const [adding, setAdding] = useState<"" | "program" | "custom">("")
-  const [thisTerm, setThisTerm] = useState(true)
+  const [tab, setTab] = useState("requirements")
   const { modules, isLoading } = useAllModules()
 
   useEffect(() => {
@@ -273,31 +227,9 @@ export default function DegreemapPage() {
   const pool = useMemo(() => {
     const done = new Set(taken)
     return modules.filter(
-      (m) => !done.has(m.code) && (!thisTerm || m.isCurrentSemester !== false)
+      (m) => !done.has(m.code) && m.isCurrentSemester !== false
     )
-  }, [modules, taken, thisTerm])
-
-  const { perReq, doubles } = useMemo(() => {
-    if (!audit) return { perReq: [], doubles: [] }
-    const perReq = audit.requirements.map((req) =>
-      pool.filter((m) => meets(req, m.code, m.attributes))
-    )
-    const counts = new Map<string, { m: AllModule; reqs: Requirement[] }>()
-    perReq.forEach((classes, i) => {
-      for (const m of classes) {
-        const entry = counts.get(m.code) ?? { m, reqs: [] }
-        entry.reqs.push(audit.requirements[i])
-        counts.set(m.code, entry)
-      }
-    })
-    const doubles = [...counts.values()]
-      .filter((e) => e.reqs.length > 1)
-      .sort(
-        (a, b) =>
-          b.reqs.length - a.reqs.length || a.m.code.localeCompare(b.m.code)
-      )
-    return { perReq, doubles }
-  }, [audit, pool])
+  }, [modules, taken])
 
   // Everything to compare: the audit's blocks, then added programs, then
   // your own concentrations.
@@ -347,43 +279,117 @@ export default function DegreemapPage() {
     () => missingConcentrations(blocks, programs),
     [blocks, programs]
   )
-  const reqsOf = new Map(doubles.map((d) => [d.m.code, d.reqs]))
-  const n = audit?.requirements.length ?? 0
+  const graph = usePrerequisiteGraph()
+  const plan = useMemo(
+    () =>
+      graph && !isLoading ? leastClasses(blocks, modules, taken, graph) : null,
+    [blocks, modules, taken, graph, isLoading]
+  )
+  const left = plan?.rows.filter((r) => !r.skipped && r.left > 0).length ?? 0
+  const twice = plan?.picks.filter((p) => p.shared).length ?? 0
+
+  function remove(b: Block) {
+    if (b.source === "program") saveAdded(added.filter((a) => a !== b.name))
+    else saveCustom(custom.filter((c, i) => `custom:${i}:${c.name}` !== b.id))
+  }
+
+  const addPanel = (
+    <div className="bg-background space-y-3 rounded-xl p-4">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant={adding === "program" ? "default" : "outline"}
+          size="sm"
+          onClick={() => setAdding("program")}>
+          From the Bulletin
+        </Button>
+        <Button
+          variant={adding === "custom" ? "default" : "outline"}
+          size="sm"
+          onClick={() => setAdding("custom")}>
+          <PencilLine /> Enter your own concentration
+        </Button>
+      </div>
+      {adding === "program" && (
+        <ProgramPicker
+          added={added}
+          onAdd={(p) => {
+            loadPrograms().then(setPrograms)
+            saveAdded([...added, p.name])
+          }}
+        />
+      )}
+      {adding === "custom" && (
+        <CustomBlockForm
+          onAdd={(name, requirements) => {
+            saveCustom([...custom, { name, requirements }])
+            setAdding("")
+          }}
+        />
+      )}
+    </div>
+  )
+
+  if (!blocks.length)
+    return (
+      <div className="space-y-6">
+        <AuditInput onAudit={save} />
+        <div className="space-y-3">
+          <p className="text-muted-foreground text-center text-sm">
+            No audit? Add a major or minor to plan with instead.
+          </p>
+          {addPanel}
+        </div>
+      </div>
+    )
 
   return (
-    <div className="space-y-8">
-      {audit ? (
+    <div className="space-y-6">
+      <section className="bg-muted space-y-4 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm">
-            {audit.degree && (
-              <span className="font-semibold">{audit.degree} · </span>
-            )}
-            {n} {n === 1 ? "requirement" : "requirements"} still needed
-          </p>
-          <Button variant="outline" size="sm" onClick={() => save(null)}>
-            <X /> Clear audit
-          </Button>
-        </div>
-      ) : (
-        <AuditInput onAudit={save} />
-      )}
-
-      <section className="bg-muted space-y-4 rounded-2xl p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <SectionHeading>Add a major, minor or concentration</SectionHeading>
-            <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
-              Compare another program with your audit, or fill in a
-              concentration DegreeMAP leaves blank. Programs come from the
-              2026–27 Bulletin, read automatically, so check the Bulletin for
-              the exact rules.
+          <div className="min-w-0 space-y-0.5">
+            <SectionHeading>Your plan</SectionHeading>
+            <p className="text-muted-foreground text-sm">
+              {audit
+                ? `From your DegreeMAP audit${audit.degree ? `, ${audit.degree}` : ""}`
+                : "No DegreeMAP audit added"}
             </p>
           </div>
-          <label className="flex items-center gap-2 text-sm">
-            <Switch checked={thisTerm} onCheckedChange={setThisTerm} />
-            Only classes offered in {TERM}
-          </label>
+          {audit ? (
+            <Button variant="outline" size="sm" onClick={() => save(null)}>
+              <X /> Clear audit
+            </Button>
+          ) : null}
         </div>
+
+        <div className="flex flex-wrap gap-2">
+          {blocks.map((b) => (
+            <span
+              key={b.id}
+              className="bg-background flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-sm">
+              {b.name}
+              {b.source !== "audit" ? (
+                <button
+                  type="button"
+                  aria-label={`Remove ${b.name}`}
+                  onClick={() => remove(b)}
+                  className="text-muted-foreground hover:text-foreground hover:bg-accent flex size-6 items-center justify-center rounded-full">
+                  <X className="size-3.5" />
+                </button>
+              ) : (
+                <span className="w-2" />
+              )}
+            </span>
+          ))}
+          <Button
+            variant={adding ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => setAdding(adding ? "" : "program")}>
+            <Plus /> Add a major, minor or concentration
+          </Button>
+        </div>
+        {adding && addPanel}
+
         {missing.map((m) => (
           <ConcentrationPrompt
             key={m.field}
@@ -392,125 +398,76 @@ export default function DegreemapPage() {
             onPick={(p) => saveAdded([...added, p.name])}
           />
         ))}
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant={adding === "program" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setAdding(adding === "program" ? "" : "program")}>
-            <Plus /> From the Bulletin
-          </Button>
-          <Button
-            variant={adding === "custom" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setAdding(adding === "custom" ? "" : "custom")}>
-            <PencilLine /> Enter your own concentration
-          </Button>
+
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <Stat value={left} label="requirements left" />
+          <Stat
+            value={plan?.picks.length ?? 0}
+            label="classes left, at least"
+          />
+          <Stat value={twice} label="of them count twice" />
         </div>
-        {adding === "program" && (
-          <ProgramPicker
-            added={added}
-            onAdd={(p) => {
-              loadPrograms().then(setPrograms)
-              saveAdded([...added, p.name])
-            }}
-          />
-        )}
-        {adding === "custom" && (
-          <CustomBlockForm
-            onAdd={(name, requirements) => {
-              saveCustom([...custom, { name, requirements }])
-              setAdding("")
-            }}
-          />
-        )}
-        {extra.length > 0 && (
-          <div className="grid gap-3">
-            {extra.map(({ block, sections }) => (
-              <BlockCard
-                key={block.id}
-                block={{
-                  ...block,
-                  school: blocks.find((b) => b.id === block.id)?.school
-                }}
-                sections={sections}
-                pool={pool}
-                taken={taken}
-                onRemove={() =>
-                  block.source === "program"
-                    ? saveAdded(added.filter((a) => a !== block.name))
-                    : saveCustom(
-                        custom.filter(
-                          (_, i) => `custom:${i}:${custom[i].name}` !== block.id
-                        )
-                      )
-                }
-              />
-            ))}
-          </div>
-        )}
       </section>
 
-      {blocks.length > 1 && !isLoading && (
-        <OverlapCompare
-          blocks={blocks}
-          classes={classes}
-          pairs={pairs}
-          thisTerm={thisTerm}
-        />
-      )}
+      {!audit && <AuditInput onAudit={save} />}
 
-      {blocks.length > 0 && !isLoading && (
-        <LeastClasses
-          blocks={blocks}
-          modules={modules}
-          taken={taken}
-          programs={programs}
-          onAdd={(p) => saveAdded([...added, p.name])}
-        />
-      )}
-
-      {audit && !isLoading && (
-        <section className="bg-muted space-y-3 rounded-2xl p-5">
-          <SectionHeading>Classes that count twice</SectionHeading>
-          <p className="text-muted-foreground text-sm text-pretty">
-            Each of these meets more than one requirement you still need. Your
-            school decides whether a class may count twice, so check your
-            DegreeMAP or ask your advisor.
-          </p>
-          {doubles.length ? (
-            <ClassList
-              classes={doubles.map((d) => d.m)}
-              extra={(m) => (
-                <span className="flex flex-wrap gap-1.5">
-                  {reqsOf.get(m.code)?.map((r, i) => (
-                    <span
-                      key={i}
-                      className="bg-primary-subtle text-primary rounded-full px-2 py-0.5 text-xs font-medium">
-                      {r.title}
-                    </span>
-                  ))}
-                </span>
+      {!plan ? (
+        <p className="text-muted-foreground text-sm">
+          Working out your plan...
+        </p>
+      ) : (
+        <Tabs value={tab} onValueChange={setTab} className="gap-4">
+          <div className="overflow-x-auto">
+            <TabsList>
+              <TabsTrigger value="requirements">Requirements</TabsTrigger>
+              <TabsTrigger value="plan">Plan by term</TabsTrigger>
+              <TabsTrigger value="suggest">Suggested minors</TabsTrigger>
+              {blocks.length > 1 && (
+                <TabsTrigger value="overlap">Overlap</TabsTrigger>
               )}
+            </TabsList>
+          </div>
+          <TabsContent value="requirements">
+            <RequirementsTab
+              blocks={blocks}
+              plan={plan}
+              modules={modules}
+              onRemove={remove}
             />
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              No class meets more than one of your remaining requirements
-              {thisTerm ? ` in ${TERM}` : ""}.
-            </p>
+          </TabsContent>
+          <TabsContent value="plan">
+            <PlanTab blocks={blocks} plan={plan} modules={modules} />
+          </TabsContent>
+          <TabsContent value="suggest">
+            <SuggestionsTab
+              blocks={blocks}
+              plan={plan}
+              modules={modules}
+              taken={taken}
+              programs={programs}
+              graph={graph}
+              onAdd={(p) => saveAdded([...added, p.name])}
+            />
+          </TabsContent>
+          {blocks.length > 1 && (
+            <TabsContent value="overlap">
+              <OverlapCompare
+                blocks={blocks}
+                classes={classes}
+                pairs={pairs}
+                thisTerm
+              />
+            </TabsContent>
           )}
-        </section>
+        </Tabs>
       )}
 
-      {audit && (
-        <section className="space-y-3">
-          <SectionHeading>Still needed</SectionHeading>
-          <div className="grid gap-3">
-            {audit.requirements.map((req, i) => (
-              <RequirementCard key={i} req={req} classes={perReq[i] ?? []} />
-            ))}
-          </div>
-        </section>
-      )}
+      <p className="text-muted-foreground text-xs text-pretty">
+        An estimate from the 2026–27 Bulletin and your audit, not an official
+        plan. Prerequisites can also need a placement test, a minimum grade or
+        permission, and your schools decide what may count twice, so go over it
+        with your advisor.
+      </p>
     </div>
   )
 }

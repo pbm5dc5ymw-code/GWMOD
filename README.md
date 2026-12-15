@@ -59,11 +59,13 @@
 
 **DegreeMAP planner**
 
-- Add a DegreeMAP audit (PDF or pasted text): see each requirement still needed, the classes that meet it, and the classes that count toward more than one. The audit is read in the browser and never uploaded.
-- Add any major, minor or concentration from the Bulletin, or type in your own concentration's requirements, and compare any two side by side: the classes they share, and whether each may count for both under the Bulletin's rules (such as the Elliott School's for an International Affairs and regional double major)
+- Add a DegreeMAP audit (PDF or pasted text), any major, minor or concentration from the Bulletin, or your own concentration. The audit is read in the browser and never uploaded.
+- One summary (requirements left, classes left, classes that count twice) and four tabs:
+  - Requirements: each program's open requirements, with the class to take for each
+  - Plan by term: the fewest classes that finish everything, preferring classes that count twice, prerequisites included, in the order they can be taken
+  - Suggested minors: minors and majors ranked by how few extra classes they would take
+  - Overlap: any two programs side by side, and whether each shared class may count for both under the Bulletin's rules (such as the Elliott School's)
 - Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
-- "The fewest classes left": the shortest list of classes that finishes everything, preferring classes that count twice, prerequisites included, grouped by the term each can be taken
-- Minors and majors ranked by how few extra classes they would take on top of that list
 
 **Campus map**
 

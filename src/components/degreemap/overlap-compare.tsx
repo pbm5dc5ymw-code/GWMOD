@@ -21,7 +21,6 @@ import {
   SelectValue
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
-import { SectionHeading } from "@/components/header"
 import { ClassList, TERM } from "@/components/degreemap/class-list"
 import { schoolName } from "@/components/degreemap/program-picker"
 
@@ -189,14 +188,11 @@ export function OverlapCompare({
 
   return (
     <section className="space-y-4">
-      <div className="space-y-1">
-        <SectionHeading>How your programs overlap</SectionHeading>
-        <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
-          Pick two programs to see the classes
-          {thisTerm ? ` offered in ${TERM}` : ""} that count toward both, and
-          whether the Bulletin lets a class count twice.
-        </p>
-      </div>
+      <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
+        Pick two programs to see the classes
+        {thisTerm ? ` offered in ${TERM}` : ""} that count toward both, and
+        whether the Bulletin lets a class count twice.
+      </p>
 
       <div className="bg-muted space-y-4 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
