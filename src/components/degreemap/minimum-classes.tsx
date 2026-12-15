@@ -4,7 +4,13 @@ import { useEffect, useId, useMemo, useState } from "react"
 import { ChevronDown, Shuffle } from "lucide-react"
 
 import type { AllModule } from "@/types/mods"
-import { slotOptions, type LeastPlan, type Pick } from "@/lib/least-classes"
+import {
+  familiarSubjects,
+  slotOptions,
+  subjectOf,
+  type LeastPlan,
+  type Pick
+} from "@/lib/least-classes"
 import { getModuleUrl } from "@/lib/module-url"
 import type { Graph } from "@/lib/next-classes"
 import type { Block } from "@/lib/programs"
@@ -35,11 +41,20 @@ function example(
   p: Pick,
   alts: string[],
   byCode: Map<string, AllModule>,
+  known: Map<string, number>,
   seed: number
 ) {
   const all = [p.code, ...alts].filter((c) => byCode.has(c))
   const offered = all.filter((c) => byCode.get(c)!.isCurrentSemester !== false)
-  const from = offered.length ? offered : all.length ? all : [p.code]
+  // Within subjects you already study where there are any.
+  const near = offered.filter((c) => known.has(subjectOf(c)))
+  const from = near.length
+    ? near
+    : offered.length
+      ? offered
+      : all.length
+        ? all
+        : [p.code]
   return from[Math.floor(rand(p.code, seed) * from.length)]
 }
 
@@ -201,6 +216,7 @@ export function MinimumClasses({
     () => slotOptions(blocks, plan, modules, taken, graph),
     [blocks, plan, modules, taken, graph]
   )
+  const known = useMemo(() => familiarSubjects(blocks, taken), [blocks, taken])
   // Seed 0 shows the planner's own picks until mount; then a random seed,
   // so the server and first render agree. Shuffle draws a new one.
   const [seed, setSeed] = useState(0)
@@ -212,7 +228,7 @@ export function MinimumClasses({
   }
   const chosenOf = (p: Pick) =>
     picked[p.code] ??
-    (seed ? example(p, options.get(p.code) ?? [], byCode, seed) : p.code)
+    (seed ? example(p, options.get(p.code) ?? [], byCode, known, seed) : p.code)
 
   const terms = useMemo(() => {
     const out = new Map<number, Pick[]>()

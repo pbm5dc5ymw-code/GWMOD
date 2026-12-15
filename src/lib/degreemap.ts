@@ -41,6 +41,11 @@ export interface Requirement {
   attributes: string[]
   except: CoursePattern[]
   /**
+   * Classes that meet it whatever their attributes: "1 Class in @ @ with
+   * attribute = E3YL or CHIN 3106 or 4107".
+   */
+  also?: CoursePattern[]
+  /**
    * Alternatives: of the requirements sharing an `alt`, only those of one
    * `option` are needed (a program's language sections: one language).
    */
@@ -61,12 +66,16 @@ const BLOCK =
   /^(Major|Minor|Concentration|Track|Bachelor|Master|Doctor|University General|General Education|G-PAC|Columbian|Elliott|School of|GW School|Milken|Graduate School|College of|Honors|Writing in the Disciplines|Free Electives|Electives)\b/i
 const NUMBER = /^(\d{4}[A-Z]?|\d{1,3}@|@W?|\d{4}:\d{4}|\d[0-9X]{3})$/i
 const SUBJECT = /^([A-Z]{2,5}|@)$/
+// A block header ends with its status: "Major in International Affairs
+// INCOMPLETE".
+const HEADER = /^(.+?)\s+(INCOMPLETE|COMPLETE|IN-PROGRESS|IN PROGRESS)$/
 // A taken class: "CSCI 1111 Intro to Software Development A 3 Fall 2024" or
-// "... IP (3) Spring 2027"; the grade sits just before the credits. AP and
+// "... IP (3) Spring 2027", or "-- (3) Fall 2026" while in progress; the grade
+// sits just before the credits. AP and
 // transfer credit ("BISC 1111 Introductory Biology TR 4", "AP", "T") often has
 // no term after the credits, and may be a generic "BISC 1XXX".
 const TAKEN =
-  /\b([A-Z]{2,5}) (\d{4}[A-Z]?|\d[0-9X]{3})\b.*?\s(A-?|B[+-]?|C[+-]?|D[+-]?|F|P|CR|IP|TR|AP|T[A-Z+-]{0,2})\s+\(?\d+(\.\d+)?\)?(?=\s|$)/
+  /\b([A-Z]{2,5}) (\d{4}[A-Z]?|\d[0-9X]{3})\b.*?\s(A-?|B[+-]?|C[+-]?|D[+-]?|F|P|CR|IP|TR|AP|T[A-Z+-]{0,2}|--)\s+\(?\d+(\.\d+)?\)?(?=\s|$)/
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim()
 
@@ -81,9 +90,21 @@ export function parseNeeded(text: string) {
   let rest = t.slice(head[0].length)
 
   const attributes: string[] = []
+  let also = ""
   rest = rest.replace(
     /\s*\(?\bwith\s+(.+?)\)?(?=\s+Except\b|$)/i,
-    (_, clause: string) => {
+    (_, whole: string) => {
+      // A course list after the attributes ("... = E3YL or ARAB 3105 with
+      // title = Arabic and Social Media or 3301") is a separate way to meet it.
+      const split = /\bor\s+(?=[A-Z]{2,5}\s+\d{4})/.exec(whole)
+      const clause = split ? whole.slice(0, split.index) : whole
+      if (split)
+        also = whole
+          .slice(split.index + split[0].length)
+          .replace(
+            /\bwith\s+title\s*=.+?(?=\s+or\s+(?:[A-Z]{2,5}\s+)?\d{4}[A-Z]?\b|$)/g,
+            ""
+          )
       for (const m of clause.matchAll(/attribute\s*=?\s*([A-Z0-9]{2,6})/gi))
         attributes.push(m[1].toUpperCase())
       // "with Attribute = CCOM or CASS": codes after the first.
@@ -98,7 +119,8 @@ export function parseNeeded(text: string) {
     unit,
     courses: patterns(incl),
     attributes,
-    except: patterns(excl)
+    except: patterns(excl),
+    ...(also ? { also: patterns(also) } : {})
   }
 }
 
@@ -138,26 +160,42 @@ export function parseAudit(text: string): Audit {
     }
     const still = STILL.exec(line)
     if (!still) {
-      if (BLOCK.test(line) && line.length < 90 && !took) block = line
+      const header = HEADER.exec(line)
+      if (header) block = header[1]
+      else if (BLOCK.test(line) && line.length < 90 && !took) block = line
       prev = line
       continue
     }
-    // The wording may wrap onto following lines until the next requirement.
     let needed = line.slice(still.index + still[0].length)
+    let title = clean(line.slice(0, still.index))
+    // "Still needed:" on a line of its own, below the requirement's name and
+    // the start of its wording: "3RD YEAR LANGUAGE CLASS 1 Class in @ @ ...".
+    const lone = !title && !needed.trim()
+    if (lone) {
+      const start = /\b\d+ (Class|Classes|Credit|Credits) in\b/.exec(prev)
+      if (start) {
+        title = prev.slice(0, start.index).trim()
+        needed = prev.slice(start.index)
+      }
+    }
+    // The wording may wrap onto following lines until the next requirement;
+    // after a lone "Still needed:", until the next block or requirement.
     for (
       let j = i + 1;
       j < lines.length &&
-      j <= i + 3 &&
+      j <= i + (lone ? 30 : 12) &&
       !STILL.test(lines[j]) &&
       !TAKEN.test(lines[j]) &&
-      (/^(or|and|except|with)\b/i.test(lines[j]) ||
+      !HEADER.test(lines[j]) &&
+      (lone ||
+        /^(or|and|except|with)\b/i.test(lines[j]) ||
         /^([A-Z]{2,5} [\d@]|\d{4}\b|@|\()/.test(lines[j]));
       j++
     ) {
       needed += ` ${lines[j]}`
       i = j
     }
-    const title = clean(line.slice(0, still.index)) || prev
+    title ||= prev
     const parsed = parseNeeded(needed)
     if (parsed && (parsed.courses.length || parsed.attributes.length)) {
       requirements.push({
@@ -210,6 +248,7 @@ export function meets(
   attributes: readonly string[] = []
 ) {
   if (req.except.some((p) => patternMatches(p, code))) return false
+  if (req.also?.some((p) => patternMatches(p, code))) return true
   const courseOk =
     req.courses.length === 0 || req.courses.some((p) => patternMatches(p, code))
   const attrOk =

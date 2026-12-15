@@ -106,6 +106,46 @@ Test scores: AP Chemistry 5`)
   })
 })
 
+describe("parseAudit blocks, in-progress classes and long lists", () => {
+  // Made up, in the shapes of a saved DegreeMAP PDF.
+  const audit = parseAudit(`Major in International Affairs   INCOMPLETE
+Course   Title   Grade   Credits Term
+HISTORICAL ANALYSIS: U.S. FOREIGN POLICY HIST 2340W   U.S. Diplomatic History   --   (3) Fall 2026
+METHODS
+Still needed:   3 Credits in @ @ with attribute = ESRM or @ with attribute = EQRM
+ESIA Language Proficiency Requirement   INCOMPLETE
+3RD YEAR LANGUAGE CLASS   1 Class in @ @ with attribute = E3YL or ARAB 3105 with title = Arabic and
+Still needed:
+Social Media or 3105 with title = Modern Arabic Literature or 3301 or CHIN 3106 or
+4107 or FREN 2006
+Minor in Geographic Information Systems   INCOMPLETE
+Remote Sensing   Still needed:   1 Class in GEOG 3107`)
+  const req = (title: string) =>
+    audit.requirements.find((r) => r.title === title)!
+
+  it("counts classes in progress", () => {
+    expect(audit.taken).toContain("HIST2340W")
+  })
+
+  it("names blocks without their status", () => {
+    expect(req("METHODS").block).toBe("Major in International Affairs")
+    expect(req("Remote Sensing").block).toBe(
+      "Minor in Geographic Information Systems"
+    )
+  })
+
+  it("reads a requirement whose Still needed sits below it", () => {
+    const lang = req("3RD YEAR LANGUAGE CLASS")
+    expect(lang.block).toBe("ESIA Language Proficiency Requirement")
+    expect(lang.attributes).toEqual(["E3YL"])
+    expect(meets(lang, "CHIN3106")).toBe(true)
+    expect(meets(lang, "ARAB3105")).toBe(true)
+    expect(meets(lang, "FREN2006")).toBe(true)
+    expect(meets(lang, "CHIN1001")).toBe(false)
+    expect(meets(lang, "SPAN3001", ["E3YL"])).toBe(true)
+  })
+})
+
 describe("describeNeed", () => {
   it("says what is needed in plain words", () => {
     const [oral, , , wid, econ, , upper, , hist] =

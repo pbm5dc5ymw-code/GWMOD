@@ -136,6 +136,30 @@ function assess(
   return out
 }
 
+export const subjectOf = (code: string) => /^[A-Z]+/.exec(code)?.[0] ?? ""
+
+/**
+ * Subjects you already study, with how many of your classes are in each and one
+ * more for each program requirement that names it. A wide requirement ("any
+ * class with attribute ESRM") is filled from these first, so the plan and its
+ * examples stay in your fields rather than in any subject that happens to
+ * qualify.
+ */
+export function familiarSubjects(
+  blocks: Block[],
+  taken: Iterable<string>
+): Map<string, number> {
+  const out = new Map<string, number>()
+  const add = (s: string | null) => {
+    if (s) out.set(s, (out.get(s) ?? 0) + 1)
+  }
+  for (const c of new Set(taken)) add(subjectOf(c))
+  for (const b of blocks)
+    for (const r of b.requirements)
+      for (const s of new Set(r.courses.map((p) => p.subject))) add(s)
+  return out
+}
+
 /** The requirements still to finish: not done, not a skipped alternative. */
 function needsOf(
   blocks: Block[],
@@ -260,19 +284,25 @@ export function leastClasses(
 
   const offered = (code: string) =>
     byCode.get(code)?.isCurrentSemester !== false ? 1 : 0
+  const known = familiarSubjects(blocks, done)
   for (;;) {
     let best: string | null = null
     let bestScore = 0
-    let bestTie = [0, 0, 0]
+    let bestTie = [0, 0, 0, 0]
     for (const code of fillable.keys()) {
       if (picked.has(code)) continue
       const gain = fills(code).chosen.length
       if (!gain) continue
       const extra = upchain(code).filter((c) => !picked.has(c)).length
       const score = gain / (1 + extra)
-      // Ties: a class open to everyone (not honors), offered this term,
-      // with fewer prerequisites.
-      const tie = [Number(!code.startsWith("HONR")), offered(code), -extra]
+      // Ties: a class open to everyone (not honors), in a subject you
+      // already study, offered this term, with fewer prerequisites.
+      const tie = [
+        Number(!code.startsWith("HONR")),
+        known.get(subjectOf(code)) ?? 0,
+        offered(code),
+        -extra
+      ]
       const k = tie.findIndex((v, i) => v !== bestTie[i])
       if (
         score > bestScore ||
@@ -380,6 +410,7 @@ export function slotOptions(
   graph: Graph | null
 ): Map<string, string[]> {
   const done = new Set(taken)
+  const known = familiarSubjects(blocks, done)
   const planned = new Set(plan.picks.map((p) => p.code))
   const have = new Set([...done, ...planned])
   const byCode = new Map(modules.map((m) => [m.code, m]))
@@ -388,8 +419,9 @@ export function slotOptions(
     return n ? (n.groups ?? n.requires.map((c) => [c])) : []
   }
   // Its own prerequisites are met by what you have or plan.
-  const ready = (code: string) =>
-    groupsOf(code).every((g) => g.some((c) => have.has(c)))
+  // Not counting the class it would replace.
+  const ready = (code: string, instead: string) =>
+    groupsOf(code).every((g) => g.some((c) => c !== instead && have.has(c)))
 
   const out = new Map<string, string[]>()
   for (const p of plan.picks) {
@@ -418,10 +450,11 @@ export function slotOptions(
           if (rule === "one" || (rule === "limited" && p.shared !== "limited"))
             return false
         }
-      return ready(c)
+      return ready(c, p.code)
     })
     alts.sort(
       (a, b) =>
+        (known.get(subjectOf(b)) ?? 0) - (known.get(subjectOf(a)) ?? 0) ||
         Number(byCode.get(b)?.isCurrentSemester !== false) -
           Number(byCode.get(a)?.isCurrentSemester !== false) ||
         a.localeCompare(b)

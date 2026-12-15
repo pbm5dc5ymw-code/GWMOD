@@ -104,6 +104,24 @@ describe("leastClasses", () => {
   })
 })
 
+describe("familiar subjects", () => {
+  it("fills a wide requirement from subjects you already study", () => {
+    const wide = block("Language", [
+      req("Third year", [], 1, { courses: [], attributes: ["E3YL"] })
+    ])
+    const mods = [
+      mod("ARAB3105", ["E3YL"]),
+      mod("CHIN3106", ["E3YL"]),
+      mod("FREN3100", ["E3YL"])
+    ]
+    const plan = leastClasses([wide], mods, ["CHIN1001", "CHIN1002"], {})
+    expect(plan.picks.map((p) => p.code)).toEqual(["CHIN3106"])
+    expect(
+      slotOptions([wide], plan, mods, ["CHIN1001"], {}).get("CHIN3106")
+    ).toEqual(["ARAB3105", "FREN3100"])
+  })
+})
+
 describe("slotOptions", () => {
   it("lists the other classes that fill the same slot", () => {
     const a = block("History minor", [
@@ -126,6 +144,15 @@ describe("slotOptions", () => {
     const all = [...alts.values()].flat()
     expect(all).not.toContain("ECON2101")
     expect(all).not.toContain("HIST1011")
+  })
+
+  it("leaves out a class that needs the one it would replace", () => {
+    const a = block("Economics minor", [req("Any", ["ECON1011", "ECON1012"])])
+    const plan = leastClasses([a], modules, [], graph)
+    expect(plan.picks.map((p) => p.code)).toEqual(["ECON1011"])
+    expect(slotOptions([a], plan, modules, [], graph).get("ECON1011")).toEqual(
+      []
+    )
   })
 })
 
