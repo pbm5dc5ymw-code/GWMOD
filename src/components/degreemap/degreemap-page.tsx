@@ -35,8 +35,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { SectionHeading } from "@/components/header"
 import { OverlapCompare } from "@/components/degreemap/overlap-compare"
+import { MinimumClasses } from "@/components/degreemap/minimum-classes"
 import {
-  PlanTab,
   RequirementsTab,
   Stat,
   SuggestionsTab
@@ -194,7 +194,7 @@ export default function DegreemapPage() {
   const [custom, setCustom] = useState<CustomBlock[]>([])
   const [programs, setPrograms] = useState<Program[]>([])
   const [adding, setAdding] = useState<"" | "program" | "custom">("")
-  const [tab, setTab] = useState("requirements")
+  const [tab, setTab] = useState("minimum")
   const { modules, isLoading } = useAllModules()
 
   useEffect(() => {
@@ -419,8 +419,8 @@ export default function DegreemapPage() {
         <Tabs value={tab} onValueChange={setTab} className="gap-4">
           <div className="overflow-x-auto">
             <TabsList>
+              <TabsTrigger value="minimum">Minimum classes</TabsTrigger>
               <TabsTrigger value="requirements">Requirements</TabsTrigger>
-              <TabsTrigger value="plan">Plan by term</TabsTrigger>
               <TabsTrigger value="suggest">Suggested minors</TabsTrigger>
               {blocks.length > 1 && (
                 <TabsTrigger value="overlap">Overlap</TabsTrigger>
@@ -435,8 +435,14 @@ export default function DegreemapPage() {
               onRemove={remove}
             />
           </TabsContent>
-          <TabsContent value="plan">
-            <PlanTab blocks={blocks} plan={plan} modules={modules} />
+          <TabsContent value="minimum">
+            <MinimumClasses
+              blocks={blocks}
+              plan={plan}
+              modules={modules}
+              taken={taken}
+              graph={graph}
+            />
           </TabsContent>
           <TabsContent value="suggest">
             <SuggestionsTab

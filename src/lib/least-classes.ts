@@ -365,3 +365,68 @@ export function extraFor(
     stated
   }
 }
+
+/**
+ * For each class in the plan, the other classes that would fill the same slot:
+ * they meet every requirement it counts toward (and may count twice the same
+ * way), stand in for it as a prerequisite where it is one, and need nothing you
+ * have not taken or planned. Offered this term first.
+ */
+export function slotOptions(
+  blocks: Block[],
+  plan: LeastPlan,
+  modules: AllModule[],
+  taken: Iterable<string>,
+  graph: Graph | null
+): Map<string, string[]> {
+  const done = new Set(taken)
+  const planned = new Set(plan.picks.map((p) => p.code))
+  const have = new Set([...done, ...planned])
+  const byCode = new Map(modules.map((m) => [m.code, m]))
+  const groupsOf = (code: string) => {
+    const n = graph?.[code]
+    return n ? (n.groups ?? n.requires.map((c) => [c])) : []
+  }
+  // Its own prerequisites are met by what you have or plan.
+  const ready = (code: string) =>
+    groupsOf(code).every((g) => g.some((c) => have.has(c)))
+
+  const out = new Map<string, string[]>()
+  for (const p of plan.picks) {
+    // Where it is a prerequisite, the group it fills for each later class.
+    const groups = p.before.map(
+      (b) => groupsOf(b).find((g) => g.includes(p.code)) ?? [p.code]
+    )
+    let pool: string[]
+    if (p.fills.length)
+      pool = modules
+        .filter((m) => p.fills.every((f) => meets(f.req, m.code, m.attributes)))
+        .map((m) => m.code)
+    else pool = [...new Set(groups.flat())].filter((c) => byCode.has(c))
+    const alts = pool.filter((c) => {
+      if (c === p.code || done.has(c) || planned.has(c)) return false
+      if (!groups.every((g) => g.includes(c))) return false
+      for (let x = 0; x < p.fills.length; x++)
+        for (let y = x + 1; y < p.fills.length; y++) {
+          const rule = sharing(
+            blocks[p.fills[x].block],
+            blocks[p.fills[y].block],
+            c
+          ).rule
+          // Not one that may not count twice, or that would use up one of
+          // the limited shared classes the plan did not.
+          if (rule === "one" || (rule === "limited" && p.shared !== "limited"))
+            return false
+        }
+      return ready(c)
+    })
+    alts.sort(
+      (a, b) =>
+        Number(byCode.get(b)?.isCurrentSemester !== false) -
+          Number(byCode.get(a)?.isCurrentSemester !== false) ||
+        a.localeCompare(b)
+    )
+    out.set(p.code, alts)
+  }
+  return out
+}

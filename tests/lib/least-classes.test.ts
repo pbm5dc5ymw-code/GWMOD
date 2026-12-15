@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import type { AllModule } from "@/types/mods"
 import type { Requirement } from "@/lib/degreemap"
-import { extraFor, leastClasses } from "@/lib/least-classes"
+import { extraFor, leastClasses, slotOptions } from "@/lib/least-classes"
 import type { Graph } from "@/lib/next-classes"
 import type { Block, Program } from "@/lib/programs"
 
@@ -101,6 +101,31 @@ describe("leastClasses", () => {
     const { picks, unmet } = leastClasses([a], modules, ["SPAN1001"], graph)
     expect(picks.map((p) => p.code)).toEqual(["SPAN1002"])
     expect(unmet).toEqual([])
+  })
+})
+
+describe("slotOptions", () => {
+  it("lists the other classes that fill the same slot", () => {
+    const a = block("History minor", [
+      req("Survey", ["HIST1011", "HIST2001", "ECON1011"])
+    ])
+    const plan = leastClasses([a], modules, [], graph)
+    const [pick] = plan.picks
+    const alts = slotOptions([a], plan, modules, [], graph).get(pick.code)
+    expect(alts).toEqual(
+      ["ECON1011", "HIST1011", "HIST2001"].filter((c) => c !== pick.code)
+    )
+  })
+
+  it("leaves out taken classes and ones whose prerequisites are not met", () => {
+    const a = block("Economics minor", [
+      req("Any", ["ECON1011", "ECON2101", "HIST2001"])
+    ])
+    const plan = leastClasses([a], modules, ["HIST1011"], graph)
+    const alts = slotOptions([a], plan, modules, ["HIST1011"], graph)
+    const all = [...alts.values()].flat()
+    expect(all).not.toContain("ECON2101")
+    expect(all).not.toContain("HIST1011")
   })
 })
 

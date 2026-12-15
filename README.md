@@ -61,8 +61,8 @@
 
 - Add a DegreeMAP audit (PDF or pasted text), any major, minor or concentration from the Bulletin, or your own concentration. The audit is read in the browser and never uploaded.
 - One summary (requirements left, classes left, classes that count twice) and four tabs:
+  - Minimum classes: the fewest classes that finish everything, prerequisites included, in a scrolling list by term. Where several classes fill a slot, one is picked at random as the example and a dropdown lists the others; Shuffle examples draws new ones
   - Requirements: each program's open requirements, with the class to take for each
-  - Plan by term: the fewest classes that finish everything, preferring classes that count twice, prerequisites included, in the order they can be taken
   - Suggested minors: minors and majors ranked by how few extra classes they would take
   - Overlap: any two programs side by side, and whether each shared class may count for both under the Bulletin's rules (such as the Elliott School's)
 - Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
