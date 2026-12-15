@@ -111,8 +111,11 @@ describe("parseAudit blocks, in-progress classes and long lists", () => {
   const audit = parseAudit(`Major in International Affairs   INCOMPLETE
 Course   Title   Grade   Credits Term
 HISTORICAL ANALYSIS: U.S. FOREIGN POLICY HIST 2340W   U.S. Diplomatic History   --   (3) Fall 2026
+QUALITATIVE OR QUANTITATIVE RESEARCH GEOG 2104   Intro to Cartography & GIS   A   3   Fall 2025
 METHODS
 Still needed:   3 Credits in @ @ with attribute = ESRM or @ with attribute = EQRM
+UPPER-LEVEL ANTHROPOLOGY OR   Still needed:   3 Credits in @ @ with attribute = ESAG
+GEOGRAPHY
 ESIA Language Proficiency Requirement   INCOMPLETE
 3RD YEAR LANGUAGE CLASS   1 Class in @ @ with attribute = E3YL or ARAB 3105 with title = Arabic and
 Still needed:
@@ -127,8 +130,19 @@ Remote Sensing   Still needed:   1 Class in GEOG 3107`)
     expect(audit.taken).toContain("HIST2340W")
   })
 
+  it("joins requirement names that wrap onto two lines", () => {
+    expect(req("UPPER-LEVEL ANTHROPOLOGY OR GEOGRAPHY").attributes).toEqual([
+      "ESAG"
+    ])
+    expect(
+      req("QUALITATIVE OR QUANTITATIVE RESEARCH METHODS").attributes
+    ).toEqual(["ESRM", "EQRM"])
+  })
+
   it("names blocks without their status", () => {
-    expect(req("METHODS").block).toBe("Major in International Affairs")
+    expect(req("QUALITATIVE OR QUANTITATIVE RESEARCH METHODS").block).toBe(
+      "Major in International Affairs"
+    )
     expect(req("Remote Sensing").block).toBe(
       "Minor in Geographic Information Systems"
     )

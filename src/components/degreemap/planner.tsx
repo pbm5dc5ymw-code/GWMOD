@@ -63,6 +63,31 @@ export const field = (name: string) =>
     .replace(/\s+(major|minor|concentration)\b.*$/i, "")
     .trim()
 
+// Kept in capitals when a title is turned to sentence case.
+const ACRONYMS = new Set([
+  "ESIA",
+  "GIS",
+  "WID",
+  "GW",
+  "UW",
+  "GPAC",
+  "G-PAC",
+  "AP"
+])
+
+/**
+ * A requirement's name in sentence case: DegreeMAP writes many in capitals
+ * ("UPPER-LEVEL ANTHROPOLOGY OR GEOGRAPHY").
+ */
+export function reqName(title: string) {
+  if (/[a-z]/.test(title)) return title
+  const words = title
+    .split(" ")
+    .map((w) => (ACRONYMS.has(w) || w.includes(".") ? w : w.toLowerCase()))
+    .join(" ")
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
 export function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div className="bg-background flex min-w-0 flex-col gap-0.5 rounded-xl px-4 py-3">
@@ -132,7 +157,7 @@ function RequirementRow({
           <Circle className="text-muted-foreground mt-0.5 size-4 shrink-0" />
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-sm font-medium">{row.req.title}</span>
+          <span className="text-sm font-medium">{reqName(row.req.title)}</span>
           <span className="text-muted-foreground text-xs">
             {done
               ? row.taken.length

@@ -463,3 +463,40 @@ export function slotOptions(
   }
   return out
 }
+
+/**
+ * Picks that hang together through prerequisites, each group in the order it
+ * must be taken: single classes, and chains such as STAT 1051 then GEOG 3105
+ * then GEOG 3107.
+ */
+export function groupPicks(
+  picks: Pick[],
+  /** Whether `p` must still come before `later`; by default, as planned. */
+  needed: (p: Pick, later: string) => boolean = () => true
+): Pick[][] {
+  const index = new Map(picks.map((p, i) => [p.code, i]))
+  const parent = picks.map((_, i) => i)
+  const find = (i: number): number =>
+    parent[i] === i ? i : (parent[i] = find(parent[i]))
+  picks.forEach((p, i) => {
+    for (const b of p.before) {
+      const j = index.get(b)
+      if (j !== undefined && needed(p, b)) parent[find(i)] = find(j)
+    }
+  })
+  const groups = new Map<number, Pick[]>()
+  picks.forEach((p, i) => {
+    const root = find(i)
+    groups.set(root, [...(groups.get(root) ?? []), p])
+  })
+  const out = [...groups.values()].map((g) =>
+    [...g].sort((a, b) => a.step - b.step)
+  )
+  // Classes that cover the most requirements first, then chains, then the rest.
+  const covers = (g: Pick[]) => Math.max(...g.map((p) => p.fills.length))
+  return out.sort(
+    (a, b) =>
+      Number(covers(b) > 1) - Number(covers(a) > 1) ||
+      Number(b.length > 1) - Number(a.length > 1)
+  )
+}

@@ -77,6 +77,11 @@ const HEADER = /^(.+?)\s+(INCOMPLETE|COMPLETE|IN-PROGRESS|IN PROGRESS)$/
 const TAKEN =
   /\b([A-Z]{2,5}) (\d{4}[A-Z]?|\d[0-9X]{3})\b.*?\s(A-?|B[+-]?|C[+-]?|D[+-]?|F|P|CR|IP|TR|AP|T[A-Z+-]{0,2}|--)\s+\(?\d+(\.\d+)?\)?(?=\s|$)/
 
+// A short line in capitals, such as the end of a wrapped requirement name.
+const CAPS = /^[A-Z][A-Z0-9 &,:'/.-]{0,40}$/
+// The capitals that start a line before a class: a requirement's name.
+const CAPS_START = /^([A-Z][A-Z ,&:'/.-]*?[A-Z])\s+[A-Z]{2,5} \d{4}/
+
 const clean = (s: string) => s.replace(/\s+/g, " ").trim()
 
 /** "1 Class in CSCI 2113 or 2312 Except ..." into a requirement's patterns. */
@@ -150,6 +155,7 @@ export function parseAudit(text: string): Audit {
   let block = ""
   let degree = ""
   let prev = ""
+  let prev2 = ""
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     const took = TAKEN.exec(line)
@@ -163,6 +169,7 @@ export function parseAudit(text: string): Audit {
       const header = HEADER.exec(line)
       if (header) block = header[1]
       else if (BLOCK.test(line) && line.length < 90 && !took) block = line
+      prev2 = prev
       prev = line
       continue
     }
@@ -195,7 +202,25 @@ export function parseAudit(text: string): Audit {
       needed += ` ${lines[j]}`
       i = j
     }
-    title ||= prev
+    if (!title) {
+      title = prev
+      // A name wrapped around a class row: "QUALITATIVE OR QUANTITATIVE
+      // RESEARCH GEOG 2104 ..." then "METHODS" on the line above Still needed.
+      const start = CAPS_START.exec(prev2)
+      if (CAPS.test(prev) && start && TAKEN.test(prev2))
+        title = `${start[1]} ${prev}`
+    }
+    // A name that wraps onto the next line: "UPPER-LEVEL ANTHROPOLOGY OR"
+    // then "GEOGRAPHY".
+    if (
+      /\b(OR|AND|OF|IN|THE|&)$/.test(title) &&
+      i + 1 < lines.length &&
+      CAPS.test(lines[i + 1]) &&
+      !HEADER.test(lines[i + 1])
+    ) {
+      title += ` ${lines[i + 1]}`
+      i++
+    }
     const parsed = parseNeeded(needed)
     if (parsed && (parsed.courses.length || parsed.attributes.length)) {
       requirements.push({
@@ -205,6 +230,7 @@ export function parseAudit(text: string): Audit {
         ...parsed
       })
     }
+    prev2 = prev
     prev = line
   }
   // AP exams the audit names with a score ("AP Biology 5"), through the

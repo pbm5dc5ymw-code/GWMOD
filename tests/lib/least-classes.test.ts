@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest"
 
 import type { AllModule } from "@/types/mods"
 import type { Requirement } from "@/lib/degreemap"
-import { extraFor, leastClasses, slotOptions } from "@/lib/least-classes"
+import {
+  extraFor,
+  groupPicks,
+  leastClasses,
+  slotOptions
+} from "@/lib/least-classes"
 import type { Graph } from "@/lib/next-classes"
 import type { Block, Program } from "@/lib/programs"
 
@@ -101,6 +106,19 @@ describe("leastClasses", () => {
     const { picks, unmet } = leastClasses([a], modules, ["SPAN1001"], graph)
     expect(picks.map((p) => p.code)).toEqual(["SPAN1002"])
     expect(unmet).toEqual([])
+  })
+})
+
+describe("groupPicks", () => {
+  it("keeps a prerequisite chain together, in order, after shared classes", () => {
+    const a = block("Economics minor", [req("Theory", ["ECON2101"])])
+    const b = block("History minor", [req("Survey", ["HIST1011"])])
+    const c = block("Global minor", [req("Any", ["HIST1011"])])
+    const plan = leastClasses([a, b, c], modules, [], graph)
+    expect(groupPicks(plan.picks).map((g) => g.map((p) => p.code))).toEqual([
+      ["HIST1011"],
+      ["ECON1011", "ECON1012", "ECON2101"]
+    ])
   })
 })
 

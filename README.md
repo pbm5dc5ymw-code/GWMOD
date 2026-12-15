@@ -61,7 +61,7 @@
 
 - Add a DegreeMAP audit (PDF or pasted text), any major, minor or concentration from the Bulletin, or your own concentration. The audit is read in the browser and never uploaded. AP and transfer credit the audit shows (including AP scores, through the Bulletin's AP chart) counts as taken.
 - One summary (requirements left, classes left, classes that count twice) and four tabs:
-  - Minimum classes: the fewest classes that finish everything, prerequisites included, in a scrolling list by term. Where several classes fill a slot, one is picked at random as the example and a dropdown lists the others; Shuffle examples draws new ones
+  - Minimum classes: how many classes are left, each led by the requirement it covers, with classes that cover two requirements first and classes that must come in order grouped. Where several classes fill a slot, one is picked at random as the example (from subjects you already study) and a dropdown lists the others; Shuffle examples draws new ones
   - Requirements: each program's open requirements, with the class to take for each
   - Suggested minors: minors and majors ranked by how few extra classes they would take
   - Overlap: any two programs side by side, and whether each shared class may count for both under the Bulletin's rules (such as the Elliott School's)
