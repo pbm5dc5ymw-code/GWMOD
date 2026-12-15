@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
 import { ChevronDown, Shuffle } from "lucide-react"
 
 import type { AllModule } from "@/types/mods"
@@ -62,6 +62,7 @@ function Slot({
 }) {
   const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
+  const listId = useId()
   const m = byCode.get(chosen)
   // Everything that fills the slot except the one shown.
   const others = [pick.code, ...options].filter((c) => c !== chosen)
@@ -115,6 +116,7 @@ function Slot({
         <button
           type="button"
           aria-expanded={open}
+          aria-controls={listId}
           onClick={() => setOpen(!open)}
           className="text-primary hover:bg-accent border-muted flex w-full items-center gap-1.5 border-t-2 px-4 py-2 text-left text-xs font-medium transition-colors">
           <ChevronDown
@@ -125,7 +127,7 @@ function Slot({
         </button>
       )}
       {open && (
-        <ul className="border-muted border-t-2">
+        <ul id={listId} className="border-muted border-t-2">
           {shown.map((code) => {
             const o = byCode.get(code)
             return (
