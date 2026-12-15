@@ -65,6 +65,7 @@
   - Requirements: each program's open requirements, with the class to take for each
   - Suggested minors: minors and majors ranked by how few extra classes they would take
   - Overlap: any two programs side by side, and whether each shared class may count for both under the Bulletin's rules (such as the Elliott School's)
+- AP and transfer credit: add an unofficial transcript (PDF or pasted text) or AP scores by hand. Classes you have credit for, including AP exams mapped through the Bulletin's AP chart, count as taken
 - Majors without a concentration yet (such as International Affairs) offer the Bulletin's concentrations to pick from
 
 **Campus map**
